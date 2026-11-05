@@ -1,0 +1,19 @@
+measure,kmeans_umap10_k250 (chosen),kmeans_umap10_k350 (sensitivity),hdbscan_374,hdbscan_374_with_weak_members
+topics,250,350,374,374
+skills clustered (share),1.0,1.0,0.7794,"1.0 (2,447 weak)"
+mentions covered (share),1.0,1.0,0.7653,1.0
+AMI across seeds,0.9021,0.9036,0.9458 (clustered only),not measured (Sprint 3 stability is on clustered skills)
+AMI across 80% subsets,0.8888,0.8878,0.842 (clustered only),
+"topic Jaccard, median",0.7589,0.7698,0.5347,
+topics stable (Jaccard >= .75),0.516,0.5286,0.1898,
+topics dissolved (Jaccard < .5),0.168,0.16,0.4519,
+"silhouette, cosine 384-d",0.0436,0.0535,0.1132,
+mean cosine to own centroid,0.8226,0.8337,0.8547,
+ESCO coverage (clusters with >= 1 linked),0.976,0.9771,0.9492,
+"ESCO purity, mean over clusters",0.3504,0.3964,0.45,0.41
+"ESCO purity, pooled",0.3111,0.3493,0.3977,0.359
+clusters scored for purity (>= 2 linked),238,332,338,347
+cluster size min / median / max,7 / 39 / 110,3 / 28 / 114,10 / 18.5 / 91,
+clusters with < 10 skills,3,10,0,
+clusters with > 100 skills,9,2,0,
+ESCO purity minus random baseline,0.2317,0.2552,0.2851,0.2628

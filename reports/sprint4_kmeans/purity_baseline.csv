@@ -1,0 +1,6 @@
+clustering,clusters,scored_clusters,purity_mean,baseline_mean,baseline_sd,purity_minus_baseline,purity_pooled,baseline_pooled,pooled_minus_baseline
+kmeans_umap10_k200,200,196,0.3305,0.1052,0.0029,0.2254,0.2886,0.0882,0.2003
+kmeans_umap10_k250,250,238,0.3504,0.1187,0.0032,0.2317,0.3111,0.0973,0.2137
+kmeans_umap10_k350,350,332,0.3964,0.1412,0.0034,0.2552,0.3493,0.1143,0.235
+hdbscan_374,374,338,0.45,0.1649,0.0044,0.2851,0.3977,0.1334,0.2642
+hdbscan_374_with_weak_members,374,347,0.41,0.1472,0.0027,0.2628,0.359,0.1188,0.2402

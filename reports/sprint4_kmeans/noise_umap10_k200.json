@@ -1,0 +1,9 @@
+{
+ "hdbscan_noise_skills": 2447,
+ "close_threshold_cos": 0.8229,
+ "noise_close_to_kmeans_centroid": 530,
+ "noise_in_kmeans_clusters_as_cohesive_as_median_hdbscan_topic": 24,
+ "hdbscan_median_topic_cohesion": 0.8647,
+ "kmeans_clusters_that_are_mostly_noise(>50%)": 12,
+ "ami_kmeans_vs_hdbscan_on_clustered": 0.8622
+}

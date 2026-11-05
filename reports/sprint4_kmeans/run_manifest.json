@@ -1,0 +1,44 @@
+{
+ "input_dir": "data\\processed\\sprint3_full_2026-10-22\\canonical_v2\\embeddings",
+ "rows": 11093,
+ "dims": 384,
+ "vectors_sha256": "8dc4dbdfd4d774ed80c91d51c391b82618b70b163adae97528eb052eaa69e6dc",
+ "model_id": "BAAI/bge-small-en-v1.5",
+ "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+ "supabase_check": {
+  "status": "ok",
+  "db_rows": 11093,
+  "sampled_rows": 20,
+  "sampled_mismatches": 0
+ },
+ "algorithm": "sklearn KMeans (full Lloyd), k-means++, n_init=10",
+ "Ks": [
+  50,
+  75,
+  100,
+  125,
+  150,
+  175,
+  200,
+  225,
+  250,
+  275,
+  300,
+  350,
+  400,
+  450,
+  500,
+  550,
+  600
+ ],
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "subsets": "5 x 80%, numpy default_rng(0), seed 0",
+ "umap10": "cluster_skills.reduce: 10-d, n_neighbors 15, min_dist 0, cosine, seed 42 (cached)",
+ "started": "2026-11-05 11:10:20"
+}

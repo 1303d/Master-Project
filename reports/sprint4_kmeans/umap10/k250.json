@@ -1,0 +1,17 @@
+{
+ "space": "umap10",
+ "K": 250,
+ "inertia": 971.0482788085938,
+ "silhouette_cos_raw": 0.04359530657529831,
+ "silhouette_space": 0.4044826328754425,
+ "davies_bouldin": 0.9343745128391349,
+ "calinski_harabasz": 2240.5471721742424,
+ "seed_ami_mean": 0.9020983235945664,
+ "sub_ami_mean": 0.8887814344818648,
+ "sub_ami_sd": 0.005618394422232324,
+ "size_min": 7,
+ "size_median": 39.0,
+ "size_max": 110,
+ "singletons": 0,
+ "seconds": 30.6
+}

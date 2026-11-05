@@ -1,0 +1,18 @@
+measure,kmeans_umap10_k200,hdbscan_374
+topics,200,374
+skills clustered (share),1.0,0.7794
+mentions covered (share),1.0,0.7653
+AMI across seeds,0.8992,0.9458 (clustered only)
+AMI across 80% subsets,0.8873,0.842 (clustered only)
+"topic Jaccard, median",0.7728,0.5347
+topics stable (Jaccard >= .75),0.58,0.1898
+topics dissolved (Jaccard < .5),0.115,0.4519
+"silhouette, cosine 384-d",0.0382,0.1132
+mean cosine to own centroid,0.8164,0.8547
+ESCO coverage (clusters with >= 1 linked),0.985,0.9492
+"ESCO purity, mean over clusters",0.3305,0.45
+"ESCO purity, pooled",0.2886,0.3977
+clusters scored for purity (>= 2 linked),196,338
+cluster size min / median / max,6 / 53 / 147,10 / 18.5 / 91
+clusters with < 10 skills,2,0
+clusters with > 100 skills,20,0

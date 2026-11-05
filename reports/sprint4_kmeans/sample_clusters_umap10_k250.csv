@@ -1,0 +1,21 @@
+cluster,size,mentions,mean_cos,hdbscan_noise_share,top10_closest
+3,92,127,0.821,0.467,equipment; equipment operation; equipment use; workshop equipment; mechanical equipment; equipment setup; powered equipment; equipment installation; kitchen equipment operation; computerized equipment operation
+9,91,300,0.844,0.066,SQL databases; database systems; database tables; relational databases; database software; databases; database programs; database development; relational database management systems; database administration
+17,58,207,0.798,0.241,scripting tools; shell scripting; scripting; shell scripts; UNIX utilities; GNU tools; Unix; PowerShell; scripting language; open source tools
+41,16,53,0.865,0.0,KPI dashboards; KPI tracking; KPI trackers; KPI development; KPI analysis; KPI reporting; KPI; KPI management; KPIs; KPI review
+63,35,90,0.797,0.429,digital design; visual design; digital; front end digital design; digital landscape; digital art; Digital Design Fundamentals; display planning; digital technology; graphic design
+72,61,576,0.822,0.0,creative thinking; creative problem-solving; conceptual thinking; innovative thinking; brainstorming; procedural thinking; structured thinking; ideation; strategic thinking; strategic problem solving
+119,100,601,0.823,0.35,planning; plan development; resource planning; program planning; work planning; capacity planning; solution planning; planning techniques; activity planning; long-range planning
+122,42,100,0.808,0.048,vehicle lifts operation; fork truck operation; forklift operation; lift operation; operating hand trucks; vehicle operation; forklift; multi-directional reach forklift; reach forklift; lift stations
+134,50,85,0.822,0.14,mobile technologies; mobile devices; mobile applications; mobile platforms; mobile apps; smart devices; mobile development; technology; hand held technology; cellular devices
+139,38,76,0.853,0.079,statistical methods; statistical techniques; statistical analysis; statistical models; statistical inference; statistical process research; statistical process analysis; logistic regression; statistical software; inferential statistics
+147,41,50,0.839,0.146,behavior intervention; behavior management; behavioral assessment; behavior coaching; behavioral programs; behavior management techniques; cognitive behavioral therapy; behavior modification techniques; behavior consultation; behavior modification
+148,60,165,0.814,0.217,social media advertising; social media campaigns; advertising technologies; digital campaigns; social media marketing; digital advertising; ad platform technology; Digital Ad Technology; social media; advertising systems
+156,7,13,0.915,0.143,supply chain management; supply chain; supply chain logistics; supply chain planning; supply management; supply chain practices; Direct Replenishment
+179,18,61,0.837,0.111,CRM; CRM systems; CRM platforms; CRM software; CRO management; CRON; client CRM systems; Slate CRM; Creo Schematic; SynXis CRS
+195,49,95,0.829,0.122,product planning; product roadmap; product development; product development lifecycle; product roadmapping; product lifecycle management; product strategy; product management; new product development; product lifecycle
+196,36,79,0.861,0.194,stakeholder partnering; partnership strategy; partnership management; partnership development; stakeholder collaboration; stakeholder relationships; stakeholder relationship building; partnering; partnership allocations; stakeholder relations
+220,30,50,0.821,0.133,compensation administration; compensation policies; benefits administration; compensation; compensation planning; employee benefits administration; benefits administration systems; incentive compensation; salary administration; compensation analysis
+233,27,33,0.778,0.519,COGS; ESG; MCG; ESG reporting standards; DRGs; HCG; ESG analysis; DLG; ICD-CM; ESG trends
+237,28,66,0.824,0.714,solution design; software design; program design; software development; project design; iterative development; design systems; scalable software development; iterative design; software engineering
+246,63,143,0.818,0.127,integration architecture; architectural systems; computer architecture; high-level architecture; scalable system design; integrated systems design; scalability; architectural frameworks; integrated computer systems; systems design

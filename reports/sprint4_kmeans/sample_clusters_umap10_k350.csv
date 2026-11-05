@@ -1,0 +1,21 @@
+cluster,size,mentions,mean_cos,hdbscan_noise_share,top10_closest
+5,51,68,0.787,0.314,PoC; DSC; SPC; POC development; RSCS; TOCs; HPC; IPC; SPARC; DBCS
+13,12,18,0.835,0.333,store operation applications; store systems; store allocation; store operations; reservation software; Direct Replenishment; reserving; loyalty systems; reserve management; inter-store consolidation
+25,63,85,0.825,0.111,dental imaging; imaging procedures; imaging; radiography; diagnostic imaging; radiology; dental radiography; radiological examinations; digital intraoral scanning; radiographic techniques
+59,35,66,0.867,0.0,supplier sourcing; supply procurement; procurement; supplier management; sourcing; strategic sourcing; supplier quality; supplier relationship management; supplier assessment; procurement strategy
+90,31,194,0.839,0.0,bilingual; multilingual; Spanish; second language; French; English language; Cantonese; Language Environment; Mandarin Chinese; Arabic
+103,46,56,0.833,0.087,file management; storage management; storage systems; distributed storage; electronic file management system; electronic file management; Cloud Storage; Storage techniques; storage; storage architecture
+170,49,160,0.835,0.429,research; research methods; scientific research; technical research; design research; business research; empirical research; research findings; market research; research application
+172,23,27,0.793,0.826,packaging development; build; packaging design; packaging methods; build systems; application packaging; packaging equipment; packaging validation; build-to-suit; board support package development
+189,39,64,0.812,0.0,Cisco networking; Cisco; Cisco firewall; Cisco networks; Cisco switches; Cisco switch; Cisco routers; Cisco equipment; Cisco Meraki; Cisco Endpoints
+195,13,21,0.875,0.077,video content creation; short-form video; videography; interactive web video; video shooting; video; video marketplace; video production; video infrastructure; YouTube Shorts
+208,20,32,0.846,0.15,corrective action plans; action planning; action plans; corrective and preventive actions; preventive action; corrective action; individualized action plans; action plan development; emergency action plans; collective actions
+211,39,48,0.842,0.103,behavior intervention; behavior management; behavioral assessment; behavior coaching; behavioral programs; behavior management techniques; behavior modification techniques; behavior consultation; cognitive behavioral therapy; behavior modification
+219,25,37,0.816,0.08,automated document templates; document management; Document Management System; templates; paper catalog system; document automation; cataloging systems; document formatting; template development; document control
+221,27,58,0.859,0.148,cost estimation; cost estimating; estimating; estimates; cost estimates; conceptual cost estimating; estimation; effort estimation; project estimation; writing estimates
+252,38,171,0.814,0.026,Node.js; JavaScript; NodeJS; React; HTML5; Webpack; ReactJS; HTML; JSON; Angular
+276,35,56,0.842,0.143,software; business software; computer software; business applications; industry-specific software; software programs; business systems software; custom software; office software; technical software
+281,29,121,0.827,0.103,strategy; strategy development; strategy execution; strategic positioning; basic strategy; strategic planning; business development strategy; people strategy; strategic mindset; IT strategy
+312,10,29,0.882,1.0,prototyping; prototype fabrication; prototype development; interactive prototyping; prototyping platforms; prototypes; scientific molding methodologies; tool design; bare-metal development; SolidWorks
+327,18,50,0.832,0.056,BI software; Power BI Report Server; Power BI Report Server architecture; Business Intelligence Cloud Service (BICS); SDLC tools; Power BI development; Business Intelligence Cloud Connector (BICC); Power BI; Business Intelligence Publisher (BIP); Oracle BI Publisher
+334,45,181,0.815,0.533,Azure; Azure DevOps; Azure Virtual Machines; Azure Repos; Azure Bastion; Azure Application Gateway; Azure Web Apps; Azure CLI; Azure Resource Manager; Azure Policy

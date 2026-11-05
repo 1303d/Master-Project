@@ -1,0 +1,21 @@
+cluster,size,mentions,mean_cos,hdbscan_noise_share,top10_closest
+3,20,51,0.889,0.1,estimating; estimation; cost estimation; estimates; cost estimating; project estimation; effort estimation; construction estimating; writing estimates; estimate updates
+7,50,86,0.834,0.24,cost management; cost monitoring; product costing; cost accounting; cost control; job costing; standard costing; pricing management; cost containment; cost control systems
+14,16,27,0.868,0.438,pressure testing; high pressure testing; pressure gage testing; working under pressure; pressure measuring instruments; high flow testing; pressure washing; force gage testing; shock testing; high pressure liquid handling
+33,80,127,0.87,0.075,cloud services; cloud infrastructure; cloud computing; Service Cloud; cloud data solutions; cloud systems; cloud solutions; cloud platforms; cloud; Oracle Cloud Infrastructure
+49,47,97,0.88,0.043,automation; automation software; automation tools; Automation Hub; service automation; automation technologies; automation scripts; Automation Studio; automation control software; automation architecture
+56,36,68,0.84,0.083,scanning; scanner equipment; scanner; scan tools; portable scanners; document scanning; scanning data; handheld scanners; scanning procedures; merchandise scanners
+93,77,86,0.816,0.351,computer hardware; hardware; hardware interfacing; hardware standards; hardware datasheets; Hardware-in-the-Loop; hardware integration; desktop hardware; hardware sensors; hardware selection
+97,35,90,0.817,0.457,apps; Google platforms; mobile apps; Android; Google; Google Suite; tablet; mobile devices; mobile platforms; Google Slides
+107,83,541,0.769,0.554,X; composition; C; Metal/C; labeling; anatomy; wood; ARM; DOT; PIC/s
+111,67,107,0.829,0.403,machine learning algorithms; fast learning; Rapid learning; machine learning; deep learning algorithms; continuous learning; algorithms; algorithm optimization; deep learning; Quick learning
+115,35,75,0.853,0.057,Epicor ERP Operations; ERP systems; ERP; Epicor ERP Asset Management; ERP software; ERP administration; Epicor ERP Advanced Production; Enterprise Resource System; Epicor ERP; Epicor ERP Data Discovery Control
+117,53,60,0.791,0.321,ventilation; mechanical ventilation; airway; airway protection; ventilator; intubation; non-invasive airway management; external CPAP; anesthesia; ventilator support
+124,39,77,0.881,0.0,auditing; audit; audit processes; quality audits; audit process; quality auditing; audit procedures; systems audits; process audits; tax audits
+142,41,61,0.855,0.195,policies and procedures; quality policies; organizational policies; accounting policies; agency policies and procedures; business policies; IT policies; financial policies; Group Policy; policy administration
+153,49,629,0.819,0.224,conceptual thinking; logical thinking; structured thinking; procedural thinking; higher order thinking; conceptual ideation; systems thinking; scientific thinking; analytical thinking; ideation
+154,42,95,0.822,0.119,recruitment; recruiting; recruitment best practices; hiring; applicant tracking; staff recruitment; internship recruiting; recruitment marketing; interviewing; applicant tracking systems
+175,36,53,0.879,0.083,workflows; workflow management; workflow tools; workflow development; workflow design; workflow activities; Workflow Server; workflow analysis; business workflow design; design workflow tools
+187,34,57,0.853,0.324,system administration; user administration; Windows administration; server administration; administration; network administration; administration practices; security administration; platform administration; Windows server administration
+189,31,72,0.85,0.258,business systems; business models; Business Management System; business system implementation; business management; business knowledge; Business Domain Models; Business Impact Analysis; business model understanding; business insight
+196,40,72,0.859,0.175,technical specifications; specifications development; design specifications; technical documents; project specifications; specifications; technical design documents; specifications knowledge; product specifications; industry specifications

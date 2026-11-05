@@ -1,0 +1,17 @@
+{
+ "space": "raw",
+ "K": 350,
+ "inertia": 3143.458251953125,
+ "silhouette_cos_raw": 0.09746798127889633,
+ "silhouette_space": null,
+ "davies_bouldin": 2.89486710602799,
+ "calinski_harabasz": 18.703532752415796,
+ "seed_ami_mean": 0.6406517452763905,
+ "sub_ami_mean": 0.5765151322311936,
+ "sub_ami_sd": 0.00809026554068316,
+ "size_min": 6,
+ "size_median": 29.0,
+ "size_max": 106,
+ "singletons": 0,
+ "seconds": 983.7
+}
