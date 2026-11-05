@@ -1,0 +1,336 @@
+topic_id,L2,L3,L4,lochan_name
+T0001,DL2_032,DL3_010,DL4_005,Professional Communication
+T0002,DL2_016,DL3_005,DL4_002,Team Leadership
+T0003,DL2_031,DL3_010,DL4_005,Creative and Strategic Thinking
+T0004,DL2_024,DL3_008,DL4_004,Microsoft Software Proficiency
+T0005,DL2_032,DL3_010,DL4_005,Verbal Communication
+T0006,DL2_012,DL3_004,DL4_002,Workload Prioritization
+T0007,DL2_038,DL3_012,DL4_005,Database Management Systems
+T0008,DL2_016,DL3_005,DL4_002,Cross-Functional Collaboration
+T0009,DL2_024,DL3_008,DL4_004,Technical Troubleshooting
+T0010,DL2_015,DL3_005,DL4_002,Client Relationship Management
+T0011,DL2_016,DL3_005,DL4_002,Business Process Improvement
+T0012,DL2_025,DL3_008,DL4_004,Web Front-End Development
+T0013,DL2_015,DL3_005,DL4_002,Leadership
+T0014,DL2_006,DL3_003,DL4_002,Sales Process Management
+T0015,DL2_032,DL3_010,DL4_005,Multilingual Communication
+T0016,DL2_012,DL3_004,DL4_002,Calendar and Time Management
+T0017,DL2_037,DL3_012,DL4_005,General Analytical Methods
+T0019,DL2_016,DL3_005,DL4_002,Project Management Methodologies
+T0020,DL2_035,DL3_011,DL4_005,Software Testing
+T0021,DL2_005,DL3_002,DL4_001,Regulatory Compliance
+T0022,DL2_003,DL3_002,DL4_001,Workplace Safety Compliance
+T0023,DL2_032,DL3_010,DL4_005,Presentation Delivery
+T0024,DL2_013,DL3_005,DL4_002,Information Security Management
+T0025,DL2_024,DL3_008,DL4_004,Desktop Computer Operations
+T0026,DL2_005,DL3_002,DL4_001,Regulatory Compliance Knowledge
+T0027,DL2_036,DL3_011,DL4_005,Mathematical Calculations
+T0028,DL2_009,DL3_003,DL4_002,Budget Management
+T0029,DL2_015,DL3_005,DL4_002,Workforce Supervision
+T0030,DL2_040,DL3_012,DL4_005,Technical Documentation
+T0031,DL2_016,DL3_005,DL4_002,Operational Planning
+T0032,DL2_039,DL3_012,DL4_005,Performance Analysis and Monitoring
+T0033,DL2_037,DL3_012,DL4_005,Financial and Sales Analysis
+T0034,DL2_031,DL3_010,DL4_005,Training Program Development
+T0035,DL2_025,DL3_008,DL4_004,Shell Scripting
+T0036,DL2_016,DL3_005,DL4_002,Strategic Planning
+T0037,DL2_013,DL3_005,DL4_002,Risk Management
+T0038,DL2_007,DL3_003,DL4_002,Account Management
+T0039,DL2_001,DL3_001,DL4_001,Cardiac Monitoring
+T0041,DL2_039,DL3_012,DL4_005,Clinical and Educational Assessment
+T0042,DL2_037,DL3_012,DL4_005,Business Analytics
+T0043,DL2_023,DL3_008,DL4_004,Telephony Systems
+T0044,DL2_016,DL3_005,DL4_002,Agile Development Methodologies
+T0045,DL2_010,DL3_004,DL4_002,Commercial Negotiation
+T0046,DL2_021,DL3_007,DL4_003,Preventive Maintenance Planning
+T0047,DL2_011,DL3_004,DL4_002,Inventory Management
+T0048,DL2_033,DL3_010,DL4_005,Social Media Management
+T0049,DL2_036,DL3_011,DL4_005,Instrument Calibration and Measurement
+T0050,DL2_021,DL3_007,DL4_003,Hand and Power Tool Operation
+T0051,DL2_034,DL3_010,DL4_005,Industry and Technical Knowledge
+T0052,DL2_004,DL3_002,DL4_001,Quality Management Systems
+T0053,DL2_005,DL3_002,DL4_001,Health Information Privacy
+T0054,DL2_007,DL3_003,DL4_002,Accounting Principles
+T0055,DL2_040,DL3_012,DL4_005,Medical Record Documentation
+T0056,DL2_016,DL3_005,DL4_002,Product Lifecycle Management
+T0058,DL2_020,DL3_007,DL4_003,Material Handling Equipment Operation
+T0059,DL2_007,DL3_003,DL4_002,Financial Planning
+T0060,DL2_002,DL3_001,DL4_001,Therapeutic Treatment Planning
+T0061,DL2_025,DL3_008,DL4_004,REST API Development
+T0062,DL2_004,DL3_002,DL4_001,Technical Specifications Development
+T0063,DL2_003,DL3_002,DL4_001,Cleaning and Sanitization
+T0064,DL2_007,DL3_003,DL4_002,Audit Procedures
+T0065,DL2_022,DL3_008,DL4_004,Computer Networking Fundamentals
+T0066,DL2_026,DL3_008,DL4_004,Cloud Infrastructure Engineering
+T0067,DL2_008,DL3_003,DL4_002,Policy Administration and Advocacy
+T0068,DL2_015,DL3_005,DL4_002,Workforce Planning and Staffing
+T0069,DL2_027,DL3_008,DL4_004,SAP ERP Modules
+T0070,DL2_005,DL3_002,DL4_001,Regulatory Compliance and Permitting
+T0071,DL2_004,DL3_002,DL4_001,Industry Standards Compliance
+T0072,DL2_012,DL3_004,DL4_002,Workforce Scheduling
+T0073,DL2_008,DL3_003,DL4_002,Insurance Coverage Administration
+T0074,DL2_001,DL3_001,DL4_001,Medical and Surgical Procedures
+T0075,DL2_035,DL3_011,DL4_005,Diagnostic Radiography
+T0076,DL2_034,DL3_010,DL4_005,Research Methodologies
+T0077,DL2_023,DL3_008,DL4_004,Mobile Device Technologies
+T0078,DL2_032,DL3_010,DL4_005,Speech Language Pathology
+T0079,DL2_007,DL3_003,DL4_002,Business Reporting
+T0080,DL2_027,DL3_008,DL4_004,System Integration Architecture
+T0081,DL2_006,DL3_003,DL4_002,Financial Reconciliation
+T0082,DL2_018,DL3_006,DL4_003,Process Automation
+T0083,DL2_021,DL3_007,DL4_003,Equipment Repair
+T0084,DL2_021,DL3_007,DL4_003,Structural Engineering Design
+T0085,DL2_007,DL3_003,DL4_002,Financial Reporting
+T0086,DL2_040,DL3_012,DL4_005,Software Application Usage
+T0087,DL2_026,DL3_008,DL4_004,Microsoft Azure Cloud Services
+T0089,DL2_023,DL3_008,DL4_004,IT Service Desk Support
+T0090,DL2_030,DL3_009,DL4_005,Reading Comprehension
+T0091,DL2_029,DL3_009,DL4_005,Culinary Preparation Techniques
+T0092,DL2_026,DL3_008,DL4_004,AWS Cloud Services
+T0093,DL2_037,DL3_012,DL4_005,Financial Forecasting
+T0094,DL2_028,DL3_009,DL4_005,Adobe Software Proficiency
+T0095,DL2_037,DL3_012,DL4_005,Computational Modeling
+T0096,DL2_030,DL3_009,DL4_005,Professional Writing
+T0097,DL2_034,DL3_010,DL4_005,Customer Relationship Management
+T0098,DL2_038,DL3_012,DL4_005,Data Engineering
+T0099,DL2_002,DL3_001,DL4_001,Medication Management
+T0100,DL2_028,DL3_009,DL4_005,Digital Visual Design
+T0101,DL2_006,DL3_003,DL4_002,Cash Handling Operations
+T0102,DL2_014,DL3_005,DL4_002,Crisis and Emergency Response
+T0105,DL2_002,DL3_001,DL4_001,Nursing Fundamentals
+T0106,DL2_030,DL3_009,DL4_005,Technical Drawing Interpretation
+T0107,DL2_014,DL3_005,DL4_002,Dispute and Conflict Resolution
+T0108,DL2_031,DL3_010,DL4_005,Instructional Design and Pedagogy
+T0109,DL2_006,DL3_003,DL4_002,Sales Techniques
+T0110,DL2_027,DL3_008,DL4_004,CRM and CAD Systems
+T0111,DL2_023,DL3_008,DL4_004,Email Marketing
+T0112,DL2_040,DL3_012,DL4_005,Data Entry Software
+T0113,DL2_037,DL3_012,DL4_005,Statistical Analysis
+T0114,DL2_004,DL3_002,DL4_001,Data Validation and Verification
+T0115,DL2_018,DL3_006,DL4_003,Industrial Control Systems
+T0116,DL2_036,DL3_011,DL4_005,Laboratory Testing Operations
+T0117,DL2_021,DL3_007,DL4_003,Mechanical Engineering Knowledge
+T0118,DL2_022,DL3_008,DL4_004,Cisco Network Security
+T0119,DL2_016,DL3_005,DL4_002,Project Implementation Planning
+T0120,DL2_002,DL3_001,DL4_001,Clinical Nutrition Therapy
+T0122,DL2_040,DL3_012,DL4_005,KPI Dashboarding
+T0123,DL2_025,DL3_008,DL4_004,User Interface Design
+T0124,DL2_033,DL3_010,DL4_005,Media Strategy and Planning
+T0125,DL2_025,DL3_008,DL4_004,Web Application Development
+T0126,DL2_039,DL3_012,DL4_005,System Monitoring
+T0127,DL2_025,DL3_008,DL4_004,Salesforce Platform Development
+T0128,DL2_027,DL3_008,DL4_004,ERP System Administration
+T0129,DL2_017,DL3_006,DL4_003,Analog and Power Circuit Design
+T0130,DL2_035,DL3_011,DL4_005,Quality Inspection
+T0131,DL2_038,DL3_012,DL4_005,Data Storage Management
+T0132,DL2_003,DL3_002,DL4_001,Fire Protection Systems
+T0133,DL2_037,DL3_012,DL4_005,Cost Estimation
+T0134,DL2_011,DL3_004,DL4_002,Order Processing
+T0136,DL2_002,DL3_001,DL4_001,Patient Interaction and Education
+T0138,DL2_005,DL3_002,DL4_001,Regulatory Affairs
+T0139,DL2_027,DL3_008,DL4_004,System Architecture Design
+T0140,DL2_021,DL3_007,DL4_003,Garment and Lens Fitting
+T0141,DL2_009,DL3_003,DL4_002,Cost Accounting
+T0142,DL2_028,DL3_009,DL4_005,CAD Software Proficiency
+T0143,DL2_015,DL3_005,DL4_002,Stakeholder Relationship Management
+T0144,DL2_003,DL3_002,DL4_001,Food Safety and Handling
+T0145,DL2_008,DL3_003,DL4_002,Compensation and Benefits Administration
+T0146,DL2_011,DL3_004,DL4_002,Freight Forwarding Operations
+T0147,DL2_022,DL3_008,DL4_004,Network Communication Protocols
+T0148,DL2_028,DL3_009,DL4_005,Media Content Editing
+T0149,DL2_011,DL3_004,DL4_002,Business Operations Management
+T0150,DL2_005,DL3_002,DL4_001,Professional Ethics
+T0151,DL2_010,DL3_004,DL4_002,Recruitment and Hiring
+T0152,DL2_034,DL3_010,DL4_005,Marketing Strategy Planning
+T0153,DL2_010,DL3_004,DL4_002,Vendor Relationship Management
+T0154,DL2_027,DL3_008,DL4_004,Workflow Design and Management
+T0156,DL2_014,DL3_005,DL4_002,Case Management
+T0157,DL2_033,DL3_010,DL4_005,Content Strategy and Distribution
+T0158,DL2_003,DL3_002,DL4_001,Dental Hygiene and Restorative Care
+T0159,DL2_034,DL3_010,DL4_005,Trend Analysis and Monitoring
+T0160,DL2_024,DL3_008,DL4_004,Operating Systems
+T0163,DL2_003,DL3_002,DL4_001,Sanitation Standards Compliance
+T0164,DL2_037,DL3_012,DL4_005,Valuation and Business Modeling
+T0165,DL2_018,DL3_006,DL4_003,Electrical Wiring and Cabling
+T0166,DL2_026,DL3_008,DL4_004,IT Virtualization Technologies
+T0167,DL2_033,DL3_010,DL4_005,Event Planning and Management
+T0168,DL2_030,DL3_009,DL4_005,Following Work Instructions
+T0169,DL2_006,DL3_003,DL4_002,Deal and Period Closing
+T0170,DL2_031,DL3_010,DL4_005,Behavior Intervention and Management
+T0171,DL2_025,DL3_008,DL4_004,Site and User Journey Design
+T0172,DL2_021,DL3_007,DL4_003,Quantity Take-Offs and Restructuring
+T0173,DL2_038,DL3_012,DL4_005,Master Data Management
+T0174,DL2_037,DL3_012,DL4_005,Optimization Techniques
+T0175,DL2_006,DL3_003,DL4_002,Procurement and Purchasing
+T0176,DL2_010,DL3_004,DL4_002,Strategic Supplier Sourcing
+T0178,DL2_014,DL3_005,DL4_002,Problem Identification and Resolution
+T0179,DL2_002,DL3_001,DL4_001,Patient-Centered Care
+T0180,DL2_034,DL3_010,DL4_005,Sales Lead Generation
+T0181,DL2_028,DL3_009,DL4_005,Layout and Spatial Design
+T0182,DL2_030,DL3_009,DL4_005,Legal Document Drafting
+T0183,DL2_016,DL3_005,DL4_002,Production Processes and Planning
+T0184,DL2_025,DL3_008,DL4_004,SharePoint
+T0185,DL2_009,DL3_003,DL4_002,Payroll Administration
+T0186,DL2_002,DL3_001,DL4_001,Care Plan Development
+T0187,DL2_038,DL3_012,DL4_005,Cloud Data Platforms
+T0188,DL2_033,DL3_010,DL4_005,Digital Advertising Platforms
+T0189,DL2_028,DL3_009,DL4_005,Video and Broadcast Equipment
+T0191,DL2_001,DL3_001,DL4_001,Renal and Medical Specialty Knowledge
+T0192,DL2_021,DL3_007,DL4_003,Rigging and Surface Finishing
+T0194,DL2_031,DL3_010,DL4_005,Human Development Knowledge
+T0195,DL2_037,DL3_012,DL4_005,Machine Learning and AI
+T0196,DL2_034,DL3_010,DL4_005,Brand Management
+T0197,DL2_027,DL3_008,DL4_004,Architectural Design Patterns
+T0199,DL2_030,DL3_009,DL4_005,Printer Installation and Support
+T0200,DL2_027,DL3_008,DL4_004,Epicor ERP Modules
+T0201,DL2_022,DL3_008,DL4_004,Wireless Networking
+T0202,DL2_016,DL3_005,DL4_002,Manufacturing Processes Knowledge
+T0203,DL2_027,DL3_008,DL4_004,Power BI and Oracle BI Reporting
+T0204,DL2_010,DL3_004,DL4_002,Contract Management
+T0205,DL2_018,DL3_006,DL4_003,Subcontractor Management
+T0206,DL2_001,DL3_001,DL4_001,Airway and Ventilation Management
+T0207,DL2_001,DL3_001,DL4_001,IV and Injection Administration
+T0208,DL2_019,DL3_007,DL4_003,HVAC and Refrigeration Systems
+T0210,DL2_026,DL3_008,DL4_004,Data Center Migration
+T0212,DL2_006,DL3_003,DL4_002,Financial Software Systems
+T0213,DL2_018,DL3_006,DL4_003,Electrical Schematics Interpretation
+T0214,DL2_027,DL3_008,DL4_004,Load Balancing and Concurrency
+T0215,DL2_019,DL3_007,DL4_003,Water and Wastewater Systems
+T0216,DL2_021,DL3_007,DL4_003,Engineering Practices and Reliability
+T0217,DL2_008,DL3_003,DL4_002,Corrective Action Planning
+T0218,DL2_036,DL3_011,DL4_005,Chemistry and Physical Sciences
+T0219,DL2_011,DL3_004,DL4_002,Ticketing Systems
+T0220,DL2_027,DL3_008,DL4_004,IT Infrastructure Architecture
+T0221,DL2_025,DL3_008,DL4_004,Version Control Systems
+T0222,DL2_031,DL3_010,DL4_005,Life and Administrative Skills
+T0223,DL2_038,DL3_012,DL4_005,Data Cleansing and Curation
+T0224,DL2_039,DL3_012,DL4_005,Feedback and Needs Analysis
+T0225,DL2_039,DL3_012,DL4_005,Business Metrics Analysis
+T0226,DL2_003,DL3_002,DL4_001,Infection and Disease Prevention
+T0227,DL2_035,DL3_011,DL4_005,Specimen Handling and Processing
+T0228,DL2_026,DL3_008,DL4_004,Oracle Fusion Cloud Applications
+T0230,DL2_021,DL3_007,DL4_003,Welding Processes and Equipment
+T0232,DL2_010,DL3_004,DL4_002,Procurement Management
+T0233,DL2_024,DL3_008,DL4_004,Computer Hardware Design and Integration
+T0235,DL2_006,DL3_003,DL4_002,Loan Origination and Lending
+T0236,DL2_010,DL3_004,DL4_002,Proposal Development
+T0238,DL2_032,DL3_010,DL4_005,Interviewing Techniques
+T0239,DL2_028,DL3_009,DL4_005,Decorative Styling and Decorating
+T0240,DL2_016,DL3_005,DL4_002,Coordination
+T0241,DL2_007,DL3_003,DL4_002,Asset Management Systems
+T0242,DL2_035,DL3_011,DL4_005,Mechanical and Thermal Testing
+T0243,DL2_019,DL3_007,DL4_003,Plumbing Installation and Repair
+T0244,DL2_040,DL3_012,DL4_005,Issue and Project Tracking
+T0246,DL2_011,DL3_004,DL4_002,Food and Beverage Service
+T0247,DL2_025,DL3_008,DL4_004,Proxy and VPN Administration
+T0248,DL2_007,DL3_003,DL4_002,Tax Types and Taxation Knowledge
+T0249,DL2_018,DL3_006,DL4_003,Keyboarding and Typing
+T0250,DL2_040,DL3_012,DL4_005,Document Management Systems
+T0252,DL2_017,DL3_006,DL4_003,Electrical Systems Design
+T0254,DL2_009,DL3_003,DL4_002,Pricing Strategy and Quoting
+T0255,DL2_016,DL3_005,DL4_002,Project Scoping
+T0256,DL2_017,DL3_006,DL4_003,Electrical Equipment Installation
+T0257,DL2_020,DL3_007,DL4_003,Equipment Setup and Handling
+T0258,DL2_040,DL3_012,DL4_005,Clinical Charting
+T0259,DL2_035,DL3_011,DL4_005,Diagnostic Testing Equipment Operation
+T0260,DL2_015,DL3_005,DL4_002,Partnership Management and Accounting
+T0261,DL2_008,DL3_003,DL4_002,Insurance Claims Processing
+T0263,DL2_038,DL3_012,DL4_005,Query and Index Optimization
+T0264,DL2_009,DL3_003,DL4_002,Billing Processes
+T0265,DL2_021,DL3_007,DL4_003,Parts Catalog Management
+T0266,DL2_018,DL3_006,DL4_003,Switching Equipment
+T0267,DL2_019,DL3_007,DL4_003,Pipeline Development and Management
+T0268,DL2_012,DL3_004,DL4_002,Business Cycle Management
+T0269,DL2_033,DL3_010,DL4_005,News Writing and Monitoring
+T0270,DL2_008,DL3_003,DL4_002,Actuarial Science
+T0271,DL2_002,DL3_001,DL4_001,Clinical Education and Expertise
+T0274,DL2_037,DL3_012,DL4_005,Data and Barcode Coding
+T0275,DL2_033,DL3_010,DL4_005,Fundraising Strategy
+T0277,DL2_020,DL3_007,DL4_003,Industrial Machinery Operation
+T0278,DL2_014,DL3_005,DL4_002,Incident Investigation and Reporting
+T0279,DL2_035,DL3_011,DL4_005,Sample Collection and Preparation
+T0280,DL2_020,DL3_007,DL4_003,Pallet Jack Operation
+T0281,DL2_005,DL3_002,DL4_001,Technical Codes Knowledge
+T0282,DL2_004,DL3_002,DL4_001,ISO Standards Compliance
+T0283,DL2_027,DL3_008,DL4_004,Enterprise Platform Management
+T0284,DL2_038,DL3_012,DL4_005,Big Data and Data Sources
+T0285,DL2_011,DL3_004,DL4_002,Warehouse Operations Management
+T0286,DL2_037,DL3_012,DL4_005,Real-Time Stream Processing
+T0287,DL2_008,DL3_003,DL4_002,Retention and Incentive Programs
+T0288,DL2_033,DL3_010,DL4_005,Storytelling and Storyboarding
+T0289,DL2_028,DL3_009,DL4_005,Animation and Motion Graphics
+T0290,DL2_007,DL3_003,DL4_002,Tax Return Preparation and Filing
+T0291,DL2_035,DL3_011,DL4_005,Scanner Equipment Operation
+T0292,DL2_020,DL3_007,DL4_003,Hydraulic and Brake Systems
+T0294,DL2_032,DL3_010,DL4_005,Cultural Competence
+T0296,DL2_006,DL3_003,DL4_002,Corporate Finance and Equity Instruments
+T0297,DL2_026,DL3_008,DL4_004,Software Deployment Automation
+T0298,DL2_014,DL3_005,DL4_002,Civil Litigation
+T0299,DL2_023,DL3_008,DL4_004,HMI and EDI Systems
+T0300,DL2_035,DL3_011,DL4_005,Visual Inspection and Vision Systems
+T0301,DL2_027,DL3_008,DL4_004,SD-Prefixed Acronyms
+T0302,DL2_004,DL3_002,DL4_001,Qualification and Eligibility Determination
+T0303,DL2_024,DL3_008,DL4_004,System Configuration
+T0304,DL2_013,DL3_005,DL4_002,Cyber Threat Analysis
+T0306,DL2_035,DL3_011,DL4_005,Diagnostic Testing
+T0307,DL2_002,DL3_001,DL4_001,Nurse Practice Act Knowledge
+T0308,DL2_004,DL3_002,DL4_001,Regulatory and Coding Requirements Compliance
+T0309,DL2_010,DL3_004,DL4_002,Bid Preparation
+T0310,DL2_002,DL3_001,DL4_001,Clinical Trial Management
+T0311,DL2_023,DL3_008,DL4_004,RFP Response Preparation
+T0312,DL2_001,DL3_001,DL4_001,Emergency Triage and First Aid
+T0313,DL2_024,DL3_008,DL4_004,Product and Fixture Installation
+T0314,DL2_004,DL3_002,DL4_001,Clinical Practice Guidelines
+T0315,DL2_025,DL3_008,DL4_004,Authorization and Authentication Processing
+T0317,DL2_007,DL3_003,DL4_002,Investment Portfolio Management
+T0318,DL2_036,DL3_011,DL4_005,Biological Assay Development
+T0319,DL2_003,DL3_002,DL4_001,Environmental Management and Site Plan Review
+T0320,DL2_037,DL3_012,DL4_005,Regression Modeling
+T0321,DL2_035,DL3_011,DL4_005,Investigation Techniques
+T0323,DL2_028,DL3_009,DL4_005,Software Customization
+T0324,DL2_009,DL3_003,DL4_002,Payment Processing
+T0325,DL2_006,DL3_003,DL4_002,Banking Products Knowledge
+T0326,DL2_015,DL3_005,DL4_002,Consulting and Advisory Services
+T0327,DL2_017,DL3_006,DL4_003,Electrical Testing and Characterization
+T0328,DL2_021,DL3_007,DL4_003,Landscaping Products and Installation
+T0329,DL2_018,DL3_006,DL4_003,Soldering
+T0330,DL2_036,DL3_011,DL4_005,Cell Culture Techniques
+T0331,DL2_015,DL3_005,DL4_002,Human Resources Operations
+T0332,DL2_006,DL3_003,DL4_002,Trading Systems and Markets
+T0333,DL2_040,DL3_012,DL4_005,GIS Mapping Software
+T0334,DL2_034,DL3_010,DL4_005,Consumer Insights Research
+T0335,DL2_035,DL3_011,DL4_005,Screening Procedures
+T0336,DL2_018,DL3_006,DL4_003,Electric Motor Control
+T0337,DL2_017,DL3_006,DL4_003,Low and High Voltage Systems
+T0339,DL2_007,DL3_003,DL4_002,Underwriting and Underwriting Guidelines
+T0341,DL2_025,DL3_008,DL4_004,User Account and Access Administration
+T0342,DL2_037,DL3_012,DL4_005,Rapid Learning Ability
+T0343,DL2_024,DL3_008,DL4_004,Embedded Firmware Development
+T0344,DL2_005,DL3_002,DL4_001,Procedural and Business Rules
+T0345,DL2_011,DL3_004,DL4_002,Retail Operations Management
+T0346,DL2_020,DL3_007,DL4_003,Medical Equipment and Devices
+T0347,DL2_010,DL3_004,DL4_002,Commercial Contract Knowledge
+T0348,DL2_039,DL3_012,DL4_005,Survey Design and Site Surveying
+T0349,DL2_027,DL3_008,DL4_004,ML Pipeline Orchestration Tools
+T0350,DL2_001,DL3_001,DL4_001,Perioperative and Postpartum Nursing Care
+T0351,DL2_029,DL3_009,DL4_005,Menu Planning and Development
+T0352,DL2_006,DL3_003,DL4_002,Commercial Credit Analysis
+T0353,DL2_020,DL3_007,DL4_003,Specialized Equipment Operation
+T0354,DL2_009,DL3_003,DL4_002,Invoice Processing
+T0355,DL2_018,DL3_006,DL4_003,Fiber Optic Systems
+T0356,DL2_011,DL3_004,DL4_002,Fleet and Transportation Management Systems
+T0357,DL2_023,DL3_008,DL4_004,Messaging Strategy and Systems
+T0358,DL2_015,DL3_005,DL4_002,Onboarding Processes
+T0359,DL2_019,DL3_007,DL4_003,Pipe Fabrication and Fitting
+T0360,DL2_010,DL3_004,DL4_002,Lease Administration
+T0361,DL2_005,DL3_002,DL4_001,Licensing Requirements Compliance
+T0362,DL2_040,DL3_012,DL4_005,Flowchart and Process Diagramming
+T0363,DL2_039,DL3_012,DL4_005,Network Protocol Analysis
+T0364,DL2_019,DL3_007,DL4_003,Pump and Process Equipment Design
+T0365,DL2_031,DL3_010,DL4_005,Psychology Knowledge
+T0366,DL2_006,DL3_003,DL4_002,Transaction Processing
+T0367,DL2_018,DL3_006,DL4_003,PCB Design and Testing
+T0368,DL2_021,DL3_007,DL4_003,Coating and Insulation Materials
+T0369,DL2_040,DL3_012,DL4_005,Product Labeling Compliance
+T0370,DL2_020,DL3_007,DL4_003,Pneumatic Systems
+T0373,DL2_022,DL3_008,DL4_004,Aruba Network Infrastructure

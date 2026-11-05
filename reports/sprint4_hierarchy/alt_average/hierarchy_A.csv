@@ -1,0 +1,336 @@
+topic_id,L2,L3,L4,lochan_name
+T0001,AL2_071,AL3_021,AL4_008,Professional Communication
+T0002,AL2_048,AL3_017,AL4_008,Team Leadership
+T0003,AL2_048,AL3_017,AL4_008,Creative and Strategic Thinking
+T0004,AL2_057,AL3_019,AL4_008,Microsoft Software Proficiency
+T0005,AL2_071,AL3_021,AL4_008,Verbal Communication
+T0006,AL2_048,AL3_017,AL4_008,Workload Prioritization
+T0007,AL2_062,AL3_019,AL4_008,Database Management Systems
+T0008,AL2_048,AL3_017,AL4_008,Cross-Functional Collaboration
+T0009,AL2_056,AL3_019,AL4_008,Technical Troubleshooting
+T0010,AL2_045,AL3_017,AL4_008,Client Relationship Management
+T0011,AL2_046,AL3_017,AL4_008,Business Process Improvement
+T0012,AL2_063,AL3_019,AL4_008,Web Front-End Development
+T0013,AL2_047,AL3_017,AL4_008,Leadership
+T0014,AL2_087,AL3_026,AL4_008,Sales Process Management
+T0015,AL2_071,AL3_021,AL4_008,Multilingual Communication
+T0016,AL2_048,AL3_017,AL4_008,Calendar and Time Management
+T0017,AL2_041,AL3_017,AL4_008,General Analytical Methods
+T0019,AL2_050,AL3_017,AL4_008,Project Management Methodologies
+T0020,AL2_027,AL3_014,AL4_008,Software Testing
+T0021,AL2_020,AL3_013,AL4_008,Regulatory Compliance
+T0022,AL2_019,AL3_012,AL4_008,Workplace Safety Compliance
+T0023,AL2_067,AL3_020,AL4_008,Presentation Delivery
+T0024,AL2_017,AL3_011,AL4_008,Information Security Management
+T0025,AL2_057,AL3_019,AL4_008,Desktop Computer Operations
+T0026,AL2_020,AL3_013,AL4_008,Regulatory Compliance Knowledge
+T0027,AL2_029,AL3_015,AL4_008,Mathematical Calculations
+T0028,AL2_094,AL3_026,AL4_008,Budget Management
+T0029,AL2_047,AL3_017,AL4_008,Workforce Supervision
+T0030,AL2_066,AL3_020,AL4_008,Technical Documentation
+T0031,AL2_048,AL3_017,AL4_008,Operational Planning
+T0032,AL2_042,AL3_017,AL4_008,Performance Analysis and Monitoring
+T0033,AL2_041,AL3_017,AL4_008,Financial and Sales Analysis
+T0034,AL2_048,AL3_017,AL4_008,Training Program Development
+T0035,AL2_062,AL3_019,AL4_008,Shell Scripting
+T0036,AL2_048,AL3_017,AL4_008,Strategic Planning
+T0037,AL2_017,AL3_011,AL4_008,Risk Management
+T0038,AL2_096,AL3_026,AL4_008,Account Management
+T0039,AL2_013,AL3_010,AL4_008,Cardiac Monitoring
+T0041,AL2_042,AL3_017,AL4_008,Clinical and Educational Assessment
+T0042,AL2_041,AL3_017,AL4_008,Business Analytics
+T0043,AL2_083,AL3_026,AL4_008,Telephony Systems
+T0044,AL2_048,AL3_017,AL4_008,Agile Development Methodologies
+T0045,AL2_087,AL3_026,AL4_008,Commercial Negotiation
+T0046,AL2_035,AL3_015,AL4_008,Preventive Maintenance Planning
+T0047,AL2_084,AL3_026,AL4_008,Inventory Management
+T0048,AL2_075,AL3_022,AL4_008,Social Media Management
+T0049,AL2_029,AL3_015,AL4_008,Instrument Calibration and Measurement
+T0050,AL2_030,AL3_015,AL4_008,Hand and Power Tool Operation
+T0051,AL2_049,AL3_017,AL4_008,Industry and Technical Knowledge
+T0052,AL2_021,AL3_013,AL4_008,Quality Management Systems
+T0053,AL2_016,AL3_011,AL4_008,Health Information Privacy
+T0054,AL2_096,AL3_026,AL4_008,Accounting Principles
+T0055,AL2_066,AL3_020,AL4_008,Medical Record Documentation
+T0056,AL2_048,AL3_017,AL4_008,Product Lifecycle Management
+T0058,AL2_034,AL3_015,AL4_008,Material Handling Equipment Operation
+T0059,AL2_096,AL3_026,AL4_008,Financial Planning
+T0060,AL2_015,AL3_010,AL4_008,Therapeutic Treatment Planning
+T0061,AL2_063,AL3_019,AL4_008,REST API Development
+T0062,AL2_021,AL3_013,AL4_008,Technical Specifications Development
+T0063,AL2_018,AL3_012,AL4_008,Cleaning and Sanitization
+T0064,AL2_091,AL3_026,AL4_008,Audit Procedures
+T0065,AL2_053,AL3_019,AL4_008,Computer Networking Fundamentals
+T0066,AL2_060,AL3_019,AL4_008,Cloud Infrastructure Engineering
+T0067,AL2_048,AL3_017,AL4_008,Policy Administration and Advocacy
+T0068,AL2_047,AL3_017,AL4_008,Workforce Planning and Staffing
+T0069,AL2_051,AL3_018,AL4_008,SAP ERP Modules
+T0070,AL2_020,AL3_013,AL4_008,Regulatory Compliance and Permitting
+T0071,AL2_021,AL3_013,AL4_008,Industry Standards Compliance
+T0072,AL2_048,AL3_017,AL4_008,Workforce Scheduling
+T0073,AL2_092,AL3_026,AL4_008,Insurance Coverage Administration
+T0074,AL2_013,AL3_010,AL4_008,Medical and Surgical Procedures
+T0075,AL2_026,AL3_014,AL4_008,Diagnostic Radiography
+T0076,AL2_041,AL3_017,AL4_008,Research Methodologies
+T0077,AL2_063,AL3_019,AL4_008,Mobile Device Technologies
+T0078,AL2_071,AL3_021,AL4_008,Speech Language Pathology
+T0079,AL2_091,AL3_026,AL4_008,Business Reporting
+T0080,AL2_063,AL3_019,AL4_008,System Integration Architecture
+T0081,AL2_081,AL3_025,AL4_008,Financial Reconciliation
+T0082,AL2_038,AL3_015,AL4_008,Process Automation
+T0083,AL2_035,AL3_015,AL4_008,Equipment Repair
+T0084,AL2_030,AL3_015,AL4_008,Structural Engineering Design
+T0085,AL2_091,AL3_026,AL4_008,Financial Reporting
+T0086,AL2_063,AL3_019,AL4_008,Software Application Usage
+T0087,AL2_060,AL3_019,AL4_008,Microsoft Azure Cloud Services
+T0089,AL2_083,AL3_026,AL4_008,IT Service Desk Support
+T0090,AL2_072,AL3_021,AL4_008,Reading Comprehension
+T0091,AL2_009,AL3_008,AL4_007,Culinary Preparation Techniques
+T0092,AL2_060,AL3_019,AL4_008,AWS Cloud Services
+T0093,AL2_041,AL3_017,AL4_008,Financial Forecasting
+T0094,AL2_069,AL3_020,AL4_008,Adobe Software Proficiency
+T0095,AL2_041,AL3_017,AL4_008,Computational Modeling
+T0096,AL2_072,AL3_021,AL4_008,Professional Writing
+T0097,AL2_076,AL3_022,AL4_008,Customer Relationship Management
+T0098,AL2_062,AL3_019,AL4_008,Data Engineering
+T0099,AL2_013,AL3_010,AL4_008,Medication Management
+T0100,AL2_068,AL3_020,AL4_008,Digital Visual Design
+T0101,AL2_095,AL3_026,AL4_008,Cash Handling Operations
+T0102,AL2_044,AL3_017,AL4_008,Crisis and Emergency Response
+T0105,AL2_012,AL3_010,AL4_008,Nursing Fundamentals
+T0106,AL2_068,AL3_020,AL4_008,Technical Drawing Interpretation
+T0107,AL2_045,AL3_017,AL4_008,Dispute and Conflict Resolution
+T0108,AL2_048,AL3_017,AL4_008,Instructional Design and Pedagogy
+T0109,AL2_087,AL3_026,AL4_008,Sales Techniques
+T0110,AL2_083,AL3_026,AL4_008,CRM and CAD Systems
+T0111,AL2_074,AL3_022,AL4_008,Email Marketing
+T0112,AL2_063,AL3_019,AL4_008,Data Entry Software
+T0113,AL2_041,AL3_017,AL4_008,Statistical Analysis
+T0114,AL2_062,AL3_019,AL4_008,Data Validation and Verification
+T0115,AL2_038,AL3_015,AL4_008,Industrial Control Systems
+T0116,AL2_025,AL3_014,AL4_008,Laboratory Testing Operations
+T0117,AL2_035,AL3_015,AL4_008,Mechanical Engineering Knowledge
+T0118,AL2_053,AL3_019,AL4_008,Cisco Network Security
+T0119,AL2_048,AL3_017,AL4_008,Project Implementation Planning
+T0120,AL2_015,AL3_010,AL4_008,Clinical Nutrition Therapy
+T0122,AL2_042,AL3_017,AL4_008,KPI Dashboarding
+T0123,AL2_063,AL3_019,AL4_008,User Interface Design
+T0124,AL2_075,AL3_022,AL4_008,Media Strategy and Planning
+T0125,AL2_063,AL3_019,AL4_008,Web Application Development
+T0126,AL2_042,AL3_017,AL4_008,System Monitoring
+T0127,AL2_007,AL3_007,AL4_006,Salesforce Platform Development
+T0128,AL2_058,AL3_019,AL4_008,ERP System Administration
+T0129,AL2_037,AL3_015,AL4_008,Analog and Power Circuit Design
+T0130,AL2_027,AL3_014,AL4_008,Quality Inspection
+T0131,AL2_062,AL3_019,AL4_008,Data Storage Management
+T0132,AL2_019,AL3_012,AL4_008,Fire Protection Systems
+T0133,AL2_041,AL3_017,AL4_008,Cost Estimation
+T0134,AL2_084,AL3_026,AL4_008,Order Processing
+T0136,AL2_012,AL3_010,AL4_008,Patient Interaction and Education
+T0138,AL2_020,AL3_013,AL4_008,Regulatory Affairs
+T0139,AL2_063,AL3_019,AL4_008,System Architecture Design
+T0140,AL2_030,AL3_015,AL4_008,Garment and Lens Fitting
+T0141,AL2_094,AL3_026,AL4_008,Cost Accounting
+T0142,AL2_068,AL3_020,AL4_008,CAD Software Proficiency
+T0143,AL2_005,AL3_005,AL4_005,Stakeholder Relationship Management
+T0144,AL2_019,AL3_012,AL4_008,Food Safety and Handling
+T0145,AL2_092,AL3_026,AL4_008,Compensation and Benefits Administration
+T0146,AL2_084,AL3_026,AL4_008,Freight Forwarding Operations
+T0147,AL2_053,AL3_019,AL4_008,Network Communication Protocols
+T0148,AL2_069,AL3_020,AL4_008,Media Content Editing
+T0149,AL2_048,AL3_017,AL4_008,Business Operations Management
+T0150,AL2_024,AL3_013,AL4_008,Professional Ethics
+T0151,AL2_078,AL3_023,AL4_008,Recruitment and Hiring
+T0152,AL2_077,AL3_022,AL4_008,Marketing Strategy Planning
+T0153,AL2_086,AL3_026,AL4_008,Vendor Relationship Management
+T0154,AL2_061,AL3_019,AL4_008,Workflow Design and Management
+T0156,AL2_045,AL3_017,AL4_008,Case Management
+T0157,AL2_075,AL3_022,AL4_008,Content Strategy and Distribution
+T0158,AL2_018,AL3_012,AL4_008,Dental Hygiene and Restorative Care
+T0159,AL2_043,AL3_017,AL4_008,Trend Analysis and Monitoring
+T0160,AL2_057,AL3_019,AL4_008,Operating Systems
+T0163,AL2_018,AL3_012,AL4_008,Sanitation Standards Compliance
+T0164,AL2_041,AL3_017,AL4_008,Valuation and Business Modeling
+T0165,AL2_037,AL3_015,AL4_008,Electrical Wiring and Cabling
+T0166,AL2_060,AL3_019,AL4_008,IT Virtualization Technologies
+T0167,AL2_048,AL3_017,AL4_008,Event Planning and Management
+T0168,AL2_072,AL3_021,AL4_008,Following Work Instructions
+T0169,AL2_082,AL3_025,AL4_008,Deal and Period Closing
+T0170,AL2_015,AL3_010,AL4_008,Behavior Intervention and Management
+T0171,AL2_063,AL3_019,AL4_008,Site and User Journey Design
+T0172,AL2_030,AL3_015,AL4_008,Quantity Take-Offs and Restructuring
+T0173,AL2_062,AL3_019,AL4_008,Master Data Management
+T0174,AL2_041,AL3_017,AL4_008,Optimization Techniques
+T0175,AL2_087,AL3_026,AL4_008,Procurement and Purchasing
+T0176,AL2_086,AL3_026,AL4_008,Strategic Supplier Sourcing
+T0178,AL2_045,AL3_017,AL4_008,Problem Identification and Resolution
+T0179,AL2_012,AL3_010,AL4_008,Patient-Centered Care
+T0180,AL2_098,AL3_028,AL4_008,Sales Lead Generation
+T0181,AL2_030,AL3_015,AL4_008,Layout and Spatial Design
+T0182,AL2_068,AL3_020,AL4_008,Legal Document Drafting
+T0183,AL2_046,AL3_017,AL4_008,Production Processes and Planning
+T0184,AL2_008,AL3_007,AL4_006,SharePoint
+T0185,AL2_089,AL3_026,AL4_008,Payroll Administration
+T0186,AL2_012,AL3_010,AL4_008,Care Plan Development
+T0187,AL2_062,AL3_019,AL4_008,Cloud Data Platforms
+T0188,AL2_077,AL3_022,AL4_008,Digital Advertising Platforms
+T0189,AL2_026,AL3_014,AL4_008,Video and Broadcast Equipment
+T0191,AL2_013,AL3_010,AL4_008,Renal and Medical Specialty Knowledge
+T0192,AL2_030,AL3_015,AL4_008,Rigging and Surface Finishing
+T0194,AL2_048,AL3_017,AL4_008,Human Development Knowledge
+T0195,AL2_041,AL3_017,AL4_008,Machine Learning and AI
+T0196,AL2_077,AL3_022,AL4_008,Brand Management
+T0197,AL2_063,AL3_019,AL4_008,Architectural Design Patterns
+T0199,AL2_070,AL3_020,AL4_008,Printer Installation and Support
+T0200,AL2_059,AL3_019,AL4_008,Epicor ERP Modules
+T0201,AL2_053,AL3_019,AL4_008,Wireless Networking
+T0202,AL2_046,AL3_017,AL4_008,Manufacturing Processes Knowledge
+T0203,AL2_062,AL3_019,AL4_008,Power BI and Oracle BI Reporting
+T0204,AL2_093,AL3_026,AL4_008,Contract Management
+T0205,AL2_037,AL3_015,AL4_008,Subcontractor Management
+T0206,AL2_013,AL3_010,AL4_008,Airway and Ventilation Management
+T0207,AL2_013,AL3_010,AL4_008,IV and Injection Administration
+T0208,AL2_033,AL3_015,AL4_008,HVAC and Refrigeration Systems
+T0210,AL2_060,AL3_019,AL4_008,Data Center Migration
+T0212,AL2_096,AL3_026,AL4_008,Financial Software Systems
+T0213,AL2_039,AL3_015,AL4_008,Electrical Schematics Interpretation
+T0214,AL2_062,AL3_019,AL4_008,Load Balancing and Concurrency
+T0215,AL2_033,AL3_015,AL4_008,Water and Wastewater Systems
+T0216,AL2_035,AL3_015,AL4_008,Engineering Practices and Reliability
+T0217,AL2_048,AL3_017,AL4_008,Corrective Action Planning
+T0218,AL2_029,AL3_015,AL4_008,Chemistry and Physical Sciences
+T0219,AL2_083,AL3_026,AL4_008,Ticketing Systems
+T0220,AL2_063,AL3_019,AL4_008,IT Infrastructure Architecture
+T0221,AL2_064,AL3_019,AL4_008,Version Control Systems
+T0222,AL2_048,AL3_017,AL4_008,Life and Administrative Skills
+T0223,AL2_062,AL3_019,AL4_008,Data Cleansing and Curation
+T0224,AL2_042,AL3_017,AL4_008,Feedback and Needs Analysis
+T0225,AL2_042,AL3_017,AL4_008,Business Metrics Analysis
+T0226,AL2_019,AL3_012,AL4_008,Infection and Disease Prevention
+T0227,AL2_027,AL3_014,AL4_008,Specimen Handling and Processing
+T0228,AL2_060,AL3_019,AL4_008,Oracle Fusion Cloud Applications
+T0230,AL2_032,AL3_015,AL4_008,Welding Processes and Equipment
+T0232,AL2_086,AL3_026,AL4_008,Procurement Management
+T0233,AL2_056,AL3_019,AL4_008,Computer Hardware Design and Integration
+T0235,AL2_096,AL3_026,AL4_008,Loan Origination and Lending
+T0236,AL2_078,AL3_023,AL4_008,Proposal Development
+T0238,AL2_003,AL3_003,AL4_003,Interviewing Techniques
+T0239,AL2_030,AL3_015,AL4_008,Decorative Styling and Decorating
+T0240,AL2_048,AL3_017,AL4_008,Coordination
+T0241,AL2_096,AL3_026,AL4_008,Asset Management Systems
+T0242,AL2_027,AL3_014,AL4_008,Mechanical and Thermal Testing
+T0243,AL2_033,AL3_015,AL4_008,Plumbing Installation and Repair
+T0244,AL2_042,AL3_017,AL4_008,Issue and Project Tracking
+T0246,AL2_083,AL3_026,AL4_008,Food and Beverage Service
+T0247,AL2_053,AL3_019,AL4_008,Proxy and VPN Administration
+T0248,AL2_090,AL3_026,AL4_008,Tax Types and Taxation Knowledge
+T0249,AL2_057,AL3_019,AL4_008,Keyboarding and Typing
+T0250,AL2_066,AL3_020,AL4_008,Document Management Systems
+T0252,AL2_037,AL3_015,AL4_008,Electrical Systems Design
+T0254,AL2_094,AL3_026,AL4_008,Pricing Strategy and Quoting
+T0255,AL2_048,AL3_017,AL4_008,Project Scoping
+T0256,AL2_037,AL3_015,AL4_008,Electrical Equipment Installation
+T0257,AL2_034,AL3_015,AL4_008,Equipment Setup and Handling
+T0258,AL2_065,AL3_020,AL4_008,Clinical Charting
+T0259,AL2_027,AL3_014,AL4_008,Diagnostic Testing Equipment Operation
+T0260,AL2_005,AL3_005,AL4_005,Partnership Management and Accounting
+T0261,AL2_092,AL3_026,AL4_008,Insurance Claims Processing
+T0263,AL2_062,AL3_019,AL4_008,Query and Index Optimization
+T0264,AL2_088,AL3_026,AL4_008,Billing Processes
+T0265,AL2_032,AL3_015,AL4_008,Parts Catalog Management
+T0266,AL2_057,AL3_019,AL4_008,Switching Equipment
+T0267,AL2_028,AL3_015,AL4_008,Pipeline Development and Management
+T0268,AL2_099,AL3_029,AL4_009,Business Cycle Management
+T0269,AL2_075,AL3_022,AL4_008,News Writing and Monitoring
+T0270,AL2_092,AL3_026,AL4_008,Actuarial Science
+T0271,AL2_014,AL3_010,AL4_008,Clinical Education and Expertise
+T0274,AL2_062,AL3_019,AL4_008,Data and Barcode Coding
+T0275,AL2_079,AL3_023,AL4_008,Fundraising Strategy
+T0277,AL2_034,AL3_015,AL4_008,Industrial Machinery Operation
+T0278,AL2_044,AL3_017,AL4_008,Incident Investigation and Reporting
+T0279,AL2_027,AL3_014,AL4_008,Sample Collection and Preparation
+T0280,AL2_040,AL3_016,AL4_008,Pallet Jack Operation
+T0281,AL2_023,AL3_013,AL4_008,Technical Codes Knowledge
+T0282,AL2_021,AL3_013,AL4_008,ISO Standards Compliance
+T0283,AL2_063,AL3_019,AL4_008,Enterprise Platform Management
+T0284,AL2_062,AL3_019,AL4_008,Big Data and Data Sources
+T0285,AL2_084,AL3_026,AL4_008,Warehouse Operations Management
+T0286,AL2_062,AL3_019,AL4_008,Real-Time Stream Processing
+T0287,AL2_092,AL3_026,AL4_008,Retention and Incentive Programs
+T0288,AL2_073,AL3_021,AL4_008,Storytelling and Storyboarding
+T0289,AL2_069,AL3_020,AL4_008,Animation and Motion Graphics
+T0290,AL2_090,AL3_026,AL4_008,Tax Return Preparation and Filing
+T0291,AL2_026,AL3_014,AL4_008,Scanner Equipment Operation
+T0292,AL2_034,AL3_015,AL4_008,Hydraulic and Brake Systems
+T0294,AL2_004,AL3_004,AL4_004,Cultural Competence
+T0296,AL2_096,AL3_026,AL4_008,Corporate Finance and Equity Instruments
+T0297,AL2_060,AL3_019,AL4_008,Software Deployment Automation
+T0298,AL2_001,AL3_001,AL4_001,Civil Litigation
+T0299,AL2_010,AL3_009,AL4_008,HMI and EDI Systems
+T0300,AL2_026,AL3_014,AL4_008,Visual Inspection and Vision Systems
+T0301,AL2_052,AL3_018,AL4_008,SD-Prefixed Acronyms
+T0302,AL2_021,AL3_013,AL4_008,Qualification and Eligibility Determination
+T0303,AL2_055,AL3_019,AL4_008,System Configuration
+T0304,AL2_017,AL3_011,AL4_008,Cyber Threat Analysis
+T0306,AL2_027,AL3_014,AL4_008,Diagnostic Testing
+T0307,AL2_002,AL3_002,AL4_002,Nurse Practice Act Knowledge
+T0308,AL2_021,AL3_013,AL4_008,Regulatory and Coding Requirements Compliance
+T0309,AL2_078,AL3_023,AL4_008,Bid Preparation
+T0310,AL2_014,AL3_010,AL4_008,Clinical Trial Management
+T0311,AL2_011,AL3_009,AL4_008,RFP Response Preparation
+T0312,AL2_013,AL3_010,AL4_008,Emergency Triage and First Aid
+T0313,AL2_055,AL3_019,AL4_008,Product and Fixture Installation
+T0314,AL2_021,AL3_013,AL4_008,Clinical Practice Guidelines
+T0315,AL2_016,AL3_011,AL4_008,Authorization and Authentication Processing
+T0317,AL2_096,AL3_026,AL4_008,Investment Portfolio Management
+T0318,AL2_025,AL3_014,AL4_008,Biological Assay Development
+T0319,AL2_019,AL3_012,AL4_008,Environmental Management and Site Plan Review
+T0320,AL2_041,AL3_017,AL4_008,Regression Modeling
+T0321,AL2_027,AL3_014,AL4_008,Investigation Techniques
+T0323,AL2_063,AL3_019,AL4_008,Software Customization
+T0324,AL2_088,AL3_026,AL4_008,Payment Processing
+T0325,AL2_096,AL3_026,AL4_008,Banking Products Knowledge
+T0326,AL2_006,AL3_006,AL4_005,Consulting and Advisory Services
+T0327,AL2_037,AL3_015,AL4_008,Electrical Testing and Characterization
+T0328,AL2_030,AL3_015,AL4_008,Landscaping Products and Installation
+T0329,AL2_036,AL3_015,AL4_008,Soldering
+T0330,AL2_025,AL3_014,AL4_008,Cell Culture Techniques
+T0331,AL2_047,AL3_017,AL4_008,Human Resources Operations
+T0332,AL2_087,AL3_026,AL4_008,Trading Systems and Markets
+T0333,AL2_063,AL3_019,AL4_008,GIS Mapping Software
+T0334,AL2_076,AL3_022,AL4_008,Consumer Insights Research
+T0335,AL2_027,AL3_014,AL4_008,Screening Procedures
+T0336,AL2_038,AL3_015,AL4_008,Electric Motor Control
+T0337,AL2_037,AL3_015,AL4_008,Low and High Voltage Systems
+T0339,AL2_097,AL3_027,AL4_008,Underwriting and Underwriting Guidelines
+T0341,AL2_016,AL3_011,AL4_008,User Account and Access Administration
+T0342,AL2_041,AL3_017,AL4_008,Rapid Learning Ability
+T0343,AL2_054,AL3_019,AL4_008,Embedded Firmware Development
+T0344,AL2_020,AL3_013,AL4_008,Procedural and Business Rules
+T0345,AL2_076,AL3_022,AL4_008,Retail Operations Management
+T0346,AL2_034,AL3_015,AL4_008,Medical Equipment and Devices
+T0347,AL2_093,AL3_026,AL4_008,Commercial Contract Knowledge
+T0348,AL2_042,AL3_017,AL4_008,Survey Design and Site Surveying
+T0349,AL2_061,AL3_019,AL4_008,ML Pipeline Orchestration Tools
+T0350,AL2_012,AL3_010,AL4_008,Perioperative and Postpartum Nursing Care
+T0351,AL2_009,AL3_008,AL4_007,Menu Planning and Development
+T0352,AL2_096,AL3_026,AL4_008,Commercial Credit Analysis
+T0353,AL2_034,AL3_015,AL4_008,Specialized Equipment Operation
+T0354,AL2_088,AL3_026,AL4_008,Invoice Processing
+T0355,AL2_031,AL3_015,AL4_008,Fiber Optic Systems
+T0356,AL2_085,AL3_026,AL4_008,Fleet and Transportation Management Systems
+T0357,AL2_074,AL3_022,AL4_008,Messaging Strategy and Systems
+T0358,AL2_080,AL3_024,AL4_008,Onboarding Processes
+T0359,AL2_028,AL3_015,AL4_008,Pipe Fabrication and Fitting
+T0360,AL2_093,AL3_026,AL4_008,Lease Administration
+T0361,AL2_022,AL3_013,AL4_008,Licensing Requirements Compliance
+T0362,AL2_065,AL3_020,AL4_008,Flowchart and Process Diagramming
+T0363,AL2_042,AL3_017,AL4_008,Network Protocol Analysis
+T0364,AL2_033,AL3_015,AL4_008,Pump and Process Equipment Design
+T0365,AL2_015,AL3_010,AL4_008,Psychology Knowledge
+T0366,AL2_095,AL3_026,AL4_008,Transaction Processing
+T0367,AL2_036,AL3_015,AL4_008,PCB Design and Testing
+T0368,AL2_030,AL3_015,AL4_008,Coating and Insulation Materials
+T0369,AL2_066,AL3_020,AL4_008,Product Labeling Compliance
+T0370,AL2_034,AL3_015,AL4_008,Pneumatic Systems
+T0373,AL2_100,AL3_030,AL4_010,Aruba Network Infrastructure

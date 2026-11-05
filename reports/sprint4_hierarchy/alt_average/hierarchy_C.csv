@@ -1,0 +1,336 @@
+topic_id,L2,L3,L4,lochan_name
+T0001,CL2_043,CL3_014,CL4_005,Professional Communication
+T0002,CL2_032,CL3_013,CL4_005,Team Leadership
+T0003,CL2_032,CL3_013,CL4_005,Creative and Strategic Thinking
+T0004,CL2_038,CL3_013,CL4_005,Microsoft Software Proficiency
+T0005,CL2_043,CL3_014,CL4_005,Verbal Communication
+T0006,CL2_032,CL3_013,CL4_005,Workload Prioritization
+T0007,CL2_040,CL3_013,CL4_005,Database Management Systems
+T0008,CL2_032,CL3_013,CL4_005,Cross-Functional Collaboration
+T0009,CL2_038,CL3_013,CL4_005,Technical Troubleshooting
+T0010,CL2_031,CL3_013,CL4_005,Client Relationship Management
+T0011,CL2_032,CL3_013,CL4_005,Business Process Improvement
+T0012,CL2_040,CL3_013,CL4_005,Web Front-End Development
+T0013,CL2_032,CL3_013,CL4_005,Leadership
+T0014,CL2_052,CL3_016,CL4_005,Sales Process Management
+T0015,CL2_043,CL3_014,CL4_005,Multilingual Communication
+T0016,CL2_032,CL3_013,CL4_005,Calendar and Time Management
+T0017,CL2_029,CL3_013,CL4_005,General Analytical Methods
+T0019,CL2_034,CL3_013,CL4_005,Project Management Methodologies
+T0020,CL2_021,CL3_012,CL4_005,Software Testing
+T0021,CL2_016,CL3_011,CL4_005,Regulatory Compliance
+T0022,CL2_015,CL3_011,CL4_005,Workplace Safety Compliance
+T0023,CL2_041,CL3_014,CL4_005,Presentation Delivery
+T0024,CL2_014,CL3_010,CL4_005,Information Security Management
+T0025,CL2_038,CL3_013,CL4_005,Desktop Computer Operations
+T0026,CL2_016,CL3_011,CL4_005,Regulatory Compliance Knowledge
+T0027,CL2_023,CL3_012,CL4_005,Mathematical Calculations
+T0028,CL2_056,CL3_016,CL4_005,Budget Management
+T0029,CL2_032,CL3_013,CL4_005,Workforce Supervision
+T0030,CL2_041,CL3_014,CL4_005,Technical Documentation
+T0031,CL2_032,CL3_013,CL4_005,Operational Planning
+T0032,CL2_029,CL3_013,CL4_005,Performance Analysis and Monitoring
+T0033,CL2_029,CL3_013,CL4_005,Financial and Sales Analysis
+T0034,CL2_032,CL3_013,CL4_005,Training Program Development
+T0035,CL2_040,CL3_013,CL4_005,Shell Scripting
+T0036,CL2_032,CL3_013,CL4_005,Strategic Planning
+T0037,CL2_014,CL3_010,CL4_005,Risk Management
+T0038,CL2_056,CL3_016,CL4_005,Account Management
+T0039,CL2_011,CL3_009,CL4_005,Cardiac Monitoring
+T0041,CL2_029,CL3_013,CL4_005,Clinical and Educational Assessment
+T0042,CL2_029,CL3_013,CL4_005,Business Analytics
+T0043,CL2_051,CL3_016,CL4_005,Telephony Systems
+T0044,CL2_032,CL3_013,CL4_005,Agile Development Methodologies
+T0045,CL2_052,CL3_016,CL4_005,Commercial Negotiation
+T0046,CL2_024,CL3_012,CL4_005,Preventive Maintenance Planning
+T0047,CL2_051,CL3_016,CL4_005,Inventory Management
+T0048,CL2_045,CL3_015,CL4_005,Social Media Management
+T0049,CL2_023,CL3_012,CL4_005,Instrument Calibration and Measurement
+T0050,CL2_023,CL3_012,CL4_005,Hand and Power Tool Operation
+T0051,CL2_033,CL3_013,CL4_005,Industry and Technical Knowledge
+T0052,CL2_016,CL3_011,CL4_005,Quality Management Systems
+T0053,CL2_013,CL3_010,CL4_005,Health Information Privacy
+T0054,CL2_056,CL3_016,CL4_005,Accounting Principles
+T0055,CL2_041,CL3_014,CL4_005,Medical Record Documentation
+T0056,CL2_032,CL3_013,CL4_005,Product Lifecycle Management
+T0058,CL2_024,CL3_012,CL4_005,Material Handling Equipment Operation
+T0059,CL2_056,CL3_016,CL4_005,Financial Planning
+T0060,CL2_012,CL3_009,CL4_005,Therapeutic Treatment Planning
+T0061,CL2_040,CL3_013,CL4_005,REST API Development
+T0062,CL2_016,CL3_011,CL4_005,Technical Specifications Development
+T0063,CL2_015,CL3_011,CL4_005,Cleaning and Sanitization
+T0064,CL2_055,CL3_016,CL4_005,Audit Procedures
+T0065,CL2_036,CL3_013,CL4_005,Computer Networking Fundamentals
+T0066,CL2_040,CL3_013,CL4_005,Cloud Infrastructure Engineering
+T0067,CL2_032,CL3_013,CL4_005,Policy Administration and Advocacy
+T0068,CL2_032,CL3_013,CL4_005,Workforce Planning and Staffing
+T0069,CL2_035,CL3_013,CL4_005,SAP ERP Modules
+T0070,CL2_016,CL3_011,CL4_005,Regulatory Compliance and Permitting
+T0071,CL2_016,CL3_011,CL4_005,Industry Standards Compliance
+T0072,CL2_032,CL3_013,CL4_005,Workforce Scheduling
+T0073,CL2_056,CL3_016,CL4_005,Insurance Coverage Administration
+T0074,CL2_011,CL3_009,CL4_005,Medical and Surgical Procedures
+T0075,CL2_021,CL3_012,CL4_005,Diagnostic Radiography
+T0076,CL2_029,CL3_013,CL4_005,Research Methodologies
+T0077,CL2_040,CL3_013,CL4_005,Mobile Device Technologies
+T0078,CL2_043,CL3_014,CL4_005,Speech Language Pathology
+T0079,CL2_055,CL3_016,CL4_005,Business Reporting
+T0080,CL2_040,CL3_013,CL4_005,System Integration Architecture
+T0081,CL2_050,CL3_016,CL4_005,Financial Reconciliation
+T0082,CL2_027,CL3_012,CL4_005,Process Automation
+T0083,CL2_024,CL3_012,CL4_005,Equipment Repair
+T0084,CL2_023,CL3_012,CL4_005,Structural Engineering Design
+T0085,CL2_055,CL3_016,CL4_005,Financial Reporting
+T0086,CL2_040,CL3_013,CL4_005,Software Application Usage
+T0087,CL2_040,CL3_013,CL4_005,Microsoft Azure Cloud Services
+T0089,CL2_051,CL3_016,CL4_005,IT Service Desk Support
+T0090,CL2_043,CL3_014,CL4_005,Reading Comprehension
+T0091,CL2_008,CL3_007,CL4_005,Culinary Preparation Techniques
+T0092,CL2_040,CL3_013,CL4_005,AWS Cloud Services
+T0093,CL2_029,CL3_013,CL4_005,Financial Forecasting
+T0094,CL2_042,CL3_014,CL4_005,Adobe Software Proficiency
+T0095,CL2_029,CL3_013,CL4_005,Computational Modeling
+T0096,CL2_043,CL3_014,CL4_005,Professional Writing
+T0097,CL2_046,CL3_015,CL4_005,Customer Relationship Management
+T0098,CL2_040,CL3_013,CL4_005,Data Engineering
+T0099,CL2_011,CL3_009,CL4_005,Medication Management
+T0100,CL2_042,CL3_014,CL4_005,Digital Visual Design
+T0101,CL2_056,CL3_016,CL4_005,Cash Handling Operations
+T0102,CL2_031,CL3_013,CL4_005,Crisis and Emergency Response
+T0105,CL2_011,CL3_009,CL4_005,Nursing Fundamentals
+T0106,CL2_042,CL3_014,CL4_005,Technical Drawing Interpretation
+T0107,CL2_031,CL3_013,CL4_005,Dispute and Conflict Resolution
+T0108,CL2_032,CL3_013,CL4_005,Instructional Design and Pedagogy
+T0109,CL2_052,CL3_016,CL4_005,Sales Techniques
+T0110,CL2_051,CL3_016,CL4_005,CRM and CAD Systems
+T0111,CL2_045,CL3_015,CL4_005,Email Marketing
+T0112,CL2_040,CL3_013,CL4_005,Data Entry Software
+T0113,CL2_029,CL3_013,CL4_005,Statistical Analysis
+T0114,CL2_040,CL3_013,CL4_005,Data Validation and Verification
+T0115,CL2_027,CL3_012,CL4_005,Industrial Control Systems
+T0116,CL2_020,CL3_012,CL4_005,Laboratory Testing Operations
+T0117,CL2_024,CL3_012,CL4_005,Mechanical Engineering Knowledge
+T0118,CL2_036,CL3_013,CL4_005,Cisco Network Security
+T0119,CL2_032,CL3_013,CL4_005,Project Implementation Planning
+T0120,CL2_012,CL3_009,CL4_005,Clinical Nutrition Therapy
+T0122,CL2_029,CL3_013,CL4_005,KPI Dashboarding
+T0123,CL2_040,CL3_013,CL4_005,User Interface Design
+T0124,CL2_045,CL3_015,CL4_005,Media Strategy and Planning
+T0125,CL2_040,CL3_013,CL4_005,Web Application Development
+T0126,CL2_029,CL3_013,CL4_005,System Monitoring
+T0127,CL2_007,CL3_006,CL4_005,Salesforce Platform Development
+T0128,CL2_039,CL3_013,CL4_005,ERP System Administration
+T0129,CL2_026,CL3_012,CL4_005,Analog and Power Circuit Design
+T0130,CL2_021,CL3_012,CL4_005,Quality Inspection
+T0131,CL2_040,CL3_013,CL4_005,Data Storage Management
+T0132,CL2_015,CL3_011,CL4_005,Fire Protection Systems
+T0133,CL2_029,CL3_013,CL4_005,Cost Estimation
+T0134,CL2_051,CL3_016,CL4_005,Order Processing
+T0136,CL2_011,CL3_009,CL4_005,Patient Interaction and Education
+T0138,CL2_016,CL3_011,CL4_005,Regulatory Affairs
+T0139,CL2_040,CL3_013,CL4_005,System Architecture Design
+T0140,CL2_023,CL3_012,CL4_005,Garment and Lens Fitting
+T0141,CL2_056,CL3_016,CL4_005,Cost Accounting
+T0142,CL2_042,CL3_014,CL4_005,CAD Software Proficiency
+T0143,CL2_005,CL3_005,CL4_004,Stakeholder Relationship Management
+T0144,CL2_015,CL3_011,CL4_005,Food Safety and Handling
+T0145,CL2_056,CL3_016,CL4_005,Compensation and Benefits Administration
+T0146,CL2_051,CL3_016,CL4_005,Freight Forwarding Operations
+T0147,CL2_036,CL3_013,CL4_005,Network Communication Protocols
+T0148,CL2_042,CL3_014,CL4_005,Media Content Editing
+T0149,CL2_032,CL3_013,CL4_005,Business Operations Management
+T0150,CL2_019,CL3_011,CL4_005,Professional Ethics
+T0151,CL2_047,CL3_016,CL4_005,Recruitment and Hiring
+T0152,CL2_046,CL3_015,CL4_005,Marketing Strategy Planning
+T0153,CL2_052,CL3_016,CL4_005,Vendor Relationship Management
+T0154,CL2_040,CL3_013,CL4_005,Workflow Design and Management
+T0156,CL2_031,CL3_013,CL4_005,Case Management
+T0157,CL2_045,CL3_015,CL4_005,Content Strategy and Distribution
+T0158,CL2_015,CL3_011,CL4_005,Dental Hygiene and Restorative Care
+T0159,CL2_030,CL3_013,CL4_005,Trend Analysis and Monitoring
+T0160,CL2_038,CL3_013,CL4_005,Operating Systems
+T0163,CL2_015,CL3_011,CL4_005,Sanitation Standards Compliance
+T0164,CL2_029,CL3_013,CL4_005,Valuation and Business Modeling
+T0165,CL2_026,CL3_012,CL4_005,Electrical Wiring and Cabling
+T0166,CL2_040,CL3_013,CL4_005,IT Virtualization Technologies
+T0167,CL2_032,CL3_013,CL4_005,Event Planning and Management
+T0168,CL2_043,CL3_014,CL4_005,Following Work Instructions
+T0169,CL2_050,CL3_016,CL4_005,Deal and Period Closing
+T0170,CL2_012,CL3_009,CL4_005,Behavior Intervention and Management
+T0171,CL2_040,CL3_013,CL4_005,Site and User Journey Design
+T0172,CL2_023,CL3_012,CL4_005,Quantity Take-Offs and Restructuring
+T0173,CL2_040,CL3_013,CL4_005,Master Data Management
+T0174,CL2_029,CL3_013,CL4_005,Optimization Techniques
+T0175,CL2_052,CL3_016,CL4_005,Procurement and Purchasing
+T0176,CL2_052,CL3_016,CL4_005,Strategic Supplier Sourcing
+T0178,CL2_031,CL3_013,CL4_005,Problem Identification and Resolution
+T0179,CL2_011,CL3_009,CL4_005,Patient-Centered Care
+T0180,CL2_058,CL3_018,CL4_005,Sales Lead Generation
+T0181,CL2_023,CL3_012,CL4_005,Layout and Spatial Design
+T0182,CL2_042,CL3_014,CL4_005,Legal Document Drafting
+T0183,CL2_032,CL3_013,CL4_005,Production Processes and Planning
+T0184,CL2_007,CL3_006,CL4_005,SharePoint
+T0185,CL2_054,CL3_016,CL4_005,Payroll Administration
+T0186,CL2_011,CL3_009,CL4_005,Care Plan Development
+T0187,CL2_040,CL3_013,CL4_005,Cloud Data Platforms
+T0188,CL2_046,CL3_015,CL4_005,Digital Advertising Platforms
+T0189,CL2_021,CL3_012,CL4_005,Video and Broadcast Equipment
+T0191,CL2_011,CL3_009,CL4_005,Renal and Medical Specialty Knowledge
+T0192,CL2_023,CL3_012,CL4_005,Rigging and Surface Finishing
+T0194,CL2_032,CL3_013,CL4_005,Human Development Knowledge
+T0195,CL2_029,CL3_013,CL4_005,Machine Learning and AI
+T0196,CL2_046,CL3_015,CL4_005,Brand Management
+T0197,CL2_040,CL3_013,CL4_005,Architectural Design Patterns
+T0199,CL2_042,CL3_014,CL4_005,Printer Installation and Support
+T0200,CL2_039,CL3_013,CL4_005,Epicor ERP Modules
+T0201,CL2_036,CL3_013,CL4_005,Wireless Networking
+T0202,CL2_032,CL3_013,CL4_005,Manufacturing Processes Knowledge
+T0203,CL2_040,CL3_013,CL4_005,Power BI and Oracle BI Reporting
+T0204,CL2_056,CL3_016,CL4_005,Contract Management
+T0205,CL2_026,CL3_012,CL4_005,Subcontractor Management
+T0206,CL2_011,CL3_009,CL4_005,Airway and Ventilation Management
+T0207,CL2_011,CL3_009,CL4_005,IV and Injection Administration
+T0208,CL2_024,CL3_012,CL4_005,HVAC and Refrigeration Systems
+T0210,CL2_040,CL3_013,CL4_005,Data Center Migration
+T0212,CL2_056,CL3_016,CL4_005,Financial Software Systems
+T0213,CL2_027,CL3_012,CL4_005,Electrical Schematics Interpretation
+T0214,CL2_040,CL3_013,CL4_005,Load Balancing and Concurrency
+T0215,CL2_024,CL3_012,CL4_005,Water and Wastewater Systems
+T0216,CL2_024,CL3_012,CL4_005,Engineering Practices and Reliability
+T0217,CL2_032,CL3_013,CL4_005,Corrective Action Planning
+T0218,CL2_023,CL3_012,CL4_005,Chemistry and Physical Sciences
+T0219,CL2_051,CL3_016,CL4_005,Ticketing Systems
+T0220,CL2_040,CL3_013,CL4_005,IT Infrastructure Architecture
+T0221,CL2_040,CL3_013,CL4_005,Version Control Systems
+T0222,CL2_032,CL3_013,CL4_005,Life and Administrative Skills
+T0223,CL2_040,CL3_013,CL4_005,Data Cleansing and Curation
+T0224,CL2_029,CL3_013,CL4_005,Feedback and Needs Analysis
+T0225,CL2_029,CL3_013,CL4_005,Business Metrics Analysis
+T0226,CL2_015,CL3_011,CL4_005,Infection and Disease Prevention
+T0227,CL2_021,CL3_012,CL4_005,Specimen Handling and Processing
+T0228,CL2_040,CL3_013,CL4_005,Oracle Fusion Cloud Applications
+T0230,CL2_024,CL3_012,CL4_005,Welding Processes and Equipment
+T0232,CL2_052,CL3_016,CL4_005,Procurement Management
+T0233,CL2_038,CL3_013,CL4_005,Computer Hardware Design and Integration
+T0235,CL2_056,CL3_016,CL4_005,Loan Origination and Lending
+T0236,CL2_047,CL3_016,CL4_005,Proposal Development
+T0238,CL2_003,CL3_003,CL4_003,Interviewing Techniques
+T0239,CL2_023,CL3_012,CL4_005,Decorative Styling and Decorating
+T0240,CL2_032,CL3_013,CL4_005,Coordination
+T0241,CL2_056,CL3_016,CL4_005,Asset Management Systems
+T0242,CL2_021,CL3_012,CL4_005,Mechanical and Thermal Testing
+T0243,CL2_024,CL3_012,CL4_005,Plumbing Installation and Repair
+T0244,CL2_029,CL3_013,CL4_005,Issue and Project Tracking
+T0246,CL2_051,CL3_016,CL4_005,Food and Beverage Service
+T0247,CL2_036,CL3_013,CL4_005,Proxy and VPN Administration
+T0248,CL2_055,CL3_016,CL4_005,Tax Types and Taxation Knowledge
+T0249,CL2_038,CL3_013,CL4_005,Keyboarding and Typing
+T0250,CL2_041,CL3_014,CL4_005,Document Management Systems
+T0252,CL2_026,CL3_012,CL4_005,Electrical Systems Design
+T0254,CL2_056,CL3_016,CL4_005,Pricing Strategy and Quoting
+T0255,CL2_032,CL3_013,CL4_005,Project Scoping
+T0256,CL2_026,CL3_012,CL4_005,Electrical Equipment Installation
+T0257,CL2_024,CL3_012,CL4_005,Equipment Setup and Handling
+T0258,CL2_041,CL3_014,CL4_005,Clinical Charting
+T0259,CL2_021,CL3_012,CL4_005,Diagnostic Testing Equipment Operation
+T0260,CL2_005,CL3_005,CL4_004,Partnership Management and Accounting
+T0261,CL2_056,CL3_016,CL4_005,Insurance Claims Processing
+T0263,CL2_040,CL3_013,CL4_005,Query and Index Optimization
+T0264,CL2_053,CL3_016,CL4_005,Billing Processes
+T0265,CL2_024,CL3_012,CL4_005,Parts Catalog Management
+T0266,CL2_038,CL3_013,CL4_005,Switching Equipment
+T0267,CL2_022,CL3_012,CL4_005,Pipeline Development and Management
+T0268,CL2_059,CL3_019,CL4_005,Business Cycle Management
+T0269,CL2_045,CL3_015,CL4_005,News Writing and Monitoring
+T0270,CL2_056,CL3_016,CL4_005,Actuarial Science
+T0271,CL2_012,CL3_009,CL4_005,Clinical Education and Expertise
+T0274,CL2_040,CL3_013,CL4_005,Data and Barcode Coding
+T0275,CL2_048,CL3_016,CL4_005,Fundraising Strategy
+T0277,CL2_024,CL3_012,CL4_005,Industrial Machinery Operation
+T0278,CL2_031,CL3_013,CL4_005,Incident Investigation and Reporting
+T0279,CL2_021,CL3_012,CL4_005,Sample Collection and Preparation
+T0280,CL2_028,CL3_012,CL4_005,Pallet Jack Operation
+T0281,CL2_018,CL3_011,CL4_005,Technical Codes Knowledge
+T0282,CL2_016,CL3_011,CL4_005,ISO Standards Compliance
+T0283,CL2_040,CL3_013,CL4_005,Enterprise Platform Management
+T0284,CL2_040,CL3_013,CL4_005,Big Data and Data Sources
+T0285,CL2_051,CL3_016,CL4_005,Warehouse Operations Management
+T0286,CL2_040,CL3_013,CL4_005,Real-Time Stream Processing
+T0287,CL2_056,CL3_016,CL4_005,Retention and Incentive Programs
+T0288,CL2_044,CL3_014,CL4_005,Storytelling and Storyboarding
+T0289,CL2_042,CL3_014,CL4_005,Animation and Motion Graphics
+T0290,CL2_055,CL3_016,CL4_005,Tax Return Preparation and Filing
+T0291,CL2_021,CL3_012,CL4_005,Scanner Equipment Operation
+T0292,CL2_024,CL3_012,CL4_005,Hydraulic and Brake Systems
+T0294,CL2_004,CL3_004,CL4_003,Cultural Competence
+T0296,CL2_056,CL3_016,CL4_005,Corporate Finance and Equity Instruments
+T0297,CL2_040,CL3_013,CL4_005,Software Deployment Automation
+T0298,CL2_001,CL3_001,CL4_001,Civil Litigation
+T0299,CL2_009,CL3_008,CL4_005,HMI and EDI Systems
+T0300,CL2_021,CL3_012,CL4_005,Visual Inspection and Vision Systems
+T0301,CL2_035,CL3_013,CL4_005,SD-Prefixed Acronyms
+T0302,CL2_016,CL3_011,CL4_005,Qualification and Eligibility Determination
+T0303,CL2_038,CL3_013,CL4_005,System Configuration
+T0304,CL2_014,CL3_010,CL4_005,Cyber Threat Analysis
+T0306,CL2_021,CL3_012,CL4_005,Diagnostic Testing
+T0307,CL2_002,CL3_002,CL4_002,Nurse Practice Act Knowledge
+T0308,CL2_016,CL3_011,CL4_005,Regulatory and Coding Requirements Compliance
+T0309,CL2_047,CL3_016,CL4_005,Bid Preparation
+T0310,CL2_012,CL3_009,CL4_005,Clinical Trial Management
+T0311,CL2_010,CL3_008,CL4_005,RFP Response Preparation
+T0312,CL2_011,CL3_009,CL4_005,Emergency Triage and First Aid
+T0313,CL2_038,CL3_013,CL4_005,Product and Fixture Installation
+T0314,CL2_016,CL3_011,CL4_005,Clinical Practice Guidelines
+T0315,CL2_013,CL3_010,CL4_005,Authorization and Authentication Processing
+T0317,CL2_056,CL3_016,CL4_005,Investment Portfolio Management
+T0318,CL2_020,CL3_012,CL4_005,Biological Assay Development
+T0319,CL2_015,CL3_011,CL4_005,Environmental Management and Site Plan Review
+T0320,CL2_029,CL3_013,CL4_005,Regression Modeling
+T0321,CL2_021,CL3_012,CL4_005,Investigation Techniques
+T0323,CL2_040,CL3_013,CL4_005,Software Customization
+T0324,CL2_053,CL3_016,CL4_005,Payment Processing
+T0325,CL2_056,CL3_016,CL4_005,Banking Products Knowledge
+T0326,CL2_006,CL3_005,CL4_004,Consulting and Advisory Services
+T0327,CL2_026,CL3_012,CL4_005,Electrical Testing and Characterization
+T0328,CL2_023,CL3_012,CL4_005,Landscaping Products and Installation
+T0329,CL2_025,CL3_012,CL4_005,Soldering
+T0330,CL2_020,CL3_012,CL4_005,Cell Culture Techniques
+T0331,CL2_032,CL3_013,CL4_005,Human Resources Operations
+T0332,CL2_052,CL3_016,CL4_005,Trading Systems and Markets
+T0333,CL2_040,CL3_013,CL4_005,GIS Mapping Software
+T0334,CL2_046,CL3_015,CL4_005,Consumer Insights Research
+T0335,CL2_021,CL3_012,CL4_005,Screening Procedures
+T0336,CL2_027,CL3_012,CL4_005,Electric Motor Control
+T0337,CL2_026,CL3_012,CL4_005,Low and High Voltage Systems
+T0339,CL2_057,CL3_017,CL4_005,Underwriting and Underwriting Guidelines
+T0341,CL2_013,CL3_010,CL4_005,User Account and Access Administration
+T0342,CL2_029,CL3_013,CL4_005,Rapid Learning Ability
+T0343,CL2_037,CL3_013,CL4_005,Embedded Firmware Development
+T0344,CL2_016,CL3_011,CL4_005,Procedural and Business Rules
+T0345,CL2_046,CL3_015,CL4_005,Retail Operations Management
+T0346,CL2_024,CL3_012,CL4_005,Medical Equipment and Devices
+T0347,CL2_056,CL3_016,CL4_005,Commercial Contract Knowledge
+T0348,CL2_029,CL3_013,CL4_005,Survey Design and Site Surveying
+T0349,CL2_040,CL3_013,CL4_005,ML Pipeline Orchestration Tools
+T0350,CL2_011,CL3_009,CL4_005,Perioperative and Postpartum Nursing Care
+T0351,CL2_008,CL3_007,CL4_005,Menu Planning and Development
+T0352,CL2_056,CL3_016,CL4_005,Commercial Credit Analysis
+T0353,CL2_024,CL3_012,CL4_005,Specialized Equipment Operation
+T0354,CL2_053,CL3_016,CL4_005,Invoice Processing
+T0355,CL2_023,CL3_012,CL4_005,Fiber Optic Systems
+T0356,CL2_051,CL3_016,CL4_005,Fleet and Transportation Management Systems
+T0357,CL2_045,CL3_015,CL4_005,Messaging Strategy and Systems
+T0358,CL2_049,CL3_016,CL4_005,Onboarding Processes
+T0359,CL2_022,CL3_012,CL4_005,Pipe Fabrication and Fitting
+T0360,CL2_056,CL3_016,CL4_005,Lease Administration
+T0361,CL2_017,CL3_011,CL4_005,Licensing Requirements Compliance
+T0362,CL2_041,CL3_014,CL4_005,Flowchart and Process Diagramming
+T0363,CL2_029,CL3_013,CL4_005,Network Protocol Analysis
+T0364,CL2_024,CL3_012,CL4_005,Pump and Process Equipment Design
+T0365,CL2_012,CL3_009,CL4_005,Psychology Knowledge
+T0366,CL2_056,CL3_016,CL4_005,Transaction Processing
+T0367,CL2_025,CL3_012,CL4_005,PCB Design and Testing
+T0368,CL2_023,CL3_012,CL4_005,Coating and Insulation Materials
+T0369,CL2_041,CL3_014,CL4_005,Product Labeling Compliance
+T0370,CL2_024,CL3_012,CL4_005,Pneumatic Systems
+T0373,CL2_060,CL3_020,CL4_006,Aruba Network Infrastructure

@@ -1,0 +1,336 @@
+topic_id,L2,L3,L4,lochan_name
+T0001,BL2_061,BL3_018,BL4_007,Professional Communication
+T0002,BL2_031,BL3_010,BL4_004,Team Leadership
+T0003,BL2_059,BL3_017,BL4_007,Creative and Strategic Thinking
+T0004,BL2_046,BL3_014,BL4_006,Microsoft Software Proficiency
+T0005,BL2_061,BL3_018,BL4_007,Verbal Communication
+T0006,BL2_023,BL3_007,BL4_004,Workload Prioritization
+T0007,BL2_075,BL3_023,BL4_008,Database Management Systems
+T0008,BL2_031,BL3_010,BL4_004,Cross-Functional Collaboration
+T0009,BL2_047,BL3_014,BL4_006,Technical Troubleshooting
+T0010,BL2_029,BL3_009,BL4_004,Client Relationship Management
+T0011,BL2_030,BL3_010,BL4_004,Business Process Improvement
+T0012,BL2_048,BL3_015,BL4_006,Web Front-End Development
+T0013,BL2_027,BL3_009,BL4_004,Leadership
+T0014,BL2_010,BL3_004,BL4_003,Sales Process Management
+T0015,BL2_060,BL3_018,BL4_007,Multilingual Communication
+T0016,BL2_023,BL3_007,BL4_004,Calendar and Time Management
+T0017,BL2_074,BL3_022,BL4_008,General Analytical Methods
+T0019,BL2_032,BL3_010,BL4_004,Project Management Methodologies
+T0020,BL2_068,BL3_021,BL4_008,Software Testing
+T0021,BL2_008,BL3_003,BL4_002,Regulatory Compliance
+T0022,BL2_006,BL3_002,BL4_002,Workplace Safety Compliance
+T0023,BL2_061,BL3_018,BL4_007,Presentation Delivery
+T0024,BL2_024,BL3_008,BL4_004,Information Security Management
+T0025,BL2_046,BL3_014,BL4_006,Desktop Computer Operations
+T0026,BL2_009,BL3_003,BL4_002,Regulatory Compliance Knowledge
+T0027,BL2_072,BL3_021,BL4_008,Mathematical Calculations
+T0028,BL2_017,BL3_005,BL4_003,Budget Management
+T0029,BL2_029,BL3_009,BL4_004,Workforce Supervision
+T0030,BL2_078,BL3_025,BL4_008,Technical Documentation
+T0031,BL2_032,BL3_010,BL4_004,Operational Planning
+T0032,BL2_077,BL3_024,BL4_008,Performance Analysis and Monitoring
+T0033,BL2_074,BL3_022,BL4_008,Financial and Sales Analysis
+T0034,BL2_059,BL3_017,BL4_007,Training Program Development
+T0035,BL2_051,BL3_015,BL4_006,Shell Scripting
+T0036,BL2_032,BL3_010,BL4_004,Strategic Planning
+T0037,BL2_024,BL3_008,BL4_004,Risk Management
+T0038,BL2_014,BL3_005,BL4_003,Account Management
+T0039,BL2_001,BL3_001,BL4_001,Cardiac Monitoring
+T0041,BL2_076,BL3_024,BL4_008,Clinical and Educational Assessment
+T0042,BL2_074,BL3_022,BL4_008,Business Analytics
+T0043,BL2_045,BL3_013,BL4_006,Telephony Systems
+T0044,BL2_032,BL3_010,BL4_004,Agile Development Methodologies
+T0045,BL2_021,BL3_006,BL4_004,Commercial Negotiation
+T0046,BL2_040,BL3_012,BL4_005,Preventive Maintenance Planning
+T0047,BL2_022,BL3_007,BL4_004,Inventory Management
+T0048,BL2_063,BL3_019,BL4_007,Social Media Management
+T0049,BL2_072,BL3_021,BL4_008,Instrument Calibration and Measurement
+T0050,BL2_041,BL3_012,BL4_005,Hand and Power Tool Operation
+T0051,BL2_066,BL3_020,BL4_007,Industry and Technical Knowledge
+T0052,BL2_007,BL3_003,BL4_002,Quality Management Systems
+T0053,BL2_008,BL3_003,BL4_002,Health Information Privacy
+T0054,BL2_014,BL3_005,BL4_003,Accounting Principles
+T0055,BL2_078,BL3_025,BL4_008,Medical Record Documentation
+T0056,BL2_032,BL3_010,BL4_004,Product Lifecycle Management
+T0058,BL2_039,BL3_012,BL4_005,Material Handling Equipment Operation
+T0059,BL2_013,BL3_005,BL4_003,Financial Planning
+T0060,BL2_002,BL3_001,BL4_001,Therapeutic Treatment Planning
+T0061,BL2_048,BL3_015,BL4_006,REST API Development
+T0062,BL2_007,BL3_003,BL4_002,Technical Specifications Development
+T0063,BL2_005,BL3_002,BL4_002,Cleaning and Sanitization
+T0064,BL2_014,BL3_005,BL4_003,Audit Procedures
+T0065,BL2_042,BL3_013,BL4_006,Computer Networking Fundamentals
+T0066,BL2_052,BL3_015,BL4_006,Cloud Infrastructure Engineering
+T0067,BL2_016,BL3_005,BL4_003,Policy Administration and Advocacy
+T0068,BL2_027,BL3_009,BL4_004,Workforce Planning and Staffing
+T0069,BL2_054,BL3_015,BL4_006,SAP ERP Modules
+T0070,BL2_009,BL3_003,BL4_002,Regulatory Compliance and Permitting
+T0071,BL2_007,BL3_003,BL4_002,Industry Standards Compliance
+T0072,BL2_023,BL3_007,BL4_004,Workforce Scheduling
+T0073,BL2_016,BL3_005,BL4_003,Insurance Coverage Administration
+T0074,BL2_001,BL3_001,BL4_001,Medical and Surgical Procedures
+T0075,BL2_069,BL3_021,BL4_008,Diagnostic Radiography
+T0076,BL2_066,BL3_020,BL4_007,Research Methodologies
+T0077,BL2_045,BL3_013,BL4_006,Mobile Device Technologies
+T0078,BL2_060,BL3_018,BL4_007,Speech Language Pathology
+T0079,BL2_014,BL3_005,BL4_003,Business Reporting
+T0080,BL2_053,BL3_015,BL4_006,System Integration Architecture
+T0081,BL2_012,BL3_004,BL4_003,Financial Reconciliation
+T0082,BL2_034,BL3_011,BL4_005,Process Automation
+T0083,BL2_040,BL3_012,BL4_005,Equipment Repair
+T0084,BL2_040,BL3_012,BL4_005,Structural Engineering Design
+T0085,BL2_014,BL3_005,BL4_003,Financial Reporting
+T0086,BL2_080,BL3_025,BL4_008,Software Application Usage
+T0087,BL2_052,BL3_015,BL4_006,Microsoft Azure Cloud Services
+T0089,BL2_045,BL3_013,BL4_006,IT Service Desk Support
+T0090,BL2_058,BL3_016,BL4_007,Reading Comprehension
+T0091,BL2_057,BL3_016,BL4_007,Culinary Preparation Techniques
+T0092,BL2_052,BL3_015,BL4_006,AWS Cloud Services
+T0093,BL2_074,BL3_022,BL4_008,Financial Forecasting
+T0094,BL2_056,BL3_016,BL4_007,Adobe Software Proficiency
+T0095,BL2_074,BL3_022,BL4_008,Computational Modeling
+T0096,BL2_058,BL3_016,BL4_007,Professional Writing
+T0097,BL2_065,BL3_020,BL4_007,Customer Relationship Management
+T0098,BL2_075,BL3_023,BL4_008,Data Engineering
+T0099,BL2_002,BL3_001,BL4_001,Medication Management
+T0100,BL2_055,BL3_016,BL4_007,Digital Visual Design
+T0101,BL2_012,BL3_004,BL4_003,Cash Handling Operations
+T0102,BL2_025,BL3_008,BL4_004,Crisis and Emergency Response
+T0105,BL2_003,BL3_001,BL4_001,Nursing Fundamentals
+T0106,BL2_058,BL3_016,BL4_007,Technical Drawing Interpretation
+T0107,BL2_025,BL3_008,BL4_004,Dispute and Conflict Resolution
+T0108,BL2_059,BL3_017,BL4_007,Instructional Design and Pedagogy
+T0109,BL2_010,BL3_004,BL4_003,Sales Techniques
+T0110,BL2_054,BL3_015,BL4_006,CRM and CAD Systems
+T0111,BL2_045,BL3_013,BL4_006,Email Marketing
+T0112,BL2_080,BL3_025,BL4_008,Data Entry Software
+T0113,BL2_074,BL3_022,BL4_008,Statistical Analysis
+T0114,BL2_007,BL3_003,BL4_002,Data Validation and Verification
+T0115,BL2_034,BL3_011,BL4_005,Industrial Control Systems
+T0116,BL2_071,BL3_021,BL4_008,Laboratory Testing Operations
+T0117,BL2_040,BL3_012,BL4_005,Mechanical Engineering Knowledge
+T0118,BL2_042,BL3_013,BL4_006,Cisco Network Security
+T0119,BL2_032,BL3_010,BL4_004,Project Implementation Planning
+T0120,BL2_002,BL3_001,BL4_001,Clinical Nutrition Therapy
+T0122,BL2_080,BL3_025,BL4_008,KPI Dashboarding
+T0123,BL2_048,BL3_015,BL4_006,User Interface Design
+T0124,BL2_063,BL3_019,BL4_007,Media Strategy and Planning
+T0125,BL2_048,BL3_015,BL4_006,Web Application Development
+T0126,BL2_077,BL3_024,BL4_008,System Monitoring
+T0127,BL2_049,BL3_015,BL4_006,Salesforce Platform Development
+T0128,BL2_054,BL3_015,BL4_006,ERP System Administration
+T0129,BL2_033,BL3_011,BL4_005,Analog and Power Circuit Design
+T0130,BL2_070,BL3_021,BL4_008,Quality Inspection
+T0131,BL2_075,BL3_023,BL4_008,Data Storage Management
+T0132,BL2_006,BL3_002,BL4_002,Fire Protection Systems
+T0133,BL2_074,BL3_022,BL4_008,Cost Estimation
+T0134,BL2_022,BL3_007,BL4_004,Order Processing
+T0136,BL2_003,BL3_001,BL4_001,Patient Interaction and Education
+T0138,BL2_009,BL3_003,BL4_002,Regulatory Affairs
+T0139,BL2_053,BL3_015,BL4_006,System Architecture Design
+T0140,BL2_041,BL3_012,BL4_005,Garment and Lens Fitting
+T0141,BL2_017,BL3_005,BL4_003,Cost Accounting
+T0142,BL2_055,BL3_016,BL4_007,CAD Software Proficiency
+T0143,BL2_028,BL3_009,BL4_004,Stakeholder Relationship Management
+T0144,BL2_006,BL3_002,BL4_002,Food Safety and Handling
+T0145,BL2_016,BL3_005,BL4_003,Compensation and Benefits Administration
+T0146,BL2_022,BL3_007,BL4_004,Freight Forwarding Operations
+T0147,BL2_042,BL3_013,BL4_006,Network Communication Protocols
+T0148,BL2_056,BL3_016,BL4_007,Media Content Editing
+T0149,BL2_022,BL3_007,BL4_004,Business Operations Management
+T0150,BL2_008,BL3_003,BL4_002,Professional Ethics
+T0151,BL2_020,BL3_006,BL4_004,Recruitment and Hiring
+T0152,BL2_065,BL3_020,BL4_007,Marketing Strategy Planning
+T0153,BL2_019,BL3_006,BL4_004,Vendor Relationship Management
+T0154,BL2_054,BL3_015,BL4_006,Workflow Design and Management
+T0156,BL2_025,BL3_008,BL4_004,Case Management
+T0157,BL2_063,BL3_019,BL4_007,Content Strategy and Distribution
+T0158,BL2_005,BL3_002,BL4_002,Dental Hygiene and Restorative Care
+T0159,BL2_066,BL3_020,BL4_007,Trend Analysis and Monitoring
+T0160,BL2_046,BL3_014,BL4_006,Operating Systems
+T0163,BL2_005,BL3_002,BL4_002,Sanitation Standards Compliance
+T0164,BL2_074,BL3_022,BL4_008,Valuation and Business Modeling
+T0165,BL2_036,BL3_011,BL4_005,Electrical Wiring and Cabling
+T0166,BL2_052,BL3_015,BL4_006,IT Virtualization Technologies
+T0167,BL2_064,BL3_019,BL4_007,Event Planning and Management
+T0168,BL2_058,BL3_016,BL4_007,Following Work Instructions
+T0169,BL2_012,BL3_004,BL4_003,Deal and Period Closing
+T0170,BL2_059,BL3_017,BL4_007,Behavior Intervention and Management
+T0171,BL2_048,BL3_015,BL4_006,Site and User Journey Design
+T0172,BL2_041,BL3_012,BL4_005,Quantity Take-Offs and Restructuring
+T0173,BL2_075,BL3_023,BL4_008,Master Data Management
+T0174,BL2_073,BL3_022,BL4_008,Optimization Techniques
+T0175,BL2_011,BL3_004,BL4_003,Procurement and Purchasing
+T0176,BL2_019,BL3_006,BL4_004,Strategic Supplier Sourcing
+T0178,BL2_025,BL3_008,BL4_004,Problem Identification and Resolution
+T0179,BL2_003,BL3_001,BL4_001,Patient-Centered Care
+T0180,BL2_067,BL3_020,BL4_007,Sales Lead Generation
+T0181,BL2_055,BL3_016,BL4_007,Layout and Spatial Design
+T0182,BL2_058,BL3_016,BL4_007,Legal Document Drafting
+T0183,BL2_030,BL3_010,BL4_004,Production Processes and Planning
+T0184,BL2_049,BL3_015,BL4_006,SharePoint
+T0185,BL2_018,BL3_005,BL4_003,Payroll Administration
+T0186,BL2_003,BL3_001,BL4_001,Care Plan Development
+T0187,BL2_075,BL3_023,BL4_008,Cloud Data Platforms
+T0188,BL2_063,BL3_019,BL4_007,Digital Advertising Platforms
+T0189,BL2_056,BL3_016,BL4_007,Video and Broadcast Equipment
+T0191,BL2_001,BL3_001,BL4_001,Renal and Medical Specialty Knowledge
+T0192,BL2_041,BL3_012,BL4_005,Rigging and Surface Finishing
+T0194,BL2_059,BL3_017,BL4_007,Human Development Knowledge
+T0195,BL2_073,BL3_022,BL4_008,Machine Learning and AI
+T0196,BL2_065,BL3_020,BL4_007,Brand Management
+T0197,BL2_053,BL3_015,BL4_006,Architectural Design Patterns
+T0199,BL2_058,BL3_016,BL4_007,Printer Installation and Support
+T0200,BL2_054,BL3_015,BL4_006,Epicor ERP Modules
+T0201,BL2_042,BL3_013,BL4_006,Wireless Networking
+T0202,BL2_030,BL3_010,BL4_004,Manufacturing Processes Knowledge
+T0203,BL2_054,BL3_015,BL4_006,Power BI and Oracle BI Reporting
+T0204,BL2_021,BL3_006,BL4_004,Contract Management
+T0205,BL2_036,BL3_011,BL4_005,Subcontractor Management
+T0206,BL2_001,BL3_001,BL4_001,Airway and Ventilation Management
+T0207,BL2_001,BL3_001,BL4_001,IV and Injection Administration
+T0208,BL2_038,BL3_012,BL4_005,HVAC and Refrigeration Systems
+T0210,BL2_052,BL3_015,BL4_006,Data Center Migration
+T0212,BL2_011,BL3_004,BL4_003,Financial Software Systems
+T0213,BL2_034,BL3_011,BL4_005,Electrical Schematics Interpretation
+T0214,BL2_053,BL3_015,BL4_006,Load Balancing and Concurrency
+T0215,BL2_038,BL3_012,BL4_005,Water and Wastewater Systems
+T0216,BL2_040,BL3_012,BL4_005,Engineering Practices and Reliability
+T0217,BL2_016,BL3_005,BL4_003,Corrective Action Planning
+T0218,BL2_072,BL3_021,BL4_008,Chemistry and Physical Sciences
+T0219,BL2_022,BL3_007,BL4_004,Ticketing Systems
+T0220,BL2_053,BL3_015,BL4_006,IT Infrastructure Architecture
+T0221,BL2_051,BL3_015,BL4_006,Version Control Systems
+T0222,BL2_059,BL3_017,BL4_007,Life and Administrative Skills
+T0223,BL2_075,BL3_023,BL4_008,Data Cleansing and Curation
+T0224,BL2_076,BL3_024,BL4_008,Feedback and Needs Analysis
+T0225,BL2_077,BL3_024,BL4_008,Business Metrics Analysis
+T0226,BL2_006,BL3_002,BL4_002,Infection and Disease Prevention
+T0227,BL2_070,BL3_021,BL4_008,Specimen Handling and Processing
+T0228,BL2_052,BL3_015,BL4_006,Oracle Fusion Cloud Applications
+T0230,BL2_040,BL3_012,BL4_005,Welding Processes and Equipment
+T0232,BL2_019,BL3_006,BL4_004,Procurement Management
+T0233,BL2_047,BL3_014,BL4_006,Computer Hardware Design and Integration
+T0235,BL2_011,BL3_004,BL4_003,Loan Origination and Lending
+T0236,BL2_020,BL3_006,BL4_004,Proposal Development
+T0238,BL2_062,BL3_018,BL4_007,Interviewing Techniques
+T0239,BL2_055,BL3_016,BL4_007,Decorative Styling and Decorating
+T0240,BL2_031,BL3_010,BL4_004,Coordination
+T0241,BL2_013,BL3_005,BL4_003,Asset Management Systems
+T0242,BL2_068,BL3_021,BL4_008,Mechanical and Thermal Testing
+T0243,BL2_038,BL3_012,BL4_005,Plumbing Installation and Repair
+T0244,BL2_080,BL3_025,BL4_008,Issue and Project Tracking
+T0246,BL2_022,BL3_007,BL4_004,Food and Beverage Service
+T0247,BL2_051,BL3_015,BL4_006,Proxy and VPN Administration
+T0248,BL2_015,BL3_005,BL4_003,Tax Types and Taxation Knowledge
+T0249,BL2_036,BL3_011,BL4_005,Keyboarding and Typing
+T0250,BL2_078,BL3_025,BL4_008,Document Management Systems
+T0252,BL2_033,BL3_011,BL4_005,Electrical Systems Design
+T0254,BL2_017,BL3_005,BL4_003,Pricing Strategy and Quoting
+T0255,BL2_032,BL3_010,BL4_004,Project Scoping
+T0256,BL2_033,BL3_011,BL4_005,Electrical Equipment Installation
+T0257,BL2_039,BL3_012,BL4_005,Equipment Setup and Handling
+T0258,BL2_079,BL3_025,BL4_008,Clinical Charting
+T0259,BL2_068,BL3_021,BL4_008,Diagnostic Testing Equipment Operation
+T0260,BL2_028,BL3_009,BL4_004,Partnership Management and Accounting
+T0261,BL2_016,BL3_005,BL4_003,Insurance Claims Processing
+T0263,BL2_075,BL3_023,BL4_008,Query and Index Optimization
+T0264,BL2_018,BL3_005,BL4_003,Billing Processes
+T0265,BL2_040,BL3_012,BL4_005,Parts Catalog Management
+T0266,BL2_036,BL3_011,BL4_005,Switching Equipment
+T0267,BL2_037,BL3_012,BL4_005,Pipeline Development and Management
+T0268,BL2_023,BL3_007,BL4_004,Business Cycle Management
+T0269,BL2_063,BL3_019,BL4_007,News Writing and Monitoring
+T0270,BL2_016,BL3_005,BL4_003,Actuarial Science
+T0271,BL2_002,BL3_001,BL4_001,Clinical Education and Expertise
+T0274,BL2_073,BL3_022,BL4_008,Data and Barcode Coding
+T0275,BL2_064,BL3_019,BL4_007,Fundraising Strategy
+T0277,BL2_039,BL3_012,BL4_005,Industrial Machinery Operation
+T0278,BL2_025,BL3_008,BL4_004,Incident Investigation and Reporting
+T0279,BL2_070,BL3_021,BL4_008,Sample Collection and Preparation
+T0280,BL2_039,BL3_012,BL4_005,Pallet Jack Operation
+T0281,BL2_009,BL3_003,BL4_002,Technical Codes Knowledge
+T0282,BL2_007,BL3_003,BL4_002,ISO Standards Compliance
+T0283,BL2_053,BL3_015,BL4_006,Enterprise Platform Management
+T0284,BL2_075,BL3_023,BL4_008,Big Data and Data Sources
+T0285,BL2_022,BL3_007,BL4_004,Warehouse Operations Management
+T0286,BL2_073,BL3_022,BL4_008,Real-Time Stream Processing
+T0287,BL2_016,BL3_005,BL4_003,Retention and Incentive Programs
+T0288,BL2_064,BL3_019,BL4_007,Storytelling and Storyboarding
+T0289,BL2_056,BL3_016,BL4_007,Animation and Motion Graphics
+T0290,BL2_015,BL3_005,BL4_003,Tax Return Preparation and Filing
+T0291,BL2_069,BL3_021,BL4_008,Scanner Equipment Operation
+T0292,BL2_039,BL3_012,BL4_005,Hydraulic and Brake Systems
+T0294,BL2_060,BL3_018,BL4_007,Cultural Competence
+T0296,BL2_011,BL3_004,BL4_003,Corporate Finance and Equity Instruments
+T0297,BL2_052,BL3_015,BL4_006,Software Deployment Automation
+T0298,BL2_026,BL3_008,BL4_004,Civil Litigation
+T0299,BL2_044,BL3_013,BL4_006,HMI and EDI Systems
+T0300,BL2_069,BL3_021,BL4_008,Visual Inspection and Vision Systems
+T0301,BL2_054,BL3_015,BL4_006,SD-Prefixed Acronyms
+T0302,BL2_007,BL3_003,BL4_002,Qualification and Eligibility Determination
+T0303,BL2_047,BL3_014,BL4_006,System Configuration
+T0304,BL2_024,BL3_008,BL4_004,Cyber Threat Analysis
+T0306,BL2_068,BL3_021,BL4_008,Diagnostic Testing
+T0307,BL2_004,BL3_001,BL4_001,Nurse Practice Act Knowledge
+T0308,BL2_007,BL3_003,BL4_002,Regulatory and Coding Requirements Compliance
+T0309,BL2_020,BL3_006,BL4_004,Bid Preparation
+T0310,BL2_002,BL3_001,BL4_001,Clinical Trial Management
+T0311,BL2_044,BL3_013,BL4_006,RFP Response Preparation
+T0312,BL2_001,BL3_001,BL4_001,Emergency Triage and First Aid
+T0313,BL2_047,BL3_014,BL4_006,Product and Fixture Installation
+T0314,BL2_007,BL3_003,BL4_002,Clinical Practice Guidelines
+T0315,BL2_050,BL3_015,BL4_006,Authorization and Authentication Processing
+T0317,BL2_013,BL3_005,BL4_003,Investment Portfolio Management
+T0318,BL2_071,BL3_021,BL4_008,Biological Assay Development
+T0319,BL2_006,BL3_002,BL4_002,Environmental Management and Site Plan Review
+T0320,BL2_074,BL3_022,BL4_008,Regression Modeling
+T0321,BL2_070,BL3_021,BL4_008,Investigation Techniques
+T0323,BL2_055,BL3_016,BL4_007,Software Customization
+T0324,BL2_018,BL3_005,BL4_003,Payment Processing
+T0325,BL2_011,BL3_004,BL4_003,Banking Products Knowledge
+T0326,BL2_029,BL3_009,BL4_004,Consulting and Advisory Services
+T0327,BL2_033,BL3_011,BL4_005,Electrical Testing and Characterization
+T0328,BL2_041,BL3_012,BL4_005,Landscaping Products and Installation
+T0329,BL2_035,BL3_011,BL4_005,Soldering
+T0330,BL2_071,BL3_021,BL4_008,Cell Culture Techniques
+T0331,BL2_027,BL3_009,BL4_004,Human Resources Operations
+T0332,BL2_010,BL3_004,BL4_003,Trading Systems and Markets
+T0333,BL2_080,BL3_025,BL4_008,GIS Mapping Software
+T0334,BL2_065,BL3_020,BL4_007,Consumer Insights Research
+T0335,BL2_070,BL3_021,BL4_008,Screening Procedures
+T0336,BL2_034,BL3_011,BL4_005,Electric Motor Control
+T0337,BL2_033,BL3_011,BL4_005,Low and High Voltage Systems
+T0339,BL2_015,BL3_005,BL4_003,Underwriting and Underwriting Guidelines
+T0341,BL2_050,BL3_015,BL4_006,User Account and Access Administration
+T0342,BL2_073,BL3_022,BL4_008,Rapid Learning Ability
+T0343,BL2_047,BL3_014,BL4_006,Embedded Firmware Development
+T0344,BL2_009,BL3_003,BL4_002,Procedural and Business Rules
+T0345,BL2_022,BL3_007,BL4_004,Retail Operations Management
+T0346,BL2_039,BL3_012,BL4_005,Medical Equipment and Devices
+T0347,BL2_021,BL3_006,BL4_004,Commercial Contract Knowledge
+T0348,BL2_076,BL3_024,BL4_008,Survey Design and Site Surveying
+T0349,BL2_054,BL3_015,BL4_006,ML Pipeline Orchestration Tools
+T0350,BL2_001,BL3_001,BL4_001,Perioperative and Postpartum Nursing Care
+T0351,BL2_057,BL3_016,BL4_007,Menu Planning and Development
+T0352,BL2_011,BL3_004,BL4_003,Commercial Credit Analysis
+T0353,BL2_039,BL3_012,BL4_005,Specialized Equipment Operation
+T0354,BL2_018,BL3_005,BL4_003,Invoice Processing
+T0355,BL2_036,BL3_011,BL4_005,Fiber Optic Systems
+T0356,BL2_022,BL3_007,BL4_004,Fleet and Transportation Management Systems
+T0357,BL2_045,BL3_013,BL4_006,Messaging Strategy and Systems
+T0358,BL2_029,BL3_009,BL4_004,Onboarding Processes
+T0359,BL2_037,BL3_012,BL4_005,Pipe Fabrication and Fitting
+T0360,BL2_021,BL3_006,BL4_004,Lease Administration
+T0361,BL2_009,BL3_003,BL4_002,Licensing Requirements Compliance
+T0362,BL2_079,BL3_025,BL4_008,Flowchart and Process Diagramming
+T0363,BL2_077,BL3_024,BL4_008,Network Protocol Analysis
+T0364,BL2_038,BL3_012,BL4_005,Pump and Process Equipment Design
+T0365,BL2_059,BL3_017,BL4_007,Psychology Knowledge
+T0366,BL2_012,BL3_004,BL4_003,Transaction Processing
+T0367,BL2_035,BL3_011,BL4_005,PCB Design and Testing
+T0368,BL2_041,BL3_012,BL4_005,Coating and Insulation Materials
+T0369,BL2_078,BL3_025,BL4_008,Product Labeling Compliance
+T0370,BL2_039,BL3_012,BL4_005,Pneumatic Systems
+T0373,BL2_043,BL3_013,BL4_006,Aruba Network Infrastructure

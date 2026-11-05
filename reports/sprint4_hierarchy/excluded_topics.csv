@@ -1,0 +1,40 @@
+topic_id,lochan_name,validity_treatment,audit_action,placement_note,n_assigned
+T0018,Software Development Tools,hold_split_candidate,INVESTIGATE_CLUSTER,audit action: INVESTIGATE_CLUSTER,30
+T0040,Flexible Adaptability,hold_split_candidate,INVESTIGATE_CLUSTER,audit action: INVESTIGATE_CLUSTER,28
+T0057,C++ and .NET Development,hold_split_candidate,INVESTIGATE_CLUSTER,audit action: INVESTIGATE_CLUSTER,33
+T0088,Regulatory Compliance Acronyms,exclude_until_reclustered,POTENTIAL_SPLIT,validity screen: exclude_until_reclustered,29
+T0103,Enterprise System Acronyms,exclude_until_reclustered,INVESTIGATE_CLUSTER,validity screen: exclude_until_reclustered,40
+T0104,Mixed Technical Codes,exclude_until_reclustered,INVESTIGATE_CLUSTER (USER-APPROVED in conversation 2026-11-04; not yet in workbook),validity screen: exclude_until_reclustered,38
+T0121,Acronym-Based Technical Standards,exclude_until_reclustered,INVESTIGATE_CLUSTER,validity screen: exclude_until_reclustered,40
+T0135,Acronym-Based Technical Standards,exclude_until_reclustered,INVESTIGATE_CLUSTER,validity screen: exclude_until_reclustered,34
+T0137,Standard Operating Procedures,hold_split_candidate,INVESTIGATE_CLUSTER,audit action: INVESTIGATE_CLUSTER,27
+T0155,CI/CD Pipelines,exclude_until_reclustered,POTENTIAL_SPLIT,validity screen: exclude_until_reclustered,17
+T0161,Robotic Process Automation,hold_split_candidate,INVESTIGATE_CLUSTER,audit action: INVESTIGATE_CLUSTER,17
+T0162,R Programming Tools,hold_split_candidate,INVESTIGATE_CLUSTER,audit action: INVESTIGATE_CLUSTER,25
+T0177,Bill of Materials Management,exclude_until_reclustered,INVESTIGATE_CLUSTER,validity screen: exclude_until_reclustered,31
+T0190,Materials Preparation and Planning,eligible,INVESTIGATE_CLUSTER,audit action: INVESTIGATE_CLUSTER,27
+T0193,Painting and Art Techniques,eligible,INVESTIGATE_CLUSTER,audit action: INVESTIGATE_CLUSTER,23
+T0198,Electronic Medical Records Systems,hold_split_candidate,INVESTIGATE_CLUSTER,audit action: INVESTIGATE_CLUSTER,20
+T0209,Branded Software and System Tools,exclude_until_reclustered,INVESTIGATE_CLUSTER,validity screen: exclude_until_reclustered,27
+T0211,Miscellaneous Acronyms and Tools,hold_split_candidate,INVESTIGATE_CLUSTER,audit action: INVESTIGATE_CLUSTER,23
+T0229,Scaling and Growth Terms,hold_split_candidate,INVESTIGATE_CLUSTER,audit action: INVESTIGATE_CLUSTER,14
+T0231,Q-Prefixed Software and Systems,exclude_until_reclustered,INVESTIGATE_CLUSTER,validity screen: exclude_until_reclustered,22
+T0234,Branded Software Platforms,exclude_until_reclustered,INVESTIGATE_CLUSTER,validity screen: exclude_until_reclustered,22
+T0237,Engineering Test Acronyms,exclude_until_reclustered,INVESTIGATE_CLUSTER,validity screen: exclude_until_reclustered,23
+T0245,Air and Material Handling Equipment,eligible,INVESTIGATE_CLUSTER,audit action: INVESTIGATE_CLUSTER,12
+T0251,Technical Acronyms and Standards,exclude_until_reclustered,INVESTIGATE_CLUSTER,validity screen: exclude_until_reclustered,24
+T0253,Message Queue Platforms,exclude_until_reclustered,POTENTIAL_SPLIT,validity screen: exclude_until_reclustered,23
+T0262,Industry Standards Compliance,exclude_until_reclustered,INVESTIGATE_CLUSTER,validity screen: exclude_until_reclustered,16
+T0272,Management System Acronyms,exclude_until_reclustered,INVESTIGATE_CLUSTER,validity screen: exclude_until_reclustered,14
+T0273,AD-Prefixed Acronyms and Tools,exclude_until_reclustered,INVESTIGATE_CLUSTER,validity screen: exclude_until_reclustered,16
+T0276,Shader and Scripting Languages,exclude_until_reclustered,POTENTIAL_SPLIT,validity screen: exclude_until_reclustered,17
+T0293,Sewing and Stitching,eligible,INVESTIGATE_CLUSTER,audit action: INVESTIGATE_CLUSTER,19
+T0295,Remote Desktop Virtualization Tools,exclude_until_reclustered,POTENTIAL_SPLIT,validity screen: exclude_until_reclustered,11
+T0305,Healthcare Coding Systems,exclude_until_reclustered,INVESTIGATE_CLUSTER,validity screen: exclude_until_reclustered,15
+T0316,API and Directory Protocols,hold_split_candidate,INVESTIGATE_CLUSTER,audit action: INVESTIGATE_CLUSTER,11
+T0322,Game Development and Operational Playbooks,hold_split_candidate,INVESTIGATE_CLUSTER,audit action: INVESTIGATE_CLUSTER,16
+T0338,Technical Acronyms and Standards,exclude_until_reclustered,INVESTIGATE_CLUSTER,validity screen: exclude_until_reclustered,10
+T0340,Mixed Acronyms and Tool Names,exclude_until_reclustered,INVESTIGATE_CLUSTER,validity screen: exclude_until_reclustered,14
+T0371,DSP and Acronym Abbreviations,exclude_until_reclustered,INVESTIGATE_CLUSTER,validity screen: exclude_until_reclustered,10
+T0372,Regulatory Code Citations,exclude_until_reclustered,POTENTIAL_SPLIT,validity screen: exclude_until_reclustered,10
+T0374,Acronym-Based Technical Codes,exclude_until_reclustered,INVESTIGATE_CLUSTER,validity screen: exclude_until_reclustered,10
