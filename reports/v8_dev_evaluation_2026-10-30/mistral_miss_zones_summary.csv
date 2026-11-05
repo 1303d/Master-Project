@@ -1,0 +1,22 @@
+model,misses,zone,count,share
+mistral,118,requirement,52,0.441
+mistral,118,duty,37,0.314
+mistral,118,elsewhere,23,0.195
+mistral,118,not in text,6,0.051
+mistral,118,form=list,71,0.602
+mistral,118,form=sentence,41,0.347
+mistral,118,form=,6,0.051
+haiku,133,requirement,52,0.391
+haiku,133,duty,44,0.331
+haiku,133,elsewhere,31,0.233
+haiku,133,not in text,6,0.045
+haiku,133,form=list,78,0.586
+haiku,133,form=sentence,49,0.368
+haiku,133,form=,6,0.045
+qwen,185,requirement,74,0.4
+qwen,185,duty,67,0.362
+qwen,185,elsewhere,39,0.211
+qwen,185,not in text,5,0.027
+qwen,185,form=list,111,0.6
+qwen,185,form=sentence,69,0.373
+qwen,185,form=,5,0.027

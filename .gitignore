@@ -43,3 +43,6 @@ exports/
 
 # Google Drive folder icons (Drive for desktop)
 desktop.ini
+
+# batch worker logs
+logs/

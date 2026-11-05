@@ -1,0 +1,30 @@
+{
+  "created": "2026-11-05T05:48:57+00:00",
+  "sample": "data\\processed\\extraction_sample_2000.csv",
+  "sample_sha256": "be0ede93a5894d9f7ef0f36340dc971c4e39ad4d760e5fffc7a20927292f49b8",
+  "seed": 20261105,
+  "shards": {
+    "shard_0": {
+      "file": "data\\processed\\batch_v8_mistral\\shard_0.csv",
+      "rows": 667,
+      "sha256": "b93bc94eefe35468f25f4f3fd66131004b9b525a0fda9be02c7ee73b1eb872d3",
+      "tag": "v8_batch2000_s0"
+    },
+    "shard_1": {
+      "file": "data\\processed\\batch_v8_mistral\\shard_1.csv",
+      "rows": 667,
+      "sha256": "416f2271d2207c1a5d4272de10c183cc35df14602ec6e9086459be2827e98e71",
+      "tag": "v8_batch2000_s1"
+    },
+    "shard_2": {
+      "file": "data\\processed\\batch_v8_mistral\\shard_2.csv",
+      "rows": 666,
+      "sha256": "48275f468089878d1ca6ad83db4cf51d288bab471480a7ba5dbfe079d489817d",
+      "tag": "v8_batch2000_s2"
+    }
+  },
+  "model": "mistral-large-4-0",
+  "prompt": "prompts/skill_extraction_v8.txt",
+  "prompt_sha256": "5f0302cd8a9de5158d49670f052cc69eaeac1ff68fe248d500cb028ed83ee03a",
+  "settings": "--typed --types skill,knowledge,tool, temperature 0, top_p 1, delay 40 s (same as the dev run)"
+}
