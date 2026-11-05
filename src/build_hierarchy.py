@@ -166,7 +166,29 @@ def main():
                              "purity_minus_baseline": round(obs[L][0] - b, 4)})
         pur = pd.DataFrame(prow)
         pur.to_csv(OUT / "esco_purity.csv", index=False)
-        pur_md = [f"ESCO v1.2.1 from `{esco_dir}` (Rule E names ESCO v1.2; v1.2.1 is used here, same as Lochan).", "",
+        import hashlib
+        hashes = [f"- `{f}` SHA-256 `{hashlib.sha256((Path(esco_dir) / f).read_bytes()).hexdigest()}`"
+                  for f in ("skills_en.csv", "skillsHierarchy_en.csv", "broaderRelationsSkillPillar_en.csv")]
+        ours = set(pd.read_csv(ROOT / "data/reference/esco_skills.csv", usecols=["uri"]).uri)
+        theirs = pd.read_csv(Path(esco_dir) / "skills_en.csv", usecols=["conceptUri", "status", "modifiedDate"])
+        rel = set(theirs[theirs.status == "released"].conceptUri)
+        n_miss = int((~ref.isin(rel)).sum())
+        # Cut rule: B unless its (purity - baseline) is > .03 below A's at any level
+        d = pur[pur.cut.isin(["A", "B"])].pivot_table(index=["level", "esco_level"], columns="cut",
+                                                       values="purity_minus_baseline")
+        gap = float((d.A - d.B).max())
+        chosen = "A" if gap > 0.03 else "B"
+        pur_md = [f"ESCO files from `{esco_dir}` (Lochan's set; Lochan says v1.2.1, Rule E names v1.2).", "", *hashes, "",
+                  f"Version check vs `data/reference/esco_skills.csv` (our v1.2 API pull, {len(ours)} skills): "
+                  f"the files differ. Lochan's has {len(rel)} released skills; {len(ours & rel)} URIs shared, "
+                  f"{len(ours - rel)} only in ours, {len(rel - ours)} only in Lochan's; latest modifiedDate "
+                  f"{theirs.modifiedDate.max()[:10]}. So it is a newer release than ours, consistent with v1.2.1 "
+                  f"(the CSVs do not state a version). {n_miss} of {len(ref)} ESCO-linked skills have a URI "
+                  "not in Lochan's file and cannot be scored.", "",
+                  "**Cut rule:** choose cut B unless its purity minus baseline is more than .03 below cut A's at "
+                  "any level (L2-L4 x ESCO level 1-3); in that case choose A. Note: the rule was written "
+                  "after a first purity run on the same files had been seen, so it is not pre-registered.", "",
+                  f"**Rule result:** largest A-minus-B gap = {gap:.4f} -> **cut {chosen}**.", "",
                   pur.to_markdown(index=False)]
 
     md = ["# Sprint 4 hierarchy over the HDBSCAN 374 leaf topics (proposal, unreviewed)", "",
