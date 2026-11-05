@@ -1,0 +1,33 @@
+  503 from API, retrying in 5s
+  503 from API, retrying in 10s
+  503 from API, retrying in 20s
+  503 from API, retrying in 40s
+  503 from API, retrying in 80s
+  503 from API, retrying in 120s
+  503 from API, retrying in 120s
+#2 li_3891854133: 9 skills
+  503 from API, retrying in 5s
+  503 from API, retrying in 10s
+#3 li_3902780709: 8 skills
+  503 from API, retrying in 5s
+  503 from API, retrying in 10s
+  503 from API, retrying in 20s
+  503 from API, retrying in 40s
+  503 from API, retrying in 80s
+  503 from API, retrying in 120s
+  503 from API, retrying in 120s
+#5 li_3905336446: FAILED (503: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currentl)
+  503 from API, retrying in 5s
+  503 from API, retrying in 10s
+  429 from API, retrying in 20s
+  503 from API, retrying in 40s
+  429 from API, retrying in 80s
+  429 from API, retrying in 120s
+#6 li_3890891917: 10 skills
+  429 from API, retrying in 5s
+  429 from API, retrying in 10s
+  503 from API, retrying in 20s
+  429 from API, retrying in 40s
+  429 from API, retrying in 80s
+  429 from API, retrying in 120s
+  429 from API, retrying in 120s

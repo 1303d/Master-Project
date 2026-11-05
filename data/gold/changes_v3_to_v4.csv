@@ -1,0 +1,78 @@
+n,action,old_label,new_label,pack_section,rule,evidence_phrase,source,decided_by,approved_by,human_verified,date
+3,REMOVE,Diesel mechanics,,1,experience-phrase,experience as a diesel mechanic,model_review (Claude + GPT),Claude + GPT,Dhanush,"approved, not independently labelled",2026-11-02
+6,REMOVE,highway construction,,1,experience-phrase,highway construction,model_review (Claude + GPT),Claude + GPT,Dhanush,"approved, not independently labelled",2026-11-02
+13,REMOVE,distribution,,1,experience-phrase,distribution and warehousing,model_review (Claude + GPT),Claude + GPT,Dhanush,"approved, not independently labelled",2026-11-02
+13,REMOVE,warehousing,,1,experience-phrase,distribution and warehousing,model_review (Claude + GPT),Claude + GPT,Dhanush,"approved, not independently labelled",2026-11-02
+21,REMOVE,IT consulting,,1,experience-phrase,IT consulting,model_review (Claude + GPT),Claude + GPT,Dhanush,"approved, not independently labelled",2026-11-02
+10,REMOVE,embedded Electronic Control Unit,,1,"B (object, not method)",embedded Electronic Control Unit,model_review (Claude + GPT),Claude + GPT,Dhanush,"approved, not independently labelled",2026-11-02
+8,REMOVE,litigation,,1,A (practice area),litigation and/or post-grant,model_review (Claude + GPT),Claude + GPT,Dhanush,"approved, not independently labelled",2026-11-02
+47,REMOVE,litigation,,1,A (practice area),experience in litigation,model_review (Claude + GPT),Claude + GPT,Dhanush,"approved, not independently labelled",2026-11-02
+71,REMOVE,litigation,,1,A (practice area),litigation experience,model_review (Claude + GPT),Claude + GPT,Dhanush,"approved, not independently labelled",2026-11-02
+83,REVISE,business processes,IT systems alignment,1,D (action to skill),aligning IT systems,model_review (Claude + GPT),Claude + GPT,Dhanush,"approved, not independently labelled",2026-11-02
+42,ADD,,integration,1,A/C (stated ability),Ability to integrate with,model_review (Claude + GPT),Claude + GPT,Dhanush,"approved, not independently labelled",2026-11-02
+94,REVISE,motion drafting,dispositive motion drafting,2,A/1 (option A),dispositive motions,model_review (Claude + GPT),Claude + GPT,Dhanush,"approved, not independently labelled",2026-11-02
+94,ADD,,pre-trial motion drafting,2,A/1 (option A),pre-trial and post-judgment motions,model_review (Claude + GPT),Claude + GPT,Dhanush,"approved, not independently labelled",2026-11-02
+94,ADD,,post-judgment motion drafting,2,A/1 (option A),post-judgment motions,model_review (Claude + GPT),Claude + GPT,Dhanush,"approved, not independently labelled",2026-11-02
+94,ADD,,appellate brief drafting,2,A/1 (option A),appellate briefs,model_review (Claude + GPT),Claude + GPT,Dhanush,"approved, not independently labelled",2026-11-02
+74,ADD,,inventory management,2,B,management of inventory,model_review (Claude + GPT),Claude + GPT,Dhanush,"approved, not independently labelled",2026-11-02
+8,ADD,,client service,2,C,client service,model_review (Claude + GPT),Claude + GPT,Dhanush,"approved, not independently labelled",2026-11-02
+11,ADD,,OSHA,2,"A/B (named regulation, 29 CFR 1904 recordkeeping)",records for OSHA,model_review (Claude + GPT),Claude + GPT,Dhanush,"approved, not independently labelled",2026-11-02
+11,ADD,,MOSHA,2,A/B (named regulation),OSHA/MOSHA,model_review (Claude + GPT),Claude + GPT,Dhanush,"approved, not independently labelled",2026-11-02
+21,REMOVE,Regulatory Compliance,,3,"F1b (vague, no domain)",regulatory compliance,rule application,Claude + GPT,Dhanush,"approved, not independently labelled",2026-11-02
+76,REVISE,compliance standards,Banking Center Risk Assessment and Compliance Standards,3,"A, rule 3 (full name)",Risk Assessment and Compliance Standards,rule application,Claude + GPT,Dhanush,"approved, not independently labelled",2026-11-02
+3,ADD,,diagnosis,4,B,Diagnose and repair,model_review (Claude + GPT),Claude + GPT,Dhanush,"approved, not independently labelled",2026-11-02
+31,ADD,,defect identification,4,B,identify defects,model_review (Claude + GPT),Claude + GPT,Dhanush,"approved, not independently labelled",2026-11-02
+75,ADD,,communication,4,C,communicate those,model_review (Claude + GPT),Claude + GPT,Dhanush,"approved, not independently labelled",2026-11-02
+2,ADD,,teamwork,4,"C/E (listed requirement; ESCO ""work in teams"")",Open-minded and teamwork,model_review (Claude + GPT),Claude + GPT,Dhanush,"approved, not independently labelled",2026-11-02
+6,ADD,,procurement rules,4,F1b (named domain),procurement rules,model_review (Claude + GPT),Claude + GPT,Dhanush,"approved, not independently labelled",2026-11-02
+6,ADD,,safety work processes,4,F1b (named domain),safety work processes,model_review (Claude + GPT),Claude + GPT,Dhanush,"approved, not independently labelled",2026-11-02
+6,ADD,,coaching,4,B/C,coaching and developing,model_review (Claude + GPT),Claude + GPT,Dhanush,"approved, not independently labelled",2026-11-02
+10,ADD,,requirements gathering,4,B,Gather and define electrical virtual requirements,model_review (Claude + GPT),Claude + GPT,Dhanush,"approved, not independently labelled",2026-11-02
+10,ADD,,VECU simulation,4,B,simulation of VECUs,model_review (Claude + GPT),Claude + GPT,Dhanush,"approved, not independently labelled",2026-11-02
+11,ADD,,biomedical waste disposal,4,B/F1b,disposing of biomedical waste,model_review (Claude + GPT),Claude + GPT,Dhanush,"approved, not independently labelled",2026-11-02
+12,ADD,,requirements gathering,4,B,gather requirements,model_review (Claude + GPT),Claude + GPT,Dhanush,"approved, not independently labelled",2026-11-02
+12,ADD,,error handling,4,B,handle error scenarios,model_review (Claude + GPT),Claude + GPT,Dhanush,"approved, not independently labelled",2026-11-02
+19,ADD,,code review,4,"B, G1 T3",code reviews,model_review (Claude + GPT),Claude + GPT,Dhanush,"approved, not independently labelled",2026-11-02
+24,ADD,,GUEST service model,4,A (named method),GUEST service model,model_review (Claude + GPT),Claude + GPT,Dhanush,"approved, not independently labelled",2026-11-02
+31,ADD,,code review,4,"B, G1 T3",code reviews,model_review (Claude + GPT),Claude + GPT,Dhanush,"approved, not independently labelled",2026-11-02
+31,ADD,,mentoring,4,B/C,Mentor and guide,model_review (Claude + GPT),Claude + GPT,Dhanush,"approved, not independently labelled",2026-11-02
+31,ADD,,testing methodologies,4,A,testing methodologies,model_review (Claude + GPT),Claude + GPT,Dhanush,"approved, not independently labelled",2026-11-02
+35,ADD,,toe trimming,4,B,toe trim,model_review (Claude + GPT),Claude + GPT,Dhanush,"approved, not independently labelled",2026-11-02
+41,ADD,,ACIS,4,A (named tool),(ACIS),model_review (Claude + GPT),Claude + GPT,Dhanush,"approved, not independently labelled",2026-11-02
+41,ADD,,CAO,4,A (named tool),(CAO),model_review (Claude + GPT),Claude + GPT,Dhanush,"approved, not independently labelled",2026-11-02
+41,ADD,,computers,4,A,Ability to use computers,model_review (Claude + GPT),Claude + GPT,Dhanush,"approved, not independently labelled",2026-11-02
+55,ADD,,domain controllers,4,Rule 1 (list item),domain controllers,model_review (Claude + GPT),Claude + GPT,Dhanush,"approved, not independently labelled",2026-11-02
+55,ADD,,user provisioning,4,Rule 1 (list item),user provisioning,model_review (Claude + GPT),Claude + GPT,Dhanush,"approved, not independently labelled",2026-11-02
+55,ADD,,license management,4,Rule 1 (list item),license management,model_review (Claude + GPT),Claude + GPT,Dhanush,"approved, not independently labelled",2026-11-02
+64,ADD,,compliance processes,4,Rule 1 (list item),compliance processes,model_review (Claude + GPT),Claude + GPT,Dhanush,"approved, not independently labelled",2026-11-02
+72,ADD,,requirements gathering,4,B,requirements gathering,model_review (Claude + GPT),Claude + GPT,Dhanush,"approved, not independently labelled",2026-11-02
+72,ADD,,architectural design,4,B,architectural design,model_review (Claude + GPT),Claude + GPT,Dhanush,"approved, not independently labelled",2026-11-02
+74,ADD,,complaint resolution,4,B,complaints,model_review (Claude + GPT),Claude + GPT,Dhanush,"approved, not independently labelled",2026-11-02
+79,ADD,,data interpretation,4,B,interpret raw data,model_review (Claude + GPT),Claude + GPT,Dhanush,"approved, not independently labelled",2026-11-02
+82,ADD,,investigations,4,B,investigations,model_review (Claude + GPT),Claude + GPT,Dhanush,"approved, not independently labelled",2026-11-02
+82,ADD,,meet deadlines,4,C,ability to meet deadlines,model_review (Claude + GPT),Claude + GPT,Dhanush,"approved, not independently labelled",2026-11-02
+83,ADD,,technology implementation,4,experience-phrase (capability),technology implementations,model_review (Claude + GPT),Claude + GPT,Dhanush,"approved, not independently labelled",2026-11-02
+83,ADD,,mentoring,4,B/C,Mentor and guide,model_review (Claude + GPT),Claude + GPT,Dhanush,"approved, not independently labelled",2026-11-02
+97,ADD,,beverage preparation,4,B,prepares,model_review (Claude + GPT),Claude + GPT,Dhanush,"approved, not independently labelled",2026-11-02
+100,ADD,,decision making,4,C,make quick business decisions,model_review (Claude + GPT),Claude + GPT,Dhanush,"approved, not independently labelled",2026-11-02
+100,ADD,,financial planning,4,B,balanced financial plan,model_review (Claude + GPT),Claude + GPT,Dhanush,"approved, not independently labelled",2026-11-02
+69,REMOVE,archiving procedures,,6,B (routine filing),archiving procedures,model_review (Claude + GPT),Claude + GPT,Dhanush,"approved, not independently labelled",2026-11-02
+69,REMOVE,Project Close-out Documentation,,6,B (routine paperwork),close-out documentation,model_review (Claude + GPT),Claude + GPT,Dhanush,"approved, not independently labelled",2026-11-02
+71,REMOVE,trial practice,,6,experience-phrase / D,Trial experience,model_review (Claude + GPT),Claude + GPT,Dhanush,"approved, not independently labelled",2026-11-02
+76,REMOVE,collaboration,,6,"C (outcome wording, not an ability)",Banking Center Collaboration,model_review (Claude + GPT),Claude + GPT,Dhanush,"approved, not independently labelled",2026-11-02
+80,REMOVE,auditing,,6,D (supports auditors; covered by collaboration),facilitating smooth audit processes,model_review (Claude + GPT),Claude + GPT,Dhanush,"approved, not independently labelled",2026-11-02
+89,REVISE,scheduling oversight,scheduling,6,D,scheduling of all patient services,model_review (Claude + GPT),Claude + GPT,Dhanush,"approved, not independently labelled",2026-11-02
+89,REMOVE,in-home supervisory visits,,6,B (task),in-home supervisory visits,model_review (Claude + GPT),Claude + GPT,Dhanush,"approved, not independently labelled",2026-11-02
+90,REMOVE,data management,,6,B (examples are filing/scanning),data management efforts,model_review (Claude + GPT),Claude + GPT,Dhanush,"approved, not independently labelled",2026-11-02
+95,REVISE,delegation of authority,delegation,6,"D, rule 3",Delegate,model_review (Claude + GPT),Claude + GPT,Dhanush,"approved, not independently labelled",2026-11-02
+44,ADD,,conflict resolution,7,B/C,resolving team conflicts,model_review (Claude + GPT),Claude + GPT,Dhanush,"approved, not independently labelled",2026-11-02
+46,ADD,,patient assessment,7,"B, G2",Assesses patient response,model_review (Claude + GPT),Claude + GPT,Dhanush,"approved, not independently labelled",2026-11-02
+46,REVISE,teamwork,collaboration,7,C/E (personality wording -> stated collaborative behaviour),Works willingly and professionally,model_review (Claude + GPT),Claude + GPT,Dhanush,"approved, not independently labelled",2026-11-02
+62,REVISE,Matillion,Matilion,5,D (posting spelling),Matilion,rule application,Claude + GPT,Dhanush,"approved, not independently labelled",2026-11-02
+62,REVISE,Snowpipe,Snow pipe,5,D (posting spelling),Snow pipe,rule application,Claude + GPT,Dhanush,"approved, not independently labelled",2026-11-02
+62,REVISE,Snowpark,Snow park,5,D (posting spelling),Snow park,rule application,Claude + GPT,Dhanush,"approved, not independently labelled",2026-11-02
+82,REVISE,G Suite,G Guite,5,D (posting spelling),G Guite,rule application,Claude + GPT,Dhanush,"approved, not independently labelled",2026-11-02
+46,REVISE,HIPAA,HIPPA,5,D (posting spelling),HIPPA,rule application,Claude + GPT,Dhanush,"approved, not independently labelled",2026-11-02
+74,REMOVE,Korean,,1,F2 (title only; extractor reads the description only),Sales Account Coordinator (Bilingual Korean&English) Visa Sponsorship,rule application,Claude + GPT,Dhanush,"approved, not independently labelled",2026-11-02
+74,REMOVE,English,,1,F2 (title only; extractor reads the description only),Sales Account Coordinator (Bilingual Korean&English) Visa Sponsorship,rule application,Claude + GPT,Dhanush,"approved, not independently labelled",2026-11-02
+19,ADD,,meet deadlines,6,"C (consistency with #80, #82)",meet tight deadlines,rule application,Claude + GPT,Dhanush,"approved, not independently labelled",2026-11-02

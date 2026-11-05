@@ -1,0 +1,341 @@
+n,item,from_pass,category
+2,teamwork,v8,plausible skill missing from gold (audit REVIEW item)
+2,sales planning,duties,rewording / near-duplicate of a gold label
+2,business development,duties,plausible skill missing from gold (unreviewed)
+2,marketing campaign management,duties,rewording / near-duplicate of a gold label
+2,sales strategy development,duties,wording only (lenient match)
+3,diagnosis,v8,plausible skill missing from gold (audit REVIEW item)
+3,heavy-duty diesel truck repair and rebuilding,duties,wording only (lenient match)
+3,heavy vehicle operation,duties,rewording / near-duplicate of a gold label
+3,troubleshooting,duties,generic word
+3,CNG equipment maintenance,duties,rewording / near-duplicate of a gold label
+3,safety regulation compliance,duties,rewording / near-duplicate of a gold label
+6,construction specifications,v8,wording only (lenient match)
+6,procurement rules,v8,plausible skill missing from gold (unreviewed)
+6,quality standards,v8,plausible skill missing from gold (unreviewed)
+6,safety processes,v8,plausible skill missing from gold (unreviewed)
+6,coaching,v8,plausible skill missing from gold (audit REVIEW item)
+6,supervision,v8,plausible skill missing from gold (unreviewed)
+6,continuous improvement,v8,plausible skill missing from gold (unreviewed)
+6,contract compliance,duties,rewording / near-duplicate of a gold label
+6,project scoping,duties,plausible skill missing from gold (unreviewed)
+6,personnel supervision,duties,rewording / near-duplicate of a gold label
+6,performance reviews,duties,plausible skill missing from gold (unreviewed)
+6,personnel training management,duties,rewording / near-duplicate of a gold label
+6,stakeholder communication,duties,plausible skill missing from gold (unreviewed)
+6,safety process monitoring,duties,plausible skill missing from gold (unreviewed)
+6,procurement,duties,plausible skill missing from gold (unreviewed)
+6,engineering ethics,duties,rewording / near-duplicate of a gold label
+8,patent application drafting,v8,wording only (lenient match)
+8,patent prosecution,v8,rewording / near-duplicate of a gold label
+8,client service,v8,plausible skill missing from gold (audit REVIEW item)
+10,requirements gathering,v8,plausible skill missing from gold (unreviewed)
+10,simulation,v8,plausible skill missing from gold (unreviewed)
+10,virtual ECU simulation,duties,rewording / near-duplicate of a gold label
+10,design migration,duties,plausible skill missing from gold (unreviewed)
+10,packaging specification,duties,plausible skill missing from gold (unreviewed)
+10,interface specification,duties,plausible skill missing from gold (unreviewed)
+11,vital signs,v8,rewording / near-duplicate of a gold label
+11,dip urinalysis,v8,wording only (lenient match)
+11,specimen processing,v8,wording only (lenient match)
+11,OSHA,v8,plausible skill missing from gold (unreviewed)
+11,MOSHA,v8,plausible skill missing from gold (unreviewed)
+11,biohazardous waste policy,v8,plausible skill missing from gold (unreviewed)
+11,injection administration,v8,rewording / near-duplicate of a gold label
+11,CPT-4,v8,wording only (lenient match)
+11,HIPAA,v8,wording only (lenient match)
+11,vital signs measurement,duties,rewording / near-duplicate of a gold label
+11,urine specimen collection,duties,rewording / near-duplicate of a gold label
+11,microscopic specimen preparation,duties,rewording / near-duplicate of a gold label
+11,patient triage,duties,rewording / near-duplicate of a gold label
+11,EHR documentation,duties,plausible skill missing from gold (audit REVIEW item)
+11,OSHA/MOSHA recordkeeping,duties,split/group mismatch
+11,sterilization and disinfection,duties,split/group mismatch
+11,biomedical waste disposal,duties,plausible skill missing from gold (audit REVIEW item)
+12,AWS services,v8,wording only (lenient match)
+12,requirements gathering,v8,plausible skill missing from gold (unreviewed)
+12,error handling,v8,plausible skill missing from gold (audit REVIEW item)
+12,documentation,v8,generic word
+12,microservices development,v8,wording only (lenient match)
+12,AWS developer tools,v8,rewording / near-duplicate of a gold label
+12,AWS API integration,duties,rewording / near-duplicate of a gold label
+12,technical specification writing,duties,plausible skill missing from gold (unreviewed)
+12,Amazon S3,duties,plausible skill missing from gold (unreviewed)
+12,Amazon DynamoDB,duties,rewording / near-duplicate of a gold label
+12,AWS Lambda,duties,rewording / near-duplicate of a gold label
+12,secure API communication,duties,rewording / near-duplicate of a gold label
+12,API documentation writing,duties,rewording / near-duplicate of a gold label
+13,forklift,v8,wording only (lenient match)
+13,OSHA,v8,wording only (lenient match)
+13,order picking,v8,"duty object, not a skill"
+13,cycle counting,v8,wording only (lenient match)
+13,equipment operation,duties,rewording / near-duplicate of a gold label
+13,inventory counting,duties,rewording / near-duplicate of a gold label
+13,shrink-wrap machine operation,duties,rewording / near-duplicate of a gold label
+14,RF board design,v8,wording only (lenient match)
+19,data warehousing,v8,rewording / near-duplicate of a gold label
+19,code review,v8,plausible skill missing from gold (audit REVIEW item)
+19,data lineage,v8,rewording / near-duplicate of a gold label
+19,warehouse configuration optimization,duties,rewording / near-duplicate of a gold label
+19,agile project planning,duties,rewording / near-duplicate of a gold label
+21,risk assessment,v8,wording only (lenient match)
+21,audit scoping,v8,rewording / near-duplicate of a gold label
+21,consulting,v8,wording only (lenient match)
+21,third-party vendor risk,v8,rewording / near-duplicate of a gold label
+21,IT governance,v8,plausible skill missing from gold (unreviewed)
+21,Privacy Act,v8,wording only (lenient match)
+21,technology risk assessment,duties,rewording / near-duplicate of a gold label
+21,external audit coordination,duties,rewording / near-duplicate of a gold label
+21,process documentation,duties,plausible skill missing from gold (unreviewed)
+21,third-party vendor risk assessment,duties,rewording / near-duplicate of a gold label
+21,data flow analysis,duties,wording only (lenient match)
+24,product knowledge,v8,"setting/context, not a skill"
+24,GUEST service model,v8,plausible skill missing from gold (audit REVIEW item)
+24,effective closing,v8,wording only (lenient match)
+24,customer fitting,v8,rewording / near-duplicate of a gold label
+24,security tags,v8,plausible skill missing from gold (unreviewed)
+24,lifting procedures,v8,wording only (lenient match)
+24,cash register,v8,wording only (lenient match)
+24,sales closing,duties,rewording / near-duplicate of a gold label
+24,customer measurement and fitting,duties,split/group mismatch
+24,merchandise labeling,duties,plausible skill missing from gold (unreviewed)
+24,price marking,duties,plausible skill missing from gold (unreviewed)
+24,security tag application,duties,plausible skill missing from gold (unreviewed)
+24,merchandise monitoring,duties,plausible skill missing from gold (unreviewed)
+24,safe lifting,duties,rewording / near-duplicate of a gold label
+26,vital signs,v8,wording only (lenient match)
+26,height and weight measurement,v8,split/group mismatch
+26,intake and output,v8,split/group mismatch
+26,vital signs measurement,duties,rewording / near-duplicate of a gold label
+26,intake and output monitoring,duties,split/group mismatch
+26,skin assessment,duties,rewording / near-duplicate of a gold label
+26,activities of daily living assistance,duties,plausible skill missing from gold (unreviewed)
+26,feeding assistance,duties,plausible skill missing from gold (unreviewed)
+29,statistical modeling,duties,rewording / near-duplicate of a gold label
+30,warehouse equipment operation,duties,rewording / near-duplicate of a gold label
+30,inventory receiving,duties,plausible skill missing from gold (unreviewed)
+30,order selection,duties,"duty object, not a skill"
+30,less-than-truckload shipment packing,duties,"duty object, not a skill"
+30,cycle counting,duties,rewording / near-duplicate of a gold label
+31,test case design,v8,wording only (lenient match)
+31,test automation,v8,wording only (lenient match)
+31,defect identification,v8,plausible skill missing from gold (unreviewed)
+31,code reviews,v8,plausible skill missing from gold (audit REVIEW item)
+31,testing methodologies,v8,plausible skill missing from gold (unreviewed)
+31,mentoring,v8,plausible skill missing from gold (audit REVIEW item)
+31,test strategy design,duties,rewording / near-duplicate of a gold label
+31,test automation framework development,duties,rewording / near-duplicate of a gold label
+31,test requirements analysis,duties,rewording / near-duplicate of a gold label
+31,test result analysis,duties,rewording / near-duplicate of a gold label
+33,supervision,v8,rewording / near-duplicate of a gold label
+33,team leadership,v8,plausible skill missing from gold (unreviewed)
+33,analytical,v8,plausible skill missing from gold (audit REVIEW item)
+33,Microsoft Office,v8,wording only (lenient match)
+34,patient confidentiality,v8,wording only (lenient match)
+34,State Board of Nursing requirements,v8,rewording / near-duplicate of a gold label
+35,toe trimming,v8,plausible skill missing from gold (audit REVIEW item)
+35,robot operation,duties,rewording / near-duplicate of a gold label
+35,box washer operation,duties,rewording / near-duplicate of a gold label
+35,macerator operation,duties,rewording / near-duplicate of a gold label
+35,high pressure water hose operation,duties,plausible skill missing from gold (unreviewed)
+41,ACIS,v8,plausible skill missing from gold (audit REVIEW item)
+41,CAO,v8,plausible skill missing from gold (audit REVIEW item)
+41,food preparation,v8,rewording / near-duplicate of a gold label
+41,computers,v8,plausible skill missing from gold (unreviewed)
+41,product labeling,duties,"setting/context, not a skill"
+41,average cost inventory system (ACIS),duties,plausible skill missing from gold (audit REVIEW item)
+41,CAO ordering system,duties,plausible skill missing from gold (audit REVIEW item)
+41,regulatory compliance,duties,plausible skill missing from gold (unreviewed)
+42,API development,v8,rewording / near-duplicate of a gold label
+42,3rd Party Anypoint Connectors,v8,rewording / near-duplicate of a gold label
+42,integration projects,v8,plausible skill missing from gold (unreviewed)
+42,CloudHub,v8,wording only (lenient match)
+42,SaaS integration,v8,plausible skill missing from gold (unreviewed)
+42,legacy application integration,v8,plausible skill missing from gold (unreviewed)
+42,deployment,v8,generic word
+42,integration design,v8,plausible skill missing from gold (unreviewed)
+42,AWS,v8,wording only (lenient match)
+44,Launch Excellence,v8,rewording / near-duplicate of a gold label
+44,PowerPoint,v8,plausible skill missing from gold (unreviewed)
+44,Launch Excellence process knowledge,duties,rewording / near-duplicate of a gold label
+44,risk identification and mitigation planning,duties,split/group mismatch
+44,schedule impact analysis,duties,plausible skill missing from gold (unreviewed)
+44,project charter development,duties,rewording / near-duplicate of a gold label
+44,budget management,duties,plausible skill missing from gold (unreviewed)
+44,risk and issue management,duties,split/group mismatch
+44,creative brief alignment,duties,rewording / near-duplicate of a gold label
+44,legal and regulatory compliance,duties,split/group mismatch
+44,key performance indicator definition,duties,wording only (lenient match)
+44,troubleshooting,duties,generic word
+44,Agile and traditional project management,duties,split/group mismatch
+45,policy and procedure development,duties,split/group mismatch
+45,laboratory analysis,duties,plausible skill missing from gold (unreviewed)
+45,x-ray imaging,duties,plausible skill missing from gold (unreviewed)
+46,respiratory medications,v8,wording only (lenient match)
+46,diagnostic test interpretation,duties,plausible skill missing from gold (unreviewed)
+46,protocol implementation,duties,rewording / near-duplicate of a gold label
+46,patient education,duties,plausible skill missing from gold (unreviewed)
+46,patient assessment,duties,plausible skill missing from gold (audit REVIEW item)
+46,HIPAA compliance,duties,rewording / near-duplicate of a gold label
+47,civil procedure rules,v8,wording only (lenient match)
+47,court order drafting,v8,"duty object, not a skill"
+47,legal memoranda drafting,v8,rewording / near-duplicate of a gold label
+47,Word,v8,wording only (lenient match)
+47,Excel,v8,wording only (lenient match)
+47,Outlook,v8,wording only (lenient match)
+47,PowerPoint,v8,wording only (lenient match)
+47,expert discovery,duties,rewording / near-duplicate of a gold label
+47,discovery request drafting,duties,"duty object, not a skill"
+47,deposition summarization,duties,plausible skill missing from gold (unreviewed)
+47,settlement negotiation,duties,rewording / near-duplicate of a gold label
+49,NetSuite,v8,wording only (lenient match)
+49,sales tax,v8,rewording / near-duplicate of a gold label
+49,adaptability,v8,trait / soft quality the rules exclude
+49,payroll processing,duties,rewording / near-duplicate of a gold label
+49,tax compliance,duties,rewording / near-duplicate of a gold label
+49,fixed asset accounting,duties,wording only (lenient match)
+49,intercompany accounting,duties,rewording / near-duplicate of a gold label
+49,accounts payable,duties,rewording / near-duplicate of a gold label
+49,accounts receivable,duties,rewording / near-duplicate of a gold label
+55,Group Policy,v8,wording only (lenient match)
+55,Office 365,v8,wording only (lenient match)
+55,virtualization,v8,wording only (lenient match)
+55,domain controllers,v8,plausible skill missing from gold (audit REVIEW item)
+55,user provisioning,v8,plausible skill missing from gold (unreviewed)
+55,license management,v8,plausible skill missing from gold (unreviewed)
+55,Active Directory administration,duties,rewording / near-duplicate of a gold label
+55,Windows server administration,duties,rewording / near-duplicate of a gold label
+55,Office 365 tenant administration,duties,rewording / near-duplicate of a gold label
+55,security configuration,duties,plausible skill missing from gold (unreviewed)
+55,system performance monitoring,duties,rewording / near-duplicate of a gold label
+62,ELT,v8,wording only (lenient match)
+62,Data Lake,v8,wording only (lenient match)
+62,Matilion,v8,plausible skill missing from gold (audit REVIEW item)
+62,big data,v8,rewording / near-duplicate of a gold label
+62,team management,v8,wording only (lenient match)
+64,process improvement,v8,rewording / near-duplicate of a gold label
+64,team management,v8,plausible skill missing from gold (unreviewed)
+64,operations management,duties,rewording / near-duplicate of a gold label
+64,strategic leadership,duties,rewording / near-duplicate of a gold label
+64,workflow streamlining,duties,plausible skill missing from gold (unreviewed)
+64,bottleneck elimination,duties,plausible skill missing from gold (unreviewed)
+64,KPI development,duties,plausible skill missing from gold (unreviewed)
+64,metrics analysis,duties,plausible skill missing from gold (unreviewed)
+64,cross-functional coordination,duties,rewording / near-duplicate of a gold label
+64,compliance,duties,generic word
+64,contingency planning,duties,rewording / near-duplicate of a gold label
+64,business continuity,duties,rewording / near-duplicate of a gold label
+64,recruiting,duties,plausible skill missing from gold (unreviewed)
+64,team development,duties,plausible skill missing from gold (unreviewed)
+65,prioritizing,v8,rewording / near-duplicate of a gold label
+65,sales presentation,duties,rewording / near-duplicate of a gold label
+65,relationship management,duties,rewording / near-duplicate of a gold label
+69,communication,v8,wording only (lenient match)
+69,WIP reports,v8,"duty object, not a skill"
+69,lien releases,v8,wording only (lenient match)
+69,accounts receivable management,duties,rewording / near-duplicate of a gold label
+69,schedule of values maintenance,duties,rewording / near-duplicate of a gold label
+69,invoicing,duties,plausible skill missing from gold (unreviewed)
+69,accounting system,duties,rewording / near-duplicate of a gold label
+69,sales tax compliance,duties,rewording / near-duplicate of a gold label
+69,prevailing wage compliance,duties,rewording / near-duplicate of a gold label
+69,month-end close,duties,rewording / near-duplicate of a gold label
+69,records archiving,duties,"duty object, not a skill"
+71,trial experience,v8,wording only (lenient match)
+72,AWS,v8,wording only (lenient match)
+72,requirements gathering,v8,plausible skill missing from gold (audit REVIEW item)
+72,architectural design,v8,plausible skill missing from gold (unreviewed)
+72,implementation,duties,generic word
+72,deployment,duties,generic word
+72,bottleneck correction,duties,plausible skill missing from gold (unreviewed)
+74,inventory management,v8,plausible skill missing from gold (unreviewed)
+74,supply chain,v8,plausible skill missing from gold (unreviewed)
+74,teamwork,v8,plausible skill missing from gold (unreviewed)
+74,market trend research,duties,"setting/context, not a skill"
+75,blueprint reading,v8,wording only (lenient match)
+75,bidding,v8,plausible skill missing from gold (unreviewed)
+75,budgeting,v8,generic word
+75,negotiation,v8,plausible skill missing from gold (unreviewed)
+75,communication,v8,plausible skill missing from gold (unreviewed)
+75,construction cost estimating,duties,rewording / near-duplicate of a gold label
+75,competitive bid preparation,duties,wording only (lenient match)
+75,cost analysis,duties,plausible skill missing from gold (unreviewed)
+75,supplier quoting,duties,plausible skill missing from gold (unreviewed)
+76,risk assessment,v8,plausible skill missing from gold (audit REVIEW item)
+76,transaction processing,duties,rewording / near-duplicate of a gold label
+76,customer complaint resolution,duties,wording only (lenient match)
+76,safe deposit operations,duties,plausible skill missing from gold (unreviewed)
+76,regulatory compliance,duties,plausible skill missing from gold (unreviewed)
+76,banking security procedures,duties,rewording / near-duplicate of a gold label
+76,loss control and mitigation,duties,split/group mismatch
+76,digital banking solutions,duties,plausible skill missing from gold (unreviewed)
+76,electronic transaction documentation,duties,rewording / near-duplicate of a gold label
+79,regulatory liaison,v8,rewording / near-duplicate of a gold label
+79,regulatory document writing,v8,wording only (lenient match)
+79,teamwork,v8,plausible skill missing from gold (unreviewed)
+79,testing,duties,generic word
+80,financial regulations,v8,rewording / near-duplicate of a gold label
+80,modeling,v8,wording only (lenient match)
+80,analysis,v8,wording only (lenient match)
+80,presentation,v8,plausible skill missing from gold (unreviewed)
+80,financial regulation compliance,duties,rewording / near-duplicate of a gold label
+80,audit coordination,duties,plausible skill missing from gold (unreviewed)
+80,financial reporting systems,duties,wording only (lenient match)
+82,"federal, state, and local employment laws",v8,split/group mismatch
+82,employee benefits programs,v8,wording only (lenient match)
+82,investigations,v8,plausible skill missing from gold (unreviewed)
+82,Mac applications,v8,plausible skill missing from gold (unreviewed)
+82,PC applications,v8,plausible skill missing from gold (unreviewed)
+82,employee benefits administration,duties,rewording / near-duplicate of a gold label
+82,workplace investigations,duties,plausible skill missing from gold (unreviewed)
+82,employment law compliance,duties,split/group mismatch
+82,policy administration,duties,plausible skill missing from gold (unreviewed)
+82,employee engagement,duties,rewording / near-duplicate of a gold label
+82,HRIS data management,duties,rewording / near-duplicate of a gold label
+82,open enrollment administration,duties,plausible skill missing from gold (unreviewed)
+82,performance review administration,duties,plausible skill missing from gold (unreviewed)
+82,compensation cycle management,duties,wording only (lenient match)
+82,process improvement,duties,plausible skill missing from gold (unreviewed)
+82,trend analysis,duties,plausible skill missing from gold (unreviewed)
+83,AWS,v8,wording only (lenient match)
+83,architecture,v8,wording only (lenient match)
+83,design,v8,generic word
+83,technology implementation,v8,plausible skill missing from gold (unreviewed)
+83,aligning IT systems with business processes,v8,wording only (lenient match)
+83,leadership,v8,plausible skill missing from gold (unreviewed)
+83,mentoring,v8,plausible skill missing from gold (unreviewed)
+83,solution architecture,duties,rewording / near-duplicate of a gold label
+83,.NET development,duties,rewording / near-duplicate of a gold label
+83,project lifecycle management,duties,plausible skill missing from gold (unreviewed)
+89,reimbursement,v8,wording only (lenient match)
+89,lab report review,duties,"duty object, not a skill"
+90,FedEx,v8,plausible skill missing from gold (unreviewed)
+94,dispositive motions,v8,plausible skill missing from gold (audit REVIEW item)
+94,appellate briefs,v8,rewording / near-duplicate of a gold label
+94,pre-trial motions,v8,rewording / near-duplicate of a gold label
+94,post-judgment motions,v8,plausible skill missing from gold (audit REVIEW item)
+94,dispositive motion drafting,duties,wording only (lenient match)
+94,appellate brief writing,duties,rewording / near-duplicate of a gold label
+94,written discovery supervision,duties,rewording / near-duplicate of a gold label
+94,deposition handling,duties,rewording / near-duplicate of a gold label
+95,policies,v8,plausible skill missing from gold (unreviewed)
+95,governmental regulations,v8,plausible skill missing from gold (audit REVIEW item)
+95,nursing practice standards,v8,wording only (lenient match)
+95,delegation,v8,wording only (lenient match)
+95,government regulation compliance,duties,plausible skill missing from gold (unreviewed)
+96,SEC Rule,v8,plausible skill missing from gold (unreviewed)
+96,data readiness,v8,plausible skill missing from gold (unreviewed)
+96,Sarbanes-Oxley (SOX) compliance,duties,rewording / near-duplicate of a gold label
+96,SEC rule compliance,duties,plausible skill missing from gold (unreviewed)
+96,ERP systems,duties,rewording / near-duplicate of a gold label
+97,customer focus,v8,plausible skill missing from gold (unreviewed)
+97,beverage preparation,duties,plausible skill missing from gold (audit REVIEW item)
+97,computerized order entry system,duties,"duty object, not a skill"
+100,entrepreneurial thinking,v8,plausible skill missing from gold (unreviewed)
+100,continuous improvement,v8,plausible skill missing from gold (unreviewed)
+100,financial planning,v8,plausible skill missing from gold (audit REVIEW item)
+100,personnel management,v8,plausible skill missing from gold (unreviewed)
+100,decision making,v8,plausible skill missing from gold (audit REVIEW item)
+100,DOT,v8,wording only (lenient match)
+100,OSHA,v8,wording only (lenient match)
+100,safety regulations,v8,wording only (lenient match)

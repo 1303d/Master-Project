@@ -1,0 +1,19 @@
+n,title,label,question
+2,Business Development Manager,(new) competitor analysis,Duty may name a method; may already be covered by 'market analysis'.
+3,Diesel Mechanic,CNG vehicle maintenance,Diesel/CNG/gas/electric look like scope variants of one maintain-and-repair duty. Gold labels two of four ('gas' skipped). Team should pick one label or all four.
+6,Transportation Engineer Senior,construction documents,Preparing documents with no named method is a routine duty under Rule B.
+10,Technical Specialist - Electronic Control Unit Hardware Center of Expertise (ECU Hardware CoE),(new) Vehicle Intelligent Platform,The source platform of the migration; less clearly a requirement than the target.
+11,Medical Assistant,EHR,G2 maps 'Document care in the EHR' to 'EHR documentation'. Only matters if G is adopted.
+24,Retail Sales Associate (Seasonal),(new) collaboration,"Notes call it a trait, but Rule C maps 'Works well with others' -> collaboration."
+26,Certified Nursing Assistant (CNA),communication,"Sentence sits in the benefits list and describes the team the hire joins, not a request."
+26,Certified Nursing Assistant (CNA),teamwork,Same as above.
+26,Certified Nursing Assistant (CNA),(new) intake and output measurement,Clinical monitoring procedure written as a duty. 'taking vital signs' was labelled from the line before.
+45,Clinic Coordinator,medical records management,Rule B lists 'File and maintain records' as not a skill; 'management' is added.
+45,Clinic Coordinator,policy and procedure improvement,Labeller already flagged it BORDERLINE; the label is a rewrite.
+47,Litigation Attorney - Hybrid,(new) court order drafting,Same drafting list; posting typo 'courtorders'.
+49,Accountant,Expense Reimbursement Management,'Management' not in the text; processing reimbursements is routine.
+62,Lead Data Analyst,(new) ETL development; ELT development,Only the 'design' half was labelled. Possibly a scope variant.
+75,Estimator,negotiated project proposals + competitive bids,Skills or objects of the work? Decide both together.
+0,several,teamwork / analytical / multitasking (all postings),Run link_reference.py; trait-only match -> exclude; double match -> phrasing tie-break.
+94,Litigation Attorney,motion types (option A applied),Would benefit from a legal-domain reviewer.
+89,Clinical Manager Home Health,clinical review duties,Would benefit from a clinical-domain reviewer.

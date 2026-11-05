@@ -40,3 +40,7 @@ run_at,provider,model,prompt_version,postings,api_calls,tokens_in,tokens_out
 2026-10-30T18:17:57+00:00,groq,qwen/qwen3.8-27b,skill_extraction_v8,50,14,27605,5002
 2026-10-30T19:43:38+00:00,anthropic,claude-haiku-5-5,skill_extraction_v8_duties,50,50,97689,46711
 2026-10-30T19:58:05+00:00,groq,qwen/qwen3.8-27b,skill_extraction_v8_duties,50,50,52945,13060
+2026-11-04T17:25:10+00:00,groq,openai/gpt-oss-120b,skill_extraction_v8,50,50,102128,83127
+2026-11-04T17:38:21+00:00,mistral,mistral-large-4-0,skill_extraction_v8,1,1,1783,8853
+2026-11-04T19:01:18+00:00,mistral,mistral-large-4-0,skill_extraction_v8,50,49,99044,424980
+2026-11-05T03:45:09+00:00,mistral,mistral-large-4-0,skill_extraction_v8,50,50,100827,409108

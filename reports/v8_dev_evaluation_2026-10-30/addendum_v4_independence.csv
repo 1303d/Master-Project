@@ -1,0 +1,5 @@
+run,gold_part,items,recall_lenient
+claude-haiku-5-5_v8,accepted LLM suggestion,371,0.8355795148247979
+claude-haiku-5-5_v8,human-added / rewritten / model-review,366,0.7841530054644809
+qwen_qwen3.8-27b_v8,accepted LLM suggestion,371,0.7169811320754716
+qwen_qwen3.8-27b_v8,human-added / rewritten / model-review,366,0.7049180327868853

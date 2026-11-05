@@ -1,0 +1,4 @@
+run,tokens_in_mean,tokens_out_mean,tokens_total_mean,tokens_2000,requests_per_day,tokens_per_min,days_at_tokens_per_min,days_by_requests,days_at_observed_groq_TPD
+qwen_qwen3.8-27b_v8,2037.9,480.72,2518.62,5037240,1000,8000,0.44,2.0,19.5
+openai_gpt-oss-120b_v8,2042.56,1662.54,3705.1,7410200,1000,8000,0.64,2.0,
+mistral-large-4-0_v8,2016.54,8676.66,10693.2,21386400,not in headers,20000,0.74,,

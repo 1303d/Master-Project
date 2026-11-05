@@ -1,0 +1,183 @@
+n,label,category
+2,sales plans,in a duty sentence
+2,sales strategies,wording only (lenient match)
+2,client relationships,soft skill
+3,Diesel mechanics,list item
+3,CNG vehicle maintenance,list item
+3,heavy-duty truck repair,wording only (lenient match)
+3,electrically operated equipment maintenance,list item
+3,repair scheduling,in a duty sentence
+6,construction plans and specifications,wording only (lenient match)
+6,construction documents,in a duty sentence
+6,resource management,in a duty sentence
+8,drafting patent applications,wording only (lenient match)
+8,prosecuting patent applications,other
+8,litigation,other
+10,embedded Electronic Control Unit,other
+10,Software Defined Vehicle 2.0,in a duty sentence
+11,administering injections,list item
+11,obtaining vitals,list item
+11,processing specimens,wording only (lenient match)
+11,CPT-4 Codes,wording only (lenient match)
+11,computer software,other
+11,HIPAA compliance,wording only (lenient match)
+12,AWS,wording only (lenient match)
+12,microservices,wording only (lenient match)
+13,distribution,other
+13,warehousing,list item
+13,OSHA standards,wording only (lenient match)
+13,cycle counts,in a duty sentence
+13,reading,other
+13,counting,wording only (lenient match)
+14,RF boards,wording only (lenient match)
+19,data warehouse,list item
+19,collaboration,soft skill
+21,Third-Party IT Risk Assessment,wording only (lenient match)
+21,Audit Reporting,in a duty sentence
+21,Privacy Act Compliance,wording only (lenient match)
+21,leadership,soft skill
+21,audit scope development,other
+21,data flows,wording only (lenient match)
+21,IT consulting,wording only (lenient match)
+24,closing,wording only (lenient match)
+24,cash register functions,wording only (lenient match)
+24,proper lifting procedures,wording only (lenient match)
+26,taking vital signs,wording only (lenient match)
+29,regulatory analysis,named law/standard
+29,statistical software,list item
+29,legislative frameworks,list item
+29,analytical,soft skill
+29,collaboration,soft skill
+31,test automation frameworks,wording only (lenient match)
+31,automated testing,list item
+31,test plans,list item
+31,test cases,wording only (lenient match)
+31,API testing,list item
+31,software quality assurance,list item
+31,collaboration,soft skill
+33,administrative support,list item
+33,Microsoft Office applications,wording only (lenient match)
+33,supervisory skills,other
+34,patient rights,in a duty sentence
+34,confidentiality of patient information,wording only (lenient match)
+35,safety policies and procedures,named law/standard
+42,Mule flows,list item
+42,MuleSoft Anypoint Connectors,list item
+42,MuleSoft CloudHub,wording only (lenient match)
+42,AWS services,wording only (lenient match)
+42,API design,list item
+44,key performance indicators,wording only (lenient match)
+44,cross portfolio reporting,list item
+44,product launches,list item
+44,global marketing,list item
+44,Commercial sales,list item
+44,Marketing planning,list item
+44,creative development,list item
+44,tactical communications,soft skill
+44,Microsoft Suite of Office,list item
+44,PPT,list item
+44,verbal communication,soft skill
+44,written communication,soft skill
+44,collaboration,soft skill
+45,scheduling,other
+45,medical records management,other
+45,policy and procedure improvement,named law/standard
+46,isolation policies,named law/standard
+46,teamwork,soft skill
+46,respiratory care therapies,list item
+46,respiratory care medications,wording only (lenient match)
+47,legal memorandum drafting,in a duty sentence
+47,case evaluation,in a duty sentence
+47,client counseling,other
+47,client communication,soft skill
+47,Microsoft Word,wording only (lenient match)
+47,Microsoft Excel,wording only (lenient match)
+47,Microsoft Outlook,wording only (lenient match)
+47,Microsoft PowerPoint,wording only (lenient match)
+47,federal rules of civil procedure,wording only (lenient match)
+47,state rules of civil procedure,named law/standard
+49,accounting,wording only (lenient match)
+49,external audits,list item
+49,NetSuite ERP,wording only (lenient match)
+49,collaboration,soft skill
+49,Expense Reimbursement Management,in a duty sentence
+55,systems administration,list item
+55,Office 365 administration,wording only (lenient match)
+55,virtualization technologies,wording only (lenient match)
+55,network infrastructure,in a duty sentence
+55,prioritization,soft skill
+55,collaboration,soft skill
+55,technical support,in a duty sentence
+62,ETL design,list item
+62,ELT design,wording only (lenient match)
+62,Data Lake modeling,wording only (lenient match)
+62,ingestion patterns,list item
+62,cloud technologies,list item
+62,Matillion,list item
+62,technical team management,wording only (lenient match)
+64,operational leadership,soft skill
+64,process optimization,in a duty sentence
+64,performance monitoring,in a duty sentence
+64,data driven decision making,soft skill
+64,contingency plans,list item
+65,business relationships,soft skill
+65,customer relationships,soft skill
+65,prioritization,soft skill
+69,archiving procedures,in a duty sentence
+69,Project Close-out Documentation,in a duty sentence
+71,trial practice,wording only (lenient match)
+72,back-end development,other
+72,AWS services,wording only (lenient match)
+72,DevOps,other
+72,collaboration,soft skill
+74,customer relationships,soft skill
+74,vendor relationships,soft skill
+74,sales analysis,in a duty sentence
+74,Korean,other
+74,English,other
+75,pre-construction,list item
+75,competitive bids,wording only (lenient match)
+75,blueprints,wording only (lenient match)
+75,plan reading,other
+76,retail sales,other
+76,financial sales,other
+76,complaint resolution,wording only (lenient match)
+76,confidentiality,in a duty sentence
+76,compliance standards,named law/standard
+76,collaboration,soft skill
+79,regulatory documents,wording only (lenient match)
+79,technical documents,in a duty sentence
+79,collaboration,soft skill
+80,accounting,wording only (lenient match)
+80,financial statement analysis,wording only (lenient match)
+80,financial reporting,wording only (lenient match)
+80,procedure documentation,list item
+80,auditing,list item
+80,change management,list item
+80,collaboration,soft skill
+80,meet deadlines,list item
+80,Excel modeling,wording only (lenient match)
+80,analytical skills,soft skill
+82,Human Resource management,list item
+82,employee benefits,wording only (lenient match)
+82,compensation,wording only (lenient match)
+82,collaboration,soft skill
+83,.NET architecture,wording only (lenient match)
+83,AWS cloud platform,wording only (lenient match)
+83,business processes,wording only (lenient match)
+89,scheduling oversight,in a duty sentence
+89,laboratory report review,in a duty sentence
+89,in-home supervisory visits,in a duty sentence
+89,Home Health reimbursement,wording only (lenient match)
+90,travel arrangements,in a duty sentence
+94,motion drafting,wording only (lenient match)
+94,brief drafting,list item
+95,Administrative management,in a duty sentence
+95,delegation of authority,wording only (lenient match)
+95,supervision,list item
+95,standards of nursing practice,wording only (lenient match)
+95,management,in a duty sentence
+97,computerized ordering system,in a duty sentence
+100,DOT safety regulations,wording only (lenient match)
+100,OSHA safety regulations,wording only (lenient match)
+100,state-specific safety regulations,wording only (lenient match)

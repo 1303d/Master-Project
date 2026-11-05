@@ -5,8 +5,8 @@
     py src/extract_skills.py --provider gemini --model gemini-3.8-flash           # the 50 dev gold postings
     py src/extract_skills.py ... --postings data/gold/gold_postings_test.csv --allow-test   # final run only
 
-Providers: gemini (Google AI Studio, GEMINI_API_KEY), groq (GROQ_API_KEY), openrouter (OPENROUTER_API_KEY)
-and anthropic (ANTHROPIC_API_KEY).
+Providers: gemini (Google AI Studio, GEMINI_API_KEY), groq (GROQ_API_KEY), openrouter (OPENROUTER_API_KEY),
+mistral (La Plateforme, MISTRAL_API_KEY) and anthropic (ANTHROPIC_API_KEY).
 Keys are read from .env.
 The model is never guessed: pass --model.
 
@@ -59,6 +59,7 @@ JSON_HINT = '\nReturn exactly this JSON shape: {"skills": [{"skill": "...", "evi
 # new cache file instead, and a changed hint is reported when an old answer is reused.
 SETTINGS = {"json_hint_sha256": hashlib.sha256(JSON_HINT.encode()).hexdigest()[:16]}
 TEMPERATURE = 0.0  # set from --temperature in main()
+REPEAT = 0  # set from --repeat in main(); part of the cache key only when > 0
 CALLS_LOG = ROOT / "reports" / "token_calls.csv"
 # --typed: every item also gets a type; only SCORED_TYPES go to statements_*.csv, all items to typed_*.csv
 TYPES = ["skill", "knowledge", "tool", "credential", "education", "experience", "task", "other"]
@@ -109,6 +110,10 @@ def call_settings(provider, model, typed):
         s["types"] = list(TYPES)
     if provider in ("groq", "openrouter") and "qwen3" in model:  # GroqBackend.extract (OpenRouter inherits it)
         s["reasoning_format"] = "hidden"
+    if provider == "mistral":  # providers added after 2026-11-04 name themselves (older keys stay unchanged)
+        s.update(provider=provider, **MistralBackend.EXTRA)
+    if REPEAT:  # a repeat run of the same call: new cache key, same request (agreement test)
+        s["repeat"] = REPEAT
     return s
 
 
@@ -192,6 +197,7 @@ class GroqBackend:
 
     name = "groq"
     URL = "https://api.groq.com/openai/v1"
+    EXTRA = {}  # provider-specific body fields (also listed in call_settings)
 
     def __init__(self, model):
         key = os.getenv("GROQ_API_KEY") or sys.exit("GROQ_API_KEY is missing in .env")
@@ -203,7 +209,8 @@ class GroqBackend:
 
     def extract(self, system, text):
         body = {"model": self.model, "temperature": TEMPERATURE, "response_format": {"type": "json_object"},
-                "messages": [{"role": "system", "content": system + JSON_HINT}, {"role": "user", "content": text}]}
+                "messages": [{"role": "system", "content": system + JSON_HINT}, {"role": "user", "content": text}],
+                **self.EXTRA}
         if "qwen3" in self.model:
             body["reasoning_format"] = "hidden"  # keep <think> text out of the JSON answer
         try:
@@ -215,7 +222,10 @@ class GroqBackend:
             raise ApiError(r.status_code, r.text[:200], float(ra) if ra else None)
         d = r.json()
         u = d.get("usage", {})
-        return json.loads(d["choices"][0]["message"]["content"]), u.get("prompt_tokens", 0), u.get("completion_tokens", 0)
+        content = d["choices"][0]["message"]["content"]
+        if isinstance(content, list):  # reasoning models (Mistral Large 4): thinking blocks, then the text answer
+            content = "".join(b.get("text", "") for b in content if isinstance(b, dict) and b.get("type") == "text")
+        return json.loads(content), u.get("prompt_tokens", 0), u.get("completion_tokens", 0)
 
 
 class OpenRouterBackend(GroqBackend):
@@ -268,7 +278,19 @@ class AnthropicBackend:
         return json.loads(out), r.usage.input_tokens, r.usage.output_tokens
 
 
-BACKENDS = {"gemini": GeminiBackend, "groq": GroqBackend, "openrouter": OpenRouterBackend,
+class MistralBackend(GroqBackend):
+    """Mistral La Plateforme: OpenAI-compatible chat API (JSON mode), so only the URL and key differ."""
+
+    name = "mistral"
+    URL = "https://api.mistral.ai/v1"
+    EXTRA = {"top_p": 1}  # Mistral rejects temperature 0 unless top_p is 1 ("greedy sampling")
+
+    def __init__(self, model):
+        key = os.getenv("MISTRAL_API_KEY") or sys.exit("MISTRAL_API_KEY is missing in .env")
+        self.headers, self.model = {"Authorization": f"Bearer {key}"}, model
+
+
+BACKENDS = {"gemini": GeminiBackend, "groq": GroqBackend, "openrouter": OpenRouterBackend, "mistral": MistralBackend,
             "anthropic": AnthropicBackend}
 
 DEV_POSTINGS = ROOT / "data" / "gold" / "gold_postings_dev.csv"
@@ -346,14 +368,16 @@ def main():
     ap.add_argument("--allow-test", action="store_true", help="allow test postings (final evaluation only)")
     ap.add_argument("--legacy-cache-key", action="store_true",
                     help="reuse caches written before call settings joined the key (reproduces old runs for free)")
+    ap.add_argument("--repeat", type=int, default=0,
+                    help="N > 0: repeat run N of the same calls (new cache key, same request); default 0 = none")
     ap.add_argument("--typed", action="store_true", help="ask for a type per item; score only skill/knowledge/tool")
     ap.add_argument("--types", default=",".join(DEFAULT_TYPES),
                     help="with --typed: comma list of allowed types (default: all 8); part of the cache key")
     args = ap.parse_args()
     if args.typed:
         use_typed_schema([t.strip() for t in args.types.split(",") if t.strip()])
-    global TEMPERATURE
-    TEMPERATURE = args.temperature
+    global TEMPERATURE, REPEAT
+    TEMPERATURE, REPEAT = args.temperature, args.repeat
     if args.examples and not args.examples_file:
         sys.exit("--examples needs --examples-file (labelled postings that are not test postings).")
     prompt_version = args.prompt.stem + (f"+knn{args.examples}-{args.examples_file.stem}" if args.examples else "")
