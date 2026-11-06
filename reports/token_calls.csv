@@ -1903,3 +1903,11 @@ called_at,provider,model,prompt_version,posting_id,tokens_in,tokens_out
 2026-11-06T00:24:22+00:00,groq,openai/gpt-oss-120b,group_naming_batch_v1,group_batch_01,1351,610
 2026-11-06T00:24:25+00:00,groq,openai/gpt-oss-120b,group_naming_batch_v1,group_batch_02,1434,730
 2026-11-06T00:24:29+00:00,groq,openai/gpt-oss-120b,group_naming_batch_v1,group_batch_03,1092,698
+2026-11-06T06:11:57+00:00,groq,openai/gpt-oss-120b,group_naming_batch_v1,rebuild_group_batch_00,2514,599
+2026-11-06T06:11:59+00:00,groq,openai/gpt-oss-120b,group_naming_batch_v1,rebuild_group_batch_01,1186,630
+2026-11-06T06:12:01+00:00,groq,openai/gpt-oss-120b,group_naming_batch_v1,rebuild_group_batch_02,1259,697
+2026-11-06T06:12:03+00:00,groq,openai/gpt-oss-120b,group_naming_batch_v1,rebuild_group_batch_03,1050,718
+2026-11-06T06:17:32+00:00,groq,openai/gpt-oss-120b,group_naming_batch_v1,rebuild_group_batch_00,2320,607
+2026-11-06T06:17:34+00:00,groq,openai/gpt-oss-120b,group_naming_batch_v1,rebuild_group_batch_01,1151,581
+2026-11-06T06:17:36+00:00,groq,openai/gpt-oss-120b,group_naming_batch_v1,rebuild_group_batch_02,1291,883
+2026-11-06T06:17:39+00:00,groq,openai/gpt-oss-120b,group_naming_batch_v1,rebuild_group_batch_03,1039,717

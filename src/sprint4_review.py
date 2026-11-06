@@ -59,10 +59,33 @@ def name_groups(names, hb):
     l4 = [x for x in items if x["level"] == "L4"]
     l3 = [x for x in items if x["level"] == "L3"]
     batches = [l4] + [list(b) for b in np.array_split(np.array(l3, dtype=object), int(np.ceil(len(l3) / nt.BATCH)))]
+    rows = []
+    for x, b in name_batches(batches):
+        rows.append({"level": b["level"], "group_id": b["topic_id"], "new_name": x["name"].strip(),
+                     "flag": x["flag"], "reason": x.get("reason", ""), "n_topics": b["n_topics"],
+                     "child_topic_names": "; ".join(b["child_topic_names"])})
+    g = pd.DataFrame(rows)
+    g.to_csv(OUT / "group_names.csv", index=False)
+    return g, psha
+
+
+def name_items(items, tag="rebuild_group_batch"):
+    """Name upper-level groups (dicts with topic_id = group id, level, n_topics, child_topic_names), <= 10 per call."""
+    batches = []
+    for lv in ("L4", "L3", "L2"):
+        it = [x for x in items if x["level"] == lv]
+        if it:
+            batches += [list(b) for b in np.array_split(np.array(it, dtype=object), int(np.ceil(len(it) / nt.BATCH)))]
+    return [x for x, _ in name_batches(batches, tag)]
+
+
+def name_batches(batches, tag="group_batch"):
+    system = GPROMPT.read_text(encoding="utf-8")
+    psha = hashlib.sha256(system.encode()).hexdigest()
     load_dotenv(ROOT / ".env")
     key = os.getenv("GROQ_API_KEY")
     GCACHE.mkdir(parents=True, exist_ok=True)
-    rows = []
+    pairs = []
     for i, batch in enumerate(batches):
         text = json.dumps({"topics": batch}, ensure_ascii=False, sort_keys=True)
         ck = hashlib.sha256(f"{nt.MODEL}|{psha}|{json.dumps(nt.SETTINGS, sort_keys=True)}|{text}".encode()).hexdigest()
@@ -72,7 +95,7 @@ def name_groups(names, hb):
             a, u = nt.call(system, batch, key)
             with open(nt.CALLS_LOG, "a", encoding="utf-8") as fh:
                 fh.write(f"{time.strftime('%Y-%m-%dT%H:%M:%S+00:00', time.gmtime())},groq,{nt.MODEL},"
-                         f"group_naming_batch_v1,group_batch_{i:02d},{u.get('prompt_tokens', 0)},"
+                         f"group_naming_batch_v1,{tag}_{i:02d},{u.get('prompt_tokens', 0)},"
                          f"{u.get('completion_tokens', 0)}\n")
             if nt.valid(a, batch):
                 ans = a
@@ -84,13 +107,8 @@ def name_groups(names, hb):
             time.sleep(3)
         if ans is None:
             sys.exit(f"group batch {i} not named")
-        for x, b in zip(nt.valid(ans, batch), batch):
-            rows.append({"level": b["level"], "group_id": b["topic_id"], "new_name": x["name"].strip(),
-                         "flag": x["flag"], "reason": x.get("reason", ""), "n_topics": b["n_topics"],
-                         "child_topic_names": "; ".join(b["child_topic_names"])})
-    g = pd.DataFrame(rows)
-    g.to_csv(OUT / "group_names.csv", index=False)
-    return g, psha
+        pairs += list(zip(nt.valid(ans, batch), batch))
+    return pairs
 
 
 def qwen_agreement(names):

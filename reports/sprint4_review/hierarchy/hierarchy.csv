@@ -1,0 +1,331 @@
+topic_id,L2,L3,L4,topic_name,L3_name,L4_name
+T0001,L2_058,L3_019,L4_007,Communication,Communication and Culinary Skills,Creative Design and Communication
+T0002,L2_070,L3_022,L4_008,Team Leadership and Management,Human Resources and Organizational Management,Business Operations and Project Management
+T0003,L2_057,L3_018,L4_007,Creative and Strategic Thinking,Learning and Development,Creative Design and Communication
+T0004,L2_041,L3_013,L4_005,Microsoft Software Proficiency,Enterprise Systems and Hardware Engineering,IT Infrastructure and Software Development
+T0005,L2_058,L3_019,L4_007,Verbal Communication,Communication and Culinary Skills,Creative Design and Communication
+T0006,L2_080,L3_025,L4_008,Task Prioritization and Management,Operations and Logistics Management,Business Operations and Project Management
+T0007,L2_050,L3_015,L4_006,Database Management,Enterprise Data Management,Data Management and Business Analytics
+T0008,L2_070,L3_022,L4_008,Cross‑Functional Collaboration,Human Resources and Organizational Management,Business Operations and Project Management
+T0009,L2_043,L3_013,L4_005,Technical Troubleshooting,Enterprise Systems and Hardware Engineering,IT Infrastructure and Software Development
+T0010,L2_071,L3_022,L4_008,Client Relationship Management,Human Resources and Organizational Management,Business Operations and Project Management
+T0011,L2_078,L3_024,L4_008,Process Improvement,Process and Project Management,Business Operations and Project Management
+T0012,L2_039,L3_012,L4_005,Web Development Technologies,Cloud and Software Development Platforms,IT Infrastructure and Software Development
+T0013,L2_069,L3_022,L4_008,Leadership Styles,Human Resources and Organizational Management,Business Operations and Project Management
+T0014,L2_064,L3_021,L4_008,Sales Process Management,Sales and Marketing Management,Business Operations and Project Management
+T0015,L2_059,L3_019,L4_007,Multilingual Proficiency,Communication and Culinary Skills,Creative Design and Communication
+T0016,L2_080,L3_025,L4_008,Time and Calendar Management,Operations and Logistics Management,Business Operations and Project Management
+T0017,L2_049,L3_014,L4_006,Analytical Approaches,Advanced Data Analytics and Modeling,Data Management and Business Analytics
+T0019,L2_078,L3_024,L4_008,Project Management Methodologies,Process and Project Management,Business Operations and Project Management
+T0020,L2_013,L3_004,L4_003,Software Testing Practices,Laboratory Testing and Quality Inspection,Regulatory Compliance and Quality Management
+T0021,L2_023,L3_008,L4_003,Regulatory Compliance,Regulatory Compliance and Standards,Regulatory Compliance and Quality Management
+T0022,L2_021,L3_007,L4_003,Workplace Safety Practices,Workplace Safety and Sanitation,Regulatory Compliance and Quality Management
+T0023,L2_058,L3_019,L4_007,Presentation Development,Communication and Culinary Skills,Creative Design and Communication
+T0024,L2_019,L3_006,L4_003,Information Security,Information Security and Risk Management,Regulatory Compliance and Quality Management
+T0025,L2_041,L3_013,L4_005,Desktop Computing,Enterprise Systems and Hardware Engineering,IT Infrastructure and Software Development
+T0027,L2_004,L3_002,L4_001,Mathematical Calculations,Industrial Maintenance and Operations,Industrial Equipment Installation and Maintenance
+T0028,L2_029,L3_010,L4_004,Budget Management,Financial Accounting and Management,Financial Operations and Accounting Management
+T0029,L2_071,L3_022,L4_008,Team Supervision,Human Resources and Organizational Management,Business Operations and Project Management
+T0030,L2_052,L3_016,L4_006,Technical Documentation,Enterprise Software and Business Process Tools,Data Management and Business Analytics
+T0031,L2_068,L3_022,L4_008,Planning,Human Resources and Organizational Management,Business Operations and Project Management
+T0032,L2_046,L3_014,L4_006,Performance Monitoring,Advanced Data Analytics and Modeling,Data Management and Business Analytics
+T0033,L2_049,L3_014,L4_006,Business and Financial Analysis,Advanced Data Analytics and Modeling,Data Management and Business Analytics
+T0034,L2_057,L3_018,L4_007,Training Development,Learning and Development,Creative Design and Communication
+T0035,L2_038,L3_012,L4_005,Shell Scripting,Cloud and Software Development Platforms,IT Infrastructure and Software Development
+T0036,L2_068,L3_022,L4_008,Strategic Planning,Human Resources and Organizational Management,Business Operations and Project Management
+T0037,L2_019,L3_006,L4_003,Risk Management,Information Security and Risk Management,Regulatory Compliance and Quality Management
+T0038,L2_030,L3_010,L4_004,Account Management,Financial Accounting and Management,Financial Operations and Accounting Management
+T0039,L2_009,L3_003,L4_002,Cardiac Monitoring,Clinical Nursing and Patient Care,Clinical Patient Care and Nursing
+T0041,L2_045,L3_014,L4_006,Assessment and Evaluation,Advanced Data Analytics and Modeling,Data Management and Business Analytics
+T0042,L2_049,L3_014,L4_006,Data Analytics,Advanced Data Analytics and Modeling,Data Management and Business Analytics
+T0043,L2_033,L3_011,L4_005,Telephone and Telephony,Network and Communication Technologies,IT Infrastructure and Software Development
+T0044,L2_078,L3_024,L4_008,Agile Methodologies,Process and Project Management,Business Operations and Project Management
+T0045,L2_073,L3_023,L4_008,Negotiation Practices,Contract and Procurement Management,Business Operations and Project Management
+T0046,L2_007,L3_002,L4_001,Maintenance Operations,Industrial Maintenance and Operations,Industrial Equipment Installation and Maintenance
+T0047,L2_079,L3_025,L4_008,Inventory Management,Operations and Logistics Management,Business Operations and Project Management
+T0048,L2_062,L3_020,L4_008,Social Media Management,Digital Media and Communications,Business Operations and Project Management
+T0049,L2_004,L3_002,L4_001,Measuring Instruments,Industrial Maintenance and Operations,Industrial Equipment Installation and Maintenance
+T0050,L2_005,L3_002,L4_001,Hand and Power Tools,Industrial Maintenance and Operations,Industrial Equipment Installation and Maintenance
+T0051,L2_048,L3_014,L4_006,Industry and Technical Knowledge,Advanced Data Analytics and Modeling,Data Management and Business Analytics
+T0052,L2_022,L3_008,L4_003,Quality Management Systems,Regulatory Compliance and Standards,Regulatory Compliance and Quality Management
+T0053,L2_018,L3_006,L4_003,Privacy and Data Protection,Information Security and Risk Management,Regulatory Compliance and Quality Management
+T0054,L2_030,L3_010,L4_004,Accounting and Bookkeeping,Financial Accounting and Management,Financial Operations and Accounting Management
+T0055,L2_052,L3_016,L4_006,Medical Record Documentation,Enterprise Software and Business Process Tools,Data Management and Business Analytics
+T0056,L2_078,L3_024,L4_008,Product Development Management,Process and Project Management,Business Operations and Project Management
+T0058,L2_008,L3_002,L4_001,Material Handling Equipment Operation,Industrial Maintenance and Operations,Industrial Equipment Installation and Maintenance
+T0059,L2_027,L3_010,L4_004,Financial Planning and Investment Strategies,Financial Accounting and Management,Financial Operations and Accounting Management
+T0060,L2_011,L3_003,L4_002,Therapeutic Treatment Planning,Clinical Nursing and Patient Care,Clinical Patient Care and Nursing
+T0061,L2_039,L3_012,L4_005,REST API Development,Cloud and Software Development Platforms,IT Infrastructure and Software Development
+T0062,L2_022,L3_008,L4_003,Technical Specification Development,Regulatory Compliance and Standards,Regulatory Compliance and Quality Management
+T0063,L2_020,L3_007,L4_003,Cleaning and Disinfection Procedures,Workplace Safety and Sanitation,Regulatory Compliance and Quality Management
+T0064,L2_030,L3_010,L4_004,Audit and Compliance Processes,Financial Accounting and Management,Financial Operations and Accounting Management
+T0065,L2_035,L3_011,L4_005,Computer Networking Fundamentals,Network and Communication Technologies,IT Infrastructure and Software Development
+T0066,L2_037,L3_012,L4_005,Cloud Computing Solutions,Cloud and Software Development Platforms,IT Infrastructure and Software Development
+T0067,L2_068,L3_022,L4_008,Policy Administration and Advocacy,Human Resources and Organizational Management,Business Operations and Project Management
+T0068,L2_069,L3_022,L4_008,Staffing and Personnel Management,Human Resources and Organizational Management,Business Operations and Project Management
+T0069,L2_051,L3_016,L4_006,SAP Enterprise Resource Planning,Enterprise Software and Business Process Tools,Data Management and Business Analytics
+T0070,L2_023,L3_008,L4_003,"Construction, Safety and Environmental Regulations",Regulatory Compliance and Standards,Regulatory Compliance and Quality Management
+T0071,L2_022,L3_008,L4_003,Industry Standards,Regulatory Compliance and Standards,Regulatory Compliance and Quality Management
+T0072,L2_080,L3_025,L4_008,Task Scheduling,Operations and Logistics Management,Business Operations and Project Management
+T0073,L2_031,L3_010,L4_004,Insurance Coverage Forms,Financial Accounting and Management,Financial Operations and Accounting Management
+T0074,L2_009,L3_003,L4_002,Medical Procedures,Clinical Nursing and Patient Care,Clinical Patient Care and Nursing
+T0075,L2_014,L3_004,L4_003,Diagnostic Imaging,Laboratory Testing and Quality Inspection,Regulatory Compliance and Quality Management
+T0076,L2_048,L3_014,L4_006,Research Methodologies,Advanced Data Analytics and Modeling,Data Management and Business Analytics
+T0077,L2_033,L3_011,L4_005,Mobile Devices and Apps,Network and Communication Technologies,IT Infrastructure and Software Development
+T0078,L2_059,L3_019,L4_007,Speech-Language Therapy,Communication and Culinary Skills,Creative Design and Communication
+T0079,L2_030,L3_010,L4_004,Business Reporting,Financial Accounting and Management,Financial Operations and Accounting Management
+T0080,L2_044,L3_013,L4_005,System Integration Architecture,Enterprise Systems and Hardware Engineering,IT Infrastructure and Software Development
+T0081,L2_025,L3_009,L4_004,Reconciliation Processes,Financial Transaction and Credit Operations,Financial Operations and Accounting Management
+T0082,L2_051,L3_016,L4_006,Automation Technologies,Enterprise Software and Business Process Tools,Data Management and Business Analytics
+T0083,L2_007,L3_002,L4_001,Equipment Repair Techniques,Industrial Maintenance and Operations,Industrial Equipment Installation and Maintenance
+T0084,L2_007,L3_002,L4_001,Structural Design and Construction,Industrial Maintenance and Operations,Industrial Equipment Installation and Maintenance
+T0085,L2_030,L3_010,L4_004,Financial Reporting,Financial Accounting and Management,Financial Operations and Accounting Management
+T0086,L2_051,L3_016,L4_006,Software Applications,Enterprise Software and Business Process Tools,Data Management and Business Analytics
+T0087,L2_037,L3_012,L4_005,Microsoft Azure Cloud Services,Cloud and Software Development Platforms,IT Infrastructure and Software Development
+T0089,L2_033,L3_011,L4_005,IT Service Desk Support,Network and Communication Technologies,IT Infrastructure and Software Development
+T0090,L2_061,L3_019,L4_007,Reading and Literacy,Communication and Culinary Skills,Creative Design and Communication
+T0091,L2_060,L3_019,L4_007,Recipe Development,Communication and Culinary Skills,Creative Design and Communication
+T0092,L2_037,L3_012,L4_005,AWS Cloud Services,Cloud and Software Development Platforms,IT Infrastructure and Software Development
+T0093,L2_049,L3_014,L4_006,Financial and Operational Forecasting,Advanced Data Analytics and Modeling,Data Management and Business Analytics
+T0094,L2_054,L3_017,L4_007,Adobe Creative Suite Tools,Design and Media Production,Creative Design and Communication
+T0095,L2_049,L3_014,L4_006,Data and 3D Modeling,Advanced Data Analytics and Modeling,Data Management and Business Analytics
+T0096,L2_061,L3_019,L4_007,Professional Writing,Communication and Culinary Skills,Creative Design and Communication
+T0097,L2_065,L3_021,L4_008,Customer Relationship Management,Sales and Marketing Management,Business Operations and Project Management
+T0098,L2_050,L3_015,L4_006,Data Engineering and Management,Enterprise Data Management,Data Management and Business Analytics
+T0099,L2_011,L3_003,L4_002,Medication Management,Clinical Nursing and Patient Care,Clinical Patient Care and Nursing
+T0100,L2_055,L3_017,L4_007,Digital Design and Visual Literacy,Design and Media Production,Creative Design and Communication
+T0101,L2_026,L3_009,L4_004,Cash Handling and Management,Financial Transaction and Credit Operations,Financial Operations and Accounting Management
+T0102,L2_016,L3_005,L4_003,Crisis and Emergency Response,Incident and Dispute Management,Regulatory Compliance and Quality Management
+T0105,L2_010,L3_003,L4_002,Nursing Practice and Theory,Clinical Nursing and Patient Care,Clinical Patient Care and Nursing
+T0106,L2_055,L3_017,L4_007,Technical Drawing and Design,Design and Media Production,Creative Design and Communication
+T0107,L2_016,L3_005,L4_003,Dispute and Complaint Resolution,Incident and Dispute Management,Regulatory Compliance and Quality Management
+T0108,L2_057,L3_018,L4_007,Instructional Design and Teaching Methods,Learning and Development,Creative Design and Communication
+T0109,L2_064,L3_021,L4_008,Product Selling and Upselling Techniques,Sales and Marketing Management,Business Operations and Project Management
+T0110,L2_051,L3_016,L4_006,CRM Systems,Enterprise Software and Business Process Tools,Data Management and Business Analytics
+T0111,L2_033,L3_011,L4_005,Email Communication and Marketing,Network and Communication Technologies,IT Infrastructure and Software Development
+T0112,L2_051,L3_016,L4_006,Data Entry Software,Enterprise Software and Business Process Tools,Data Management and Business Analytics
+T0113,L2_049,L3_014,L4_006,Statistical Analysis,Advanced Data Analytics and Modeling,Data Management and Business Analytics
+T0114,L2_022,L3_008,L4_003,Data Validation and Verification,Regulatory Compliance and Standards,Regulatory Compliance and Quality Management
+T0115,L2_002,L3_001,L4_001,Control Systems Engineering,Electrical Design and Systems,Industrial Equipment Installation and Maintenance
+T0116,L2_012,L3_004,L4_003,Laboratory Testing,Laboratory Testing and Quality Inspection,Regulatory Compliance and Quality Management
+T0117,L2_007,L3_002,L4_001,Mechanical Engineering Skills,Industrial Maintenance and Operations,Industrial Equipment Installation and Maintenance
+T0118,L2_035,L3_011,L4_005,Cisco Network and Firewall,Network and Communication Technologies,IT Infrastructure and Software Development
+T0119,L2_078,L3_024,L4_008,Project Implementation Planning,Process and Project Management,Business Operations and Project Management
+T0120,L2_011,L3_003,L4_002,Nutrition Counseling and Diet Planning,Clinical Nursing and Patient Care,Clinical Patient Care and Nursing
+T0122,L2_053,L3_016,L4_006,KPI Dashboard Management,Enterprise Software and Business Process Tools,Data Management and Business Analytics
+T0123,L2_039,L3_012,L4_005,User Interface and Experience Design,Cloud and Software Development Platforms,IT Infrastructure and Software Development
+T0124,L2_062,L3_020,L4_008,Media Strategy and Buying,Digital Media and Communications,Business Operations and Project Management
+T0125,L2_039,L3_012,L4_005,Web Application Development,Cloud and Software Development Platforms,IT Infrastructure and Software Development
+T0126,L2_046,L3_014,L4_006,System Monitoring Solutions,Advanced Data Analytics and Modeling,Data Management and Business Analytics
+T0127,L2_040,L3_012,L4_005,Salesforce Platform Development,Cloud and Software Development Platforms,IT Infrastructure and Software Development
+T0128,L2_051,L3_016,L4_006,Enterprise Resource Planning Systems,Enterprise Software and Business Process Tools,Data Management and Business Analytics
+T0129,L2_003,L3_001,L4_001,Analog and Digital Circuit Design,Electrical Design and Systems,Industrial Equipment Installation and Maintenance
+T0130,L2_015,L3_004,L4_003,Quality Inspection Procedures,Laboratory Testing and Quality Inspection,Regulatory Compliance and Quality Management
+T0131,L2_050,L3_015,L4_006,Data Storage Management,Enterprise Data Management,Data Management and Business Analytics
+T0132,L2_021,L3_007,L4_003,Fire and Safety Protection Systems,Workplace Safety and Sanitation,Regulatory Compliance and Quality Management
+T0133,L2_049,L3_014,L4_006,Cost Estimation Techniques,Advanced Data Analytics and Modeling,Data Management and Business Analytics
+T0134,L2_079,L3_025,L4_008,Order Management Processes,Operations and Logistics Management,Business Operations and Project Management
+T0136,L2_010,L3_003,L4_002,Patient Interaction and Education,Clinical Nursing and Patient Care,Clinical Patient Care and Nursing
+T0138,L2_023,L3_008,L4_003,Regulatory Affairs Documentation,Regulatory Compliance and Standards,Regulatory Compliance and Quality Management
+T0139,L2_042,L3_013,L4_005,System and Software Architecture,Enterprise Systems and Hardware Engineering,IT Infrastructure and Software Development
+T0140,L2_005,L3_002,L4_001,Garment and Eyewear Fitting,Industrial Maintenance and Operations,Industrial Equipment Installation and Maintenance
+T0141,L2_029,L3_010,L4_004,Cost Accounting and Management,Financial Accounting and Management,Financial Operations and Accounting Management
+T0142,L2_055,L3_017,L4_007,3D CAD and Design Software,Design and Media Production,Creative Design and Communication
+T0143,L2_074,L3_023,L4_008,Stakeholder Engagement and Management,Contract and Procurement Management,Business Operations and Project Management
+T0144,L2_021,L3_007,L4_003,Food Safety and Handling,Workplace Safety and Sanitation,Regulatory Compliance and Quality Management
+T0145,L2_031,L3_010,L4_004,Compensation and Benefits Administration,Financial Accounting and Management,Financial Operations and Accounting Management
+T0146,L2_079,L3_025,L4_008,Freight Forwarding and Shipping,Operations and Logistics Management,Business Operations and Project Management
+T0147,L2_035,L3_011,L4_005,Network Communication Protocols,Network and Communication Technologies,IT Infrastructure and Software Development
+T0148,L2_054,L3_017,L4_007,Media Editing and Post‑Production,Design and Media Production,Creative Design and Communication
+T0149,L2_079,L3_025,L4_008,Operations Management and Support,Operations and Logistics Management,Business Operations and Project Management
+T0150,L2_024,L3_008,L4_003,Professional Ethics and Conduct,Regulatory Compliance and Standards,Regulatory Compliance and Quality Management
+T0151,L2_066,L3_022,L4_008,Recruitment and Hiring,Human Resources and Organizational Management,Business Operations and Project Management
+T0152,L2_065,L3_021,L4_008,Marketing Strategy Development,Sales and Marketing Management,Business Operations and Project Management
+T0153,L2_075,L3_023,L4_008,Vendor Management,Contract and Procurement Management,Business Operations and Project Management
+T0154,L2_076,L3_024,L4_008,Workflow Design and Management,Process and Project Management,Business Operations and Project Management
+T0156,L2_051,L3_016,L4_006,Case Management Solutions,Enterprise Software and Business Process Tools,Data Management and Business Analytics
+T0157,L2_062,L3_020,L4_008,Content Strategy and Distribution,Digital Media and Communications,Business Operations and Project Management
+T0158,L2_020,L3_007,L4_003,Oral Hygiene Practices,Workplace Safety and Sanitation,Regulatory Compliance and Quality Management
+T0159,L2_048,L3_014,L4_006,Trend Analysis and Monitoring,Advanced Data Analytics and Modeling,Data Management and Business Analytics
+T0160,L2_041,L3_013,L4_005,Operating System Administration,Enterprise Systems and Hardware Engineering,IT Infrastructure and Software Development
+T0163,L2_020,L3_007,L4_003,Sanitation Standards,Workplace Safety and Sanitation,Regulatory Compliance and Quality Management
+T0164,L2_049,L3_014,L4_006,Valuation and Business Modeling,Advanced Data Analytics and Modeling,Data Management and Business Analytics
+T0165,L2_003,L3_001,L4_001,Electrical Wiring Design,Electrical Design and Systems,Industrial Equipment Installation and Maintenance
+T0166,L2_037,L3_012,L4_005,Virtualization and Cloud Networking,Cloud and Software Development Platforms,IT Infrastructure and Software Development
+T0167,L2_063,L3_020,L4_008,Event Management and Streaming,Digital Media and Communications,Business Operations and Project Management
+T0168,L2_061,L3_019,L4_007,Following Work Instructions,Communication and Culinary Skills,Creative Design and Communication
+T0169,L2_025,L3_009,L4_004,Deal and Financial Closing,Financial Transaction and Credit Operations,Financial Operations and Accounting Management
+T0170,L2_056,L3_018,L4_007,Behavior Intervention and Management,Learning and Development,Creative Design and Communication
+T0171,L2_039,L3_012,L4_005,Site Experience Design,Cloud and Software Development Platforms,IT Infrastructure and Software Development
+T0173,L2_050,L3_015,L4_006,Master Data Management,Enterprise Data Management,Data Management and Business Analytics
+T0174,L2_047,L3_014,L4_006,Optimization Strategies,Advanced Data Analytics and Modeling,Data Management and Business Analytics
+T0175,L2_026,L3_009,L4_004,Purchasing Processes,Financial Transaction and Credit Operations,Financial Operations and Accounting Management
+T0176,L2_075,L3_023,L4_008,Supplier Sourcing and Management,Contract and Procurement Management,Business Operations and Project Management
+T0178,L2_016,L3_005,L4_003,Problem and Issue Management,Incident and Dispute Management,Regulatory Compliance and Quality Management
+T0179,L2_010,L3_003,L4_002,Patient-Centered Care,Clinical Nursing and Patient Care,Clinical Patient Care and Nursing
+T0180,L2_068,L3_022,L4_008,Lead Generation and Management,Human Resources and Organizational Management,Business Operations and Project Management
+T0181,L2_055,L3_017,L4_007,Layout Design,Design and Media Production,Creative Design and Communication
+T0182,L2_055,L3_017,L4_007,Legal Document Drafting,Design and Media Production,Creative Design and Communication
+T0183,L2_077,L3_024,L4_008,Production Planning,Process and Project Management,Business Operations and Project Management
+T0184,L2_040,L3_012,L4_005,SharePoint Administration and Development,Cloud and Software Development Platforms,IT Infrastructure and Software Development
+T0185,L2_031,L3_010,L4_004,Payroll Management,Financial Accounting and Management,Financial Operations and Accounting Management
+T0186,L2_010,L3_003,L4_002,Care Planning,Clinical Nursing and Patient Care,Clinical Patient Care and Nursing
+T0187,L2_050,L3_015,L4_006,Data Lake and Platform Technologies,Enterprise Data Management,Data Management and Business Analytics
+T0188,L2_062,L3_020,L4_008,Digital Advertising,Digital Media and Communications,Business Operations and Project Management
+T0189,L2_054,L3_017,L4_007,Video Production and AV Equipment,Design and Media Production,Creative Design and Communication
+T0191,L2_009,L3_003,L4_002,Renal and Immunology Clinical Skills,Clinical Nursing and Patient Care,Clinical Patient Care and Nursing
+T0192,L2_005,L3_002,L4_001,Construction and Fabrication Techniques,Industrial Maintenance and Operations,Industrial Equipment Installation and Maintenance
+T0194,L2_057,L3_018,L4_007,Human Development and Learning,Learning and Development,Creative Design and Communication
+T0195,L2_047,L3_014,L4_006,Artificial Intelligence and Machine Learning,Advanced Data Analytics and Modeling,Data Management and Business Analytics
+T0196,L2_065,L3_021,L4_008,Brand Strategy and Management,Sales and Marketing Management,Business Operations and Project Management
+T0197,L2_042,L3_013,L4_005,Software Architecture Design,Enterprise Systems and Hardware Engineering,IT Infrastructure and Software Development
+T0199,L2_055,L3_017,L4_007,Printing Hardware and Ink Management,Design and Media Production,Creative Design and Communication
+T0200,L2_044,L3_013,L4_005,Epicor ERP System Modules,Enterprise Systems and Hardware Engineering,IT Infrastructure and Software Development
+T0201,L2_035,L3_011,L4_005,Wireless Networking,Network and Communication Technologies,IT Infrastructure and Software Development
+T0202,L2_077,L3_024,L4_008,Manufacturing Processes,Process and Project Management,Business Operations and Project Management
+T0203,L2_051,L3_016,L4_006,Power BI and Business Intelligence Tools,Enterprise Software and Business Process Tools,Data Management and Business Analytics
+T0204,L2_072,L3_023,L4_008,Contract Management,Contract and Procurement Management,Business Operations and Project Management
+T0205,L2_003,L3_001,L4_001,Subcontractor Management,Electrical Design and Systems,Industrial Equipment Installation and Maintenance
+T0206,L2_009,L3_003,L4_002,Mechanical Ventilation and Airway Management,Clinical Nursing and Patient Care,Clinical Patient Care and Nursing
+T0207,L2_009,L3_003,L4_002,IV and Injection Therapy,Clinical Nursing and Patient Care,Clinical Patient Care and Nursing
+T0208,L2_006,L3_002,L4_001,HVAC and Refrigeration Systems,Industrial Maintenance and Operations,Industrial Equipment Installation and Maintenance
+T0210,L2_037,L3_012,L4_005,Data Center and Cloud Migration,Cloud and Software Development Platforms,IT Infrastructure and Software Development
+T0212,L2_026,L3_009,L4_004,Financial Software Systems,Financial Transaction and Credit Operations,Financial Operations and Accounting Management
+T0213,L2_042,L3_013,L4_005,Electrical Schematics Design,Enterprise Systems and Hardware Engineering,IT Infrastructure and Software Development
+T0214,L2_044,L3_013,L4_005,Load Balancing and Multithreading,Enterprise Systems and Hardware Engineering,IT Infrastructure and Software Development
+T0215,L2_006,L3_002,L4_001,Water Treatment and Distribution Systems,Industrial Maintenance and Operations,Industrial Equipment Installation and Maintenance
+T0216,L2_007,L3_002,L4_001,Reliability and Engineering Management,Industrial Maintenance and Operations,Industrial Equipment Installation and Maintenance
+T0217,L2_068,L3_022,L4_008,Corrective and Preventive Action Planning,Human Resources and Organizational Management,Business Operations and Project Management
+T0218,L2_004,L3_002,L4_001,Chemistry and Materials Science,Industrial Maintenance and Operations,Industrial Equipment Installation and Maintenance
+T0219,L2_079,L3_025,L4_008,Ticketing and Store Operations Software,Operations and Logistics Management,Business Operations and Project Management
+T0220,L2_044,L3_013,L4_005,IT Infrastructure Architecture,Enterprise Systems and Hardware Engineering,IT Infrastructure and Software Development
+T0221,L2_038,L3_012,L4_005,Version Control Systems,Cloud and Software Development Platforms,IT Infrastructure and Software Development
+T0222,L2_057,L3_018,L4_007,Organizational and Interpersonal Skills,Learning and Development,Creative Design and Communication
+T0223,L2_050,L3_015,L4_006,Data Cleaning and Curation,Enterprise Data Management,Data Management and Business Analytics
+T0224,L2_045,L3_014,L4_006,Feedback and Needs Analysis,Advanced Data Analytics and Modeling,Data Management and Business Analytics
+T0225,L2_046,L3_014,L4_006,Business Metrics Management,Advanced Data Analytics and Modeling,Data Management and Business Analytics
+T0226,L2_021,L3_007,L4_003,Prevention and Control Measures,Workplace Safety and Sanitation,Regulatory Compliance and Quality Management
+T0227,L2_015,L3_004,L4_003,Specimen Handling Procedures,Laboratory Testing and Quality Inspection,Regulatory Compliance and Quality Management
+T0228,L2_037,L3_012,L4_005,Oracle Cloud Applications,Cloud and Software Development Platforms,IT Infrastructure and Software Development
+T0230,L2_007,L3_002,L4_001,Welding Techniques and Equipment,Industrial Maintenance and Operations,Industrial Equipment Installation and Maintenance
+T0232,L2_075,L3_023,L4_008,Procurement Management,Contract and Procurement Management,Business Operations and Project Management
+T0233,L2_043,L3_013,L4_005,Hardware Engineering,Enterprise Systems and Hardware Engineering,IT Infrastructure and Software Development
+T0235,L2_026,L3_009,L4_004,Loan Origination Processes,Financial Transaction and Credit Operations,Financial Operations and Accounting Management
+T0236,L2_073,L3_023,L4_008,Proposal Development,Contract and Procurement Management,Business Operations and Project Management
+T0238,L2_067,L3_022,L4_008,Interview Techniques,Human Resources and Organizational Management,Business Operations and Project Management
+T0239,L2_055,L3_017,L4_007,Styling and Decorative Design,Design and Media Production,Creative Design and Communication
+T0240,L2_070,L3_022,L4_008,Coordination Management,Human Resources and Organizational Management,Business Operations and Project Management
+T0241,L2_027,L3_010,L4_004,Asset Management,Financial Accounting and Management,Financial Operations and Accounting Management
+T0242,L2_013,L3_004,L4_003,Mechanical and Thermal Testing,Laboratory Testing and Quality Inspection,Regulatory Compliance and Quality Management
+T0243,L2_006,L3_002,L4_001,Plumbing Installation and Maintenance,Industrial Maintenance and Operations,Industrial Equipment Installation and Maintenance
+T0244,L2_053,L3_016,L4_006,Issue and Project Tracking,Enterprise Software and Business Process Tools,Data Management and Business Analytics
+T0246,L2_079,L3_025,L4_008,Food and Beverage Service Operations,Operations and Logistics Management,Business Operations and Project Management
+T0247,L2_038,L3_012,L4_005,Network Proxy and VPN Tools,Cloud and Software Development Platforms,IT Infrastructure and Software Development
+T0248,L2_032,L3_010,L4_004,Taxation Types and Regulations,Financial Accounting and Management,Financial Operations and Accounting Management
+T0249,L2_041,L3_013,L4_005,Keyboard and Typing Skills,Enterprise Systems and Hardware Engineering,IT Infrastructure and Software Development
+T0250,L2_052,L3_016,L4_006,Document Management and Cataloguing,Enterprise Software and Business Process Tools,Data Management and Business Analytics
+T0252,L2_003,L3_001,L4_001,Electrical Design and Systems,Electrical Design and Systems,Industrial Equipment Installation and Maintenance
+T0254,L2_029,L3_010,L4_004,Pricing Strategy and Management,Financial Accounting and Management,Financial Operations and Accounting Management
+T0255,L2_068,L3_022,L4_008,Project Scoping,Human Resources and Organizational Management,Business Operations and Project Management
+T0256,L2_003,L3_001,L4_001,Electrical Equipment Installation and Maintenance,Electrical Design and Systems,Industrial Equipment Installation and Maintenance
+T0257,L2_008,L3_002,L4_001,Equipment Setup and Operation,Industrial Maintenance and Operations,Industrial Equipment Installation and Maintenance
+T0258,L2_053,L3_016,L4_006,Medical and Dental Charting,Enterprise Software and Business Process Tools,Data Management and Business Analytics
+T0259,L2_013,L3_004,L4_003,Equipment Testing and Diagnostics,Laboratory Testing and Quality Inspection,Regulatory Compliance and Quality Management
+T0260,L2_074,L3_023,L4_008,Partnership Management and Taxation,Contract and Procurement Management,Business Operations and Project Management
+T0261,L2_031,L3_010,L4_004,Claims Processing,Financial Accounting and Management,Financial Operations and Accounting Management
+T0263,L2_050,L3_015,L4_006,Query Optimization,Enterprise Data Management,Data Management and Business Analytics
+T0264,L2_028,L3_010,L4_004,Billing Management,Financial Accounting and Management,Financial Operations and Accounting Management
+T0265,L2_007,L3_002,L4_001,Parts Catalog Management,Industrial Maintenance and Operations,Industrial Equipment Installation and Maintenance
+T0266,L2_003,L3_001,L4_001,Switch and Switchgear Configuration,Electrical Design and Systems,Industrial Equipment Installation and Maintenance
+T0267,L2_076,L3_024,L4_008,Data Pipeline Development,Process and Project Management,Business Operations and Project Management
+T0268,L2_080,L3_025,L4_008,Cycle Time Analysis,Operations and Logistics Management,Business Operations and Project Management
+T0269,L2_062,L3_020,L4_008,News Writing and Editing,Digital Media and Communications,Business Operations and Project Management
+T0270,L2_031,L3_010,L4_004,Actuarial Analysis,Financial Accounting and Management,Financial Operations and Accounting Management
+T0271,L2_011,L3_003,L4_002,Clinical Education,Clinical Nursing and Patient Care,Clinical Patient Care and Nursing
+T0274,L2_047,L3_014,L4_006,Coding and Coding Systems,Advanced Data Analytics and Modeling,Data Management and Business Analytics
+T0275,L2_063,L3_020,L4_008,Fundraising and Outreach,Digital Media and Communications,Business Operations and Project Management
+T0277,L2_008,L3_002,L4_001,Machinery Operation,Industrial Maintenance and Operations,Industrial Equipment Installation and Maintenance
+T0278,L2_016,L3_005,L4_003,Incident Management,Incident and Dispute Management,Regulatory Compliance and Quality Management
+T0279,L2_015,L3_004,L4_003,Sampling and Sample Handling,Laboratory Testing and Quality Inspection,Regulatory Compliance and Quality Management
+T0280,L2_008,L3_002,L4_001,Pallet Jack Operation,Industrial Maintenance and Operations,Industrial Equipment Installation and Maintenance
+T0281,L2_022,L3_008,L4_003,Construction and Regulatory Codes,Regulatory Compliance and Standards,Regulatory Compliance and Quality Management
+T0282,L2_022,L3_008,L4_003,Management System Standards,Regulatory Compliance and Standards,Regulatory Compliance and Quality Management
+T0283,L2_044,L3_013,L4_005,Enterprise Platform Implementation,Enterprise Systems and Hardware Engineering,IT Infrastructure and Software Development
+T0284,L2_050,L3_015,L4_006,Large-Scale Data Management,Enterprise Data Management,Data Management and Business Analytics
+T0285,L2_079,L3_025,L4_008,Warehouse Management Systems,Operations and Logistics Management,Business Operations and Project Management
+T0286,L2_047,L3_014,L4_006,Data Processing Techniques,Advanced Data Analytics and Modeling,Data Management and Business Analytics
+T0287,L2_031,L3_010,L4_004,Retention and Incentive Strategies,Financial Accounting and Management,Financial Operations and Accounting Management
+T0288,L2_063,L3_020,L4_008,Digital Storytelling,Digital Media and Communications,Business Operations and Project Management
+T0289,L2_054,L3_017,L4_007,Animation and Motion Graphics,Design and Media Production,Creative Design and Communication
+T0290,L2_032,L3_010,L4_004,Tax Return Preparation,Financial Accounting and Management,Financial Operations and Accounting Management
+T0291,L2_014,L3_004,L4_003,Scanner Operation,Laboratory Testing and Quality Inspection,Regulatory Compliance and Quality Management
+T0292,L2_008,L3_002,L4_001,Hydraulic Systems,Industrial Maintenance and Operations,Industrial Equipment Installation and Maintenance
+T0293,L2_005,L3_002,L4_001,Sewing Techniques,Industrial Maintenance and Operations,Industrial Equipment Installation and Maintenance
+T0294,L2_059,L3_019,L4_007,Cultural Competence,Communication and Culinary Skills,Creative Design and Communication
+T0296,L2_026,L3_009,L4_004,Corporate Finance,Financial Transaction and Credit Operations,Financial Operations and Accounting Management
+T0297,L2_037,L3_012,L4_005,Software Deployment,Cloud and Software Development Platforms,IT Infrastructure and Software Development
+T0298,L2_017,L3_005,L4_003,Litigation Practice,Incident and Dispute Management,Regulatory Compliance and Quality Management
+T0300,L2_014,L3_004,L4_003,Visual Inspection,Laboratory Testing and Quality Inspection,Regulatory Compliance and Quality Management
+T0302,L2_066,L3_022,L4_008,Qualification Processes,Human Resources and Organizational Management,Business Operations and Project Management
+T0303,L2_043,L3_013,L4_005,System Configuration,Enterprise Systems and Hardware Engineering,IT Infrastructure and Software Development
+T0304,L2_019,L3_006,L4_003,Threat Intelligence and Analysis,Information Security and Risk Management,Regulatory Compliance and Quality Management
+T0306,L2_013,L3_004,L4_003,Diagnostic Testing,Laboratory Testing and Quality Inspection,Regulatory Compliance and Quality Management
+T0307,L2_024,L3_008,L4_003,Healthcare and Welfare Practice Acts and Laws,Regulatory Compliance and Standards,Regulatory Compliance and Quality Management
+T0308,L2_022,L3_008,L4_003,Medical Coding Guidelines,Regulatory Compliance and Standards,Regulatory Compliance and Quality Management
+T0309,L2_073,L3_023,L4_008,Bid Management Process,Contract and Procurement Management,Business Operations and Project Management
+T0310,L2_011,L3_003,L4_002,Clinical Trial Management,Clinical Nursing and Patient Care,Clinical Patient Care and Nursing
+T0311,L2_034,L3_011,L4_005,RFI/RFP Response Management,Network and Communication Technologies,IT Infrastructure and Software Development
+T0312,L2_009,L3_003,L4_002,Emergency Medical Triage,Clinical Nursing and Patient Care,Clinical Patient Care and Nursing
+T0314,L2_024,L3_008,L4_003,Clinical Practice Guidelines,Regulatory Compliance and Standards,Regulatory Compliance and Quality Management
+T0315,L2_018,L3_006,L4_003,Authentication Systems,Information Security and Risk Management,Regulatory Compliance and Quality Management
+T0317,L2_027,L3_010,L4_004,Portfolio Management,Financial Accounting and Management,Financial Operations and Accounting Management
+T0318,L2_012,L3_004,L4_003,Biomedical Assay Development,Laboratory Testing and Quality Inspection,Regulatory Compliance and Quality Management
+T0319,L2_021,L3_007,L4_003,Environmental Management and Sustainability,Workplace Safety and Sanitation,Regulatory Compliance and Quality Management
+T0320,L2_049,L3_014,L4_006,Regression Modeling,Advanced Data Analytics and Modeling,Data Management and Business Analytics
+T0321,L2_015,L3_004,L4_003,Investigation Techniques,Laboratory Testing and Quality Inspection,Regulatory Compliance and Quality Management
+T0323,L2_055,L3_017,L4_007,Software Customization,Design and Media Production,Creative Design and Communication
+T0324,L2_026,L3_009,L4_004,Payment Processing,Financial Transaction and Credit Operations,Financial Operations and Accounting Management
+T0325,L2_026,L3_009,L4_004,Banking and Loan Products,Financial Transaction and Credit Operations,Financial Operations and Accounting Management
+T0326,L2_071,L3_022,L4_008,Consulting Services,Human Resources and Organizational Management,Business Operations and Project Management
+T0327,L2_003,L3_001,L4_001,Electrical Testing and Measurement,Electrical Design and Systems,Industrial Equipment Installation and Maintenance
+T0329,L2_001,L3_001,L4_001,Soldering Techniques,Electrical Design and Systems,Industrial Equipment Installation and Maintenance
+T0330,L2_012,L3_004,L4_003,Cell Culture and Flow Cytometry,Laboratory Testing and Quality Inspection,Regulatory Compliance and Quality Management
+T0331,L2_069,L3_022,L4_008,Human Resources Management,Human Resources and Organizational Management,Business Operations and Project Management
+T0332,L2_064,L3_021,L4_008,Algorithmic Trading Platforms,Sales and Marketing Management,Business Operations and Project Management
+T0333,L2_053,L3_016,L4_006,Geographic Information Systems,Enterprise Software and Business Process Tools,Data Management and Business Analytics
+T0334,L2_065,L3_021,L4_008,Consumer Market Insights,Sales and Marketing Management,Business Operations and Project Management
+T0335,L2_015,L3_004,L4_003,Screening Procedures,Laboratory Testing and Quality Inspection,Regulatory Compliance and Quality Management
+T0336,L2_002,L3_001,L4_001,Electric Motor Control,Electrical Design and Systems,Industrial Equipment Installation and Maintenance
+T0337,L2_003,L3_001,L4_001,Low and High Voltage Electrical Systems,Electrical Design and Systems,Industrial Equipment Installation and Maintenance
+T0339,L2_032,L3_010,L4_004,Underwriting Guidelines,Financial Accounting and Management,Financial Operations and Accounting Management
+T0341,L2_018,L3_006,L4_003,User Access Management,Information Security and Risk Management,Regulatory Compliance and Quality Management
+T0342,L2_057,L3_018,L4_007,Learning Strategies,Learning and Development,Creative Design and Communication
+T0343,L2_042,L3_013,L4_005,Embedded Firmware Development,Enterprise Systems and Hardware Engineering,IT Infrastructure and Software Development
+T0344,L2_024,L3_008,L4_003,Procedural Rules Management,Regulatory Compliance and Standards,Regulatory Compliance and Quality Management
+T0345,L2_079,L3_025,L4_008,Retail Operations Management,Operations and Logistics Management,Business Operations and Project Management
+T0346,L2_008,L3_002,L4_001,Medical Equipment Handling,Industrial Maintenance and Operations,Industrial Equipment Installation and Maintenance
+T0347,L2_072,L3_023,L4_008,Commercial Contract Management,Contract and Procurement Management,Business Operations and Project Management
+T0348,L2_045,L3_014,L4_006,Survey Design and Execution,Advanced Data Analytics and Modeling,Data Management and Business Analytics
+T0349,L2_076,L3_024,L4_008,ML Workflow Platforms,Process and Project Management,Business Operations and Project Management
+T0350,L2_009,L3_003,L4_002,Specialized Patient Care,Clinical Nursing and Patient Care,Clinical Patient Care and Nursing
+T0351,L2_060,L3_019,L4_007,Menu Development,Communication and Culinary Skills,Creative Design and Communication
+T0352,L2_026,L3_009,L4_004,Commercial Credit,Financial Transaction and Credit Operations,Financial Operations and Accounting Management
+T0353,L2_008,L3_002,L4_001,Commercial Food Equipment Operation,Industrial Maintenance and Operations,Industrial Equipment Installation and Maintenance
+T0354,L2_028,L3_010,L4_004,Invoice Processing,Financial Accounting and Management,Financial Operations and Accounting Management
+T0355,L2_005,L3_002,L4_001,Fiber Optics & Laser Systems,Industrial Maintenance and Operations,Industrial Equipment Installation and Maintenance
+T0356,L2_079,L3_025,L4_008,Fleet Management Systems,Operations and Logistics Management,Business Operations and Project Management
+T0357,L2_033,L3_011,L4_005,Messaging Strategy,Network and Communication Technologies,IT Infrastructure and Software Development
+T0358,L2_071,L3_022,L4_008,Onboarding Processes,Human Resources and Organizational Management,Business Operations and Project Management
+T0359,L2_076,L3_024,L4_008,Piping and Ductwork,Process and Project Management,Business Operations and Project Management
+T0360,L2_072,L3_023,L4_008,Lease Administration,Contract and Procurement Management,Business Operations and Project Management
+T0361,L2_023,L3_008,L4_003,Licensing Agreements and Regulations,Regulatory Compliance and Standards,Regulatory Compliance and Quality Management
+T0362,L2_053,L3_016,L4_006,Flowchart and Diagramming Tools,Enterprise Software and Business Process Tools,Data Management and Business Analytics
+T0363,L2_046,L3_014,L4_006,Network and Signal Analyzer Tools,Advanced Data Analytics and Modeling,Data Management and Business Analytics
+T0364,L2_006,L3_002,L4_001,Pump and Fluid System Design,Industrial Maintenance and Operations,Industrial Equipment Installation and Maintenance
+T0365,L2_056,L3_018,L4_007,Psychology Disciplines,Learning and Development,Creative Design and Communication
+T0366,L2_026,L3_009,L4_004,Transaction Processing and Management,Financial Transaction and Credit Operations,Financial Operations and Accounting Management
+T0367,L2_001,L3_001,L4_001,PCB Design and Manufacturing,Electrical Design and Systems,Industrial Equipment Installation and Maintenance
+T0368,L2_006,L3_002,L4_001,Coating and Insulation Materials,Industrial Maintenance and Operations,Industrial Equipment Installation and Maintenance
+T0369,L2_052,L3_016,L4_006,Product Labeling and Compliance,Enterprise Software and Business Process Tools,Data Management and Business Analytics
+T0370,L2_008,L3_002,L4_001,Pneumatic Equipment and Controls,Industrial Maintenance and Operations,Industrial Equipment Installation and Maintenance
+T0373,L2_036,L3_011,L4_005,Aruba Networking Solutions,Network and Communication Technologies,IT Infrastructure and Software Development

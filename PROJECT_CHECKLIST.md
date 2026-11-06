@@ -1,0 +1,60 @@
+# Section B project checklist (open items)
+
+Keep this file in the repo root. Update the status column whenever an item changes; never delete a row, mark it
+done with the date and commit. Last full review: 2026-11-06.
+
+Status: OPEN, IN PROGRESS, BLOCKED, DONE (date)
+
+## A. Sprint 4 deliverable (due now)
+
+| # | Item | Why it matters | Owner | Status |
+|---|---|---|---|---|
+| A1 | Topic names for all 374 (GPT-OSS 120B, one model) | Leaves need names | Claude Code | DONE (2026-11-05) |
+| A2 | Names for cut B's L4 (8) and L3 (25) groups | Top levels need names for review | Claude Code | DONE (2026-11-05) |
+| A3 | Team review: flagged topics, 30 disagreements, random 30 (10 shared), top two levels, 30 misfits | Brief: "reject vague or mixed topics", "review the hierarchy by hand" | Dhanush (AI-assisted) | DONE (2026-11-06): decisions in final_review_decisions.csv and mixed_topics_final_decisions.csv; human agreement not measured |
+| A4 | Apply review decisions (renames, remove not_a_skill, note mixed, move misfits) by script | Final taxonomy | Claude Code | DONE (2026-11-06): src/apply_review.py; reports/sprint4_review/apply_report.md |
+| A5 | **Skill library as a cross-sector branch** (196 library skills, 39 transversal topics): decide where it sits in the hierarchy and add it | The Sprint 3 deck promised it; otherwise generic skills are missing from the taxonomy | Team + Claude Code | DONE (2026-11-06): 37 transversal topics = 9th top-level branch "Cross-sector Skills" (Dhanush's choice); 908 library links to domain topics kept |
+| A6 | Evaluation vs ESCO: coverage, purity (minus baseline) and nearest-neighbour agreement, per level | The brief names all three; only purity is done | Claude Code | DONE (2026-11-06): per level in apply_report.md section 5 |
+| A7 | Document over- and under-merges found in the review | Brief requirement | Team | IN PROGRESS (2026-11-06): candidate list in apply_report.md open item 8; team to write up |
+| A8 | Misfit check: skills closer to another topic, or least similar to their own | Wrong members would show up in answers | Claude Code | DONE (2026-11-05): 590 of 7,808 closer to another topic; top 30 reviewed |
+| A9 | Load final tables to Supabase with `taxonomy_version` (topics with name, description, size, centroid; memberships with strength; hierarchy) | Data contract; Section A must be able to compare topics | Claude Code | DONE (2026-11-06): taxonomy_version 'sprint4_v1', 5 new tables; old tables unchanged |
+| A10 | Sprint 4 report: methods, k-means optimal K (200–350 stable, 250 chosen), HDBSCAN leaves, cut B rule (size target set beforehand; purity check added later), stability (L4 lowest), 39 excluded topics, naming model change, review results, limits | The deliverable | Dhanush | OPEN |
+| A11 | Push the commits to the shared repo after the review | Teammates can't see unpushed work | Dhanush | OPEN |
+
+## B. Extraction and gold set
+
+| # | Item | Why it matters | Owner | Status |
+|---|---|---|---|---|
+| B1 | Confirm keys rotated, Drive sync off, `.env` removed from Drive | Keys were exposed | Dhanush | CHECK |
+| B2 | Batch model: Google Cloud student credits check; professor email (Haiku, or Mistral pay-as-you-go) | 1,567 of 2,000 v8 postings not extracted | Dhanush | OPEN |
+| B3 | When a model is approved: run all 2,000 on that one model (no mixing with the 433 Mistral postings) | Consistent taxonomy | Claude Code | BLOCKED (B2) |
+| B4 | Duplicate postings in the batch: mark one canonical posting per group for counting | Inflated counts and co-occurrence | Claude Code | OPEN |
+| B5 | Adopt rules A–G in `LABELING_RULES.md` (generic-laws middle ground, experience-phrase rule, spelling rule, teamwork/analytical tie-break); remove PROPOSED, date it | Objection window closed 2026-11-04 | Dhanush | CHECK |
+| B6 | Lochan's agreement labels (#44, #47); calibration chat; round 2 on fresh postings | Human agreement is the real ceiling; fresh postings also test two-run agreement and the 2-of-3 vote | Team | OPEN |
+| B7 | 18 open gold items (`still_open_after_v4.csv`) | Gold v4 is still proposed | Team | OPEN |
+| B8 | 30-item type check (skill / knowledge / tool) | Types are unverified | Dhanush | OPEN |
+| B9 | Final test evaluation: one human audit of the test gold (posting text only, frozen rules), then score the final model once | Every score so far is on dev | Team | OPEN (after B5) |
+| B10 | One ESCO version everywhere: re-run `link_reference.py` on Lochan's v1.2.1, update Rule E | 106 linked skills currently unscorable | Claude Code | OPEN (Sprint 5) |
+| B11 | Trait filter on the skill library ("attention to detail" is in it) | Contradicts Rule E | Claude Code | OPEN |
+
+## C. Sprint 5 and the course rubric
+
+| # | Item | Why it matters | Owner | Status |
+|---|---|---|---|---|
+| C1 | **Section A: shared posting IDs and the same postings** | Task–skill mapping fails without a shared join key | Dhanush | OPEN, URGENT |
+| C2 | Re-run the pipeline on the v8 extraction; compare v3 vs v8 taxonomies on the same postings | Shows the extraction improvement | Claude Code | BLOCKED (B3) |
+| C3 | Embed name plus description (the "names fool the model" fix) | Fewer misplaced skills | Claude Code | OPEN (Sprint 5) |
+| C4 | Token counts per sprint (`token_calls.csv`, `token_usage.csv`) | Brief requirement | Claude Code | IN PROGRESS (token_calls.csv committed; Sprint 4 review calls logged 2026-11-06) |
+| C5 | Log of Claude Code prompts and decisions per sprint | 15 rubric points for Claude Code use | Dhanush | OPEN |
+| C6 | Report provenance honestly: gold corrections proposed by Claude and GPT, approved by Dhanush; Sonnet names replaced; model choices made by rules fixed in advance; test half scored once in Sprint 2 and once by an automated test | Credibility | Dhanush | OPEN |
+
+## D. Decisions made during the review (2026-11-06)
+
+| # | Item | Status |
+|---|---|---|
+| D1 | Hierarchy leaf set 335 -> 330 (removed T0328, T0299, T0301, T0172, T0026, T0313 pending check; reinstated T0293) | DONE (2026-11-06): T0313 removed (no IT subgroup) |
+| D2 | T0282 renamed "Management System Standards"; ISO 10993 and ISO 11783 moved out as candidates | DONE (2026-11-06) |
+| D3 | T0070 rename to "Construction, Safety and Environmental Regulations" (after full-member check) | DONE (2026-11-06): supported by 8/32 environmental members |
+| D4 | Member status table: nothing deleted; statuses for Sprint 5 | DONE (2026-11-06): 3,859 rows, also in Supabase |
+| D5 | 22 look-alike clusters: member review and acronym expansion | OPEN (Sprint 5) |
+| D6 | Possible new topics seen in the review: IBM enterprise programming (AS400, RPG, REXX), Java (JPA, EJB), game development, prior authorization, software-development process | OPEN (Sprint 5) |

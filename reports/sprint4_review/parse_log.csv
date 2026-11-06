@@ -1,0 +1,323 @@
+topic_id,sentence,parsed
+T0017,All members kept,info only
+T0017,"""title analysis""",info only
+T0017,flagged for a context check only.,info only
+T0026,"""regulations"", ""laws and regulations"", ""applicable regulations"" -> NOT_A_SKILL_CANDIDATE (generic laws, no domain).",regulations -> NOT_A_SKILL_CANDIDATE 
+T0026,"""regulations"", ""laws and regulations"", ""applicable regulations"" -> NOT_A_SKILL_CANDIDATE (generic laws, no domain).",laws and regulations -> NOT_A_SKILL_CANDIDATE 
+T0026,"""regulations"", ""laws and regulations"", ""applicable regulations"" -> NOT_A_SKILL_CANDIDATE (generic laws, no domain).",applicable regulations -> NOT_A_SKILL_CANDIDATE 
+T0026,Preserve and route domain-named members: tax regulations -> T0248,tax regulations -> MOVE_CONFIRMED T0248
+T0026,financial regulations -> T0021 candidate,financial regulations -> DESTINATION_CANDIDATE T0021
+T0026,state/federal variants -> manual review.,info only
+T0026,Full-member check first.,info only
+T0057,Excluded by Lochan's audit,info only
+T0057,"coherent, but no rename now (would collide with T0018).",info only
+T0057,Candidate for reinstatement in Sprint 5.,info only
+T0068,"""Job Management"" -> context check.",Job Management -> MANUAL_REVIEW 
+T0070,"Rename pending full-member check (also receives 29CFR 1910/1926, 40CFR, MSHA, DOT).",info only
+T0090,"Keep reading, reading comprehension, reading English, English literacy.",reading -> STAYS 
+T0090,"Keep reading, reading comprehension, reading English, English literacy.",reading comprehension -> STAYS 
+T0090,"Keep reading, reading comprehension, reading English, English literacy.",reading English -> STAYS 
+T0090,"Keep reading, reading comprehension, reading English, English literacy.",English literacy -> STAYS 
+T0090,"print reading, blueprint reading, reading prints -> T0106.",print reading -> MOVE_CONFIRMED T0106
+T0090,"print reading, blueprint reading, reading prints -> T0106.",blueprint reading -> MOVE_CONFIRMED T0106
+T0090,"print reading, blueprint reading, reading prints -> T0106.",reading prints -> MOVE_CONFIRMED T0106
+T0090,"trace reading, dump reading -> T0009.",trace reading -> MOVE_CONFIRMED T0009
+T0090,"trace reading, dump reading -> T0009.",dump reading -> MOVE_CONFIRMED T0009
+T0090,ReadSoft -> T0354 (as software).,ReadSoft -> MOVE_CONFIRMED T0354
+T0090,Over-merge note: literacy under Creative Design.,info only
+T0110,Keep 6 CRM members.,count only (members not named)
+T0110,"CRO management, CRON, Creo, Creo Schematic -> misfit list (preserved).",CRO management -> MANUAL_REVIEW 
+T0110,"CRO management, CRON, Creo, Creo Schematic -> misfit list (preserved).",CRON -> MANUAL_REVIEW 
+T0110,"CRO management, CRON, Creo, Creo Schematic -> misfit list (preserved).",Creo -> MANUAL_REVIEW 
+T0110,"CRO management, CRON, Creo, Creo Schematic -> misfit list (preserved).",Creo Schematic -> MANUAL_REVIEW 
+T0111,"""email support"" -> misfit list.",email support -> MANUAL_REVIEW 
+T0111,Also receives Stripo (and Pardot fallback).,info only
+T0135,FMEA -> T0052.,FMEA -> MOVE_CONFIRMED T0052
+T0135,SOA -> T0139.,SOA -> MOVE_CONFIRMED T0139
+T0135,MSDS -> T0022 conditional.,MSDS -> DESTINATION_CANDIDATE T0022
+T0135,MSHA (agency) -> T0070 conditional.,MSHA -> DESTINATION_CANDIDATE T0070
+T0135,FMLA -> T0145 conditional.,FMLA -> DESTINATION_CANDIDATE T0145
+T0135,RMA -> T0134 if returns.,RMA -> DESTINATION_CANDIDATE T0134
+T0135,GSA -> T0232 if government purchasing.,GSA -> DESTINATION_CANDIDATE T0232
+T0135,JPA -> candidate pool (Java).,JPA -> KNOWN_SKILL_OR_TOOL 
+T0135,"MSA -> T0052 if Measurement System Analysis, T0204 if contracts.",MSA -> DESTINATION_CANDIDATE T0052
+T0135,"ASA -> T0118 if Cisco, else manual review.",ASA -> DESTINATION_CANDIDATE T0118
+T0137,"SOP development, SOP review, SOP authoring -> T0030 (preferred).",SOP development -> MOVE_CONFIRMED T0030
+T0137,"SOP development, SOP review, SOP authoring -> T0030 (preferred).",SOP review -> MOVE_CONFIRMED T0030
+T0137,"SOP development, SOP review, SOP authoring -> T0030 (preferred).",SOP authoring -> MOVE_CONFIRMED T0030
+T0137,SOPs -> T0030 or T0067 by full-member comparison.,SOPs -> DESTINATION_CANDIDATE T0030
+T0137,"ABAP, ABAP development, ABAP Query -> T0069 (ABAP Query kept distinct).",ABAP -> MOVE_CONFIRMED T0069
+T0137,"ABAP, ABAP development, ABAP Query -> T0069 (ABAP Query kept distinct).",ABAP development -> MOVE_CONFIRMED T0069
+T0137,"ABAP, ABAP development, ABAP Query -> T0069 (ABAP Query kept distinct).",ABAP Query -> MOVE_CONFIRMED T0069
+T0137,OWASP -> T0024 if knowledge required.,OWASP -> DESTINATION_CANDIDATE T0024
+T0137,"ARP, OSP -> context check.",ARP -> MANUAL_REVIEW 
+T0137,"ARP, OSP -> context check.",OSP -> MANUAL_REVIEW 
+T0145,Also receives FMLA (conditional).,info only
+T0150,"""ethical behavior""",info only
+T0150,flagged as possible trait (Rule E).,info only
+T0161,"RPA, RPA concepts, RPA development, RPA methodologies -> T0082 (kept distinct from generic automation).",RPA -> MOVE_CONFIRMED T0082
+T0161,"RPA, RPA concepts, RPA development, RPA methodologies -> T0082 (kept distinct from generic automation).",RPA concepts -> MOVE_CONFIRMED T0082
+T0161,"RPA, RPA concepts, RPA development, RPA methodologies -> T0082 (kept distinct from generic automation).",RPA development -> MOVE_CONFIRMED T0082
+T0161,"RPA, RPA concepts, RPA development, RPA methodologies -> T0082 (kept distinct from generic automation).",RPA methodologies -> MOVE_CONFIRMED T0082
+T0161,"Jira, Jira Software, Jira Portfolio -> T0244.",Jira -> MOVE_CONFIRMED T0244
+T0161,"Jira, Jira Software, Jira Portfolio -> T0244.",Jira Software -> MOVE_CONFIRMED T0244
+T0161,"Jira, Jira Software, Jira Portfolio -> T0244.",Jira Portfolio -> MOVE_CONFIRMED T0244
+T0161,CCPA -> T0053 conditional.,CCPA -> DESTINATION_CANDIDATE T0053
+T0161,RCRA -> T0319 conditional.,RCRA -> DESTINATION_CANDIDATE T0319
+T0161,ZPA -> T0024 after confirming acronym.,ZPA -> DESTINATION_CANDIDATE T0024
+T0172,"changeovers, rework, disassembly -> T0202.",changeovers -> MOVE_CONFIRMED T0202
+T0172,"changeovers, rework, disassembly -> T0202.",rework -> MOVE_CONFIRMED T0202
+T0172,"changeovers, rework, disassembly -> T0202.",disassembly -> MOVE_CONFIRMED T0202
+T0172,"quantity take-offs, take-offs -> T0133.",quantity take-offs -> MOVE_CONFIRMED T0133
+T0172,"quantity take-offs, take-offs -> T0133.",take-offs -> MOVE_CONFIRMED T0133
+T0172,"consolidating adjustments, consolidated eliminations -> T0054.",consolidating adjustments -> MOVE_CONFIRMED T0054
+T0172,"consolidating adjustments, consolidated eliminations -> T0054.",consolidated eliminations -> MOVE_CONFIRMED T0054
+T0172,"restructuring, redundancy, splitting -> held.",restructuring -> MANUAL_REVIEW 
+T0172,"restructuring, redundancy, splitting -> held.",redundancy -> MANUAL_REVIEW 
+T0172,"restructuring, redundancy, splitting -> held.",splitting -> MANUAL_REVIEW 
+T0172,CONDITION: list all members,info only
+T0172,"unseen ones -> T0202 if manufacturing, else nearest fitting topic, else misfit list.",info only
+T0183,"Keep production, production processes, production planning, production tools.",production -> STAYS 
+T0183,"Keep production, production processes, production planning, production tools.",production processes -> STAYS 
+T0183,"Keep production, production processes, production planning, production tools.",production planning -> STAYS 
+T0183,"Keep production, production processes, production planning, production tools.",production tools -> STAYS 
+T0183,"food production, catering production -> T0246 (check food service vs industrial).",food production -> DESTINATION_CANDIDATE T0246
+T0183,"food production, catering production -> T0246 (check food service vs industrial).",catering production -> DESTINATION_CANDIDATE T0246
+T0183,"media production, pre-production -> T0189.",media production -> MOVE_CONFIRMED T0189
+T0183,"media production, pre-production -> T0189.",pre-production -> MOVE_CONFIRMED T0189
+T0183,path to production -> T0297.,path to production -> MOVE_CONFIRMED T0297
+T0183,production support -> held.,production support -> MANUAL_REVIEW 
+T0183,Distinct from T0202.,info only
+T0189,"STRAYS: ""video marketplace"", ""interactive web video"" -> misfit list.",video marketplace -> MANUAL_REVIEW 
+T0189,"STRAYS: ""video marketplace"", ""interactive web video"" -> misfit list.",interactive web video -> MANUAL_REVIEW 
+T0189,"Also receives media production, pre-production, AMX/RMX (provisional).",info only
+T0205,"Keep 6 subcontracting members (""subcontracts""",count only (members not named)
+T0205,context check,info only
+T0205,"normalise ""managing subcontractors"").",info only
+T0205,PICC/central/peripheral line management -> T0207.,PICC line management -> MOVE_CONFIRMED T0207
+T0205,PICC/central/peripheral line management -> T0207.,central line management -> MOVE_CONFIRMED T0207
+T0205,PICC/central/peripheral line management -> T0207.,peripheral line management -> MOVE_CONFIRMED T0207
+T0205,line routing -> held.,line routing -> MANUAL_REVIEW 
+T0205,Not merged into T0153.,info only
+T0205,Wrong-parent note (under Electrical Engineering).,info only
+T0209,NX CAD -> T0142.,NX CAD -> MOVE_CONFIRMED T0142
+T0209,NX -> T0142 if Siemens NX.,NX -> DESTINATION_CANDIDATE T0142
+T0209,FRx -> T0085 if Microsoft FRx.,FRx -> DESTINATION_CANDIDATE T0085
+T0209,"AMX, RMX -> T0189 provisional.",AMX -> DESTINATION_CANDIDATE T0189
+T0209,"AMX, RMX -> T0189 provisional.",RMX -> DESTINATION_CANDIDATE T0189
+T0209,NXP -> T0343 only if NXP-based development is required.,NXP -> DESTINATION_CANDIDATE T0343
+T0209,IDX -> T0264 if healthcare billing.,IDX -> DESTINATION_CANDIDATE T0264
+T0209,Vertx -> candidate pool (Vert.x vs Vertex).,Vertx -> KNOWN_SKILL_OR_TOOL 
+T0209,REXX -> candidate pool (IBM mainframe,REXX -> KNOWN_SKILL_OR_TOOL 
+T0209,not merged with IBM i).,info only
+T0209,fax -> candidate pool.,fax -> KNOWN_SKILL_OR_TOOL 
+T0210,"Data center members fit the ""Data Center""",info only
+T0210,part of the name.,info only
+T0211,PLS-CADD -> T0337 (kept as its tool).,PLS-CADD -> MOVE_CONFIRMED T0337
+T0211,"Pardot -> marketing-automation candidate pool (fallback T0111), not T0127.",Pardot -> DESTINATION_CANDIDATE T0111
+T0211,DOT -> T0070 if regulations required.,DOT -> DESTINATION_CANDIDATE T0070
+T0211,PIC/s -> T0052 pharma / T0343 microcontrollers.,PIC/s -> DESTINATION_CANDIDATE T0052
+T0211,DU -> T0339 if Desktop Underwriter.,DU -> DESTINATION_CANDIDATE T0339
+T0211,PLS -> T0337 or T0113.,PLS -> DESTINATION_CANDIDATE T0337
+T0211,"CAN -> T0343 if CAN bus, else EXTRACTION_ERROR.",CAN -> DESTINATION_CANDIDATE T0343
+T0211,"OT, PAR, BOB -> context check.",OT -> MANUAL_REVIEW 
+T0211,"OT, PAR, BOB -> context check.",PAR -> MANUAL_REVIEW 
+T0211,"OT, PAR, BOB -> context check.",BOB -> MANUAL_REVIEW 
+T0245,"air handling units, computer room air handlers -> T0208.",air handling units -> MOVE_CONFIRMED T0208
+T0245,"air handling units, computer room air handlers -> T0208.",computer room air handlers -> MOVE_CONFIRMED T0208
+T0245,"material handling equipment, material handling vehicles -> T0058.",material handling equipment -> MOVE_CONFIRMED T0058
+T0245,"material handling equipment, material handling vehicles -> T0058.",material handling vehicles -> MOVE_CONFIRMED T0058
+T0245,Yard Management System -> T0285.,Yard Management System -> MOVE_CONFIRMED T0285
+T0245,food storage -> T0144.,food storage -> MOVE_CONFIRMED T0144
+T0245,Airtable -> T0007 conditional (kept as its own tool).,Airtable -> DESTINATION_CANDIDATE T0007
+T0245,"Open Air, AIR -> context check.",Open Air -> MANUAL_REVIEW 
+T0245,"Open Air, AIR -> context check.",AIR -> MANUAL_REVIEW 
+T0245,Air Mobility Command -> manual review (organisation name).,Air Mobility Command -> MANUAL_REVIEW 
+T0249,"Strays Passkey, Twistlock, computer functions, computerized system -> misfit list.",Passkey -> MANUAL_REVIEW 
+T0249,"Strays Passkey, Twistlock, computer functions, computerized system -> misfit list.",Twistlock -> MANUAL_REVIEW 
+T0249,"Strays Passkey, Twistlock, computer functions, computerized system -> misfit list.",computer functions -> MANUAL_REVIEW 
+T0249,"Strays Passkey, Twistlock, computer functions, computerized system -> misfit list.",computerized system -> MANUAL_REVIEW 
+T0255,"scope of practice, motions practice, PracticePanther -> misfit list (preserved).",scope of practice -> MANUAL_REVIEW 
+T0255,"scope of practice, motions practice, PracticePanther -> misfit list (preserved).",motions practice -> MANUAL_REVIEW 
+T0255,"scope of practice, motions practice, PracticePanther -> misfit list (preserved).",PracticePanther -> MANUAL_REVIEW 
+T0262,"AS9100, IATF16949, TS16949 -> T0282 (TS16949 normalised to IATF 16949 only after check).",AS9100 -> MOVE_CONFIRMED T0282
+T0262,"AS9100, IATF16949, TS16949 -> T0282 (TS16949 normalised to IATF 16949 only after check).",IATF16949 -> MOVE_CONFIRMED T0282
+T0262,"AS9100, IATF16949, TS16949 -> T0282 (TS16949 normalised to IATF 16949 only after check).",TS16949 -> MOVE_CONFIRMED T0282
+T0262,"ICH Q7, ICH Q9 -> T0052.",ICH Q7 -> MOVE_CONFIRMED T0052
+T0262,"ICH Q7, ICH Q9 -> T0052.",ICH Q9 -> MOVE_CONFIRMED T0052
+T0262,Rapid7 -> T0024.,Rapid7 -> MOVE_CONFIRMED T0024
+T0262,"Five9, AS400 -> candidate pool (AS400 linked to RPG for an IBM review).",Five9 -> KNOWN_SKILL_OR_TOOL 
+T0262,"Five9, AS400 -> candidate pool (AS400 linked to RPG for an IBM review).",AS400 -> KNOWN_SKILL_OR_TOOL 
+T0262,"7Ks, 9Ks -> T0118 if Cisco Nexus.",7Ks -> DESTINATION_CANDIDATE T0118
+T0262,"7Ks, 9Ks -> T0118 if Cisco Nexus.",9Ks -> DESTINATION_CANDIDATE T0118
+T0262,"PENDING: rename T0282 -> ""Quality Management Standards""",info only
+T0262,after full-member check.,info only
+T0268,"Keep cycle time, Cycle Time Analysis, cycle time improvement (provisional).",cycle time -> STAYS 
+T0268,"Keep cycle time, Cycle Time Analysis, cycle time improvement (provisional).",Cycle Time Analysis -> STAYS 
+T0268,"Keep cycle time, Cycle Time Analysis, cycle time improvement (provisional).",cycle time improvement -> STAYS 
+T0268,"cycle counts, cycle counting -> T0047.",cycle counts -> MOVE_CONFIRMED T0047
+T0268,"cycle counts, cycle counting -> T0047.",cycle counting -> MOVE_CONFIRMED T0047
+T0268,"sales cycles, full-cycle sales -> T0014.",sales cycles -> MOVE_CONFIRMED T0014
+T0268,"sales cycles, full-cycle sales -> T0014.",full-cycle sales -> MOVE_CONFIRMED T0014
+T0268,full cycle accounting -> T0054.,full cycle accounting -> MOVE_CONFIRMED T0054
+T0268,revenue cycle -> T0264 if healthcare.,revenue cycle -> DESTINATION_CANDIDATE T0264
+T0268,market cycles -> T0159 if analysis required.,market cycles -> DESTINATION_CANDIDATE T0159
+T0277,"""flush machines"", ""A/C machines operation"" -> context check.",flush machines operation -> MANUAL_REVIEW 
+T0277,"""flush machines"", ""A/C machines operation"" -> context check.",A/C machines operation -> MANUAL_REVIEW 
+T0277,Also receives kiln/nitriding furnace operation.,info only
+T0282,ISO 10993 -> T0116 candidate,ISO 10993 -> DESTINATION_CANDIDATE T0116
+T0282,ISO 11783 -> T0343 candidate,ISO11783 -> DESTINATION_CANDIDATE T0343
+T0293,Keep 9 sewing members (normalise hand stitching / hand sewing).,count only (members not named)
+T0293,hand brazing -> T0230.,hand brazing -> MOVE_CONFIRMED T0230
+T0293,Parent: BL2_041 (confirm by centroid distance).,info only
+T0295,"XenDesktop, XenApp -> T0166 (2024 names kept",XenDesktop -> MOVE_CONFIRMED T0166
+T0295,"XenDesktop, XenApp -> T0166 (2024 names kept",XenApp -> MOVE_CONFIRMED T0166
+T0295,Citrix Virtual Apps and Desktops as metadata).,info only
+T0295,AnyDesk -> T0089.,AnyDesk -> MOVE_CONFIRMED T0089
+T0295,XDR -> T0304 provisional.,XDR -> DESTINATION_CANDIDATE T0304
+T0295,xDSL -> T0065.,xDSL -> MOVE_CONFIRMED T0065
+T0295,XSD -> T0080 provisional.,XSD -> DESTINATION_CANDIDATE T0080
+T0295,viDesktop -> T0166 if virtual desktop.,viDesktop -> DESTINATION_CANDIDATE T0166
+T0295,X-Midas -> candidate pool.,X-Midas -> KNOWN_SKILL_OR_TOOL 
+T0295,XBR -> T0085 if XBRL.,XBR -> DESTINATION_CANDIDATE T0085
+T0295,"X -> T0048 if the platform, else EXTRACTION_ERROR.",X -> DESTINATION_CANDIDATE T0048
+T0299,"HMI, HMI development, HMI programming -> T0115 (normalise to one HMI skill later).",HMI -> MOVE_CONFIRMED T0115
+T0299,"HMI, HMI development, HMI programming -> T0115 (normalise to one HMI skill later).",HMI development -> MOVE_CONFIRMED T0115
+T0299,"HMI, HMI development, HMI programming -> T0115 (normalise to one HMI skill later).",HMI programming -> MOVE_CONFIRMED T0115
+T0299,EDI -> T0080 candidate.,EDI -> DESTINATION_CANDIDATE T0080
+T0299,OSI model -> T0147 candidate.,OSI model -> DESTINATION_CANDIDATE T0147
+T0299,GRI -> T0319 candidate.,GRI -> DESTINATION_CANDIDATE T0319
+T0299,"NPI, SPI, ICI implementation, KWI -> posting-context check.",NPI -> MANUAL_REVIEW 
+T0299,"NPI, SPI, ICI implementation, KWI -> posting-context check.",SPI -> MANUAL_REVIEW 
+T0299,"NPI, SPI, ICI implementation, KWI -> posting-context check.",ICI implementation -> MANUAL_REVIEW 
+T0299,"NPI, SPI, ICI implementation, KWI -> posting-context check.",KWI -> MANUAL_REVIEW 
+T0301,"SDN, SDN design, SD-WAN -> T0166.",SDN -> MOVE_CONFIRMED T0166
+T0301,"SDN, SDN design, SD-WAN -> T0166.",SDN design -> MOVE_CONFIRMED T0166
+T0301,"SDN, SDN design, SD-WAN -> T0166.",SD-WAN -> MOVE_CONFIRMED T0166
+T0301,CE-SDS -> T0116.,CE-SDS -> MOVE_CONFIRMED T0116
+T0301,"SDLC, SDLC tools -> candidate pool (future software-process topic",SDLC -> KNOWN_SKILL_OR_TOOL 
+T0301,"SDLC, SDLC tools -> candidate pool (future software-process topic",SDLC tools -> KNOWN_SKILL_OR_TOOL 
+T0301,not T0044).,info only
+T0301,"SDS, SDSF, SDS log, SDR reports -> context check.",SDS -> MANUAL_REVIEW 
+T0301,"SDS, SDSF, SDS log, SDR reports -> context check.",SDSF -> MANUAL_REVIEW 
+T0301,"SDS, SDSF, SDS log, SDR reports -> context check.",SDS log -> MANUAL_REVIEW 
+T0301,"SDS, SDSF, SDS log, SDR reports -> context check.",SDR reports -> MANUAL_REVIEW 
+T0308,"Keep Official Coding and Reporting Guidelines, E/M coding guidelines, coding guidelines, coding standards (check coding = medical).",Official Coding and Reporting Guidelines -> STAYS 
+T0308,"Keep Official Coding and Reporting Guidelines, E/M coding guidelines, coding guidelines, coding standards (check coding = medical).",E/M coding guidelines -> STAYS 
+T0308,"Keep Official Coding and Reporting Guidelines, E/M coding guidelines, coding guidelines, coding standards (check coding = medical).",coding guidelines -> STAYS 
+T0308,"Keep Official Coding and Reporting Guidelines, E/M coding guidelines, coding guidelines, coding standards (check coding = medical).",coding standards -> STAYS 
+T0308,DOT requirements -> T0070.,DOT requirements -> MOVE_CONFIRMED T0070
+T0308,PPE requirements -> T0022.,PPE requirements -> MOVE_CONFIRMED T0022
+T0308,audit requirements -> T0064.,audit requirements -> MOVE_CONFIRMED T0064
+T0308,"business requirements, DOL requirements, code requirements -> context check.",business requirements -> MANUAL_REVIEW 
+T0308,"business requirements, DOL requirements, code requirements -> context check.",DOL requirements -> MANUAL_REVIEW 
+T0308,"business requirements, DOL requirements, code requirements -> context check.",code requirements -> MANUAL_REVIEW 
+T0313,hardware installation -> T0025 or T0233.,hardware installation -> DESTINATION_CANDIDATE T0025
+T0313,software installation -> T0297.,software installation -> MOVE_CONFIRMED T0297
+T0313,window installation -> T0192.,window installation -> MOVE_CONFIRMED T0192
+T0313,manhole installation -> T0215 or construction.,manhole installation -> DESTINATION_CANDIDATE T0215
+T0313,"installation, installation techniques, installation service, installation best practices, product installation, tool installation requirements -> posting check (not not_a_skill).",installation -> MANUAL_REVIEW 
+T0313,"installation, installation techniques, installation service, installation best practices, product installation, tool installation requirements -> posting check (not not_a_skill).",installation techniques -> MANUAL_REVIEW 
+T0313,"installation, installation techniques, installation service, installation best practices, product installation, tool installation requirements -> posting check (not not_a_skill).",installation service -> MANUAL_REVIEW 
+T0313,"installation, installation techniques, installation service, installation best practices, product installation, tool installation requirements -> posting check (not not_a_skill).",installation best practices -> MANUAL_REVIEW 
+T0313,"installation, installation techniques, installation service, installation best practices, product installation, tool installation requirements -> posting check (not not_a_skill).",product installation -> MANUAL_REVIEW 
+T0313,"installation, installation techniques, installation service, installation best practices, product installation, tool installation requirements -> posting check (not not_a_skill).",tool installation requirements -> MANUAL_REVIEW 
+T0313,CONDITION: full-membership check,info only
+T0313,"keep a narrower ""IT Installation and Configuration""",info only
+T0313,if a coherent subgroup exists.,info only
+T0315,"Keep authentication, user authentication, authentication systems, authentication protocols (check individual protocols: OAuth is mainly authorization).",authentication -> STAYS 
+T0315,"Keep authentication, user authentication, authentication systems, authentication protocols (check individual protocols: OAuth is mainly authorization).",user authentication -> STAYS 
+T0315,"Keep authentication, user authentication, authentication systems, authentication protocols (check individual protocols: OAuth is mainly authorization).",authentication systems -> STAYS 
+T0315,"Keep authentication, user authentication, authentication systems, authentication protocols (check individual protocols: OAuth is mainly authorization).",authentication protocols -> STAYS 
+T0315,"prior authorizations, pre-authorization -> T0261 provisional (possible own topic in Sprint 5).",prior authorizations -> DESTINATION_CANDIDATE T0261
+T0315,"prior authorizations, pre-authorization -> T0261 provisional (possible own topic in Sprint 5).",pre-authorization -> DESTINATION_CANDIDATE T0261
+T0315,travel authorizations -> misfit list.,travel authorizations -> MANUAL_REVIEW 
+T0315,"authorizations, authorization, authorization analysis -> IT: T0341 / healthcare: T0261 after context check.",authorizations -> DESTINATION_CANDIDATE T0341
+T0315,"authorizations, authorization, authorization analysis -> IT: T0341 / healthcare: T0261 after context check.",authorization -> DESTINATION_CANDIDATE T0341
+T0315,"authorizations, authorization, authorization analysis -> IT: T0341 / healthcare: T0261 after context check.",authorization analysis -> DESTINATION_CANDIDATE T0341
+T0320,"STRAYS: ""regression testing"" -> T0020.",regression testing -> MOVE_CONFIRMED T0020
+T0320,"""multivariant experiments"" -> misfit list.",multivariant experiments -> MANUAL_REVIEW 
+T0322,runbook development -> T0030 (preferred).,runbook development -> MOVE_CONFIRMED T0030
+T0322,"runbooks -> T0278 if incident-related, else T0030.",runbooks -> DESTINATION_CANDIDATE T0278
+T0322,SOAR playbooks -> T0024.,SOAR playbooks -> MOVE_CONFIRMED T0024
+T0322,role-play simulation -> T0108.,role-play simulation -> MOVE_CONFIRMED T0108
+T0322,"game engines, table games, RPG programming (likely IBM RPG), playbook development, games, playfiles -> candidate pool / context check.",game engines -> MANUAL_REVIEW 
+T0322,"game engines, table games, RPG programming (likely IBM RPG), playbook development, games, playfiles -> candidate pool / context check.",table games -> MANUAL_REVIEW 
+T0322,"game engines, table games, RPG programming (likely IBM RPG), playbook development, games, playfiles -> candidate pool / context check.",RPG programming -> MANUAL_REVIEW 
+T0322,"game engines, table games, RPG programming (likely IBM RPG), playbook development, games, playfiles -> candidate pool / context check.",playbook development -> MANUAL_REVIEW 
+T0322,"game engines, table games, RPG programming (likely IBM RPG), playbook development, games, playfiles -> candidate pool / context check.",games -> MANUAL_REVIEW 
+T0322,"game engines, table games, RPG programming (likely IBM RPG), playbook development, games, playfiles -> candidate pool / context check.",playfiles -> MANUAL_REVIEW 
+T0322,Keep posting IDs with ambiguous members.,info only
+T0323,Keep 7.,count only (members not named)
+T0323,"Business Objects, YourCause, depalletizers -> misfit list (preserved).",Business Objects -> MANUAL_REVIEW 
+T0323,"Business Objects, YourCause, depalletizers -> misfit list (preserved).",YourCause -> MANUAL_REVIEW 
+T0323,"Business Objects, YourCause, depalletizers -> misfit list (preserved).",depalletizers -> MANUAL_REVIEW 
+T0328,product recommendations -> T0109.,product recommendations -> MOVE_CONFIRMED T0109
+T0328,"landscaping, landscape installation -> candidate pool (installation: possible task, Rule B).",landscaping -> KNOWN_SKILL_OR_TOOL 
+T0328,"landscaping, landscape installation -> candidate pool (installation: possible task, Rule B).",landscape installation -> KNOWN_SKILL_OR_TOOL 
+T0328,galvanized/galvannealed products -> T0368 candidates after posting check.,galvanized products -> DESTINATION_CANDIDATE T0368
+T0328,galvanized/galvannealed products -> T0368 candidates after posting check.,galvannealed products -> DESTINATION_CANDIDATE T0368
+T0328,landscape/landscaping/nursery/pharmaceutical/eyewear products -> manual review.,landscape products -> MANUAL_REVIEW 
+T0328,landscape/landscaping/nursery/pharmaceutical/eyewear products -> manual review.,landscaping products -> MANUAL_REVIEW 
+T0328,landscape/landscaping/nursery/pharmaceutical/eyewear products -> manual review.,nursery products -> MANUAL_REVIEW 
+T0328,landscape/landscaping/nursery/pharmaceutical/eyewear products -> manual review.,pharmaceutical products -> MANUAL_REVIEW 
+T0328,landscape/landscaping/nursery/pharmaceutical/eyewear products -> manual review.,eyewear products -> MANUAL_REVIEW 
+T0338,FTP -> T0147.,FTP -> MOVE_CONFIRMED T0147
+T0338,FTTH -> T0355.,FTTH -> MOVE_CONFIRMED T0355
+T0338,FTIR -> T0218.,FTIR -> MOVE_CONFIRMED T0218
+T0338,GASB -> T0054 if standards required.,GASB -> DESTINATION_CANDIDATE T0054
+T0338,FedRAMP -> T0024 (kept as named item).,FedRAMP -> MOVE_CONFIRMED T0024
+T0338,TIBCO BWCE -> T0080.,TIBCO BWCE -> MOVE_CONFIRMED T0080
+T0338,"EJB -> candidate pool (Java, with JPA).",EJB -> KNOWN_SKILL_OR_TOOL 
+T0338,BDC -> T0069 if SAP.,BDC -> DESTINATION_CANDIDATE T0069
+T0338,"FTB, BBB -> context check (BBB likely organisation).",FTB -> MANUAL_REVIEW 
+T0338,"FTB, BBB -> context check (BBB likely organisation).",BBB -> MANUAL_REVIEW 
+T0340,QBO -> T0212.,QBO -> MOVE_CONFIRMED T0212
+T0340,Stripo -> T0111.,Stripo -> MOVE_CONFIRMED T0111
+T0340,TCO models -> T0141 conditional.,TCO models -> DESTINATION_CANDIDATE T0141
+T0340,Cato -> T0024 conditional.,Cato -> DESTINATION_CANDIDATE T0024
+T0340,CATV -> telecom/networking (T0355 only if fibre).,CATV -> DESTINATION_CANDIDATE T0355
+T0340,MRO -> T0232 or T0046 by context.,MRO -> DESTINATION_CANDIDATE T0232
+T0340,HMO -> health-insurance candidate (T0264 only if billing).,HMO -> DESTINATION_CANDIDATE T0264
+T0340,Miro -> candidate pool.,Miro -> KNOWN_SKILL_OR_TOOL 
+T0340,Ciso -> EXTRACTION_ERROR_CANDIDATE (job title).,Ciso -> EXTRACTION_ERROR_CANDIDATE 
+T0340,ortho -> healthcare candidate pool (context check).,ortho -> MANUAL_REVIEW 
+T0342,"Keep active learning, learning strategies (O*NET Basic Skills).",active learning -> STAYS 
+T0342,"Keep active learning, learning strategies (O*NET Basic Skills).",learning strategies -> STAYS 
+T0342,learning objectives -> T0108.,learning objectives -> MOVE_CONFIRMED T0108
+T0342,Scikit-Learn -> T0195.,Scikit-Learn -> MOVE_CONFIRMED T0195
+T0342,"Rapid/Quick/fast/continuous learning, learning new systems -> NOT_A_SKILL_CANDIDATE (trait wording, Rule E).",rapid learning -> NOT_A_SKILL_CANDIDATE 
+T0342,"Rapid/Quick/fast/continuous learning, learning new systems -> NOT_A_SKILL_CANDIDATE (trait wording, Rule E).",quick learning -> NOT_A_SKILL_CANDIDATE 
+T0342,"Rapid/Quick/fast/continuous learning, learning new systems -> NOT_A_SKILL_CANDIDATE (trait wording, Rule E).",fast learning -> NOT_A_SKILL_CANDIDATE 
+T0342,"Rapid/Quick/fast/continuous learning, learning new systems -> NOT_A_SKILL_CANDIDATE (trait wording, Rule E).",continuous learning -> NOT_A_SKILL_CANDIDATE 
+T0342,"Rapid/Quick/fast/continuous learning, learning new systems -> NOT_A_SKILL_CANDIDATE (trait wording, Rule E).",learning new systems -> NOT_A_SKILL_CANDIDATE 
+T0342,"""learning"" -> context check.",learning -> MANUAL_REVIEW 
+T0352,"Keep 6 (""credits""",count only (members not named)
+T0352,context check).,info only
+T0352,commercial terms -> T0347.,commercial terms -> MOVE_CONFIRMED T0347
+T0352,"commercial real estate transactions, commercial real estate, commercial insurance sales -> misfit list (possible later home for insurance sales: T0109).",commercial real estate transactions -> MANUAL_REVIEW 
+T0352,"commercial real estate transactions, commercial real estate, commercial insurance sales -> misfit list (possible later home for insurance sales: T0109).",commercial real estate -> MANUAL_REVIEW 
+T0352,"commercial real estate transactions, commercial real estate, commercial insurance sales -> misfit list (possible later home for insurance sales: T0109).",commercial insurance sales -> MANUAL_REVIEW 
+T0353,"Keep kitchen equipment operation, commercial food preparation equipment, cafe equipment, dish machine",kitchen equipment operation -> STAYS 
+T0353,"Keep kitchen equipment operation, commercial food preparation equipment, cafe equipment, dish machine",commercial food preparation equipment -> STAYS 
+T0353,"Keep kitchen equipment operation, commercial food preparation equipment, cafe equipment, dish machine",cafe equipment -> STAYS 
+T0353,"Keep kitchen equipment operation, commercial food preparation equipment, cafe equipment, dish machine",dish machine -> STAYS 
+T0353,food processing equipment conditional (T0277 if industrial).,info only
+T0353,"kiln operation, nitriding furnace operation -> T0277.",kiln operation -> MOVE_CONFIRMED T0277
+T0353,"kiln operation, nitriding furnace operation -> T0277.",nitriding furnace operation -> MOVE_CONFIRMED T0277
+T0353,heating plant operations -> T0208 conditional.,heating plant operations -> DESTINATION_CANDIDATE T0208
+T0353,"process equipment, Weber machines -> context check.",process equipment -> MANUAL_REVIEW 
+T0353,"process equipment, Weber machines -> context check.",Weber machines -> MANUAL_REVIEW 
+T0353,Possible wrong parent.,info only
+T0372,"29CFR 1910, 29CFR 1926 -> T0070.",29CFR 1910 -> MOVE_CONFIRMED T0070
+T0372,"29CFR 1910, 29CFR 1926 -> T0070.",29CFR 1926 -> MOVE_CONFIRMED T0070
+T0372,40CFR -> T0070 or T0319 (context).,40CFR -> DESTINATION_CANDIDATE T0070
+T0372,49CFR -> T0070 or transport (context).,49CFR -> DESTINATION_CANDIDATE T0070
+T0372,21CFR820 -> T0052 (kept as written,21CFR820 -> MOVE_CONFIRMED T0052
+T0372,QMSR as metadata).,info only
+T0372,"40G, 25G, 10G -> T0065 conditional.",40G -> DESTINATION_CANDIDATE T0065
+T0372,"40G, 25G, 10G -> T0065 conditional.",25G -> DESTINATION_CANDIDATE T0065
+T0372,"40G, 25G, 10G -> T0065 conditional.",10G -> DESTINATION_CANDIDATE T0065
+T0372,10-key -> T0249.,10-key -> MOVE_CONFIRMED T0249
+T0372,ON24 -> T0167.,ON24 -> MOVE_CONFIRMED T0167
+T0372,Regulations count only where postings ask for them (Rule A).,info only

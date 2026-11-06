@@ -1,0 +1,136 @@
+{
+ "leaves_before": 335,
+ "leaves_after": 330,
+ "removed": [
+  "T0026",
+  "T0172",
+  "T0299",
+  "T0301",
+  "T0313",
+  "T0328"
+ ],
+ "reinstated": [
+  "T0293"
+ ],
+ "renames_applied": [
+  [
+   "T0002",
+   "Team Management and Teamcenter Tools",
+   "Team Leadership and Management"
+  ],
+  [
+   "T0017",
+   "Data and Systems Analysis",
+   "Analytical Approaches"
+  ],
+  [
+   "T0067",
+   "Organizational Policy Management",
+   "Policy Administration and Advocacy"
+  ],
+  [
+   "T0070",
+   "Construction and Safety Regulations",
+   "Construction, Safety and Environmental Regulations"
+  ],
+  [
+   "T0090",
+   "Reading and Literacy Skills",
+   "Reading and Literacy"
+  ],
+  [
+   "T0110",
+   "CRM and Related Software Tools",
+   "CRM Systems"
+  ],
+  [
+   "T0111",
+   "Email Marketing",
+   "Email Communication and Marketing"
+  ],
+  [
+   "T0183",
+   "Production Planning and Processes",
+   "Production Planning"
+  ],
+  [
+   "T0205",
+   "Subcontractor and Line Management",
+   "Subcontractor Management"
+  ],
+  [
+   "T0255",
+   "Project Scoping and Scope Management",
+   "Project Scoping"
+  ],
+  [
+   "T0268",
+   "Cycle Time and Counting",
+   "Cycle Time Analysis"
+  ],
+  [
+   "T0282",
+   "ISO Management Standards",
+   "Management System Standards"
+  ],
+  [
+   "T0293",
+   "Sewing and Brazing Techniques",
+   "Sewing Techniques"
+  ],
+  [
+   "T0307",
+   "Practice Acts and Regulations",
+   "Healthcare and Welfare Practice Acts and Laws"
+  ],
+  [
+   "T0308",
+   "Coding and Business Requirements",
+   "Medical Coding Guidelines"
+  ],
+  [
+   "T0315",
+   "Authorization and Authentication",
+   "Authentication Systems"
+  ],
+  [
+   "T0323",
+   "Customization and Personalization",
+   "Software Customization"
+  ],
+  [
+   "T0342",
+   "Learning and Development Strategies",
+   "Learning Strategies"
+  ],
+  [
+   "T0352",
+   "Commercial Credit and Transactions",
+   "Commercial Credit"
+  ],
+  [
+   "T0353",
+   "Food Equipment Operation",
+   "Commercial Food Equipment Operation"
+  ]
+ ],
+ "renames_held": [
+  [
+   "T0282",
+   "ISO Management Standards",
+   "Quality Management Standards",
+   "not supported by full members (ISO 14001/14000, 17025, 10993, 11783); Dhanush chose 'Management System Standards' instead (applied)"
+  ]
+ ],
+ "conflicts_mixed_vs_sheets": [],
+ "status_counts": {
+  "STAYS": 2107,
+  "MANUAL_REVIEW": 847,
+  "DESTINATION_CANDIDATE": 760,
+  "MOVE_CONFIRMED": 123,
+  "KNOWN_SKILL_OR_TOOL": 13,
+  "NOT_A_SKILL_CANDIDATE": 8,
+  "EXTRACTION_ERROR_CANDIDATE": 1
+ },
+ "unmatched": 0
+}

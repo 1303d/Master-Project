@@ -1,0 +1,14 @@
+{
+ "leaves": 330,
+ "tree_leaves": 330,
+ "library_branch_topics": 0,
+ "transversal_in_leaves": 37,
+ "reviewed_members_leaving": 246,
+ "confirmed_moves_joining": 123,
+ "cuts_meeting_rule": [
+  "B"
+ ],
+ "chosen_cut": "B",
+ "groups_unchanged": 4,
+ "groups_renamed": 29
+}

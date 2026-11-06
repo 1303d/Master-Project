@@ -1,0 +1,331 @@
+topic_id,name
+T0001,Communication
+T0002,Team Leadership and Management
+T0003,Creative and Strategic Thinking
+T0004,Microsoft Software Proficiency
+T0005,Verbal Communication
+T0006,Task Prioritization and Management
+T0007,Database Management
+T0008,Cross‑Functional Collaboration
+T0009,Technical Troubleshooting
+T0010,Client Relationship Management
+T0011,Process Improvement
+T0012,Web Development Technologies
+T0013,Leadership Styles
+T0014,Sales Process Management
+T0015,Multilingual Proficiency
+T0016,Time and Calendar Management
+T0017,Analytical Approaches
+T0019,Project Management Methodologies
+T0020,Software Testing Practices
+T0021,Regulatory Compliance
+T0022,Workplace Safety Practices
+T0023,Presentation Development
+T0024,Information Security
+T0025,Desktop Computing
+T0027,Mathematical Calculations
+T0028,Budget Management
+T0029,Team Supervision
+T0030,Technical Documentation
+T0031,Planning
+T0032,Performance Monitoring
+T0033,Business and Financial Analysis
+T0034,Training Development
+T0035,Shell Scripting
+T0036,Strategic Planning
+T0037,Risk Management
+T0038,Account Management
+T0039,Cardiac Monitoring
+T0041,Assessment and Evaluation
+T0042,Data Analytics
+T0043,Telephone and Telephony
+T0044,Agile Methodologies
+T0045,Negotiation Practices
+T0046,Maintenance Operations
+T0047,Inventory Management
+T0048,Social Media Management
+T0049,Measuring Instruments
+T0050,Hand and Power Tools
+T0051,Industry and Technical Knowledge
+T0052,Quality Management Systems
+T0053,Privacy and Data Protection
+T0054,Accounting and Bookkeeping
+T0055,Medical Record Documentation
+T0056,Product Development Management
+T0058,Material Handling Equipment Operation
+T0059,Financial Planning and Investment Strategies
+T0060,Therapeutic Treatment Planning
+T0061,REST API Development
+T0062,Technical Specification Development
+T0063,Cleaning and Disinfection Procedures
+T0064,Audit and Compliance Processes
+T0065,Computer Networking Fundamentals
+T0066,Cloud Computing Solutions
+T0067,Policy Administration and Advocacy
+T0068,Staffing and Personnel Management
+T0069,SAP Enterprise Resource Planning
+T0070,"Construction, Safety and Environmental Regulations"
+T0071,Industry Standards
+T0072,Task Scheduling
+T0073,Insurance Coverage Forms
+T0074,Medical Procedures
+T0075,Diagnostic Imaging
+T0076,Research Methodologies
+T0077,Mobile Devices and Apps
+T0078,Speech-Language Therapy
+T0079,Business Reporting
+T0080,System Integration Architecture
+T0081,Reconciliation Processes
+T0082,Automation Technologies
+T0083,Equipment Repair Techniques
+T0084,Structural Design and Construction
+T0085,Financial Reporting
+T0086,Software Applications
+T0087,Microsoft Azure Cloud Services
+T0089,IT Service Desk Support
+T0090,Reading and Literacy
+T0091,Recipe Development
+T0092,AWS Cloud Services
+T0093,Financial and Operational Forecasting
+T0094,Adobe Creative Suite Tools
+T0095,Data and 3D Modeling
+T0096,Professional Writing
+T0097,Customer Relationship Management
+T0098,Data Engineering and Management
+T0099,Medication Management
+T0100,Digital Design and Visual Literacy
+T0101,Cash Handling and Management
+T0102,Crisis and Emergency Response
+T0105,Nursing Practice and Theory
+T0106,Technical Drawing and Design
+T0107,Dispute and Complaint Resolution
+T0108,Instructional Design and Teaching Methods
+T0109,Product Selling and Upselling Techniques
+T0110,CRM Systems
+T0111,Email Communication and Marketing
+T0112,Data Entry Software
+T0113,Statistical Analysis
+T0114,Data Validation and Verification
+T0115,Control Systems Engineering
+T0116,Laboratory Testing
+T0117,Mechanical Engineering Skills
+T0118,Cisco Network and Firewall
+T0119,Project Implementation Planning
+T0120,Nutrition Counseling and Diet Planning
+T0122,KPI Dashboard Management
+T0123,User Interface and Experience Design
+T0124,Media Strategy and Buying
+T0125,Web Application Development
+T0126,System Monitoring Solutions
+T0127,Salesforce Platform Development
+T0128,Enterprise Resource Planning Systems
+T0129,Analog and Digital Circuit Design
+T0130,Quality Inspection Procedures
+T0131,Data Storage Management
+T0132,Fire and Safety Protection Systems
+T0133,Cost Estimation Techniques
+T0134,Order Management Processes
+T0136,Patient Interaction and Education
+T0138,Regulatory Affairs Documentation
+T0139,System and Software Architecture
+T0140,Garment and Eyewear Fitting
+T0141,Cost Accounting and Management
+T0142,3D CAD and Design Software
+T0143,Stakeholder Engagement and Management
+T0144,Food Safety and Handling
+T0145,Compensation and Benefits Administration
+T0146,Freight Forwarding and Shipping
+T0147,Network Communication Protocols
+T0148,Media Editing and Post‑Production
+T0149,Operations Management and Support
+T0150,Professional Ethics and Conduct
+T0151,Recruitment and Hiring
+T0152,Marketing Strategy Development
+T0153,Vendor Management
+T0154,Workflow Design and Management
+T0156,Case Management Solutions
+T0157,Content Strategy and Distribution
+T0158,Oral Hygiene Practices
+T0159,Trend Analysis and Monitoring
+T0160,Operating System Administration
+T0163,Sanitation Standards
+T0164,Valuation and Business Modeling
+T0165,Electrical Wiring Design
+T0166,Virtualization and Cloud Networking
+T0167,Event Management and Streaming
+T0168,Following Work Instructions
+T0169,Deal and Financial Closing
+T0170,Behavior Intervention and Management
+T0171,Site Experience Design
+T0173,Master Data Management
+T0174,Optimization Strategies
+T0175,Purchasing Processes
+T0176,Supplier Sourcing and Management
+T0178,Problem and Issue Management
+T0179,Patient-Centered Care
+T0180,Lead Generation and Management
+T0181,Layout Design
+T0182,Legal Document Drafting
+T0183,Production Planning
+T0184,SharePoint Administration and Development
+T0185,Payroll Management
+T0186,Care Planning
+T0187,Data Lake and Platform Technologies
+T0188,Digital Advertising
+T0189,Video Production and AV Equipment
+T0191,Renal and Immunology Clinical Skills
+T0192,Construction and Fabrication Techniques
+T0194,Human Development and Learning
+T0195,Artificial Intelligence and Machine Learning
+T0196,Brand Strategy and Management
+T0197,Software Architecture Design
+T0199,Printing Hardware and Ink Management
+T0200,Epicor ERP System Modules
+T0201,Wireless Networking
+T0202,Manufacturing Processes
+T0203,Power BI and Business Intelligence Tools
+T0204,Contract Management
+T0205,Subcontractor Management
+T0206,Mechanical Ventilation and Airway Management
+T0207,IV and Injection Therapy
+T0208,HVAC and Refrigeration Systems
+T0210,Data Center and Cloud Migration
+T0212,Financial Software Systems
+T0213,Electrical Schematics Design
+T0214,Load Balancing and Multithreading
+T0215,Water Treatment and Distribution Systems
+T0216,Reliability and Engineering Management
+T0217,Corrective and Preventive Action Planning
+T0218,Chemistry and Materials Science
+T0219,Ticketing and Store Operations Software
+T0220,IT Infrastructure Architecture
+T0221,Version Control Systems
+T0222,Organizational and Interpersonal Skills
+T0223,Data Cleaning and Curation
+T0224,Feedback and Needs Analysis
+T0225,Business Metrics Management
+T0226,Prevention and Control Measures
+T0227,Specimen Handling Procedures
+T0228,Oracle Cloud Applications
+T0230,Welding Techniques and Equipment
+T0232,Procurement Management
+T0233,Hardware Engineering
+T0235,Loan Origination Processes
+T0236,Proposal Development
+T0238,Interview Techniques
+T0239,Styling and Decorative Design
+T0240,Coordination Management
+T0241,Asset Management
+T0242,Mechanical and Thermal Testing
+T0243,Plumbing Installation and Maintenance
+T0244,Issue and Project Tracking
+T0246,Food and Beverage Service Operations
+T0247,Network Proxy and VPN Tools
+T0248,Taxation Types and Regulations
+T0249,Keyboard and Typing Skills
+T0250,Document Management and Cataloguing
+T0252,Electrical Design and Systems
+T0254,Pricing Strategy and Management
+T0255,Project Scoping
+T0256,Electrical Equipment Installation and Maintenance
+T0257,Equipment Setup and Operation
+T0258,Medical and Dental Charting
+T0259,Equipment Testing and Diagnostics
+T0260,Partnership Management and Taxation
+T0261,Claims Processing
+T0263,Query Optimization
+T0264,Billing Management
+T0265,Parts Catalog Management
+T0266,Switch and Switchgear Configuration
+T0267,Data Pipeline Development
+T0268,Cycle Time Analysis
+T0269,News Writing and Editing
+T0270,Actuarial Analysis
+T0271,Clinical Education
+T0274,Coding and Coding Systems
+T0275,Fundraising and Outreach
+T0277,Machinery Operation
+T0278,Incident Management
+T0279,Sampling and Sample Handling
+T0280,Pallet Jack Operation
+T0281,Construction and Regulatory Codes
+T0282,Management System Standards
+T0283,Enterprise Platform Implementation
+T0284,Large-Scale Data Management
+T0285,Warehouse Management Systems
+T0286,Data Processing Techniques
+T0287,Retention and Incentive Strategies
+T0288,Digital Storytelling
+T0289,Animation and Motion Graphics
+T0290,Tax Return Preparation
+T0291,Scanner Operation
+T0292,Hydraulic Systems
+T0293,Sewing Techniques
+T0294,Cultural Competence
+T0296,Corporate Finance
+T0297,Software Deployment
+T0298,Litigation Practice
+T0300,Visual Inspection
+T0302,Qualification Processes
+T0303,System Configuration
+T0304,Threat Intelligence and Analysis
+T0306,Diagnostic Testing
+T0307,Healthcare and Welfare Practice Acts and Laws
+T0308,Medical Coding Guidelines
+T0309,Bid Management Process
+T0310,Clinical Trial Management
+T0311,RFI/RFP Response Management
+T0312,Emergency Medical Triage
+T0314,Clinical Practice Guidelines
+T0315,Authentication Systems
+T0317,Portfolio Management
+T0318,Biomedical Assay Development
+T0319,Environmental Management and Sustainability
+T0320,Regression Modeling
+T0321,Investigation Techniques
+T0323,Software Customization
+T0324,Payment Processing
+T0325,Banking and Loan Products
+T0326,Consulting Services
+T0327,Electrical Testing and Measurement
+T0329,Soldering Techniques
+T0330,Cell Culture and Flow Cytometry
+T0331,Human Resources Management
+T0332,Algorithmic Trading Platforms
+T0333,Geographic Information Systems
+T0334,Consumer Market Insights
+T0335,Screening Procedures
+T0336,Electric Motor Control
+T0337,Low and High Voltage Electrical Systems
+T0339,Underwriting Guidelines
+T0341,User Access Management
+T0342,Learning Strategies
+T0343,Embedded Firmware Development
+T0344,Procedural Rules Management
+T0345,Retail Operations Management
+T0346,Medical Equipment Handling
+T0347,Commercial Contract Management
+T0348,Survey Design and Execution
+T0349,ML Workflow Platforms
+T0350,Specialized Patient Care
+T0351,Menu Development
+T0352,Commercial Credit
+T0353,Commercial Food Equipment Operation
+T0354,Invoice Processing
+T0355,Fiber Optics & Laser Systems
+T0356,Fleet Management Systems
+T0357,Messaging Strategy
+T0358,Onboarding Processes
+T0359,Piping and Ductwork
+T0360,Lease Administration
+T0361,Licensing Agreements and Regulations
+T0362,Flowchart and Diagramming Tools
+T0363,Network and Signal Analyzer Tools
+T0364,Pump and Fluid System Design
+T0365,Psychology Disciplines
+T0366,Transaction Processing and Management
+T0367,PCB Design and Manufacturing
+T0368,Coating and Insulation Materials
+T0369,Product Labeling and Compliance
+T0370,Pneumatic Equipment and Controls
+T0373,Aruba Networking Solutions

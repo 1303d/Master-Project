@@ -1,0 +1,909 @@
+skill_key,topic_id,n_postings,n_templates,lift,p_value,q_value,strength
+accountability,T0107,2,2,8.806,0.0199,0.61,weak
+accountability,T0109,2,2,10.567,0.014,0.518,weak
+accountability,T0130,2,2,10.807,0.0134,0.51,weak
+accountability,T0224,2,2,16.397,0.00594,0.327,weak
+accountability,T0228,1,1,29.719,0.0332,0.791,weak
+active listening,T0051,5,5,4.767,0.00301,0.218,weak
+active listening,T0090,9,6,8.765,3.48e-05,0.00944,strong
+active listening,T0107,4,4,6.709,0.00243,0.192,weak
+active listening,T0173,2,2,4.767,0.0643,1.0,weak
+adaptability,T0078,9,8,4.473,0.000288,0.0462,strong
+adaptability,T0090,7,6,3.409,0.00714,0.36,weak
+adaptability,T0109,9,7,5.479,0.000197,0.0345,strong
+adaptability,T0150,4,4,3.613,0.0229,0.658,weak
+adaptability,T0277,3,3,4.803,0.0227,0.657,weak
+advocacy,T0150,2,2,10.838,0.0135,0.51,weak
+advocacy,T0156,3,3,15.095,0.000767,0.0932,weak
+advocacy,T0182,2,2,13.208,0.00917,0.418,weak
+advocacy,T0298,2,2,30.19,0.00176,0.162,weak
+advocacy,T0365,1,1,26.417,0.0373,0.84,weak
+analysis,T0007,3,3,5.225,0.0148,0.531,weak
+analysis,T0027,2,2,4.454,0.0693,1.0,weak
+analysis,T0098,3,3,15.38,0.000661,0.0851,weak
+analysis,T0127,2,2,15.527,0.00652,0.342,weak
+analysis,T0288,1,1,15.095,0.0645,1.0,weak
+analytical,T0033,36,36,3.017,8.56e-11,3.04e-07,strong
+analytical,T0054,24,24,2.567,4.84e-06,0.00212,strong
+analytical,T0059,26,26,2.977,6.47e-08,7.45e-05,strong
+analytical,T0085,20,20,2.622,2.22e-05,0.00667,strong
+analytical,T0093,25,25,3.278,1.2e-08,1.79e-05,strong
+analytics,T0152,3,3,10.705,0.00229,0.186,weak
+analytics,T0159,3,3,11.254,0.00198,0.171,weak
+analytics,T0269,2,2,19.508,0.00431,0.271,weak
+asset management,T0046,3,3,11.058,0.00162,0.153,weak
+asset management,T0149,2,2,15.463,0.00644,0.341,weak
+asset management,T0208,2,2,25.36,0.00241,0.192,weak
+asset management,T0256,2,2,25.36,0.00241,0.192,weak
+attention to detail,T0054,31,31,2.179,4.17e-06,0.00186,strong
+attention to detail,T0059,26,26,1.956,0.000225,0.0383,strong
+attention to detail,T0081,28,28,2.168,1.41e-05,0.00471,strong
+attention to detail,T0094,20,20,2.671,5.93e-06,0.0024,strong
+auditing,T0159,3,3,8.606,0.00444,0.277,weak
+auditing,T0217,3,3,11.574,0.00188,0.168,weak
+automation,T0024,7,7,5.789,0.000116,0.0237,strong
+automation,T0035,10,10,10.422,7.68e-09,1.23e-05,strong
+automation,T0042,6,6,5.434,0.000559,0.0764,weak
+automation,T0092,6,6,8.613,4.14e-05,0.0105,strong
+automation,T0131,7,7,12.385,6.48e-07,0.000462,strong
+bilingual,T0047,3,2,5.168,0.0536,0.988,weak
+bilingual,T0243,1,1,13.208,0.0734,1.0,weak
+bilingual,T0270,2,1,13.208,0.0734,1.0,weak
+bilingual,T0291,1,1,13.208,0.0734,1.0,weak
+bilingual,T0345,1,1,16.982,0.0575,1.0,weak
+bill of materials,T0106,3,3,14.859,0.000774,0.0938,weak
+bill of materials,T0119,3,3,13.985,0.000926,0.106,weak
+bill of materials,T0142,3,3,19.277,0.000355,0.0541,weak
+bill of materials,T0216,3,3,27.433,0.000121,0.0247,weak
+bookkeeping,T0038,5,5,12.351,2.06e-05,0.00627,strong
+bookkeeping,T0081,6,6,16.539,3.44e-07,0.000289,strong
+bookkeeping,T0085,4,4,12.271,0.000186,0.0333,weak
+bookkeeping,T0185,3,3,21.133,0.000287,0.0461,weak
+bookkeeping,T0212,4,4,27.171,7.44e-06,0.00285,weak
+budget management,T0036,10,10,5.337,7.61e-06,0.0029,strong
+budget management,T0048,5,5,5.08,0.00249,0.194,weak
+budget management,T0068,6,6,4.403,0.00189,0.168,weak
+budget management,T0072,9,9,6.697,3.54e-06,0.00168,strong
+budget management,T0167,5,5,7.548,0.000393,0.0582,weak
+business intelligence,T0007,8,8,6.967,3.38e-06,0.00164,strong
+business intelligence,T0051,4,4,5.72,0.00397,0.26,weak
+business intelligence,T0095,4,4,10.253,0.000438,0.0631,weak
+business intelligence,T0180,3,3,12.351,0.00152,0.146,weak
+business intelligence,T0334,2,2,22.643,0.00318,0.226,weak
+case management,T0041,4,4,5.454,0.00483,0.29,weak
+case management,T0060,4,4,8.453,0.000942,0.107,weak
+case management,T0067,4,4,6.503,0.00253,0.196,weak
+case management,T0120,4,4,14.089,0.000127,0.0257,weak
+case management,T0335,2,2,18.114,0.005,0.296,weak
+change management,T0007,7,7,3.556,0.00229,0.186,weak
+change management,T0065,7,7,7.813,1.56e-05,0.0051,strong
+change management,T0071,5,5,5.283,0.00197,0.171,weak
+change management,T0278,3,3,12.513,0.0015,0.145,weak
+change management,T0297,3,3,11.888,0.00175,0.161,weak
+client communication,T0124,2,2,13.634,0.00862,0.405,weak
+client communication,T0150,2,2,10.838,0.0135,0.51,weak
+client communication,T0178,2,2,12.076,0.0109,0.455,weak
+client communication,T0207,2,2,19.212,0.00438,0.274,weak
+client communication,T0255,2,2,17.611,0.00521,0.305,weak
+coaching,T0010,20,20,2.298,0.000196,0.0345,strong
+coaching,T0022,16,16,2.949,5.07e-05,0.0123,strong
+coaching,T0028,17,17,3.386,4.12e-06,0.00186,strong
+coaching,T0068,15,15,5.146,6.03e-08,7.06e-05,strong
+coaching,T0270,7,7,9.606,3.02e-06,0.00153,strong
+collaboration,T0024,22,22,2.219,0.000169,0.031,strong
+collaboration,T0041,20,20,1.995,0.00146,0.142,weak
+collaboration,T0154,11,11,2.916,0.000703,0.0889,weak
+collaboration,T0186,12,12,3.181,0.000158,0.0296,strong
+collaboration,T0228,5,5,5.799,0.000592,0.0789,weak
+communication,T0010,99,96,1.43,7.69e-06,0.00291,weak
+communication,T0036,48,48,1.552,0.000171,0.0314,strong
+communication,T0059,34,34,1.533,0.00204,0.174,weak
+communication,T0180,19,19,1.844,0.00142,0.139,weak
+communication,T0260,14,14,2.038,0.00164,0.155,weak
+compliance,T0028,7,7,4.13,0.00098,0.11,weak
+compliance,T0145,4,4,9.439,0.000673,0.0859,weak
+compliance,T0185,3,3,8.128,0.00534,0.308,weak
+compliance,T0210,3,3,7.838,0.00593,0.327,weak
+compliance,T0220,3,3,8.441,0.00479,0.289,weak
+computer,T0022,21,20,2.783,1.34e-05,0.00456,strong
+computer,T0047,11,11,2.23,0.00853,0.402,weak
+computer,T0117,8,8,2.925,0.00483,0.29,weak
+computer,T0144,8,7,3.435,0.00331,0.23,weak
+computer,T0291,5,5,5.18,0.00197,0.171,weak
+computer knowledge,T0050,2,2,8.234,0.0223,0.647,weak
+computer knowledge,T0063,2,2,9.369,0.0174,0.575,weak
+computer knowledge,T0075,2,2,10.869,0.0131,0.503,weak
+computer knowledge,T0078,2,2,8.626,0.0204,0.618,weak
+computer knowledge,T0207,2,2,24.701,0.00259,0.198,weak
+confidentiality,T0081,6,6,3.181,0.00997,0.434,weak
+confidentiality,T0150,8,8,7.503,5.78e-06,0.00236,strong
+confidentiality,T0244,4,4,5.419,0.00548,0.312,weak
+confidentiality,T0249,4,4,5.419,0.00548,0.312,weak
+conflict resolution,T0010,7,7,2.815,0.00823,0.393,weak
+conflict resolution,T0031,5,5,3.966,0.00678,0.348,weak
+conflict resolution,T0173,3,3,6.825,0.00872,0.407,weak
+continuous improvement,T0064,6,6,3.623,0.00523,0.305,weak
+continuous improvement,T0069,8,8,6.763,1.32e-05,0.00456,strong
+continuous improvement,T0292,3,3,8.453,0.00462,0.282,weak
+contract administration,T0028,3,3,5.752,0.0119,0.475,weak
+contract administration,T0093,2,2,7.669,0.0258,0.698,weak
+contract administration,T0119,2,2,9.324,0.0178,0.579,weak
+contract administration,T0182,3,3,22.289,0.000229,0.0387,weak
+contract administration,T0250,4,4,43.227,9.14e-07,0.0006,weak
+contract management,T0036,3,3,6.404,0.00914,0.418,weak
+contract management,T0072,3,3,8.93,0.00356,0.241,weak
+contract management,T0141,2,2,11.741,0.0115,0.469,weak
+contract management,T0167,2,2,12.076,0.0109,0.455,weak
+contract management,T0236,2,2,15.654,0.00657,0.342,weak
+coordination,T0028,4,4,3.609,0.0211,0.631,weak
+coordination,T0031,7,7,7.185,2.03e-05,0.00621,strong
+coordination,T0070,3,3,4.795,0.0224,0.65,weak
+coordination,T0072,4,4,6.303,0.00294,0.214,weak
+coordination,T0277,2,2,10.171,0.0156,0.547,weak
+cost analysis,T0028,4,4,5.578,0.00397,0.26,weak
+cost analysis,T0047,3,3,5.638,0.0136,0.513,weak
+cost analysis,T0093,3,3,8.367,0.00452,0.279,weak
+cost analysis,T0133,4,4,16.869,5.51e-05,0.013,weak
+cost analysis,T0236,2,2,12.808,0.00987,0.431,weak
+creative thinking,T0028,5,5,5.113,0.00192,0.169,weak
+creative thinking,T0048,3,3,7.315,0.00695,0.353,weak
+creative thinking,T0167,3,3,10.869,0.00223,0.184,weak
+creative thinking,T0288,2,2,14.089,0.00826,0.393,weak
+creative thinking,T0294,2,2,12.076,0.0112,0.461,weak
+creativity,T0048,4,4,9.144,0.00071,0.0893,weak
+creativity,T0148,3,3,9.906,0.00295,0.214,weak
+creativity,T0157,3,3,10.489,0.00249,0.194,weak
+creativity,T0289,2,2,19.812,0.00417,0.266,weak
+critical thinking,T0186,5,5,5.225,0.00219,0.182,weak
+critical thinking,T0199,4,4,5.225,0.00626,0.336,weak
+critical thinking,T0261,4,4,9.144,0.00071,0.0893,weak
+critical thinking,T0271,4,4,6.967,0.00211,0.177,weak
+cross functional collaboration,T0014,10,10,3.123,0.000856,0.101,weak
+cross functional collaboration,T0036,10,10,4.574,3.39e-05,0.00927,strong
+cross functional collaboration,T0042,7,7,3.774,0.00196,0.171,weak
+cross functional collaboration,T0260,5,5,10.292,8.22e-05,0.018,strong
+cross functional collaboration,T0267,4,4,7.548,0.00159,0.15,weak
+customer focus,T0063,3,3,5.787,0.0135,0.51,weak
+customer focus,T0192,2,2,8.951,0.02,0.613,weak
+customer focus,T0194,3,3,11.188,0.00208,0.175,weak
+customer focus,T0271,2,2,10.655,0.0143,0.523,weak
+customer relations,T0014,6,6,5.247,0.000498,0.0703,weak
+customer relations,T0109,3,3,8.453,0.00462,0.282,weak
+customer relations,T0180,3,3,11.527,0.00188,0.168,weak
+customer relations,T0212,3,3,13.586,0.00116,0.12,weak
+customer relations,T0235,2,2,14.089,0.00826,0.393,weak
+customer relationship management,T0014,3,3,4.919,0.0183,0.585,weak
+customer relationship management,T0036,4,4,9.606,0.000412,0.0599,weak
+customer relationship management,T0107,3,3,13.208,0.0011,0.117,weak
+customer relationship management,T0152,2,2,11.598,0.0117,0.473,weak
+customer relationship management,T0180,2,2,14.409,0.00766,0.375,weak
+customer service,T0014,48,47,2.062,1.33e-07,0.000133,strong
+customer service,T0043,34,34,2.326,3.72e-07,0.000301,strong
+customer service,T0101,32,30,3.742,1.07e-12,8.75e-09,strong
+customer service,T0109,23,22,3.11,1.33e-07,0.000133,strong
+customer service,T0163,20,19,3.099,1.08e-06,0.000674,strong
+dashboards,T0042,4,4,7.548,0.00134,0.133,weak
+dashboards,T0079,4,4,8.806,0.000743,0.0911,weak
+dashboards,T0093,3,3,7.669,0.00588,0.325,weak
+dashboards,T0113,3,3,11.321,0.00192,0.169,weak
+dashboards,T0267,2,2,13.208,0.00933,0.42,weak
+data analysis,T0007,22,22,2.765,4.91e-06,0.00213,strong
+data analysis,T0042,19,19,4.435,1.08e-08,1.65e-05,strong
+data analysis,T0079,12,12,3.268,0.000188,0.0335,strong
+data analysis,T0098,10,10,3.7,0.000234,0.0394,strong
+data analysis,T0349,5,5,10.893,3.34e-05,0.0092,strong
+data analytics,T0007,9,9,7.315,4.39e-07,0.000333,strong
+data analytics,T0066,4,4,8.597,0.000884,0.103,weak
+data analytics,T0092,4,4,9.57,0.000585,0.0786,weak
+data analytics,T0098,4,4,9.57,0.000585,0.0786,weak
+data analytics,T0187,3,3,14.089,0.00104,0.113,weak
+data entry,T0227,6,6,15.611,9.61e-07,0.00062,strong
+data entry,T0249,10,10,16.382,7.39e-11,2.85e-07,strong
+data entry,T0286,4,4,10.408,0.000436,0.0629,weak
+data entry,T0324,3,3,9.478,0.00329,0.23,weak
+data entry,T0348,3,3,9.478,0.00329,0.23,weak
+data integration,T0007,6,6,9.144,6.77e-06,0.00268,strong
+data integration,T0087,3,3,15.176,0.000727,0.0905,weak
+data integration,T0095,3,3,13.458,0.00104,0.113,weak
+data integration,T0114,4,4,19.812,2.33e-05,0.00684,weak
+data management,T0042,4,4,6.469,0.00253,0.195,weak
+data management,T0098,5,5,12.817,2.3e-05,0.00679,strong
+data management,T0114,4,4,11.321,0.000297,0.0472,weak
+data management,T0131,3,3,9.478,0.00329,0.23,weak
+data management,T0223,5,5,24.26,8.7e-07,0.000595,strong
+data structures,T0012,8,8,13.072,1.44e-08,2.05e-05,strong
+data structures,T0061,6,6,14.859,9.05e-07,0.0006,strong
+data structures,T0174,7,7,30.819,3.5e-10,8.82e-07,strong
+data visualization,T0007,11,11,7.059,3.42e-08,4.58e-05,strong
+data visualization,T0042,8,8,9.534,5.28e-07,0.000393,strong
+data visualization,T0095,6,6,11.333,7.22e-06,0.0028,strong
+data visualization,T0098,6,6,11.333,7.22e-06,0.0028,strong
+data visualization,T0113,6,6,14.301,1.76e-06,0.00101,strong
+database,T0092,3,3,5.981,0.0124,0.488,weak
+database,T0113,3,3,7.548,0.00649,0.342,weak
+database,T0160,3,3,9.324,0.00355,0.241,weak
+database,T0286,2,2,12.431,0.0106,0.448,weak
+database,T0366,2,2,17.611,0.00528,0.306,weak
+database management,T0066,2,2,8.059,0.0235,0.666,weak
+database management,T0092,2,2,8.972,0.0192,0.602,weak
+database management,T0151,2,2,13.586,0.0086,0.404,weak
+database management,T0157,2,2,13.985,0.00812,0.39,weak
+database management,T0168,2,2,12.513,0.0101,0.437,weak
+decision making,T0028,17,17,2.93,3.25e-05,0.00899,strong
+decision making,T0031,13,13,2.549,0.00124,0.126,weak
+decision making,T0067,10,10,2.74,0.00274,0.204,weak
+decision making,T0068,12,12,3.562,7.96e-05,0.0176,strong
+decision making,T0150,8,8,4.384,0.000313,0.0488,strong
+devops,T0024,8,8,9.729,3.76e-07,0.000301,strong
+devops,T0044,6,6,8.288,4.22e-05,0.0106,strong
+devops,T0066,9,9,17.067,2.86e-10,7.5e-07,strong
+devops,T0087,5,5,11.902,3.68e-05,0.00975,strong
+devops,T0131,5,5,13.01,2.36e-05,0.00691,strong
+diplomacy,T0235,1,1,17.611,0.0555,1.0,weak
+diplomacy,T0261,1,1,19.812,0.0495,0.957,weak
+diplomacy,T0317,1,1,22.643,0.0434,0.903,weak
+diplomacy,T0366,2,2,52.833,0.00054,0.0746,weak
+document management,T0244,2,2,20.127,0.0039,0.257,weak
+document management,T0298,2,2,38.816,0.00103,0.113,weak
+document management,T0334,1,1,22.643,0.0434,0.903,weak
+document management,T0344,1,1,20.901,0.0469,0.936,weak
+document management,T0352,1,1,22.643,0.0434,0.903,weak
+email,T0067,4,4,8.128,0.00101,0.112,weak
+email,T0185,2,2,11.741,0.0117,0.473,weak
+email,T0291,2,2,17.611,0.00528,0.306,weak
+emotional intelligence,T0036,6,6,14.409,4.41e-07,0.000333,strong
+emotional intelligence,T0042,3,3,8.491,0.00396,0.26,weak
+emotional intelligence,T0175,2,2,15.339,0.00677,0.348,weak
+emotional intelligence,T0196,2,2,19.812,0.00408,0.263,weak
+emotional intelligence,T0334,2,2,39.625,0.001,0.112,weak
+empathy,T0067,4,4,4.645,0.0092,0.418,weak
+empathy,T0078,13,10,14.376,2.03e-10,5.8e-07,strong
+empathy,T0090,7,4,5.843,0.00404,0.262,weak
+empathy,T0101,3,3,5.328,0.0172,0.571,weak
+empathy,T0250,2,2,8.234,0.0235,0.666,weak
+english,T0022,14,14,2.092,0.00541,0.31,weak
+english,T0027,16,16,2.626,0.000225,0.0383,strong
+english,T0058,12,12,3.482,9.94e-05,0.021,strong
+english,T0163,8,8,4.107,0.000492,0.0695,weak
+english,T0285,7,7,7.007,2.83e-05,0.00793,strong
+equipment maintenance,T0047,6,6,7.753,5.89e-05,0.0137,strong
+equipment maintenance,T0091,3,3,10.489,0.00249,0.194,weak
+equipment maintenance,T0163,5,5,15.24,1.03e-05,0.00374,strong
+equipment maintenance,T0183,3,3,11.145,0.00209,0.176,weak
+equipment maintenance,T0277,3,3,16.21,0.000683,0.0868,weak
+erp,T0007,5,5,4.064,0.00532,0.307,weak
+erp,T0038,4,4,6.587,0.00241,0.192,weak
+erp,T0047,5,5,6.891,0.000485,0.0687,weak
+erp,T0110,3,3,7.044,0.00773,0.377,weak
+erp,T0296,2,2,15.85,0.00654,0.342,weak
+erp systems,T0069,6,6,10.869,9.78e-06,0.00358,strong
+erp systems,T0081,4,4,5.251,0.00595,0.327,weak
+erp systems,T0085,4,4,5.843,0.00404,0.262,weak
+erp systems,T0164,3,3,7.992,0.00557,0.314,weak
+erp systems,T0169,4,4,9.057,0.000776,0.0939,weak
+facilitation,T0044,6,6,14.089,9.1e-07,0.0006,strong
+facilitation,T0196,2,2,15.85,0.00646,0.342,weak
+facilitation,T0271,2,2,18.114,0.00496,0.294,weak
+financial management,T0028,5,5,4.793,0.00265,0.201,weak
+financial management,T0047,4,4,5.168,0.00596,0.327,weak
+financial management,T0141,4,4,13.208,0.000168,0.0309,weak
+financial management,T0149,4,4,11.598,0.000281,0.0453,weak
+financial management,T0151,4,4,13.586,0.00015,0.0283,weak
+follow through,T0048,2,2,10.451,0.0141,0.519,weak
+follow through,T0132,2,2,14.301,0.00766,0.375,weak
+follow through,T0151,2,2,15.527,0.00652,0.342,weak
+follow through,T0222,2,2,18.739,0.0045,0.278,weak
+follow through,T0239,2,2,30.19,0.00173,0.16,weak
+google workspace,T0042,2,2,9.057,0.0177,0.579,weak
+google workspace,T0048,3,3,21.946,0.000186,0.0333,weak
+google workspace,T0100,2,2,13.117,0.00862,0.405,weak
+google workspace,T0111,2,2,16.539,0.00546,0.312,weak
+google workspace,T0157,3,3,33.565,5.1e-05,0.0123,weak
+graphic design,T0094,7,7,33.285,1.21e-10,3.96e-07,strong
+graphic design,T0148,4,4,21.133,2.1e-05,0.00637,weak
+graphic design,T0157,4,4,22.376,1.66e-05,0.00535,weak
+graphic design,T0196,6,6,47.55,4.19e-10,1.02e-06,strong
+graphic design,T0288,3,3,31.7,8.2e-05,0.018,weak
+hipaa,T0074,3,3,6.096,0.0113,0.464,weak
+hipaa,T0136,3,3,9.542,0.0032,0.226,weak
+hipaa,T0207,2,2,13.301,0.00923,0.418,weak
+hipaa,T0222,3,3,15.135,0.000823,0.0984,weak
+html,T0020,9,9,8.991,8.63e-08,9.59e-05,strong
+html,T0094,6,6,17.831,4.04e-07,0.000319,strong
+html,T0123,5,5,21.228,1.86e-06,0.00104,strong
+html,T0125,6,6,16.982,5.46e-07,0.0004,strong
+industry standards,T0133,3,3,15.463,0.000714,0.0897,weak
+industry standards,T0213,2,2,15.654,0.00657,0.342,weak
+industry standards,T0292,2,2,28.178,0.00203,0.173,weak
+industry standards,T0337,2,2,38.424,0.00107,0.115,weak
+influencing,T0014,4,4,4.372,0.00989,0.432,weak
+influencing,T0056,3,3,6.257,0.0104,0.445,weak
+influencing,T0079,3,3,6.604,0.00895,0.412,weak
+influencing,T0107,3,3,8.806,0.00397,0.26,weak
+influencing,T0196,2,2,13.208,0.00933,0.42,weak
+initiative,T0048,2,2,9.144,0.0185,0.588,weak
+initiative,T0151,2,2,13.586,0.0086,0.404,weak
+initiative,T0352,1,1,19.812,0.0495,0.957,weak
+initiative,T0356,1,1,18.288,0.0535,0.988,weak
+initiative,T0370,1,1,23.775,0.0414,0.883,weak
+interpersonal,T0036,25,25,2.044,0.000225,0.0383,strong
+interpersonal,T0038,18,18,1.892,0.00443,0.276,weak
+interpersonal,T0169,13,13,2.63,0.000624,0.082,weak
+interpersonal,T0294,10,10,3.854,7.03e-05,0.0158,strong
+interpersonal communication,T0171,3,3,4.662,0.0249,0.689,weak
+interpersonal communication,T0195,3,3,8.391,0.00484,0.29,weak
+interpersonal communication,T0324,2,2,7.992,0.0247,0.688,weak
+interpersonal communication,T0352,2,2,9.324,0.0183,0.585,weak
+interviewing,T0072,4,4,6.303,0.00294,0.214,weak
+interviewing,T0151,9,9,28.77,1.76e-12,1.22e-08,strong
+interviewing,T0168,3,3,8.833,0.00413,0.265,weak
+interviewing,T0176,4,4,13.985,0.000135,0.0267,weak
+interviewing,T0335,4,4,31.966,4.15e-06,0.00186,weak
+inventory management,T0046,9,9,6.032,8.22e-06,0.00308,strong
+inventory management,T0070,7,7,5.764,0.000135,0.0267,strong
+inventory management,T0144,5,5,7.584,0.000384,0.0572,weak
+inventory management,T0146,5,5,9.296,0.000142,0.0273,strong
+inventory management,T0163,7,7,10.345,2.52e-06,0.00134,strong
+investigation,T0024,2,2,8.27,0.021,0.63,weak
+investigation,T0102,2,2,14.631,0.00696,0.353,weak
+investigation,T0270,1,1,21.133,0.0465,0.93,weak
+investigation,T0304,1,1,29.262,0.0337,0.795,weak
+investigation,T0320,1,1,29.262,0.0337,0.795,weak
+jira,T0020,9,9,6.539,2.72e-06,0.00144,strong
+jira,T0035,9,9,10.659,3.67e-08,4.72e-05,strong
+jira,T0044,15,15,16.01,9.85e-17,3.23e-12,strong
+jira,T0056,8,8,9.1,9.15e-07,0.0006,strong
+judgment,T0055,8,8,5.283,8e-05,0.0176,strong
+judgment,T0067,6,6,4.064,0.00285,0.21,weak
+judgment,T0120,4,4,5.87,0.00414,0.266,weak
+judgment,T0150,5,5,6.774,0.00066,0.0851,weak
+kpi tracking,T0028,3,3,7.669,0.00468,0.285,weak
+kpi tracking,T0054,2,2,8.342,0.0213,0.633,weak
+kpi tracking,T0073,2,2,11.741,0.011,0.459,weak
+kpi tracking,T0141,2,2,17.611,0.00498,0.295,weak
+kpi tracking,T0357,1,1,26.417,0.0373,0.84,weak
+kpis,T0010,7,7,3.643,0.00154,0.148,weak
+kpis,T0028,5,5,4.511,0.00356,0.241,weak
+kpis,T0031,4,4,4.106,0.0136,0.513,weak
+kpis,T0059,3,3,4.727,0.0233,0.664,weak
+kpis,T0093,3,3,5.414,0.0162,0.555,weak
+leadership,T0028,31,31,2.613,1.52e-07,0.000148,strong
+leadership,T0031,25,25,2.397,1.52e-05,0.00504,strong
+leadership,T0032,23,23,2.127,0.00025,0.0411,strong
+leadership,T0036,24,24,2.533,8.28e-06,0.00309,strong
+leadership,T0068,22,22,3.193,2.83e-07,0.000249,strong
+management,T0101,5,5,8.88,0.000167,0.0309,strong
+management,T0152,3,3,6.627,0.00945,0.422,weak
+management,T0194,3,3,9.057,0.00389,0.257,weak
+management,T0331,2,2,13.934,0.00842,0.398,weak
+management,T0365,2,2,22.643,0.00312,0.223,weak
+market analysis,T0036,4,4,5.911,0.00343,0.237,weak
+market analysis,T0164,4,4,17.213,5.44e-05,0.0129,weak
+market analysis,T0332,2,2,24.385,0.00274,0.204,weak
+market analysis,T0339,2,2,24.385,0.00274,0.204,weak
+market analysis,T0366,2,2,24.385,0.00274,0.204,weak
+mentoring,T0028,16,16,2.668,0.000185,0.0333,strong
+mentoring,T0036,13,13,2.715,0.000672,0.0859,weak
+mentoring,T0044,11,11,2.808,0.00136,0.134,weak
+mentoring,T0095,10,10,3.901,0.000149,0.0283,strong
+mentorship,T0031,2,2,6.98,0.029,0.739,weak
+mentorship,T0265,1,1,27.171,0.0363,0.828,weak
+mentorship,T0275,1,1,25.36,0.0389,0.859,weak
+mentorship,T0302,1,1,25.36,0.0389,0.859,weak
+mentorship,T0326,1,1,27.171,0.0363,0.828,weak
+metrics,T0079,2,2,7.548,0.0262,0.703,weak
+metrics,T0115,2,2,14.301,0.00766,0.375,weak
+metrics,T0138,2,2,12.076,0.0107,0.45,weak
+metrics,T0224,2,2,18.739,0.0045,0.278,weak
+microsoft 365,T0038,3,3,10.586,0.00199,0.171,weak
+microsoft 365,T0201,1,1,13.586,0.0714,1.0,weak
+microsoft 365,T0235,1,1,15.095,0.0645,1.0,weak
+microsoft 365,T0269,1,1,18.114,0.054,0.992,weak
+microsoft 365,T0349,1,1,30.19,0.0327,0.783,weak
+microsoft access,T0073,3,3,7.044,0.00773,0.377,weak
+microsoft access,T0189,2,2,9.393,0.0182,0.585,weak
+microsoft access,T0260,2,2,11.527,0.0122,0.484,weak
+microsoft access,T0268,3,3,15.85,0.000728,0.0905,weak
+microsoft excel,T0038,28,28,2.767,1.04e-07,0.00011,strong
+microsoft excel,T0054,27,27,2.703,3.12e-07,0.000266,strong
+microsoft excel,T0059,26,26,2.786,2.62e-07,0.000239,strong
+microsoft excel,T0081,29,29,3.198,1.14e-09,2.14e-06,strong
+microsoft excel,T0212,15,15,4.076,3.1e-07,0.000266,strong
+microsoft office,T0028,23,23,1.928,0.00111,0.117,weak
+microsoft office,T0069,12,12,2.494,0.00201,0.173,weak
+microsoft office,T0081,18,18,2.711,4.63e-05,0.0115,strong
+microsoft office,T0107,14,14,2.695,0.000363,0.0548,weak
+microsoft office,T0110,13,13,2.502,0.00127,0.128,weak
+microsoft office suite,T0054,5,5,3.382,0.0143,0.523,weak
+microsoft office suite,T0094,4,4,5.141,0.00672,0.346,weak
+microsoft office suite,T0151,4,4,5.875,0.00413,0.265,weak
+microsoft office suite,T0335,3,3,11.015,0.00213,0.178,weak
+microsoft office suite,T0360,2,2,12.851,0.00958,0.425,weak
+microsoft outlook,T0038,10,10,3.05,0.00119,0.123,weak
+microsoft outlook,T0043,12,12,3.03,0.000394,0.0582,weak
+microsoft outlook,T0141,6,6,3.914,0.00346,0.238,weak
+microsoft outlook,T0241,4,4,4.084,0.0146,0.528,weak
+microsoft outlook,T0268,4,4,3.914,0.0169,0.568,weak
+microsoft powerpoint,T0028,14,14,2.284,0.00236,0.189,weak
+microsoft powerpoint,T0038,10,10,2.628,0.00374,0.249,weak
+microsoft powerpoint,T0079,10,10,2.81,0.00225,0.184,weak
+microsoft powerpoint,T0094,10,10,5.059,1.33e-05,0.00456,strong
+microsoft powerpoint,T0182,7,7,4.426,0.000702,0.0889,weak
+microsoft suite,T0027,2,2,6.236,0.0359,0.824,weak
+microsoft suite,T0309,1,1,22.376,0.0439,0.906,weak
+microsoft suite,T0319,1,1,27.171,0.0363,0.828,weak
+microsoft suite,T0331,1,1,29.262,0.0337,0.795,weak
+microsoft windows,T0035,7,7,7.295,2.54e-05,0.00718,strong
+microsoft windows,T0065,5,5,5.358,0.00187,0.167,weak
+microsoft windows,T0087,4,4,6.475,0.00283,0.21,weak
+microsoft windows,T0160,4,4,8.951,0.000826,0.0984,weak
+microsoft windows,T0343,2,2,19.02,0.00443,0.276,weak
+microsoft word,T0033,17,17,2.222,0.00107,0.115,weak
+microsoft word,T0038,16,16,2.635,0.000203,0.0353,strong
+microsoft word,T0073,11,11,2.583,0.00249,0.194,weak
+microsoft word,T0094,10,10,3.17,0.000741,0.0911,weak
+microsoft word,T0168,9,9,3.003,0.00207,0.175,weak
+modeling,T0042,3,3,9.704,0.00256,0.197,weak
+modeling,T0093,3,3,13.147,0.00105,0.114,weak
+modeling,T0164,2,2,15.983,0.00616,0.333,weak
+modeling,T0367,1,1,33.964,0.0291,0.74,weak
+multitasking,T0048,14,14,2.474,0.000862,0.101,weak
+multitasking,T0081,18,18,2.397,0.000241,0.0401,strong
+multitasking,T0148,11,11,2.808,0.000998,0.112,weak
+multitasking,T0151,11,11,2.888,0.000765,0.0931,weak
+negotiation,T0010,30,30,3.539,4.85e-11,1.99e-07,strong
+negotiation,T0014,27,27,4.722,5.27e-13,4.94e-09,strong
+negotiation,T0107,14,14,6.575,5.98e-09,9.8e-06,strong
+negotiation,T0110,15,15,7.044,5.39e-10,1.24e-06,strong
+negotiation,T0182,9,9,7.132,1.92e-06,0.00107,strong
+netsuite,T0054,2,2,5.561,0.0473,0.937,weak
+netsuite,T0079,2,2,5.87,0.0428,0.899,weak
+netsuite,T0093,2,2,6.817,0.0325,0.781,weak
+netsuite,T0141,2,2,11.741,0.0115,0.469,weak
+netsuite,T0326,1,1,15.095,0.0645,1.0,weak
+networking,T0010,13,13,3.195,7.41e-05,0.0165,strong
+networking,T0014,11,11,4.008,3.96e-05,0.0103,strong
+networking,T0087,7,7,7.869,1.73e-05,0.00548,strong
+networking,T0166,7,7,15.41,1.3e-07,0.000133,strong
+networking,T0236,5,5,9.784,0.000109,0.0226,strong
+office 365,T0086,3,3,7.43,0.00644,0.341,weak
+office 365,T0087,4,4,13.489,0.00014,0.0272,weak
+office 365,T0089,3,3,9.51,0.00318,0.226,weak
+office 365,T0210,3,3,16.982,0.000576,0.0779,weak
+office 365,T0323,2,2,19.812,0.00417,0.266,weak
+operating systems,T0007,8,8,6.967,3.38e-06,0.00164,strong
+operating systems,T0065,5,5,9.567,9.7e-05,0.0205,strong
+operating systems,T0197,4,4,19.408,3.41e-05,0.00927,weak
+operating systems,T0233,3,3,19.408,0.000391,0.058,weak
+operating systems,T0274,3,3,17.72,0.000516,0.0725,weak
+oracle,T0012,8,8,6.82,8.93e-06,0.00331,strong
+oracle,T0061,7,7,9.045,5.62e-06,0.00234,strong
+oracle,T0092,7,7,10.922,1.52e-06,0.000904,strong
+oracle,T0263,5,5,18.794,3.75e-06,0.00174,strong
+oral communication,T0028,13,13,2.402,0.00214,0.179,weak
+oral communication,T0073,9,9,3.819,0.000395,0.0582,weak
+oral communication,T0093,8,8,2.957,0.00461,0.282,weak
+oral communication,T0271,5,5,5.456,0.00164,0.155,weak
+oral communication,T0298,4,4,6.547,0.00242,0.192,weak
+organization,T0031,37,37,1.731,0.0002,0.0349,strong
+organization,T0033,34,34,1.787,0.000181,0.0328,strong
+organization,T0048,23,23,2.255,3.58e-05,0.00957,strong
+organization,T0054,30,30,2.013,3.5e-05,0.00944,strong
+organization,T0107,22,22,2.077,0.000236,0.0396,strong
+osha,T0046,6,6,7.806,5.95e-05,0.0138,strong
+osha,T0117,5,5,10.969,5.52e-05,0.013,strong
+osha,T0308,4,4,23.554,1.56e-05,0.0051,weak
+payroll,T0054,7,7,10.305,1.74e-06,0.00101,strong
+payroll,T0081,6,6,9.729,1.66e-05,0.00535,strong
+payroll,T0085,5,5,9.023,0.000143,0.0274,strong
+payroll,T0145,5,5,18.046,4.44e-06,0.00197,strong
+pc,T0027,2,2,6.236,0.0359,0.824,weak
+pc,T0047,2,2,8.27,0.021,0.63,weak
+pc,T0058,2,2,11.026,0.0121,0.48,weak
+pc,T0287,1,1,20.021,0.049,0.956,weak
+pc,T0291,1,1,21.133,0.0465,0.93,weak
+people management,T0028,8,8,6.817,6.58e-06,0.00263,strong
+people management,T0036,7,7,7.471,1.66e-05,0.00535,strong
+people management,T0079,4,4,5.87,0.00386,0.255,weak
+people management,T0157,3,3,9.324,0.00355,0.241,weak
+people management,T0169,3,3,7.925,0.00565,0.316,weak
+performance evaluation,T0028,5,5,5.478,0.00135,0.134,weak
+performance evaluation,T0067,4,4,6.967,0.00192,0.169,weak
+performance evaluation,T0068,4,4,7.548,0.00142,0.139,weak
+performance evaluation,T0159,3,3,10.451,0.00248,0.194,weak
+performance evaluation,T0194,3,3,13.586,0.00115,0.12,weak
+performance management,T0068,6,6,7.925,6.08e-05,0.0139,strong
+performance management,T0145,7,7,21.474,9.98e-09,1.56e-05,strong
+performance management,T0151,6,6,16.303,8.02e-07,0.000553,strong
+performance management,T0185,5,5,17.611,5.24e-06,0.00225,strong
+pivot tables,T0027,3,3,5.846,0.0114,0.464,weak
+pivot tables,T0082,2,2,7.097,0.0298,0.746,weak
+pivot tables,T0085,2,2,7.669,0.0258,0.698,weak
+pivot tables,T0114,2,2,9.906,0.0159,0.548,weak
+pivot tables,T0169,2,2,11.888,0.0111,0.461,weak
+planning,T0068,8,8,5.419,6.83e-05,0.0154,strong
+planning,T0107,5,5,4.516,0.00422,0.268,weak
+planning,T0151,6,6,8.36,5.25e-05,0.0126,strong
+planning,T0152,5,5,5.947,0.00122,0.124,weak
+planning,T0194,7,7,11.379,1.26e-06,0.000768,strong
+policy development,T0031,3,3,5.817,0.0119,0.476,weak
+policy development,T0032,6,6,11.221,2.8e-06,0.00145,strong
+policy development,T0036,3,3,6.404,0.00914,0.418,weak
+policy development,T0310,1,1,16.256,0.06,1.0,weak
+policy development,T0365,1,1,26.417,0.0373,0.84,weak
+portfolio management,T0059,2,2,6.697,0.0333,0.791,weak
+portfolio management,T0068,2,2,6.604,0.0341,0.802,weak
+portfolio management,T0093,2,2,7.669,0.0258,0.698,weak
+portfolio management,T0171,2,2,13.208,0.00908,0.416,weak
+portfolio management,T0325,2,2,36.577,0.00118,0.122,weak
+power bi,T0007,16,16,8.482,2.97e-13,3.25e-09,strong
+power bi,T0042,11,11,10.829,5.68e-10,1.24e-06,strong
+power bi,T0095,6,6,9.362,2.47e-05,0.00703,strong
+power bi,T0098,6,6,9.362,2.47e-05,0.00703,strong
+power bi,T0223,5,5,14.767,1.33e-05,0.00456,strong
+presentation,T0014,25,25,2.954,2.68e-07,0.000241,strong
+presentation,T0033,21,21,3.71,4.92e-08,6.08e-05,strong
+presentation,T0036,22,22,3.808,1.32e-08,1.93e-05,strong
+presentation,T0093,15,15,4.146,1.12e-06,0.000695,strong
+presentation,T0164,12,12,6.048,1.61e-07,0.000155,strong
+prioritization,T0010,22,22,1.707,0.00673,0.346,weak
+prioritization,T0048,9,9,2.888,0.00301,0.218,weak
+prioritization,T0157,7,7,3.435,0.00322,0.227,weak
+prioritization,T0269,5,5,5.561,0.00131,0.131,weak
+prioritization,T0306,5,5,4.391,0.00418,0.266,weak
+problem resolution,T0081,3,3,7.518,0.00612,0.332,weak
+problem resolution,T0101,3,3,10.171,0.00258,0.198,weak
+problem resolution,T0219,2,2,12.808,0.00987,0.431,weak
+problem resolution,T0249,2,2,12.808,0.00987,0.431,weak
+problem resolution,T0261,2,2,21.614,0.00349,0.239,weak
+problem solving,T0020,40,40,1.682,0.000214,0.0366,strong
+problem solving,T0028,40,40,1.615,0.000569,0.0772,weak
+problem solving,T0044,30,30,1.854,0.000204,0.0353,strong
+problem solving,T0106,20,20,2.086,0.000413,0.06,weak
+process automation,T0020,5,5,8.88,9.08e-05,0.0195,strong
+process automation,T0042,3,3,7.548,0.00576,0.32,weak
+process automation,T0166,2,2,17.611,0.00521,0.305,weak
+process automation,T0174,3,3,17.611,0.000484,0.0687,weak
+process automation,T0303,2,2,22.246,0.00327,0.23,weak
+process development,T0067,2,2,5.419,0.0496,0.959,weak
+process development,T0079,2,2,5.87,0.0428,0.899,weak
+process development,T0085,2,2,6.817,0.0325,0.781,weak
+process development,T0111,2,2,9.188,0.0185,0.588,weak
+process development,T0362,1,1,21.133,0.0464,0.93,weak
+process improvement,T0028,13,13,2.732,0.000613,0.0812,weak
+process improvement,T0068,12,12,4.342,1e-05,0.00365,strong
+process improvement,T0082,9,9,3.5,0.00078,0.0942,weak
+process improvement,T0169,7,7,4.56,0.00062,0.082,weak
+process improvement,T0308,5,5,6.857,0.000554,0.0761,weak
+procurement,T0028,7,7,5.965,7.37e-05,0.0165,strong
+procurement,T0072,5,5,7.441,0.000369,0.0554,weak
+procurement,T0093,5,5,8.522,0.000193,0.0342,strong
+procurement,T0176,7,7,23.115,5.33e-09,8.97e-06,strong
+procurement,T0309,3,3,18.647,0.000446,0.0639,weak
+professional communication,T0010,3,3,4.423,0.022,0.644,weak
+professional communication,T0071,2,2,8.453,0.0208,0.624,weak
+professional communication,T0079,2,2,8.806,0.0192,0.602,weak
+professional communication,T0326,1,1,22.643,0.0434,0.903,weak
+professional communication,T0354,1,1,24.385,0.0404,0.874,weak
+professionalism,T0102,4,3,6.858,0.0084,0.398,weak
+professionalism,T0124,4,3,11.504,0.0019,0.168,weak
+professionalism,T0138,3,3,7.925,0.00559,0.314,weak
+professionalism,T0178,2,2,6.793,0.0336,0.794,weak
+professionalism,T0257,2,2,9.906,0.0164,0.558,weak
+program management,T0149,3,3,8.187,0.00513,0.303,weak
+program management,T0154,3,3,9.59,0.00325,0.229,weak
+program management,T0156,3,3,7.992,0.00549,0.312,weak
+program management,T0176,3,3,10.489,0.00251,0.195,weak
+programming,T0012,6,6,10.695,5.67e-06,0.00234,strong
+programming,T0020,5,5,7.265,0.000301,0.0475,strong
+programming,T0035,4,4,9.474,0.000538,0.0744,weak
+programming,T0044,4,4,8.539,0.000802,0.0964,weak
+project management,T0010,35,35,2.064,9.18e-06,0.00338,strong
+project management,T0028,27,27,2.761,3.65e-07,0.000301,strong
+project management,T0042,22,22,3.321,1.66e-07,0.000155,strong
+project management,T0072,18,18,3.215,4.14e-06,0.00186,strong
+project management,T0133,13,13,4.02,6.95e-06,0.00273,strong
+project planning,T0087,4,4,7.708,0.00144,0.14,weak
+project planning,T0125,4,4,8.626,0.000937,0.107,weak
+project planning,T0210,3,3,9.704,0.00318,0.226,weak
+project planning,T0241,3,3,11.814,0.00178,0.163,weak
+project planning,T0266,4,4,17.252,5.83e-05,0.0137,weak
+proofreading,T0048,4,4,13.301,0.000142,0.0274,weak
+proofreading,T0111,3,3,11.277,0.00191,0.168,weak
+proofreading,T0148,7,7,33.621,1.48e-10,4.4e-07,strong
+proofreading,T0157,3,3,15.257,0.000782,0.0942,weak
+proofreading,T0225,3,3,17.887,0.000485,0.0687,weak
+prototyping,T0020,7,7,8.606,3.96e-06,0.00181,strong
+prototyping,T0165,4,4,17.734,4.82e-05,0.0118,weak
+prototyping,T0242,3,3,27.433,0.000133,0.0265,weak
+prototyping,T0323,3,3,27.433,0.000133,0.0265,weak
+prototyping,T0367,3,3,54.865,1.37e-05,0.00463,weak
+quality assurance,T0020,7,7,3.496,0.00285,0.21,weak
+quality assurance,T0116,4,4,5.661,0.00472,0.286,weak
+quality assurance,T0281,3,3,9.385,0.00349,0.239,weak
+quality assurance,T0355,3,3,19.812,0.00034,0.0522,weak
+quality control,T0022,13,13,4.731,9.89e-07,0.00063,strong
+quality control,T0050,6,6,4.434,0.00184,0.165,weak
+quality control,T0071,7,7,4.552,0.000623,0.082,weak
+quality control,T0130,5,5,5.542,0.00169,0.158,weak
+quality control,T0353,3,3,12.192,0.00154,0.148,weak
+quality management,T0022,3,3,7.097,0.00584,0.324,weak
+quality management,T0031,2,2,5.817,0.0419,0.888,weak
+quality management,T0067,2,2,8.128,0.0224,0.649,weak
+quality management,T0072,2,2,8.93,0.0187,0.593,weak
+quality management,T0138,2,2,14.089,0.00773,0.377,weak
+r,T0007,7,7,7.759,5.47e-06,0.00233,strong
+r,T0113,9,9,37.052,2.7e-14,3.54e-10,strong
+r,T0195,4,4,34.582,2.81e-06,0.00145,weak
+r,T0320,4,4,53.203,4.23e-07,0.00033,weak
+rapport building,T0058,3,3,5.907,0.0125,0.49,weak
+rapport building,T0107,3,3,7.548,0.00631,0.337,weak
+rapport building,T0280,2,2,13.586,0.00887,0.41,weak
+rapport building,T0331,1,1,10.451,0.0919,1.0,weak
+rapport building,T0339,1,1,11.321,0.0851,1.0,weak
+reconciliation,T0064,4,4,6.793,0.00219,0.182,weak
+reconciliation,T0169,3,3,8.916,0.00399,0.261,weak
+reconciliation,T0212,3,3,12.737,0.00141,0.138,weak
+reconciliation,T0235,2,2,13.208,0.00939,0.421,weak
+reconciliation,T0249,2,2,8.806,0.0206,0.623,weak
+records management,T0049,2,2,11.188,0.0117,0.473,weak
+records management,T0107,2,2,14.089,0.00749,0.372,weak
+records management,T0205,2,2,28.178,0.00189,0.168,weak
+records management,T0350,1,1,54.343,0.0183,0.585,weak
+recruiting,T0068,4,4,7.548,0.00142,0.139,weak
+recruiting,T0079,3,3,5.661,0.014,0.518,weak
+recruiting,T0145,3,3,13.147,0.00126,0.128,weak
+recruiting,T0185,3,3,15.095,0.000838,0.0995,weak
+recruiting,T0244,2,2,10.063,0.0159,0.548,weak
+recruitment,T0032,4,4,11.221,0.000162,0.03,weak
+recruitment,T0067,2,2,8.128,0.0224,0.649,weak
+recruitment,T0068,2,2,8.806,0.0192,0.602,weak
+recruitment,T0287,2,2,33.368,0.00139,0.136,weak
+recruitment,T0302,2,2,42.267,0.000855,0.101,weak
+regulatory compliance,T0022,12,11,2.33,0.00592,0.327,weak
+regulatory compliance,T0064,9,9,3.65,0.000569,0.0772,weak
+regulatory compliance,T0068,10,10,3.943,0.000141,0.0273,strong
+regulatory compliance,T0248,4,4,6.308,0.00297,0.215,weak
+regulatory compliance,T0287,4,4,5.976,0.00366,0.246,weak
+relationship management,T0014,6,6,3.279,0.00754,0.373,weak
+relationship management,T0036,5,5,4.003,0.00665,0.344,weak
+relationship management,T0107,4,4,5.87,0.00405,0.262,weak
+relationship management,T0110,4,4,5.87,0.00405,0.262,weak
+relationship management,T0260,3,3,10.807,0.00232,0.187,weak
+reporting,T0032,6,6,5.315,0.000553,0.076,weak
+reporting,T0042,5,5,5.959,0.00106,0.115,weak
+reporting,T0071,4,4,5.339,0.00551,0.312,weak
+reporting,T0239,2,2,11.123,0.0132,0.504,weak
+reporting,T0326,2,2,14.301,0.00801,0.387,weak
+research,T0048,6,6,5.104,0.000874,0.102,weak
+research,T0148,8,8,9.829,6.58e-07,0.000464,strong
+research,T0157,4,4,5.204,0.00642,0.341,weak
+research,T0219,4,4,6.553,0.00272,0.204,weak
+research,T0269,3,3,8.847,0.00405,0.262,weak
+resource allocation,T0036,3,3,6.404,0.00914,0.418,weak
+resource allocation,T0068,4,4,11.741,0.000206,0.0356,weak
+resource allocation,T0125,2,2,10.063,0.0155,0.546,weak
+resource allocation,T0133,2,2,10.309,0.0148,0.531,weak
+resource allocation,T0149,2,2,10.309,0.0148,0.531,weak
+risk assessment,T0024,6,6,4.771,0.00114,0.12,weak
+risk assessment,T0031,6,6,4.027,0.00277,0.206,weak
+risk assessment,T0082,4,4,4.367,0.0117,0.473,weak
+risk assessment,T0138,5,5,8.128,0.000268,0.0437,strong
+risk management,T0024,8,8,3.595,0.00126,0.128,weak
+risk management,T0031,9,9,3.414,0.000882,0.103,weak
+risk management,T0072,8,8,4.659,0.000212,0.0364,strong
+risk management,T0119,7,7,5.675,0.000157,0.0295,strong
+risk management,T0141,6,6,6.891,0.000162,0.03,strong
+risk mitigation,T0028,3,3,4.602,0.0231,0.661,weak
+risk mitigation,T0051,3,3,6.006,0.0112,0.461,weak
+risk mitigation,T0107,2,2,7.044,0.0308,0.76,weak
+risk mitigation,T0115,2,2,10.011,0.0158,0.548,weak
+risk mitigation,T0225,2,2,13.117,0.00937,0.421,weak
+root cause analysis,T0064,6,6,6.521,0.000204,0.0353,strong
+root cause analysis,T0178,4,4,8.695,0.000925,0.106,weak
+root cause analysis,T0217,7,7,18.364,3.53e-08,4.63e-05,strong
+safety,T0101,3,3,7.459,0.00658,0.342,weak
+safety,T0133,3,3,9.278,0.00354,0.241,weak
+safety,T0150,3,3,9.754,0.00306,0.22,weak
+safety,T0163,4,4,13.005,0.000175,0.032,weak
+sap,T0146,5,5,8.291,0.000248,0.0409,strong
+sap,T0169,5,5,6.426,0.000847,0.1,weak
+sap,T0176,5,5,8.032,0.00029,0.0464,strong
+sap,T0285,3,3,7.711,0.00615,0.333,weak
+sap,T0303,3,3,8.117,0.0053,0.307,weak
+scheduling,T0022,7,7,3.549,0.00249,0.194,weak
+scheduling,T0028,9,9,4.93,3.83e-05,0.01,strong
+scheduling,T0084,6,6,8.151,5.9e-05,0.0137,strong
+scheduling,T0133,5,5,8.284,0.000247,0.0409,strong
+scheduling,T0141,4,4,7.548,0.0016,0.152,weak
+sdlc,T0012,4,4,8.715,0.000658,0.0851,weak
+sdlc,T0044,3,3,7.827,0.00519,0.305,weak
+sdlc,T0061,3,3,9.906,0.00264,0.201,weak
+sdlc,T0197,3,3,22.643,0.000226,0.0384,weak
+sharepoint,T0024,8,8,8.27,1.73e-06,0.00101,strong
+sharepoint,T0087,4,4,8.094,0.00119,0.122,weak
+sharepoint,T0173,4,4,10.011,0.000522,0.0731,weak
+sharepoint,T0197,4,4,13.586,0.000155,0.0292,weak
+slas,T0178,2,2,18.114,0.00471,0.286,weak
+slas,T0278,2,2,33.368,0.00139,0.136,weak
+slas,T0355,2,2,70.444,0.000296,0.0471,weak
+smartphones,T0050,2,2,7.205,0.029,0.739,weak
+smartphones,T0058,2,2,6.891,0.0315,0.77,weak
+smartphones,T0086,3,3,11.145,0.0018,0.164,weak
+smartphones,T0107,2,2,8.806,0.0199,0.61,weak
+smartphones,T0337,1,1,21.614,0.0454,0.921,weak
+smartsheet,T0149,2,2,18.556,0.00435,0.273,weak
+smartsheet,T0181,1,1,11.527,0.0839,1.0,weak
+smartsheet,T0212,1,1,13.586,0.0715,1.0,weak
+smartsheet,T0303,1,1,20.021,0.049,0.956,weak
+smartsheet,T0326,1,1,27.171,0.0363,0.828,weak
+software,T0010,3,3,4.423,0.022,0.644,weak
+software,T0065,2,2,8.93,0.0187,0.593,weak
+software,T0077,2,2,10.393,0.014,0.518,weak
+software,T0199,2,2,22.643,0.00302,0.218,weak
+software,T0233,3,3,45.286,2.27e-05,0.00675,weak
+solution design,T0020,7,7,8.606,3.96e-06,0.00181,strong
+solution design,T0044,6,6,10.838,6.71e-06,0.00267,strong
+solution design,T0062,6,6,12.364,3.06e-06,0.00153,strong
+solution design,T0154,5,5,20.901,1.82e-06,0.00103,strong
+solution design,T0303,4,4,30.802,4.82e-06,0.00212,weak
+spanish,T0043,6,6,2.789,0.0182,0.585,weak
+spanish,T0100,5,5,3.726,0.00967,0.427,weak
+spanish,T0156,4,4,4.117,0.0147,0.53,weak
+spanish,T0285,4,4,8.645,0.000922,0.106,weak
+spanish,T0294,4,4,8.234,0.00112,0.119,weak
+staff supervision,T0032,5,5,3.825,0.0079,0.383,weak
+staff supervision,T0179,3,3,7.41,0.00692,0.352,weak
+staff supervision,T0186,3,3,7.41,0.00692,0.352,weak
+staff supervision,T0226,3,3,8.944,0.00404,0.262,weak
+staff training,T0022,4,4,4.055,0.0135,0.511,weak
+staff training,T0151,3,3,11.645,0.00181,0.164,weak
+staff training,T0185,2,2,10.063,0.0159,0.548,weak
+staff training,T0260,2,2,12.351,0.0107,0.45,weak
+staff training,T0345,2,2,19.408,0.00435,0.273,weak
+stakeholder engagement,T0010,5,5,4.423,0.00276,0.205,weak
+stakeholder engagement,T0036,4,4,7.685,0.00114,0.12,weak
+stakeholder engagement,T0151,2,2,10.869,0.0135,0.51,weak
+stakeholder engagement,T0154,2,2,10.869,0.0135,0.51,weak
+stakeholder engagement,T0176,2,2,11.888,0.0113,0.464,weak
+stakeholder management,T0031,6,6,4.986,0.000826,0.0984,weak
+stakeholder management,T0042,5,5,5.391,0.00173,0.16,weak
+stakeholder management,T0066,5,5,7.676,0.000337,0.0518,weak
+stakeholder management,T0068,5,5,6.29,0.000857,0.101,weak
+stakeholder management,T0197,3,3,9.704,0.00318,0.226,weak
+standard operating procedures,T0049,5,5,7.77,0.000301,0.0475,strong
+standard operating procedures,T0068,4,4,5.87,0.00386,0.255,weak
+standard operating procedures,T0310,2,2,16.256,0.00621,0.334,weak
+statistical analysis,T0195,2,2,17.291,0.00546,0.312,weak
+statistical analysis,T0284,2,2,18.201,0.00493,0.294,weak
+statistical analysis,T0320,3,3,39.902,3.99e-05,0.0103,weak
+statistical analysis,T0349,2,2,38.424,0.00107,0.115,weak
+statistics,T0027,4,4,6.236,0.0025,0.194,weak
+statistics,T0116,3,3,13.586,0.00108,0.115,weak
+statistics,T0318,2,2,54.343,0.000515,0.0725,weak
+statistics,T0320,2,2,29.262,0.00188,0.168,weak
+store operations,T0051,3,3,12.013,0.00112,0.119,weak
+store operations,T0058,2,2,11.026,0.0121,0.48,weak
+store operations,T0109,2,2,16.907,0.00523,0.305,weak
+store operations,T0217,1,1,13.117,0.074,1.0,weak
+store operations,T0280,1,1,19.02,0.0515,0.977,weak
+strategic planning,T0028,13,13,5.539,1.32e-07,0.000133,strong
+strategic planning,T0033,7,7,3.813,0.00178,0.163,weak
+strategic planning,T0068,10,10,7.338,3.72e-07,0.000301,strong
+strategic planning,T0194,4,4,7.044,0.00209,0.176,weak
+strategic planning,T0270,4,4,11.741,0.000274,0.0445,weak
+supervision,T0022,10,10,3.086,0.000981,0.11,weak
+supervision,T0041,16,16,7.114,8.8e-11,3.04e-07,strong
+supervision,T0105,6,6,5.278,0.000729,0.0905,weak
+supervision,T0186,6,6,7.088,0.000137,0.0268,strong
+supervision,T0351,4,4,12.722,0.000183,0.033,weak
+system integration,T0020,7,7,7.459,1.33e-05,0.00456,strong
+system integration,T0061,5,5,9.906,8.54e-05,0.0185,strong
+system integration,T0127,4,4,14.491,0.000114,0.0234,weak
+system integration,T0210,3,3,13.586,0.00116,0.12,weak
+system integration,T0303,3,3,20.021,0.000357,0.0541,weak
+tableau,T0042,10,10,15.095,4.15e-11,1.81e-07,strong
+tableau,T0095,6,6,14.355,1.45e-06,0.000873,strong
+tableau,T0113,5,5,15.095,1.05e-05,0.00379,strong
+tableau,T0284,3,3,20.021,0.000357,0.0541,weak
+team building,T0036,3,3,4.117,0.0328,0.784,weak
+team building,T0084,2,2,5.434,0.0504,0.969,weak
+team building,T0189,2,2,10.063,0.0159,0.548,weak
+team building,T0249,2,2,10.063,0.0159,0.548,weak
+team leadership,T0010,15,15,2.413,0.000731,0.0906,weak
+team leadership,T0028,11,11,3.068,0.000591,0.0789,weak
+team leadership,T0032,12,12,3.672,5.41e-05,0.0129,strong
+team leadership,T0072,9,9,4.384,0.000135,0.0267,strong
+team leadership,T0119,6,6,4.068,0.00292,0.214,weak
+team management,T0028,5,5,3.068,0.0201,0.613,weak
+team management,T0145,3,3,7.363,0.00708,0.358,weak
+team management,T0270,3,3,12.68,0.00144,0.14,weak
+team management,T0337,2,2,13.833,0.00849,0.4,weak
+teams,T0024,4,4,5.907,0.00353,0.241,weak
+teams,T0043,4,4,5.843,0.00368,0.247,weak
+teams,T0119,3,3,7.992,0.00537,0.309,weak
+teams,T0147,3,3,11.321,0.00197,0.171,weak
+teams,T0201,2,2,13.586,0.00887,0.41,weak
+teamwork,T0030,43,43,1.481,0.00203,0.173,weak
+teamwork,T0051,40,40,1.697,0.000111,0.0229,strong
+teamwork,T0107,26,26,1.94,0.00014,0.0272,strong
+teamwork,T0109,25,22,1.97,0.00035,0.0535,weak
+teamwork,T0227,11,11,2.607,0.00055,0.0758,weak
+technical documentation,T0007,6,6,4.877,0.000743,0.0911,weak
+technical documentation,T0066,4,4,8.597,0.000884,0.103,weak
+technical documentation,T0082,5,5,9.463,0.000107,0.0222,strong
+technical documentation,T0197,4,4,18.114,4.6e-05,0.0115,weak
+technical skills,T0140,3,3,31.352,7.66e-05,0.017,weak
+technical skills,T0150,2,2,13.934,0.00806,0.389,weak
+technical skills,T0293,2,2,41.802,0.000889,0.103,weak
+technical skills,T0350,1,1,38.816,0.0255,0.695,weak
+technical skills,T0353,1,1,22.643,0.0434,0.903,weak
+technical specifications,T0007,6,6,5.225,0.000478,0.0681,weak
+technical specifications,T0030,5,5,5.806,0.00103,0.113,weak
+technical specifications,T0123,4,4,19.408,3.41e-05,0.00927,weak
+technical specifications,T0125,3,3,9.704,0.00308,0.221,weak
+technical specifications,T0154,3,3,11.645,0.00181,0.164,weak
+technology,T0055,2,2,4.755,0.0632,1.0,weak
+technology,T0064,2,2,5.434,0.0496,0.959,weak
+technology,T0098,2,2,7.177,0.0297,0.745,weak
+technology,T0224,2,2,13.117,0.00937,0.421,weak
+technology,T0342,1,1,14.631,0.0664,1.0,weak
+telephone etiquette,T0071,2,2,10.144,0.0142,0.521,weak
+telephone etiquette,T0072,2,2,10.715,0.0128,0.496,weak
+telephone etiquette,T0264,2,2,33.078,0.00137,0.135,weak
+telephone etiquette,T0319,1,1,27.171,0.0363,0.828,weak
+telephone etiquette,T0346,1,1,29.262,0.0337,0.795,weak
+test planning,T0030,6,6,8.867,1.71e-05,0.00546,strong
+test planning,T0062,5,5,12.177,2.44e-05,0.00703,strong
+test planning,T0080,4,4,10.479,0.000364,0.0548,weak
+test planning,T0114,4,4,14.409,0.000104,0.0216,weak
+test planning,T0119,3,3,10.171,0.00258,0.198,weak
+time management,T0048,14,14,3.304,3.69e-05,0.00975,strong
+time management,T0094,10,10,3.068,0.000962,0.109,weak
+time management,T0100,12,12,2.539,0.00184,0.165,weak
+time management,T0107,12,12,2.727,0.000943,0.107,weak
+time management,T0148,9,9,3.068,0.00174,0.16,weak
+training,T0047,13,13,4.555,2.2e-06,0.00121,strong
+training,T0064,9,9,4.145,0.000212,0.0364,strong
+training,T0151,7,7,6.447,6.57e-05,0.0149,strong
+training,T0159,7,7,5.786,0.000136,0.0268,strong
+training,T0163,6,6,4.96,0.00101,0.112,weak
+trend analysis,T0032,5,5,5.611,0.00126,0.128,weak
+trend analysis,T0093,3,3,6.135,0.0113,0.464,weak
+trend analysis,T0219,2,2,9.393,0.0182,0.585,weak
+trend analysis,T0261,2,2,15.85,0.00654,0.342,weak
+troubleshooting,T0035,31,31,4.538,1.38e-14,2.26e-10,strong
+troubleshooting,T0089,23,23,4.915,6.52e-12,3.56e-08,strong
+troubleshooting,T0118,22,22,7.346,1.91e-16,4.18e-12,strong
+troubleshooting,T0147,20,20,5.936,1.86e-12,1.22e-08,strong
+troubleshooting,T0213,17,17,6.728,5.75e-12,3.43e-08,strong
+vendor management,T0028,7,7,4.13,0.00098,0.11,weak
+vendor management,T0072,5,5,5.152,0.00224,0.184,weak
+vendor management,T0119,6,6,8.606,4.21e-05,0.0106,strong
+vendor management,T0208,3,3,8.778,0.00427,0.27,weak
+verbal communication,T0031,32,32,1.692,0.00099,0.111,weak
+verbal communication,T0079,23,23,1.841,0.00151,0.146,weak
+verbal communication,T0094,17,17,2.45,0.000146,0.0279,strong
+verbal communication,T0100,22,21,2.087,0.000374,0.056,weak
+visio,T0056,3,3,12.513,0.00112,0.119,weak
+visio,T0125,2,2,15.095,0.00675,0.347,weak
+visio,T0173,2,2,16.684,0.00554,0.313,weak
+visio,T0174,2,2,17.611,0.00498,0.295,weak
+working under pressure,T0043,2,2,5.113,0.0546,0.997,weak
+working under pressure,T0046,2,2,5.529,0.0474,0.938,weak
+working under pressure,T0063,2,2,8.198,0.0227,0.657,weak
+working under pressure,T0346,2,2,36.577,0.00118,0.122,weak
+working under pressure,T0350,1,1,33.964,0.0291,0.74,weak
+writing,T0027,10,10,4.214,6.47e-05,0.0148,strong
+writing,T0078,9,6,4.896,0.00108,0.115,weak
+writing,T0090,20,17,14.095,5.1e-17,3.23e-12,strong
+writing,T0148,11,11,15.707,1.3e-11,6.57e-08,strong
+writing,T0288,3,3,8.568,0.00452,0.279,weak
+written communication,T0031,43,43,1.817,1.16e-05,0.00412,strong
+written communication,T0079,28,28,1.791,0.000562,0.0766,weak
+written communication,T0094,22,22,2.533,3.43e-06,0.00165,strong
+written communication,T0182,16,16,2.303,0.000346,0.0529,weak
+zoom,T0078,2,2,6.709,0.0335,0.792,weak
+zoom,T0110,2,2,7.827,0.0251,0.689,weak
+zoom,T0169,2,2,10.567,0.0141,0.52,weak
+zoom,T0189,2,2,15.654,0.00657,0.342,weak
