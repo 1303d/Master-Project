@@ -1,0 +1,101 @@
+topic_id,qwen_name,qwen_flag,name,flag,cosine,agreement
+T0091,Culinary Techniques,ok,Recipe Development,ok,0.769,different
+T0092,AWS Services,ok,AWS Cloud Services,ok,0.948,close
+T0093,Financial Forecasting,ok,Financial and Operational Forecasting,ok,0.898,close
+T0094,Adobe Software,ok,Adobe Creative Suite Tools,ok,0.863,close
+T0095,Data Modeling,ok,Data and 3D Modeling,ok,0.862,close
+T0096,Professional Writing,ok,Professional Writing,ok,1.0,exact
+T0097,Customer Relationship Management,ok,Customer Relationship Management,ok,1.0,exact
+T0098,Data Engineering,ok,Data Engineering and Management,ok,0.917,close
+T0099,Medication Management,ok,Medication Management,ok,1.0,exact
+T0100,Digital Design,ok,Digital Design and Visual Literacy,ok,0.84,close
+T0011,Process Improvement,ok,Process Improvement,ok,1.0,exact
+T0012,Web Development,ok,Web Development Technologies,ok,0.906,close
+T0013,Leadership,ok,Leadership Styles,ok,0.824,close
+T0014,Sales Management,ok,Sales Process Management,ok,0.903,close
+T0015,Language Proficiency,ok,Multilingual Proficiency,ok,0.908,close
+T0016,Time Management,ok,Time and Calendar Management,ok,0.892,close
+T0017,Data Analysis,ok,Data and Systems Analysis,ok,0.896,close
+T0018,Software Tools,mixed,Programming Languages and Tools,mixed,0.823,close
+T0019,Project Management,ok,Project Management Methodologies,ok,0.876,close
+T0020,Software Testing,ok,Software Testing Practices,ok,0.895,close
+T0081,Financial Reconciliation,ok,Reconciliation Processes,ok,0.814,close
+T0082,Automation Technologies,ok,Automation Technologies,ok,1.0,exact
+T0083,Equipment Repair,ok,Equipment Repair Techniques,ok,0.933,close
+T0084,Structural Construction,ok,Structural Design and Construction,ok,0.899,close
+T0085,Financial Reporting,ok,Financial Reporting,ok,1.0,exact
+T0086,Software Applications,vague,Software Applications,ok,1.0,exact
+T0087,Microsoft Azure,ok,Microsoft Azure Cloud Services,ok,0.883,close
+T0088,Acronym Clusters,mixed,G‑Series Technical Acronyms,mixed,0.638,different
+T0089,IT Support,ok,IT Service Desk Support,ok,0.892,close
+T0090,Reading Comprehension,mixed,Reading and Literacy Skills,ok,0.761,different
+T0071,Quality and Industry Standards,ok,Industry Standards,ok,0.942,close
+T0072,Schedule Management,ok,Task Scheduling,ok,0.842,close
+T0073,Insurance Coverage and Forms,ok,Insurance Coverage Forms,ok,0.97,exact
+T0074,Medical and Clinical Procedures,ok,Medical Procedures,ok,0.893,close
+T0075,Medical Imaging Techniques,ok,Diagnostic Imaging,ok,0.814,close
+T0076,Research Methodologies,ok,Research Methodologies,ok,1.0,exact
+T0077,Mobile Technology Development,ok,Mobile Devices and Apps,ok,0.765,different
+T0078,Speech-Language Pathology,ok,Speech-Language Therapy,ok,0.828,close
+T0079,Data and Report Generation,ok,Business Reporting,ok,0.74,different
+T0080,System Integration Architecture,ok,System Integration Architecture,ok,1.0,exact
+T0031,Resource And Capacity Planning,ok,Planning,ok,0.801,close
+T0032,Performance Analysis And Monitoring,ok,Performance Monitoring,ok,0.942,close
+T0033,Business And Financial Analysis,ok,Business and Financial Analysis,ok,1.0,exact
+T0034,Training Program Development,ok,Training Development,ok,0.963,close
+T0035,Shell And Scripting,ok,Shell Scripting,ok,0.948,exact
+T0036,Strategic Planning And Development,ok,Strategic Planning,ok,0.906,close
+T0037,Risk Management And Assessment,ok,Risk Management,ok,0.881,close
+T0038,Account Management And Receivables,ok,Account Management,ok,0.881,close
+T0039,Cardiac And Vital Monitoring,ok,Cardiac Monitoring,ok,0.929,close
+T0040,Mixed Logistics And Traits,mixed,Container and Flexibility Concepts,mixed,0.765,different
+T0051,Domain Knowledge,vague,Industry and Technical Knowledge,ok,0.736,different
+T0052,Quality Management Systems,ok,Quality Management Systems,ok,1.0,exact
+T0053,Data Privacy Compliance,ok,Privacy and Data Protection,ok,0.801,close
+T0054,Accounting Practices,ok,Accounting and Bookkeeping,ok,0.774,different
+T0055,Medical Record Documentation,ok,Medical Record Documentation,ok,1.0,exact
+T0056,Product Lifecycle Management,ok,Product Development Management,ok,0.88,close
+T0057,Core Programming Languages,ok,Software Development Tools,ok,0.678,different
+T0058,Forklift Operation,ok,Material Handling Equipment Operation,ok,0.794,different
+T0059,Financial Planning,ok,Financial Planning and Investment Strategies,ok,0.858,close
+T0060,Therapeutic Interventions,ok,Therapeutic Treatment Planning,ok,0.861,close
+T0041,Clinical Assessment,ok,Assessment and Evaluation,ok,0.818,close
+T0042,Business Analytics,ok,Data Analytics,ok,0.873,close
+T0043,Telecommunications,ok,Telephone and Telephony,ok,0.817,close
+T0044,Agile Methodologies,ok,Agile Methodologies,ok,1.0,exact
+T0045,Negotiation,ok,Negotiation Practices,ok,0.88,close
+T0046,Maintenance Management,ok,Maintenance Operations,ok,0.868,close
+T0047,Inventory Management,ok,Inventory Management,ok,1.0,exact
+T0048,Social Media Marketing,ok,Social Media Management,ok,0.824,close
+T0049,Measurement Instruments,ok,Measuring Instruments,ok,0.975,close
+T0050,Hand Tools,ok,Hand and Power Tools,ok,0.926,close
+T0061,REST API Development,ok,REST API Development,ok,1.0,exact
+T0062,Technical Specifications,ok,Technical Specification Development,ok,0.892,close
+T0063,Cleaning and Sanitization,ok,Cleaning and Disinfection Procedures,ok,0.862,close
+T0064,Auditing,ok,Audit and Compliance Processes,ok,0.819,close
+T0065,Computer Networking,ok,Computer Networking Fundamentals,ok,0.878,close
+T0066,Cloud Computing,ok,Cloud Computing Solutions,ok,0.908,close
+T0067,Policy Administration,ok,Organizational Policy Management,ok,0.839,close
+T0068,Staff Management,ok,Staffing and Personnel Management,ok,0.896,close
+T0069,SAP Modules,ok,SAP Enterprise Resource Planning,ok,0.768,different
+T0070,Regulatory Compliance,ok,Construction and Safety Regulations,ok,0.717,different
+T0001,Professional Communication,ok,Communication,ok,0.851,close
+T0002,Team Leadership,ok,Team Management and Teamcenter Tools,mixed,0.795,different
+T0003,Creative Thinking,ok,Creative and Strategic Thinking,ok,0.907,close
+T0004,Microsoft Software,ok,Microsoft Software Proficiency,ok,0.807,close
+T0005,Verbal Communication,ok,Verbal Communication,ok,1.0,exact
+T0006,Task Prioritization,ok,Task Prioritization and Management,ok,0.955,close
+T0007,Database Management,ok,Database Management,ok,1.0,exact
+T0008,Cross-Functional Collaboration,ok,Cross‑Functional Collaboration,ok,0.995,exact
+T0009,Technical Troubleshooting,ok,Technical Troubleshooting,ok,1.0,exact
+T0010,Client Relationship Management,ok,Client Relationship Management,ok,1.0,exact
+T0021,Compliance Management,ok,Regulatory Compliance,ok,0.811,close
+T0022,Workplace Safety Practices,ok,Workplace Safety Practices,ok,1.0,exact
+T0023,Presentation Skills,ok,Presentation Development,ok,0.881,close
+T0024,Information Security,ok,Information Security,ok,1.0,exact
+T0025,Desktop Computing,ok,Desktop Computing,ok,1.0,exact
+T0026,Legal Regulations,ok,Regulatory Frameworks,ok,0.748,different
+T0027,Basic Mathematics,ok,Mathematical Calculations,ok,0.775,different
+T0028,Budget Management,ok,Budget Management,ok,1.0,exact
+T0029,Supervisory Skills,ok,Team Supervision,ok,0.827,close
+T0030,Technical Documentation,ok,Technical Documentation,ok,1.0,exact

@@ -1,0 +1,794 @@
+skill,skill_key,topic_id,topic_name,cos_own,nearest_topic_id,nearest_topic_name,cos_nearest,margin,reason
+client analysis,client analysis,T0244,Issue and Project Tracking,0.7578,T0017,Data and Systems Analysis,0.8705,-0.1128,both
+customer support management,customer support management,T0043,Telephone and Telephony,0.7452,T0097,Customer Relationship Management,0.8565,-0.1113,both
+Process Safety Management,process safety management,T0114,Data Validation and Verification,0.7364,T0011,Process Improvement,0.8476,-0.1112,both
+financial indicators,financial indicators,T0032,Performance Monitoring,0.735,T0085,Financial Reporting,0.844,-0.1091,both
+dial indicators,dial indicators,T0032,Performance Monitoring,0.6986,T0043,Telephone and Telephony,0.8047,-0.1062,both
+human resources practices,human resources practices,T0067,Organizational Policy Management,0.7782,T0331,Human Resources Management,0.8761,-0.0979,closer_to_other
+transcription,transcription,T0134,Order Management Processes,0.6725,T0030,Technical Documentation,0.7695,-0.0971,both
+quality improvement,quality improvement,T0011,Process Improvement,0.792,T0052,Quality Management Systems,0.8877,-0.0958,closer_to_other
+property management software,property management software,T0149,Operations Management and Support,0.7353,T0086,Software Applications,0.83,-0.0947,both
+Logical Equivalence Checking,logical equivalence checking,T0003,Creative and Strategic Thinking,0.6774,T0114,Data Validation and Verification,0.7717,-0.0943,both
+electric utility practices,electric utility practices,T0051,Industry and Technical Knowledge,0.733,T0256,Electrical Equipment Installation and Maintenance,0.8271,-0.0941,both
+acceptance criteria,acceptance criteria,T0020,Software Testing Practices,0.7256,T0302,Qualification Processes,0.8196,-0.094,both
+software upgrades,software upgrades,T0233,Hardware Engineering,0.7524,T0086,Software Applications,0.838,-0.0856,both
+EMI testing,emi testing,T0132,Fire and Safety Protection Systems,0.7416,T0020,Software Testing Practices,0.8258,-0.0841,both
+physical assessment,physical assessment,T0335,Screening Procedures,0.7953,T0041,Assessment and Evaluation,0.8789,-0.0836,closer_to_other
+ground support equipment,ground support equipment,T0192,Construction and Fabrication Techniques,0.7576,T0257,Equipment Setup and Operation,0.8387,-0.0811,both
+SaaS integration,saas integration,T0014,Sales Process Management,0.7134,T0080,System Integration Architecture,0.7936,-0.0802,both
+quality reporting,quality reporting,T0064,Audit and Compliance Processes,0.8142,T0052,Quality Management Systems,0.8935,-0.0792,closer_to_other
+advanced directives,advanced directives,T0027,Mathematical Calculations,0.651,T0255,Project Scoping and Scope Management,0.729,-0.078,both
+emerging market economies,emerging market economies,T0003,Creative and Strategic Thinking,0.6539,T0332,Algorithmic Trading Platforms,0.7297,-0.0758,both
+PDF,pdf,T0148,Media Editing and Post‑Production,0.732,T0030,Technical Documentation,0.8064,-0.0744,both
+patient advocacy,patient advocacy,T0067,Organizational Policy Management,0.7765,T0136,Patient Interaction and Education,0.8493,-0.0728,closer_to_other
+copywriting,copywriting,T0269,News Writing and Editing,0.7423,T0096,Professional Writing,0.8147,-0.0724,both
+gas installations,gas installations,T0083,Equipment Repair Techniques,0.7491,T0313,Installation Techniques,0.8213,-0.0722,both
+environmental assessments,environmental assessments,T0321,Investigation Techniques,0.7604,T0319,Environmental Management and Sustainability,0.8326,-0.0722,both
+pediatric dentistry,pediatric dentistry,T0075,Diagnostic Imaging,0.7143,T0158,Oral Hygiene Practices,0.7863,-0.072,both
+email compliance,email compliance,T0053,Privacy and Data Protection,0.7866,T0021,Regulatory Compliance,0.857,-0.0705,closer_to_other
+trailer loading,trailer loading,T0083,Equipment Repair Techniques,0.696,T0058,Material Handling Equipment Operation,0.7662,-0.0702,both
+Incident Management software,incident management software,T0178,Problem and Issue Management,0.8082,T0278,Incident Management,0.8781,-0.0699,closer_to_other
+donor databases,donor databases,T0151,Recruitment and Hiring,0.7246,T0007,Database Management,0.7943,-0.0697,both
+origination computer system,origination computer system,T0235,Loan Origination Processes,0.7156,T0080,System Integration Architecture,0.7851,-0.0696,both
+telemetry monitoring,telemetry monitoring,T0043,Telephone and Telephony,0.8173,T0126,System Monitoring Solutions,0.8869,-0.0695,closer_to_other
+sales discovery,sales discovery,T0033,Business and Financial Analysis,0.7924,T0014,Sales Process Management,0.8608,-0.0684,closer_to_other
+accounting principles,accounting principles,T0059,Financial Planning and Investment Strategies,0.7839,T0054,Accounting and Bookkeeping,0.8522,-0.0683,closer_to_other
+Contact Server,contact server,T0004,Microsoft Software Proficiency,0.7058,T0089,IT Service Desk Support,0.7732,-0.0674,both
+Oracle HCM,oracle hcm,T0203,Power BI and Business Intelligence Tools,0.7351,T0228,Oracle Cloud Applications,0.8022,-0.0671,both
+land use analysis,land use analysis,T0031,Planning,0.736,T0017,Data and Systems Analysis,0.8016,-0.0656,both
+OSHA standards,osha standards,T0070,Construction and Safety Regulations,0.8063,T0071,Industry Standards,0.8717,-0.0655,closer_to_other
+renewals,renewals,T0254,Pricing Strategy and Management,0.6845,T0172,Process Rework and Changeover,0.7497,-0.0652,both
+Call Witness,call witness,T0067,Organizational Policy Management,0.6643,T0107,Dispute and Complaint Resolution,0.7291,-0.0648,both
+GPU optimization,gpu optimization,T0080,System Integration Architecture,0.7719,T0174,Optimization Strategies,0.8365,-0.0646,closer_to_other
+medical forms completion,medical forms completion,T0073,Insurance Coverage Forms,0.7608,T0055,Medical Record Documentation,0.8249,-0.0642,both
+patient rights,patient rights,T0053,Privacy and Data Protection,0.7687,T0136,Patient Interaction and Education,0.8324,-0.0637,closer_to_other
+IEC 60601,iec 60601,T0022,Workplace Safety Practices,0.6872,T0252,Electrical Design and Systems,0.7509,-0.0637,both
+local government operations,local government operations,T0026,Regulatory Frameworks,0.7233,T0149,Operations Management and Support,0.787,-0.0637,both
+intake and output,intake and output,T0083,Equipment Repair Techniques,0.6913,T0172,Process Rework and Changeover,0.7547,-0.0634,both
+donor stewardship,donor stewardship,T0151,Recruitment and Hiring,0.7371,T0275,Fundraising and Outreach,0.7986,-0.0615,both
+employee discipline,employee discipline,T0217,Corrective and Preventive Action Planning,0.749,T0068,Staffing and Personnel Management,0.8103,-0.0613,both
+social selling,social selling,T0188,Digital Advertising,0.7905,T0109,Product Selling and Upselling Techniques,0.8505,-0.0599,closer_to_other
+optical standards,optical standards,T0049,Measuring Instruments,0.8074,T0071,Industry Standards,0.8673,-0.0599,closer_to_other
+Change module,change module,T0115,Control Systems Engineering,0.6793,T0012,Web Development Technologies,0.7385,-0.0592,both
+marketing agency management,marketing agency management,T0196,Brand Strategy and Management,0.7767,T0152,Marketing Strategy Development,0.835,-0.0582,closer_to_other
+creative writing,creative writing,T0003,Creative and Strategic Thinking,0.8035,T0096,Professional Writing,0.8617,-0.0582,closer_to_other
+PLC troubleshooting,plc troubleshooting,T0115,Control Systems Engineering,0.7834,T0009,Technical Troubleshooting,0.8408,-0.0574,closer_to_other
+equipment design,equipment design,T0084,Structural Design and Construction,0.8126,T0257,Equipment Setup and Operation,0.8694,-0.0568,closer_to_other
+serverless architectures,serverless architectures,T0297,Software Deployment,0.7666,T0139,System and Software Architecture,0.8233,-0.0567,both
+drawing blood,drawing blood,T0039,Cardiac Monitoring,0.7414,T0106,Technical Drawing and Design,0.7981,-0.0567,both
+Conditions of Participation,conditions of participation,T0062,Technical Specification Development,0.7225,T0287,Retention and Incentive Strategies,0.7785,-0.056,both
+OSHA compliance,osha compliance,T0070,Construction and Safety Regulations,0.8184,T0021,Regulatory Compliance,0.8738,-0.0554,closer_to_other
+capacity management,capacity management,T0031,Planning,0.7978,T0006,Task Prioritization and Management,0.8527,-0.0549,closer_to_other
+Fieldglass,fieldglass,T0279,Sampling and Sample Handling,0.7076,T0328,Landscape and Galvanized Products,0.7624,-0.0547,both
+land acquisition,land acquisition,T0031,Planning,0.7444,T0175,Purchasing Processes,0.7992,-0.0547,both
+legal hold,legal hold,T0055,Medical Record Documentation,0.7007,T0344,Procedural Rules Management,0.7548,-0.0541,both
+utilization management,utilization management,T0031,Planning,0.7892,T0006,Task Prioritization and Management,0.8433,-0.054,closer_to_other
+SDLC methodology,sdlc methodology,T0044,Agile Methodologies,0.7938,T0301,Software Development Lifecycle & SDN,0.8477,-0.0539,closer_to_other
+Fusion,fusion,T0228,Oracle Cloud Applications,0.6906,T0080,System Integration Architecture,0.7441,-0.0535,both
+Oracle Application Implementation Methodology,oracle application implementation methodology,T0007,Database Management,0.7519,T0228,Oracle Cloud Applications,0.8048,-0.0529,both
+alignment machine operation,alignment machine operation,T0257,Equipment Setup and Operation,0.7837,T0277,Machinery Operation,0.8361,-0.0525,closer_to_other
+legal writing,legal writing,T0182,Legal Document Drafting,0.8192,T0096,Professional Writing,0.8714,-0.0522,closer_to_other
+accounting standards,accounting standards,T0064,Audit and Compliance Processes,0.8309,T0071,Industry Standards,0.8828,-0.0519,closer_to_other
+manufacturing planning software,manufacturing planning software,T0183,Production Planning and Processes,0.7834,T0202,Manufacturing Processes,0.8349,-0.0516,closer_to_other
+safe driving,safe driving,T0058,Material Handling Equipment Operation,0.76,T0022,Workplace Safety Practices,0.8113,-0.0513,both
+sanitary systems,sanitary systems,T0063,Cleaning and Disinfection Procedures,0.8187,T0163,Sanitation Standards,0.8697,-0.0511,closer_to_other
+Azure Service Fabric,azure service fabric,T0066,Cloud Computing Solutions,0.7846,T0087,Microsoft Azure Cloud Services,0.8353,-0.0506,closer_to_other
+housekeeping standards,housekeeping standards,T0063,Cleaning and Disinfection Procedures,0.8014,T0071,Industry Standards,0.852,-0.0505,closer_to_other
+emerging technologies,emerging technologies,T0003,Creative and Strategic Thinking,0.7523,T0077,Mobile Devices and Apps,0.8019,-0.0496,both
+cost-effective resource use,cost effective resource use,T0031,Planning,0.7964,T0141,Cost Accounting and Management,0.846,-0.0495,closer_to_other
+general imaging ultrasound,general imaging ultrasound,T0039,Cardiac Monitoring,0.7915,T0075,Diagnostic Imaging,0.841,-0.0495,closer_to_other
+integration testing,integration testing,T0080,System Integration Architecture,0.8214,T0020,Software Testing Practices,0.8708,-0.0494,closer_to_other
+federal and state codes,federal and state codes,T0026,Regulatory Frameworks,0.8102,T0281,Construction and Regulatory Codes,0.8593,-0.0492,closer_to_other
+meeting planning,meeting planning,T0072,Task Scheduling,0.8033,T0031,Planning,0.852,-0.0488,closer_to_other
+static code analysis,static code analysis,T0032,Performance Monitoring,0.7531,T0017,Data and Systems Analysis,0.8017,-0.0486,both
+wound assessment,wound assessment,T0074,Medical Procedures,0.785,T0041,Assessment and Evaluation,0.8332,-0.0482,closer_to_other
+CPI development,cpi development,T0069,SAP Enterprise Resource Planning,0.7045,T0056,Product Development Management,0.7524,-0.048,both
+third-party integrations,third party integrations,T0086,Software Applications,0.786,T0080,System Integration Architecture,0.8338,-0.0478,closer_to_other
+ELISA,elisa,T0116,Laboratory Testing,0.7157,T0318,Biomedical Assay Development,0.7634,-0.0477,both
+industrial lubrication,industrial lubrication,T0117,Mechanical Engineering Skills,0.7414,T0202,Manufacturing Processes,0.7882,-0.0469,both
+Form 10-K,form 10 k,T0073,Insurance Coverage Forms,0.7406,T0290,Tax Return Preparation,0.787,-0.0464,both
+ingredient specification,ingredient specification,T0091,Recipe Development,0.7961,T0062,Technical Specification Development,0.8422,-0.0461,closer_to_other
+leadership techniques,leadership techniques,T0108,Instructional Design and Teaching Methods,0.7928,T0013,Leadership Styles,0.8388,-0.046,closer_to_other
+steel production,steel production,T0084,Structural Design and Construction,0.797,T0183,Production Planning and Processes,0.8427,-0.0457,closer_to_other
+rust preventative,rust preventative,T0046,Maintenance Operations,0.7494,T0226,Prevention and Control Measures,0.795,-0.0456,both
+lettering,lettering,T0090,Reading and Literacy Skills,0.7765,T0096,Professional Writing,0.8221,-0.0456,closer_to_other
+Jetpack architecture components,jetpack architecture components,T0012,Web Development Technologies,0.7401,T0080,System Integration Architecture,0.7857,-0.0456,both
+tactical implementation,tactical implementation,T0031,Planning,0.7822,T0036,Strategic Planning,0.8269,-0.0448,closer_to_other
+OSHA safety guidelines,osha safety guidelines,T0070,Construction and Safety Regulations,0.8301,T0022,Workplace Safety Practices,0.8744,-0.0443,closer_to_other
+sautéing,sautéing,T0063,Cleaning and Disinfection Procedures,0.7324,T0172,Process Rework and Changeover,0.7767,-0.0443,both
+fuel gas,fuel gas,T0083,Equipment Repair Techniques,0.6995,T0364,Pump and Fluid System Design,0.7434,-0.0439,both
+continuous quality improvement,continuous quality improvement,T0011,Process Improvement,0.8182,T0052,Quality Management Systems,0.8619,-0.0438,closer_to_other
+financial fraud investigations,financial fraud investigations,T0064,Audit and Compliance Processes,0.7608,T0321,Investigation Techniques,0.804,-0.0432,both
+hardware testing,hardware testing,T0009,Technical Troubleshooting,0.8462,T0233,Hardware Engineering,0.8893,-0.0431,closer_to_other
+carrier regulations,carrier regulations,T0347,Commercial Contract Management,0.7795,T0026,Regulatory Frameworks,0.822,-0.0425,closer_to_other
+patrols,patrols,T0149,Operations Management and Support,0.7164,T0132,Fire and Safety Protection Systems,0.7588,-0.0424,both
+Solution Manager,solution manager,T0156,Case Management Solutions,0.7905,T0178,Problem and Issue Management,0.8328,-0.0423,closer_to_other
+peripheral smears,peripheral smears,T0207,IV and Injection Therapy,0.7184,T0075,Diagnostic Imaging,0.7606,-0.0423,both
+resource leveling,resource leveling,T0031,Planning,0.8048,T0006,Task Prioritization and Management,0.8467,-0.0419,closer_to_other
+data standardization,data standardization,T0114,Data Validation and Verification,0.8227,T0098,Data Engineering and Management,0.8646,-0.0419,closer_to_other
+quality assurance regulations,quality assurance regulations,T0071,Industry Standards,0.8224,T0052,Quality Management Systems,0.8635,-0.0411,closer_to_other
+aged receivables analysis,aged receivables analysis,T0038,Account Management,0.808,T0033,Business and Financial Analysis,0.8491,-0.041,closer_to_other
+Pro-Watch,pro watch,T0094,Adobe Creative Suite Tools,0.6892,T0126,System Monitoring Solutions,0.7301,-0.0409,both
+Waterjet,waterjet,T0050,Hand and Power Tools,0.6911,T0215,Water Treatment and Distribution Systems,0.7319,-0.0408,both
+learning new technologies,learning new technologies,T0003,Creative and Strategic Thinking,0.8036,T0342,Learning and Development Strategies,0.8444,-0.0408,closer_to_other
+data quality metrics,data quality metrics,T0114,Data Validation and Verification,0.8398,T0225,Business Metrics Management,0.8802,-0.0405,closer_to_other
+pump installation,pump installation,T0243,Plumbing Installation and Maintenance,0.8126,T0364,Pump and Fluid System Design,0.853,-0.0404,closer_to_other
+Medi-Cal,medi cal,T0073,Insurance Coverage Forms,0.7163,T0299,Industrial Interface Standards,0.7561,-0.0398,both
+network connectivity,network connectivity,T0201,Wireless Networking,0.8548,T0065,Computer Networking Fundamentals,0.8945,-0.0397,closer_to_other
+service calls,service calls,T0089,IT Service Desk Support,0.806,T0043,Telephone and Telephony,0.8456,-0.0396,closer_to_other
+third party management,third party management,T0145,Compensation and Benefits Administration,0.7475,T0068,Staffing and Personnel Management,0.7872,-0.0396,both
+enrollment management,enrollment management,T0302,Qualification Processes,0.7701,T0068,Staffing and Personnel Management,0.8095,-0.0393,closer_to_other
+home safety assessment,home safety assessment,T0132,Fire and Safety Protection Systems,0.7853,T0022,Workplace Safety Practices,0.8241,-0.0388,closer_to_other
+motivating staff,motivating staff,T0194,Human Development and Learning,0.776,T0068,Staffing and Personnel Management,0.8146,-0.0386,closer_to_other
+SaaS agreements,saas agreements,T0014,Sales Process Management,0.7218,T0347,Commercial Contract Management,0.7603,-0.0386,both
+typography,typography,T0090,Reading and Literacy Skills,0.7675,T0148,Media Editing and Post‑Production,0.8058,-0.0383,closer_to_other
+insurance brokerage,insurance brokerage,T0175,Purchasing Processes,0.7696,T0073,Insurance Coverage Forms,0.8077,-0.0381,closer_to_other
+insurance markets,insurance markets,T0254,Pricing Strategy and Management,0.7818,T0073,Insurance Coverage Forms,0.8199,-0.038,closer_to_other
+feasibility studies,feasibility studies,T0017,Data and Systems Analysis,0.7609,T0076,Research Methodologies,0.7988,-0.038,both
+certificates of origin,certificates of origin,T0235,Loan Origination Processes,0.7179,T0282,ISO Management Standards,0.7556,-0.0378,both
+wound care,wound care,T0074,Medical Procedures,0.7883,T0350,Specialized Patient Care,0.8259,-0.0376,closer_to_other
+electromagnetic compatibility,electromagnetic compatibility,T0132,Fire and Safety Protection Systems,0.7505,T0129,Analog and Digital Circuit Design,0.788,-0.0374,both
+design closure,design closure,T0119,Project Implementation Planning,0.7589,T0181,Layout Design,0.796,-0.037,both
+coding standards,coding standards,T0308,Coding and Business Requirements,0.8438,T0071,Industry Standards,0.8806,-0.0368,closer_to_other
+property management,property management,T0149,Operations Management and Support,0.7693,T0241,Asset Management,0.806,-0.0367,closer_to_other
+Lightning components,lightning components,T0123,User Interface and Experience Design,0.7442,T0252,Electrical Design and Systems,0.7808,-0.0366,both
+trauma-informed treatment,trauma informed treatment,T0170,Behavior Intervention and Management,0.7945,T0060,Therapeutic Treatment Planning,0.8311,-0.0366,closer_to_other
+resume review,resume review,T0055,Medical Record Documentation,0.7418,T0224,Feedback and Needs Analysis,0.7778,-0.0359,both
+Form 10-Q,form 10 q,T0073,Insurance Coverage Forms,0.7572,T0290,Tax Return Preparation,0.793,-0.0358,both
+games management,games management,T0167,Event Management and Streaming,0.7631,T0006,Task Prioritization and Management,0.7989,-0.0358,both
+Oracle applications,oracle applications,T0007,Database Management,0.8015,T0228,Oracle Cloud Applications,0.8373,-0.0357,closer_to_other
+gross profit,gross profit,T0033,Business and Financial Analysis,0.7126,T0054,Accounting and Bookkeeping,0.7483,-0.0357,both
+design review,design reviews,T0100,Digital Design and Visual Literacy,0.779,T0181,Layout Design,0.8146,-0.0356,closer_to_other
+diagnostic ocular exams,diagnostic ocular exams,T0075,Diagnostic Imaging,0.8169,T0306,Diagnostic Testing,0.8523,-0.0353,closer_to_other
+cost validation,cost validation,T0133,Cost Estimation Techniques,0.8023,T0141,Cost Accounting and Management,0.8376,-0.0353,closer_to_other
+therapy software,therapy software,T0086,Software Applications,0.8128,T0060,Therapeutic Treatment Planning,0.848,-0.0353,closer_to_other
+fund control,fund control,T0054,Accounting and Bookkeeping,0.7768,T0059,Financial Planning and Investment Strategies,0.8117,-0.0349,closer_to_other
+wound dressing,wound dressing,T0074,Medical Procedures,0.7668,T0140,Garment and Eyewear Fitting,0.8015,-0.0347,closer_to_other
+sonography,sonography,T0039,Cardiac Monitoring,0.7859,T0075,Diagnostic Imaging,0.8204,-0.0345,closer_to_other
+vacuum forming,vacuum forming,T0063,Cleaning and Disinfection Procedures,0.7594,T0192,Construction and Fabrication Techniques,0.7937,-0.0343,both
+exercise monitoring,exercise monitoring,T0039,Cardiac Monitoring,0.8169,T0126,System Monitoring Solutions,0.8512,-0.0343,closer_to_other
+vulnerability assessments,vulnerability assessments,T0024,Information Security,0.7848,T0041,Assessment and Evaluation,0.8189,-0.0341,closer_to_other
+indicators,indicators,T0032,Performance Monitoring,0.7718,T0258,Medical and Dental Charting,0.8057,-0.0339,closer_to_other
+triggers,triggers,T0036,Strategic Planning,0.7417,T0217,Corrective and Preventive Action Planning,0.7756,-0.0339,both
+interventional radiology,interventional radiology,T0039,Cardiac Monitoring,0.7825,T0075,Diagnostic Imaging,0.8162,-0.0337,closer_to_other
+emerging technology,emerging technology,T0003,Creative and Strategic Thinking,0.7582,T0077,Mobile Devices and Apps,0.7918,-0.0336,both
+SaaS product,saas product,T0014,Sales Process Management,0.768,T0086,Software Applications,0.8015,-0.0336,closer_to_other
+MRI equipment,mri equipment,T0075,Diagnostic Imaging,0.8169,T0346,Medical Equipment Handling,0.8502,-0.0333,closer_to_other
+hydraulic calculations,hydraulic calculations,T0027,Mathematical Calculations,0.8051,T0292,Hydraulic Systems,0.8383,-0.0332,closer_to_other
+confinement guidelines,confinement guidelines,T0022,Workplace Safety Practices,0.7411,T0026,Regulatory Frameworks,0.7742,-0.0331,both
+bills of lading,bills of lading,T0073,Insurance Coverage Forms,0.7366,T0264,Billing Management,0.7695,-0.0329,both
+engineering principles,engineering principles,T0044,Agile Methodologies,0.8183,T0216,Reliability and Engineering Management,0.8511,-0.0329,closer_to_other
+bill of materials,bill of materials,T0073,Insurance Coverage Forms,0.6818,T0026,Regulatory Frameworks,0.7147,-0.0328,both
+instruction following,instruction following,T0108,Instructional Design and Teaching Methods,0.8451,T0168,Following Work Instructions,0.8778,-0.0327,closer_to_other
+paid social,paid social,T0188,Digital Advertising,0.7704,T0048,Social Media Management,0.8031,-0.0327,closer_to_other
+segmentation analysis,segmentation analysis,T0042,Data Analytics,0.8168,T0017,Data and Systems Analysis,0.8494,-0.0326,closer_to_other
+landscape installation,landscape installation,T0328,Landscape and Galvanized Products,0.8258,T0313,Installation Techniques,0.858,-0.0322,closer_to_other
+countermeasure design,countermeasure design,T0024,Information Security,0.7638,T0181,Layout Design,0.7959,-0.0321,both
+machine design,machine design,T0084,Structural Design and Construction,0.7953,T0277,Machinery Operation,0.8273,-0.032,closer_to_other
+logistics operations,logistics operations,T0146,Freight Forwarding and Shipping,0.8309,T0149,Operations Management and Support,0.8628,-0.0319,closer_to_other
+American accounting standards,american accounting standards,T0064,Audit and Compliance Processes,0.8211,T0054,Accounting and Bookkeeping,0.853,-0.0319,closer_to_other
+feeders,feeders,T0172,Process Rework and Changeover,0.7253,T0144,Food Safety and Handling,0.7571,-0.0318,both
+personal hygiene,personal hygiene,T0158,Oral Hygiene Practices,0.7958,T0063,Cleaning and Disinfection Procedures,0.8276,-0.0318,closer_to_other
+home care industry,home care industry,T0073,Insurance Coverage Forms,0.6934,T0186,Care Planning,0.7249,-0.0315,both
+seamanship,seamanship,T0149,Operations Management and Support,0.6775,T0302,Qualification Processes,0.709,-0.0315,both
+optical equipment,optical equipment,T0049,Measuring Instruments,0.8,T0257,Equipment Setup and Operation,0.8314,-0.0315,closer_to_other
+financing applications,financing applications,T0212,Financial Software Systems,0.8222,T0235,Loan Origination Processes,0.8534,-0.0312,closer_to_other
+nursing care planning,nursing care planning,T0105,Nursing Practice and Theory,0.8919,T0186,Care Planning,0.923,-0.0311,closer_to_other
+computerized system,computerized system,T0249,Keyboard and Typing Skills,0.7946,T0112,Data Entry Software,0.8255,-0.0309,closer_to_other
+creative development,creative development,T0003,Creative and Strategic Thinking,0.8399,T0194,Human Development and Learning,0.8708,-0.0309,closer_to_other
+new technology evaluation,new technology evaluation,T0003,Creative and Strategic Thinking,0.7537,T0056,Product Development Management,0.7845,-0.0309,both
+patient monitoring,patient monitoring,T0039,Cardiac Monitoring,0.8356,T0136,Patient Interaction and Education,0.8665,-0.0309,closer_to_other
+Technical Data Package,technical data package,T0030,Technical Documentation,0.8027,T0098,Data Engineering and Management,0.8336,-0.0309,closer_to_other
+tooling processes,tooling processes,T0202,Manufacturing Processes,0.8541,T0011,Process Improvement,0.8848,-0.0308,closer_to_other
+site planning,site planning,T0171,Site Experience Design,0.8591,T0031,Planning,0.8898,-0.0307,closer_to_other
+gas engines,gas engines,T0083,Equipment Repair Techniques,0.7286,T0292,Hydraulic Systems,0.7593,-0.0307,both
+peripheral line care,peripheral line care,T0207,IV and Injection Therapy,0.7571,T0350,Specialized Patient Care,0.7877,-0.0306,both
+plan review,plan review,T0319,Environmental Management and Sustainability,0.8019,T0031,Planning,0.8325,-0.0305,closer_to_other
+project leadership,project leadership,T0002,Team Management and Teamcenter Tools,0.8203,T0013,Leadership Styles,0.8508,-0.0305,closer_to_other
+fit for duty evaluation,fit for duty evaluation,T0020,Software Testing Practices,0.7509,T0308,Coding and Business Requirements,0.7814,-0.0305,both
+electrical tools,electrical tools,T0050,Hand and Power Tools,0.8553,T0256,Electrical Equipment Installation and Maintenance,0.8857,-0.0304,closer_to_other
+set-top converters,set top converters,T0129,Analog and Digital Circuit Design,0.732,T0266,Switch and Switchgear Configuration,0.7625,-0.0304,both
+booth design,booth design,T0239,Styling and Decorative Design,0.7956,T0181,Layout Design,0.8259,-0.0304,closer_to_other
+resourcefulness,resourcefulness,T0031,Planning,0.7765,T0006,Task Prioritization and Management,0.8066,-0.0301,closer_to_other
+US accounting standards,us accounting standards,T0064,Audit and Compliance Processes,0.8349,T0054,Accounting and Bookkeeping,0.8649,-0.0301,closer_to_other
+punch down,punch down,T0140,Garment and Eyewear Fitting,0.7039,T0172,Process Rework and Changeover,0.7338,-0.0299,both
+bioinformatics,bioinformatics,T0017,Data and Systems Analysis,0.7619,T0098,Data Engineering and Management,0.7918,-0.0299,both
+accounting integration,accounting integration,T0038,Account Management,0.7887,T0054,Accounting and Bookkeeping,0.8185,-0.0298,closer_to_other
+Spanish accounting standards,spanish accounting standards,T0064,Audit and Compliance Processes,0.7816,T0054,Accounting and Bookkeeping,0.8114,-0.0298,closer_to_other
+insurance management,insurance management,T0037,Risk Management,0.7938,T0073,Insurance Coverage Forms,0.8234,-0.0297,closer_to_other
+client needs analysis,client needs analysis,T0224,Feedback and Needs Analysis,0.8315,T0010,Client Relationship Management,0.8611,-0.0296,closer_to_other
+protective sealants,protective sealants,T0132,Fire and Safety Protection Systems,0.776,T0368,Coating and Insulation Materials,0.8054,-0.0294,closer_to_other
+ordered diets,ordered diets,T0120,Nutrition Counseling and Diet Planning,0.8056,T0134,Order Management Processes,0.835,-0.0294,closer_to_other
+dental terminology,dental terminology,T0055,Medical Record Documentation,0.7575,T0158,Oral Hygiene Practices,0.7865,-0.029,both
+resource management,resource management,T0031,Planning,0.8186,T0006,Task Prioritization and Management,0.8475,-0.029,closer_to_other
+literature reviews,literature reviews,T0055,Medical Record Documentation,0.7333,T0224,Feedback and Needs Analysis,0.7623,-0.0289,both
+legal terms,legal terms,T0055,Medical Record Documentation,0.7557,T0344,Procedural Rules Management,0.7845,-0.0288,both
+communication scripts,communication scripts,T0035,Shell Scripting,0.82,T0001,Communication,0.8487,-0.0287,closer_to_other
+customer fitting,customer fitting,T0140,Garment and Eyewear Fitting,0.8115,T0097,Customer Relationship Management,0.8401,-0.0287,closer_to_other
+Form 1099,form 1099,T0073,Insurance Coverage Forms,0.7637,T0290,Tax Return Preparation,0.7922,-0.0285,both
+landlord/tenant laws,landlord/tenant laws,T0026,Regulatory Frameworks,0.7728,T0360,Lease Administration,0.8013,-0.0285,closer_to_other
+SaaS,saas,T0014,Sales Process Management,0.7492,T0283,Enterprise Platform Implementation,0.7777,-0.0285,both
+firmware validation,firmware validation,T0343,Embedded Firmware Development,0.797,T0114,Data Validation and Verification,0.8253,-0.0283,closer_to_other
+PDU units,pdu units,T0110,CRM and Related Software Tools,0.6977,T0370,Pneumatic Equipment and Controls,0.7258,-0.0282,both
+discount calculation,discount calculation,T0033,Business and Financial Analysis,0.7485,T0254,Pricing Strategy and Management,0.7766,-0.0281,both
+benefits databases,benefits databases,T0145,Compensation and Benefits Administration,0.7902,T0007,Database Management,0.8182,-0.0279,closer_to_other
+launch planning,launch planning,T0056,Product Development Management,0.7977,T0031,Planning,0.8253,-0.0277,closer_to_other
+copper,copper,T0084,Structural Design and Construction,0.736,T0218,Chemistry and Materials Science,0.7634,-0.0275,both
+Experience Cloud,experience cloud,T0171,Site Experience Design,0.8315,T0066,Cloud Computing Solutions,0.8589,-0.0274,closer_to_other
+legal advice,legal advice,T0055,Medical Record Documentation,0.7278,T0107,Dispute and Complaint Resolution,0.7552,-0.0274,both
+throughput analysis,throughput analysis,T0032,Performance Monitoring,0.8286,T0363,Network and Signal Analyzer Tools,0.856,-0.0274,closer_to_other
+store operations,store operations,T0219,Ticketing and Store Operations Software,0.8365,T0345,Retail Operations Management,0.8638,-0.0273,closer_to_other
+analytical thinking,analytical thinking,T0017,Data and Systems Analysis,0.8209,T0003,Creative and Strategic Thinking,0.8481,-0.0272,closer_to_other
+ultrasound,ultrasound,T0039,Cardiac Monitoring,0.8024,T0075,Diagnostic Imaging,0.8295,-0.0271,closer_to_other
+SOAP,soap,T0061,REST API Development,0.7237,T0063,Cleaning and Disinfection Procedures,0.7508,-0.0271,both
+machined part design,machined part design,T0084,Structural Design and Construction,0.8124,T0265,Parts Catalog Management,0.8394,-0.027,closer_to_other
+hemodialysis machine setup,hemodialysis machine setup,T0191,Renal and Immunology Clinical Skills,0.7515,T0346,Medical Equipment Handling,0.7782,-0.0267,both
+strategic mindset,strategic mindset,T0003,Creative and Strategic Thinking,0.8215,T0036,Strategic Planning,0.8481,-0.0267,closer_to_other
+long-form confirmations,long form confirmations,T0073,Insurance Coverage Forms,0.7294,T0134,Order Management Processes,0.7556,-0.0262,both
+Form 1096,form 1096,T0073,Insurance Coverage Forms,0.7496,T0290,Tax Return Preparation,0.7757,-0.0261,both
+incident response,incident response,T0102,Crisis and Emergency Response,0.8924,T0278,Incident Management,0.9182,-0.0258,closer_to_other
+dental instruments,dental instruments,T0049,Measuring Instruments,0.8067,T0158,Oral Hygiene Practices,0.8325,-0.0258,closer_to_other
+surveillance,surveillance,T0132,Fire and Safety Protection Systems,0.8055,T0126,System Monitoring Solutions,0.8312,-0.0257,closer_to_other
+maritime patrol planning,maritime patrol planning,T0149,Operations Management and Support,0.7731,T0031,Planning,0.7986,-0.0255,closer_to_other
+psycho-educational instruction,psycho educational instruction,T0222,Organizational and Interpersonal Skills,0.7922,T0108,Instructional Design and Teaching Methods,0.8176,-0.0254,closer_to_other
+property management principles,property management principles,T0149,Operations Management and Support,0.7492,T0241,Asset Management,0.7744,-0.0252,both
+observational skills,observational skills,T0348,Survey Design and Execution,0.7945,T0222,Organizational and Interpersonal Skills,0.8197,-0.0252,closer_to_other
+field support software,field support software,T0112,Data Entry Software,0.8016,T0086,Software Applications,0.8266,-0.025,closer_to_other
+computer navigation,computer navigation,T0012,Web Development Technologies,0.7842,T0025,Desktop Computing,0.8089,-0.0248,closer_to_other
+Lightning Web Components,lightning web components,T0123,User Interface and Experience Design,0.7724,T0012,Web Development Technologies,0.7971,-0.0248,closer_to_other
+safety and risk regulations,safety and risk regulations,T0070,Construction and Safety Regulations,0.8463,T0022,Workplace Safety Practices,0.8711,-0.0248,closer_to_other
+damper recommendations,damper recommendations,T0063,Cleaning and Disinfection Procedures,0.6908,T0292,Hydraulic Systems,0.7155,-0.0247,both
+business planning tools,business planning tools,T0036,Strategic Planning,0.8026,T0031,Planning,0.8272,-0.0246,closer_to_other
+airway protection,airway protection,T0132,Fire and Safety Protection Systems,0.7901,T0206,Mechanical Ventilation and Airway Management,0.8146,-0.0245,closer_to_other
+release management,release management,T0119,Project Implementation Planning,0.7674,T0006,Task Prioritization and Management,0.7919,-0.0245,closer_to_other
+EPA,epa,T0070,Construction and Safety Regulations,0.7704,T0319,Environmental Management and Sustainability,0.7948,-0.0243,closer_to_other
+education,education,T0194,Human Development and Learning,0.7639,T0108,Instructional Design and Teaching Methods,0.7878,-0.0239,both
+release planning,release planning,T0119,Project Implementation Planning,0.8034,T0031,Planning,0.8272,-0.0238,closer_to_other
+value engineering,value engineering,T0164,Valuation and Business Modeling,0.8182,T0216,Reliability and Engineering Management,0.8416,-0.0234,closer_to_other
+power quality,power quality,T0129,Analog and Digital Circuit Design,0.805,T0337,Low and High Voltage Electrical Systems,0.8283,-0.0234,closer_to_other
+satellite systems,satellite systems,T0043,Telephone and Telephony,0.7368,T0080,System Integration Architecture,0.7601,-0.0233,both
+plugin development,plugin development,T0086,Software Applications,0.7939,T0125,Web Application Development,0.8171,-0.0233,closer_to_other
+collaborative relationships,collaborative relationships,T0010,Client Relationship Management,0.8317,T0008,Cross‑Functional Collaboration,0.8549,-0.0232,closer_to_other
+trailer assembly,trailer assembly,T0083,Equipment Repair Techniques,0.7068,T0058,Material Handling Equipment Operation,0.73,-0.0232,both
+project accounting,project accounting,T0141,Cost Accounting and Management,0.8031,T0054,Accounting and Bookkeeping,0.8259,-0.0228,closer_to_other
+brake system inspection,brake system inspection,T0292,Hydraulic Systems,0.8255,T0130,Quality Inspection Procedures,0.8482,-0.0227,closer_to_other
+measurement strategy,measurement strategy,T0049,Measuring Instruments,0.8111,T0036,Strategic Planning,0.8337,-0.0226,closer_to_other
+FDA regulations,fda regulations,T0026,Regulatory Frameworks,0.8446,T0138,Regulatory Affairs Documentation,0.8671,-0.0225,closer_to_other
+global tax rules,global tax rules,T0026,Regulatory Frameworks,0.7842,T0248,Taxation Types and Regulations,0.8066,-0.0225,closer_to_other
+captions,captions,T0106,Technical Drawing and Design,0.7505,T0090,Reading and Literacy Skills,0.7729,-0.0224,both
+crew management,crew management,T0029,Team Supervision,0.7998,T0068,Staffing and Personnel Management,0.8221,-0.0223,closer_to_other
+virtual worlds,virtual worlds,T0171,Site Experience Design,0.7582,T0166,Virtualization and Cloud Networking,0.7805,-0.0222,both
+digital selling,digital selling,T0014,Sales Process Management,0.8584,T0109,Product Selling and Upselling Techniques,0.8805,-0.0221,closer_to_other
+instrumentation and controls,instrumentation and controls,T0049,Measuring Instruments,0.8416,T0115,Control Systems Engineering,0.8637,-0.022,closer_to_other
+tax issues,tax issues,T0290,Tax Return Preparation,0.8146,T0248,Taxation Types and Regulations,0.8366,-0.022,closer_to_other
+crew direction,crew direction,T0029,Team Supervision,0.7407,T0002,Team Management and Teamcenter Tools,0.7627,-0.022,both
+surveillance technologies,surveillance technologies,T0132,Fire and Safety Protection Systems,0.7901,T0126,System Monitoring Solutions,0.812,-0.0219,closer_to_other
+end user computing,end user computing,T0089,IT Service Desk Support,0.8003,T0025,Desktop Computing,0.8221,-0.0218,closer_to_other
+complex data solutions,complex data solutions,T0263,Query Optimization,0.8329,T0098,Data Engineering and Management,0.8547,-0.0217,closer_to_other
+cherry picker,cherry pickers,T0134,Order Management Processes,0.6969,T0050,Hand and Power Tools,0.7186,-0.0216,both
+throat swab collection,throat swab collection,T0039,Cardiac Monitoring,0.7387,T0191,Renal and Immunology Clinical Skills,0.7603,-0.0215,both
+data encryption,data encryption,T0024,Information Security,0.7813,T0223,Data Cleaning and Curation,0.8028,-0.0215,closer_to_other
+emerging technology assessment,emerging technology assessment,T0003,Creative and Strategic Thinking,0.766,T0056,Product Development Management,0.7874,-0.0215,both
+particle size,particle size,T0049,Measuring Instruments,0.7409,T0218,Chemistry and Materials Science,0.7623,-0.0214,both
+audit management software,audit management software,T0156,Case Management Solutions,0.8181,T0064,Audit and Compliance Processes,0.8395,-0.0214,closer_to_other
+government organizations,government organizations,T0331,Human Resources Management,0.7324,T0067,Organizational Policy Management,0.7537,-0.0213,both
+carrier selection,carrier selection,T0347,Commercial Contract Management,0.7294,T0175,Purchasing Processes,0.7506,-0.0212,both
+execution,execution,T0167,Event Management and Streaming,0.6892,T0172,Process Rework and Changeover,0.7103,-0.0212,both
+memory management,memory management,T0131,Data Storage Management,0.8292,T0006,Task Prioritization and Management,0.8502,-0.021,closer_to_other
+store systems,store systems,T0219,Ticketing and Store Operations Software,0.8429,T0345,Retail Operations Management,0.8637,-0.0208,closer_to_other
+entrepreneurship,entrepreneurship,T0036,Strategic Planning,0.7544,T0194,Human Development and Learning,0.7752,-0.0207,both
+equipment reliability,equipment reliability,T0216,Reliability and Engineering Management,0.8022,T0257,Equipment Setup and Operation,0.8229,-0.0206,closer_to_other
+matrix leadership,matrix leadership,T0002,Team Management and Teamcenter Tools,0.8043,T0013,Leadership Styles,0.8249,-0.0206,closer_to_other
+genotyping,genotyping,T0017,Data and Systems Analysis,0.7307,T0113,Statistical Analysis,0.7511,-0.0204,both
+GPS,gps,T0348,Survey Design and Execution,0.7637,T0333,Geographic Information Systems,0.7838,-0.0201,both
+REST,rest,T0061,REST API Development,0.7245,T0172,Process Rework and Changeover,0.7446,-0.0201,both
+business planning,business planning,T0036,Strategic Planning,0.8255,T0031,Planning,0.8455,-0.02,closer_to_other
+trauma-informed therapy,trauma informed therapy,T0170,Behavior Intervention and Management,0.7988,T0060,Therapeutic Treatment Planning,0.8186,-0.0198,closer_to_other
+API automation,api automation,T0061,REST API Development,0.867,T0082,Automation Technologies,0.8867,-0.0197,closer_to_other
+project life cycle,project life cycle,T0056,Product Development Management,0.8344,T0119,Project Implementation Planning,0.854,-0.0196,closer_to_other
+user stories,user stories,T0171,Site Experience Design,0.7644,T0288,Digital Storytelling,0.7838,-0.0195,both
+Duck Creek Manuscripts,duck creek manuscripts,T0106,Technical Drawing and Design,0.7156,T0090,Reading and Literacy Skills,0.7349,-0.0193,both
+GenAI,genai,T0195,Artificial Intelligence and Machine Learning,0.6887,T0299,Industrial Interface Standards,0.7079,-0.0192,both
+AI-driven insights,ai driven insights,T0042,Data Analytics,0.8407,T0195,Artificial Intelligence and Machine Learning,0.8599,-0.0192,closer_to_other
+inter-store consolidation,inter store consolidation,T0219,Ticketing and Store Operations Software,0.7395,T0345,Retail Operations Management,0.7586,-0.0191,both
+navigate multiple systems,navigate multiple systems,T0012,Web Development Technologies,0.761,T0283,Enterprise Platform Implementation,0.78,-0.0191,both
+client presentation,client presentation,T0010,Client Relationship Management,0.8669,T0023,Presentation Development,0.8859,-0.019,closer_to_other
+SnapLogic,snaplogic,T0125,Web Application Development,0.7325,T0086,Software Applications,0.7515,-0.019,both
+diesel engines,diesel engines,T0083,Equipment Repair Techniques,0.7133,T0277,Machinery Operation,0.7321,-0.0188,both
+surgical instruments,surgical instruments,T0049,Measuring Instruments,0.8181,T0346,Medical Equipment Handling,0.8369,-0.0188,closer_to_other
+reinsurance pricing,reinsurance pricing,T0073,Insurance Coverage Forms,0.8063,T0254,Pricing Strategy and Management,0.8251,-0.0188,closer_to_other
+69kV-500kV line design,69kv 500kv line design,T0165,Electrical Wiring Design,0.8017,T0129,Analog and Digital Circuit Design,0.8204,-0.0187,closer_to_other
+Oracle financial systems,oracle financial systems,T0228,Oracle Cloud Applications,0.8242,T0212,Financial Software Systems,0.8429,-0.0187,closer_to_other
+communication systems,communication systems,T0043,Telephone and Telephony,0.835,T0001,Communication,0.8535,-0.0185,closer_to_other
+Oracle SOA Suite,oracle soa suite,T0007,Database Management,0.787,T0228,Oracle Cloud Applications,0.8055,-0.0185,closer_to_other
+Oracle PaaS,oracle paas,T0007,Database Management,0.7887,T0228,Oracle Cloud Applications,0.8071,-0.0184,closer_to_other
+clinic policies and procedures,clinic policies and procedures,T0067,Organizational Policy Management,0.8292,T0074,Medical Procedures,0.8476,-0.0184,closer_to_other
+standard engineering techniques,standard engineering techniques,T0071,Industry Standards,0.8203,T0216,Reliability and Engineering Management,0.8387,-0.0184,closer_to_other
+cloud standards,cloud standards,T0071,Industry Standards,0.8598,T0066,Cloud Computing Solutions,0.8782,-0.0184,closer_to_other
+3D graphics,3d graphics,T0142,3D CAD and Design Software,0.8295,T0289,Animation and Motion Graphics,0.8477,-0.0182,closer_to_other
+open enrollment,open enrollment,T0302,Qualification Processes,0.7555,T0073,Insurance Coverage Forms,0.7737,-0.0182,both
+blood product administration,blood product administration,T0039,Cardiac Monitoring,0.7772,T0116,Laboratory Testing,0.7952,-0.0181,closer_to_other
+fashion knowledge,fashion knowledge,T0239,Styling and Decorative Design,0.7627,T0051,Industry and Technical Knowledge,0.7807,-0.018,both
+ORM framework,orm framework,T0012,Web Development Technologies,0.7666,T0125,Web Application Development,0.7846,-0.018,both
+functional languages,functional languages,T0274,Coding and Coding Systems,0.766,T0015,Multilingual Proficiency,0.784,-0.018,both
+sheep blood,sheep blood,T0039,Cardiac Monitoring,0.6795,T0191,Renal and Immunology Clinical Skills,0.6974,-0.0179,both
+tool performance optimization,tool performance optimization,T0032,Performance Monitoring,0.8534,T0174,Optimization Strategies,0.8713,-0.0179,closer_to_other
+fiduciary services,fiduciary services,T0073,Insurance Coverage Forms,0.7282,T0054,Accounting and Bookkeeping,0.746,-0.0178,both
+fault tolerance,fault tolerance,T0216,Reliability and Engineering Management,0.7694,T0009,Technical Troubleshooting,0.7871,-0.0177,closer_to_other
+requirements gathering,requirements gathering,T0062,Technical Specification Development,0.8328,T0308,Coding and Business Requirements,0.8504,-0.0176,closer_to_other
+storage architecture,storage architecture,T0131,Data Storage Management,0.881,T0139,System and Software Architecture,0.8986,-0.0176,closer_to_other
+locksmith,locksmith,T0132,Fire and Safety Protection Systems,0.7063,T0083,Equipment Repair Techniques,0.7238,-0.0175,both
+medical assisting,medical assisting,T0074,Medical Procedures,0.7387,T0271,Clinical Education,0.7562,-0.0175,both
+test automation,test automation,T0020,Software Testing Practices,0.8688,T0082,Automation Technologies,0.8858,-0.017,closer_to_other
+broadcast equipment,broadcast equipment,T0189,Video Production and AV Equipment,0.7967,T0257,Equipment Setup and Operation,0.8138,-0.017,closer_to_other
+grinding,grinding,T0050,Hand and Power Tools,0.8073,T0192,Construction and Fabrication Techniques,0.8243,-0.017,closer_to_other
+shear rheometers,shear rheometers,T0049,Measuring Instruments,0.7727,T0242,Mechanical and Thermal Testing,0.7896,-0.0169,closer_to_other
+legal documentation,legal documentation,T0055,Medical Record Documentation,0.8726,T0030,Technical Documentation,0.8894,-0.0168,closer_to_other
+legal authorities,legal authorities,T0055,Medical Record Documentation,0.7252,T0344,Procedural Rules Management,0.7418,-0.0166,both
+restaurant management software,restaurant management software,T0156,Case Management Solutions,0.8056,T0086,Software Applications,0.8222,-0.0166,closer_to_other
+staff oversight,staff oversight,T0029,Team Supervision,0.7889,T0068,Staffing and Personnel Management,0.8054,-0.0166,closer_to_other
+kitting,kitting,T0050,Hand and Power Tools,0.7865,T0192,Construction and Fabrication Techniques,0.803,-0.0165,closer_to_other
+mixed-signal design validation,mixed signal design validation,T0129,Analog and Digital Circuit Design,0.8069,T0114,Data Validation and Verification,0.8232,-0.0163,closer_to_other
+deal structuring,deal structuring,T0175,Purchasing Processes,0.8107,T0045,Negotiation Practices,0.8269,-0.0162,closer_to_other
+trial advocacy,trial advocacy,T0067,Organizational Policy Management,0.758,T0298,Litigation Practice,0.7741,-0.0161,both
+DEA,dea,T0063,Cleaning and Disinfection Procedures,0.7017,T0070,Construction and Safety Regulations,0.7176,-0.0158,both
+item masters,item masters,T0173,Master Data Management,0.7526,T0050,Hand and Power Tools,0.7684,-0.0158,both
+press relations,press relations,T0124,Media Strategy and Buying,0.8039,T0269,News Writing and Editing,0.8197,-0.0158,closer_to_other
+patient reported outcomes,patient reported outcomes,T0041,Assessment and Evaluation,0.7746,T0136,Patient Interaction and Education,0.7903,-0.0157,closer_to_other
+inspection and test plans,inspection and test plans,T0020,Software Testing Practices,0.8483,T0130,Quality Inspection Procedures,0.8638,-0.0155,closer_to_other
+ERP end user support,erp end user support,T0089,IT Service Desk Support,0.8484,T0128,Enterprise Resource Planning Systems,0.864,-0.0155,closer_to_other
+website navigation,website navigation,T0012,Web Development Technologies,0.8257,T0171,Site Experience Design,0.8412,-0.0154,closer_to_other
+relationship development,relationship development,T0010,Client Relationship Management,0.8161,T0194,Human Development and Learning,0.8316,-0.0154,closer_to_other
+bill forms,bill forms,T0073,Insurance Coverage Forms,0.7711,T0264,Billing Management,0.7863,-0.0152,closer_to_other
+human resources policies,human resources policies,T0067,Organizational Policy Management,0.8611,T0331,Human Resources Management,0.8762,-0.0151,closer_to_other
+metals,metals,T0084,Structural Design and Construction,0.7688,T0218,Chemistry and Materials Science,0.7839,-0.0151,closer_to_other
+traffic rules,traffic rules,T0026,Regulatory Frameworks,0.8063,T0344,Procedural Rules Management,0.8211,-0.0148,closer_to_other
+API testing,api testing,T0061,REST API Development,0.8456,T0020,Software Testing Practices,0.8603,-0.0147,closer_to_other
+Catastrophe Model,catastrophe model,T0164,Valuation and Business Modeling,0.7457,T0095,Data and 3D Modeling,0.7601,-0.0144,both
+wraparound philosophy,wraparound philosophy,T0119,Project Implementation Planning,0.7489,T0003,Creative and Strategic Thinking,0.7633,-0.0144,both
+post-procedure monitoring,post procedure monitoring,T0039,Cardiac Monitoring,0.8276,T0126,System Monitoring Solutions,0.842,-0.0144,closer_to_other
+prototype circuit verification,prototype circuit verification,T0327,Electrical Testing and Measurement,0.8141,T0129,Analog and Digital Circuit Design,0.8284,-0.0143,closer_to_other
+Joint Commission standards,joint commission standards,T0287,Retention and Incentive Strategies,0.8216,T0071,Industry Standards,0.8358,-0.0142,closer_to_other
+health teaching,health teaching,T0271,Clinical Education,0.7908,T0108,Instructional Design and Teaching Methods,0.8049,-0.0141,closer_to_other
+data warehousing,data warehousing,T0007,Database Management,0.8587,T0098,Data Engineering and Management,0.8727,-0.014,closer_to_other
+size curves,size curves,T0049,Measuring Instruments,0.7487,T0027,Mathematical Calculations,0.7628,-0.014,both
+requirements documentation,requirements documentation,T0062,Technical Specification Development,0.8807,T0030,Technical Documentation,0.8945,-0.0138,closer_to_other
+medical monitoring,medical monitoring,T0039,Cardiac Monitoring,0.8554,T0126,System Monitoring Solutions,0.8692,-0.0138,closer_to_other
+financial services,financial services,T0054,Accounting and Bookkeeping,0.8081,T0212,Financial Software Systems,0.8219,-0.0138,closer_to_other
+subpoena response,subpoena response,T0102,Crisis and Emergency Response,0.7482,T0107,Dispute and Complaint Resolution,0.7619,-0.0136,both
+mechanical analysis,mechanical analysis,T0242,Mechanical and Thermal Testing,0.859,T0117,Mechanical Engineering Skills,0.8726,-0.0136,closer_to_other
+optics,optics,T0049,Measuring Instruments,0.7828,T0300,Visual Inspection,0.7963,-0.0135,closer_to_other
+culinary math,culinary math,T0091,Recipe Development,0.8465,T0027,Mathematical Calculations,0.8599,-0.0134,closer_to_other
+individual counseling,individual counseling,T0120,Nutrition Counseling and Diet Planning,0.7905,T0060,Therapeutic Treatment Planning,0.8038,-0.0133,closer_to_other
+requirements writing,requirements writing,T0062,Technical Specification Development,0.8408,T0308,Coding and Business Requirements,0.854,-0.0132,closer_to_other
+desktop configuration,desktop configuration,T0025,Desktop Computing,0.8743,T0303,System Configuration,0.8875,-0.0132,closer_to_other
+web services,web services,T0061,REST API Development,0.8397,T0125,Web Application Development,0.8527,-0.013,closer_to_other
+Dataverse,dataverse,T0098,Data Engineering and Management,0.8304,T0187,Data Lake and Platform Technologies,0.8434,-0.013,closer_to_other
+observations,observations,T0224,Feedback and Needs Analysis,0.804,T0348,Survey Design and Execution,0.8169,-0.0129,closer_to_other
+peer-to-peer education,peer to peer education,T0194,Human Development and Learning,0.7782,T0108,Instructional Design and Teaching Methods,0.7909,-0.0127,closer_to_other
+technical factor adjustment,technical factor adjustment,T0172,Process Rework and Changeover,0.7281,T0033,Business and Financial Analysis,0.7408,-0.0127,both
+producibility studies,producibility studies,T0017,Data and Systems Analysis,0.7809,T0076,Research Methodologies,0.7933,-0.0124,closer_to_other
+growth mindset,growth mindset,T0003,Creative and Strategic Thinking,0.7854,T0194,Human Development and Learning,0.7978,-0.0124,closer_to_other
+process deviations,process deviations,T0113,Statistical Analysis,0.8168,T0011,Process Improvement,0.8292,-0.0124,closer_to_other
+IT service delivery,it service delivery,T0246,Food and Beverage Service Operations,0.8297,T0089,IT Service Desk Support,0.8421,-0.0124,closer_to_other
+X-ray equipment,x ray equipment,T0075,Diagnostic Imaging,0.8078,T0257,Equipment Setup and Operation,0.8198,-0.012,closer_to_other
+disconnects,disconnects,T0205,Subcontractor and Line Management,0.7526,T0172,Process Rework and Changeover,0.7646,-0.012,both
+safety surveillance,safety surveillance,T0132,Fire and Safety Protection Systems,0.8499,T0022,Workplace Safety Practices,0.8618,-0.0119,closer_to_other
+consultative selling,consultative selling,T0014,Sales Process Management,0.8376,T0109,Product Selling and Upselling Techniques,0.8495,-0.0119,closer_to_other
+PC literacy,pc literacy,T0100,Digital Design and Visual Literacy,0.8037,T0025,Desktop Computing,0.8155,-0.0118,closer_to_other
+corrosion,corrosion,T0328,Landscape and Galvanized Products,0.7706,T0368,Coating and Insulation Materials,0.7824,-0.0118,closer_to_other
+label audits,label audits,T0064,Audit and Compliance Processes,0.8616,T0369,Product Labeling and Compliance,0.8733,-0.0117,closer_to_other
+Bluetooth,bluetooth,T0201,Wireless Networking,0.7983,T0077,Mobile Devices and Apps,0.8099,-0.0116,closer_to_other
+environmental swabbing,environmental swabbing,T0321,Investigation Techniques,0.7724,T0063,Cleaning and Disinfection Procedures,0.784,-0.0115,closer_to_other
+sewer line repair,sewer line repair,T0215,Water Treatment and Distribution Systems,0.8059,T0083,Equipment Repair Techniques,0.8172,-0.0113,closer_to_other
+API documentation,api documentation,T0061,REST API Development,0.8646,T0030,Technical Documentation,0.8758,-0.0112,closer_to_other
+website design,website design,T0125,Web Application Development,0.8092,T0181,Layout Design,0.8204,-0.0112,closer_to_other
+sales process analysis,sales process analysis,T0014,Sales Process Management,0.8604,T0033,Business and Financial Analysis,0.8714,-0.011,closer_to_other
+data extraction,data extraction,T0284,Large-Scale Data Management,0.8646,T0098,Data Engineering and Management,0.8756,-0.011,closer_to_other
+Metal/C,metal/c,T0084,Structural Design and Construction,0.7686,T0218,Chemistry and Materials Science,0.7795,-0.0109,closer_to_other
+security operations,security operations,T0024,Information Security,0.8623,T0149,Operations Management and Support,0.8732,-0.0109,closer_to_other
+network assessment,network assessment,T0363,Network and Signal Analyzer Tools,0.8349,T0065,Computer Networking Fundamentals,0.8457,-0.0108,closer_to_other
+corporate development,corporate development,T0036,Strategic Planning,0.7972,T0056,Product Development Management,0.808,-0.0108,closer_to_other
+blood sample collection,blood sample collection,T0039,Cardiac Monitoring,0.7793,T0279,Sampling and Sample Handling,0.79,-0.0107,closer_to_other
+app pentest,app pentest,T0024,Information Security,0.7423,T0020,Software Testing Practices,0.753,-0.0107,both
+hosted VoIP,hosted voip,T0043,Telephone and Telephony,0.8,T0147,Network Communication Protocols,0.8107,-0.0107,closer_to_other
+working capital management,working capital management,T0059,Financial Planning and Investment Strategies,0.8027,T0317,Portfolio Management,0.8133,-0.0106,closer_to_other
+product label development,product label development,T0056,Product Development Management,0.8707,T0369,Product Labeling and Compliance,0.8813,-0.0106,closer_to_other
+infectious waste disposal,infectious waste disposal,T0063,Cleaning and Disinfection Procedures,0.7882,T0163,Sanitation Standards,0.7987,-0.0106,closer_to_other
+dining procedures,dining procedures,T0091,Recipe Development,0.8148,T0246,Food and Beverage Service Operations,0.8253,-0.0105,closer_to_other
+membership development,membership development,T0287,Retention and Incentive Strategies,0.7553,T0194,Human Development and Learning,0.7658,-0.0105,both
+indices,indices,T0263,Query Optimization,0.7913,T0027,Mathematical Calculations,0.8017,-0.0104,closer_to_other
+periodontal therapies,periodontal therapies,T0060,Therapeutic Treatment Planning,0.7959,T0158,Oral Hygiene Practices,0.8063,-0.0104,closer_to_other
+plate design,plate design,T0084,Structural Design and Construction,0.8315,T0181,Layout Design,0.8419,-0.0104,closer_to_other
+Property Manager system,property manager system,T0149,Operations Management and Support,0.7746,T0241,Asset Management,0.785,-0.0104,closer_to_other
+picking,picking,T0134,Order Management Processes,0.7661,T0172,Process Rework and Changeover,0.7764,-0.0103,both
+hybrid connectivity,hybrid connectivity,T0065,Computer Networking Fundamentals,0.811,T0201,Wireless Networking,0.8214,-0.0103,closer_to_other
+media tracker,media tracker,T0269,News Writing and Editing,0.8406,T0124,Media Strategy and Buying,0.8509,-0.0103,closer_to_other
+ROI measurement,roi measurement,T0033,Business and Financial Analysis,0.8078,T0225,Business Metrics Management,0.818,-0.0102,closer_to_other
+construction processes,construction processes,T0084,Structural Design and Construction,0.8391,T0011,Process Improvement,0.8492,-0.0101,closer_to_other
+distribution frames,distribution frames,T0157,Content Strategy and Distribution,0.7653,T0113,Statistical Analysis,0.7753,-0.01,both
+hybrid solutions,hybrid solutions,T0220,IT Infrastructure Architecture,0.7894,T0080,System Integration Architecture,0.7993,-0.0099,closer_to_other
+Azure Virtual Networks,azure virtual networks,T0166,Virtualization and Cloud Networking,0.8565,T0087,Microsoft Azure Cloud Services,0.8661,-0.0096,closer_to_other
+drug testing,drug testing,T0191,Renal and Immunology Clinical Skills,0.7844,T0306,Diagnostic Testing,0.7939,-0.0096,closer_to_other
+education program development,education program development,T0108,Instructional Design and Teaching Methods,0.819,T0194,Human Development and Learning,0.8285,-0.0095,closer_to_other
+trauma psychology,trauma psychology,T0170,Behavior Intervention and Management,0.8169,T0365,Psychology Disciplines,0.8263,-0.0094,closer_to_other
+sales process optimization,sales process optimization,T0014,Sales Process Management,0.8597,T0174,Optimization Strategies,0.8691,-0.0094,closer_to_other
+electrical solving,electrical solving,T0256,Electrical Equipment Installation and Maintenance,0.8444,T0252,Electrical Design and Systems,0.8537,-0.0093,closer_to_other
+application skills,application skills,T0086,Software Applications,0.8242,T0222,Organizational and Interpersonal Skills,0.8335,-0.0093,closer_to_other
+Charles Schwab,charles schwab,T0054,Accounting and Bookkeeping,0.6875,T0059,Financial Planning and Investment Strategies,0.6968,-0.0092,both
+multi-region architecture,multi region architecture,T0139,System and Software Architecture,0.8439,T0080,System Integration Architecture,0.8531,-0.0092,closer_to_other
+records maintenance,records maintenance,T0173,Master Data Management,0.8358,T0046,Maintenance Operations,0.8449,-0.0091,closer_to_other
+source control systems,source control systems,T0221,Version Control Systems,0.847,T0115,Control Systems Engineering,0.856,-0.009,closer_to_other
+peer review,peer review,T0055,Medical Record Documentation,0.7613,T0041,Assessment and Evaluation,0.7703,-0.009,both
+HR policies and procedures,hr policies and procedures,T0067,Organizational Policy Management,0.8525,T0331,Human Resources Management,0.8614,-0.0089,closer_to_other
+capital calls,capital calls,T0059,Financial Planning and Investment Strategies,0.785,T0043,Telephone and Telephony,0.7938,-0.0088,closer_to_other
+group counseling,group counseling,T0120,Nutrition Counseling and Diet Planning,0.777,T0060,Therapeutic Treatment Planning,0.7859,-0.0088,closer_to_other
+BigQuery,bigquery,T0007,Database Management,0.808,T0263,Query Optimization,0.8168,-0.0088,closer_to_other
+technical vision,technical vision,T0056,Product Development Management,0.798,T0300,Visual Inspection,0.8068,-0.0088,closer_to_other
+dangerous goods regulations,dangerous goods regulations,T0070,Construction and Safety Regulations,0.8257,T0026,Regulatory Frameworks,0.8344,-0.0087,closer_to_other
+performance counseling,performance counseling,T0120,Nutrition Counseling and Diet Planning,0.7708,T0170,Behavior Intervention and Management,0.7795,-0.0087,closer_to_other
+terminal devices,terminal devices,T0077,Mobile Devices and Apps,0.7731,T0233,Hardware Engineering,0.7817,-0.0086,closer_to_other
+power supplies,power supplies,T0129,Analog and Digital Circuit Design,0.8222,T0256,Electrical Equipment Installation and Maintenance,0.8306,-0.0084,closer_to_other
+safety regulations,safety regulations,T0070,Construction and Safety Regulations,0.889,T0022,Workplace Safety Practices,0.8974,-0.0084,closer_to_other
+P2P process,p2p process,T0011,Process Improvement,0.7609,T0247,Network Proxy and VPN Tools,0.7692,-0.0083,both
+security equipment,security equipment,T0132,Fire and Safety Protection Systems,0.8454,T0257,Equipment Setup and Operation,0.8537,-0.0083,closer_to_other
+online services,online services,T0061,REST API Development,0.7882,T0246,Food and Beverage Service Operations,0.7964,-0.0082,closer_to_other
+Auto/Label Print Control,auto/label print control,T0250,Document Management and Cataloguing,0.7943,T0199,Printing Hardware and Ink Management,0.8023,-0.0081,closer_to_other
+diagnostic imaging equipment,diagnostic imaging equipment,T0075,Diagnostic Imaging,0.8706,T0259,Equipment Testing and Diagnostics,0.8786,-0.008,closer_to_other
+Citrix Cloud,citrix cloud,T0166,Virtualization and Cloud Networking,0.8286,T0066,Cloud Computing Solutions,0.8365,-0.008,closer_to_other
+Cloud Storage,cloud storage,T0131,Data Storage Management,0.8807,T0066,Cloud Computing Solutions,0.8886,-0.0079,closer_to_other
+management analysis,management analysis,T0033,Business and Financial Analysis,0.8513,T0017,Data and Systems Analysis,0.8591,-0.0078,closer_to_other
+point of sale hardware,point of sale hardware,T0014,Sales Process Management,0.7972,T0233,Hardware Engineering,0.805,-0.0077,closer_to_other
+property and casualty insurance contracts,property and casualty insurance contracts,T0073,Insurance Coverage Forms,0.8259,T0347,Commercial Contract Management,0.8336,-0.0077,closer_to_other
+nursing care evaluation,nursing care evaluation,T0041,Assessment and Evaluation,0.8444,T0105,Nursing Practice and Theory,0.852,-0.0076,closer_to_other
+dashboard requirements,dashboard requirements,T0122,KPI Dashboard Management,0.8124,T0308,Coding and Business Requirements,0.82,-0.0076,closer_to_other
+denial resolution,denial resolution,T0178,Problem and Issue Management,0.7865,T0107,Dispute and Complaint Resolution,0.794,-0.0076,closer_to_other
+technology planning,technology planning,T0056,Product Development Management,0.8423,T0031,Planning,0.8498,-0.0075,closer_to_other
+command-based client programs,command based client programs,T0125,Web Application Development,0.7974,T0086,Software Applications,0.8048,-0.0074,closer_to_other
+ASCII files,ascii files,T0131,Data Storage Management,0.7281,T0035,Shell Scripting,0.7356,-0.0074,both
+vibration diagnostic equipment,vibration diagnostic equipment,T0242,Mechanical and Thermal Testing,0.8424,T0259,Equipment Testing and Diagnostics,0.8499,-0.0074,closer_to_other
+human resource management,human resource management,T0068,Staffing and Personnel Management,0.8595,T0331,Human Resources Management,0.8669,-0.0074,closer_to_other
+website management,website management,T0171,Site Experience Design,0.8139,T0125,Web Application Development,0.8213,-0.0074,closer_to_other
+suture removal,suture removal,T0192,Construction and Fabrication Techniques,0.7637,T0074,Medical Procedures,0.771,-0.0073,both
+urine drug screen collection,urine drug screen collection,T0191,Renal and Immunology Clinical Skills,0.7789,T0335,Screening Procedures,0.7862,-0.0073,closer_to_other
+Rust,rust,T0328,Landscape and Galvanized Products,0.7237,T0012,Web Development Technologies,0.731,-0.0073,both
+cross-functional leadership,cross functional leadership,T0008,Cross‑Functional Collaboration,0.8284,T0013,Leadership Styles,0.8356,-0.0072,closer_to_other
+working to targets,working to targets,T0036,Strategic Planning,0.8068,T0255,Project Scoping and Scope Management,0.814,-0.0071,closer_to_other
+x86,x86,T0139,System and Software Architecture,0.7896,T0233,Hardware Engineering,0.7967,-0.0071,closer_to_other
+WordPress VIP,wordpress vip,T0012,Web Development Technologies,0.672,T0171,Site Experience Design,0.6791,-0.0071,both
+patient history taking,patient history taking,T0055,Medical Record Documentation,0.8337,T0136,Patient Interaction and Education,0.8407,-0.0071,closer_to_other
+Amazon Web Services,amazon web services,T0061,REST API Development,0.7998,T0092,AWS Cloud Services,0.8068,-0.007,closer_to_other
+temperature monitors,temperature monitors,T0242,Mechanical and Thermal Testing,0.8105,T0126,System Monitoring Solutions,0.8175,-0.007,closer_to_other
+system impact studies,system impact studies,T0017,Data and Systems Analysis,0.775,T0076,Research Methodologies,0.782,-0.007,closer_to_other
+relational data processing,relational data processing,T0007,Database Management,0.8638,T0098,Data Engineering and Management,0.8707,-0.007,closer_to_other
+cardiology procedures,cardiology procedures,T0039,Cardiac Monitoring,0.8425,T0074,Medical Procedures,0.8494,-0.0069,closer_to_other
+Azure cloud services,azure cloud services,T0066,Cloud Computing Solutions,0.8816,T0087,Microsoft Azure Cloud Services,0.8884,-0.0068,closer_to_other
+shared services,shared services,T0061,REST API Development,0.7835,T0089,IT Service Desk Support,0.7901,-0.0065,closer_to_other
+television equipment,television equipment,T0189,Video Production and AV Equipment,0.8088,T0257,Equipment Setup and Operation,0.8153,-0.0065,closer_to_other
+diverse music styles,diverse music styles,T0239,Styling and Decorative Design,0.7207,T0294,Cultural Competence,0.7271,-0.0065,both
+test equipment calibration,test equipment calibration,T0049,Measuring Instruments,0.8459,T0259,Equipment Testing and Diagnostics,0.8523,-0.0064,closer_to_other
+Java web services,java web services,T0061,REST API Development,0.837,T0125,Web Application Development,0.8434,-0.0064,closer_to_other
+insurance domain knowledge,insurance domain knowledge,T0073,Insurance Coverage Forms,0.812,T0051,Industry and Technical Knowledge,0.8182,-0.0063,closer_to_other
+Sales Cloud,sales cloud,T0127,Salesforce Platform Development,0.8684,T0014,Sales Process Management,0.8746,-0.0062,closer_to_other
+data quality,data quality,T0114,Data Validation and Verification,0.8667,T0223,Data Cleaning and Curation,0.8728,-0.0061,closer_to_other
+ground-up construction,ground up construction,T0192,Construction and Fabrication Techniques,0.8046,T0084,Structural Design and Construction,0.8107,-0.0061,closer_to_other
+POWER,power,T0129,Analog and Digital Circuit Design,0.7545,T0252,Electrical Design and Systems,0.7606,-0.006,both
+template building,template building,T0171,Site Experience Design,0.8317,T0181,Layout Design,0.8377,-0.006,closer_to_other
+analytics project management,analytics project management,T0042,Data Analytics,0.8541,T0019,Project Management Methodologies,0.86,-0.0059,closer_to_other
+responsive design,responsive design,T0123,User Interface and Experience Design,0.8213,T0181,Layout Design,0.827,-0.0056,closer_to_other
+journalistic writing,journalistic writing,T0269,News Writing and Editing,0.8319,T0096,Professional Writing,0.8375,-0.0056,closer_to_other
+Windows Update for Business,windows update for business,T0160,Operating System Administration,0.8081,T0004,Microsoft Software Proficiency,0.8137,-0.0055,closer_to_other
+cross-systems data transport,cross systems data transport,T0283,Enterprise Platform Implementation,0.8156,T0210,Data Center and Cloud Migration,0.8211,-0.0055,closer_to_other
+thin client technologies,thin client technologies,T0010,Client Relationship Management,0.8048,T0077,Mobile Devices and Apps,0.8103,-0.0055,closer_to_other
+radiographic procedures,radiographic procedures,T0075,Diagnostic Imaging,0.8651,T0074,Medical Procedures,0.8705,-0.0054,closer_to_other
+radiopharmaceuticals,radiopharmaceuticals,T0075,Diagnostic Imaging,0.7404,T0318,Biomedical Assay Development,0.7457,-0.0053,both
+GPU architecture,gpu architecture,T0080,System Integration Architecture,0.8159,T0139,System and Software Architecture,0.8212,-0.0053,closer_to_other
+health and safety standards,health and safety standards,T0022,Workplace Safety Practices,0.872,T0071,Industry Standards,0.8772,-0.0052,closer_to_other
+fact-finding sales,fact finding sales,T0033,Business and Financial Analysis,0.7849,T0014,Sales Process Management,0.7901,-0.0052,closer_to_other
+short-term counseling,short term counseling,T0120,Nutrition Counseling and Diet Planning,0.7963,T0060,Therapeutic Treatment Planning,0.8014,-0.0051,closer_to_other
+Medication Assisted Treatment,medication assisted treatment,T0099,Medication Management,0.8404,T0060,Therapeutic Treatment Planning,0.8454,-0.0051,closer_to_other
+High Availability,high availability,T0080,System Integration Architecture,0.7378,T0131,Data Storage Management,0.7428,-0.005,both
+FDA,fda,T0138,Regulatory Affairs Documentation,0.7781,T0099,Medication Management,0.783,-0.005,closer_to_other
+informant development,informant development,T0255,Project Scoping and Scope Management,0.7684,T0044,Agile Methodologies,0.7733,-0.0049,closer_to_other
+culinary management,culinary management,T0246,Food and Beverage Service Operations,0.8082,T0091,Recipe Development,0.8131,-0.0049,closer_to_other
+ORM libraries,orm libraries,T0012,Web Development Technologies,0.784,T0007,Database Management,0.7886,-0.0046,closer_to_other
+compensation analysis,compensation analysis,T0145,Compensation and Benefits Administration,0.849,T0033,Business and Financial Analysis,0.8536,-0.0046,closer_to_other
+compressors,compressors,T0292,Hydraulic Systems,0.7858,T0208,HVAC and Refrigeration Systems,0.7904,-0.0046,closer_to_other
+secure coding,secure coding,T0024,Information Security,0.8274,T0274,Coding and Coding Systems,0.8319,-0.0045,closer_to_other
+construction language,construction language,T0084,Structural Design and Construction,0.7907,T0015,Multilingual Proficiency,0.7952,-0.0045,closer_to_other
+Schwab,schwab,T0054,Accounting and Bookkeeping,0.7755,T0059,Financial Planning and Investment Strategies,0.78,-0.0045,closer_to_other
+HANA,hana,T0069,SAP Enterprise Resource Planning,0.6657,T0015,Multilingual Proficiency,0.6701,-0.0044,both
+RAM,ram,T0131,Data Storage Management,0.7511,T0233,Hardware Engineering,0.7555,-0.0044,both
+microscopy,microscopy,T0075,Diagnostic Imaging,0.7824,T0218,Chemistry and Materials Science,0.7867,-0.0044,closer_to_other
+administrative support,administrative support,T0067,Organizational Policy Management,0.8187,T0089,IT Service Desk Support,0.8231,-0.0044,closer_to_other
+design management,design management,T0119,Project Implementation Planning,0.8047,T0181,Layout Design,0.809,-0.0042,closer_to_other
+requirements analysis,requirements analysis,T0062,Technical Specification Development,0.8421,T0017,Data and Systems Analysis,0.8463,-0.0041,closer_to_other
+navigation,navigation,T0012,Web Development Technologies,0.787,T0171,Site Experience Design,0.791,-0.004,closer_to_other
+Launch,launch,T0056,Product Development Management,0.7237,T0012,Web Development Technologies,0.7277,-0.004,both
+reading prints,reading prints,T0090,Reading and Literacy Skills,0.8485,T0199,Printing Hardware and Ink Management,0.8524,-0.0039,closer_to_other
+Flex cards,flex cards,T0266,Switch and Switchgear Configuration,0.7167,T0172,Process Rework and Changeover,0.7206,-0.0039,both
+geometry manipulation,geometry manipulation,T0027,Mathematical Calculations,0.8127,T0142,3D CAD and Design Software,0.8164,-0.0036,closer_to_other
+electrical repair,electrical repair,T0083,Equipment Repair Techniques,0.8708,T0256,Electrical Equipment Installation and Maintenance,0.8744,-0.0036,closer_to_other
+message-oriented middleware,message oriented middleware,T0283,Enterprise Platform Implementation,0.813,T0357,Messaging Strategy,0.8166,-0.0036,closer_to_other
+rack and stack,rack and stack,T0257,Equipment Setup and Operation,0.7923,T0214,Load Balancing and Multithreading,0.7959,-0.0036,closer_to_other
+meeting minutes,meeting minutes,T0072,Task Scheduling,0.7777,T0016,Time and Calendar Management,0.7812,-0.0035,closer_to_other
+legal document preparation,legal document preparation,T0182,Legal Document Drafting,0.8062,T0055,Medical Record Documentation,0.8097,-0.0035,closer_to_other
+forbearance agreements,forbearance agreements,T0175,Purchasing Processes,0.7908,T0347,Commercial Contract Management,0.7943,-0.0035,closer_to_other
+transfusion service,transfusion service,T0039,Cardiac Monitoring,0.745,T0246,Food and Beverage Service Operations,0.7485,-0.0035,both
+regulatory compliance,regulatory compliance,T0021,Regulatory Compliance,0.9169,T0138,Regulatory Affairs Documentation,0.9203,-0.0034,closer_to_other
+analytic skills,analytic skills,T0017,Data and Systems Analysis,0.8167,T0222,Organizational and Interpersonal Skills,0.8201,-0.0034,closer_to_other
+Medicare documentation,medicare documentation,T0055,Medical Record Documentation,0.8538,T0030,Technical Documentation,0.8569,-0.0031,closer_to_other
+self-initiative,self initiative,T0194,Human Development and Learning,0.7961,T0003,Creative and Strategic Thinking,0.7991,-0.003,closer_to_other
+sensitive information handling,sensitive information handling,T0024,Information Security,0.8154,T0053,Privacy and Data Protection,0.8184,-0.003,closer_to_other
+automotive customer service,automotive customer service,T0083,Equipment Repair Techniques,0.7485,T0097,Customer Relationship Management,0.7514,-0.0029,both
+pharmacological treatment,pharmacological treatment,T0060,Therapeutic Treatment Planning,0.8418,T0099,Medication Management,0.8446,-0.0028,closer_to_other
+acetylene,acetylene,T0239,Styling and Decorative Design,0.7146,T0328,Landscape and Galvanized Products,0.7175,-0.0028,both
+technology strategy,technology strategy,T0056,Product Development Management,0.8198,T0036,Strategic Planning,0.8227,-0.0028,closer_to_other
+media analysis,media analysis,T0269,News Writing and Editing,0.8316,T0124,Media Strategy and Buying,0.8344,-0.0028,closer_to_other
+document retention,document retention,T0287,Retention and Incentive Strategies,0.7939,T0131,Data Storage Management,0.7967,-0.0028,closer_to_other
+patient outcomes monitoring,patient outcomes monitoring,T0041,Assessment and Evaluation,0.7974,T0126,System Monitoring Solutions,0.8002,-0.0028,closer_to_other
+annotations,annotations,T0171,Site Experience Design,0.7495,T0012,Web Development Technologies,0.7522,-0.0027,both
+civil rights law,civil rights law,T0026,Regulatory Frameworks,0.7052,T0344,Procedural Rules Management,0.7078,-0.0026,both
+Data Normalization,data normalization,T0284,Large-Scale Data Management,0.8294,T0098,Data Engineering and Management,0.832,-0.0026,closer_to_other
+trust and estates,trust and estates,T0248,Taxation Types and Regulations,0.7181,T0059,Financial Planning and Investment Strategies,0.7206,-0.0024,both
+Oracle WebLogic Server,oracle weblogic server,T0125,Web Application Development,0.7649,T0228,Oracle Cloud Applications,0.7673,-0.0024,both
+bioburden analysis,bioburden analysis,T0227,Specimen Handling Procedures,0.8011,T0017,Data and Systems Analysis,0.8034,-0.0024,closer_to_other
+health and safety regulations,health and safety regulations,T0070,Construction and Safety Regulations,0.8705,T0026,Regulatory Frameworks,0.8728,-0.0023,closer_to_other
+pickled products,pickled products,T0091,Recipe Development,0.7432,T0328,Landscape and Galvanized Products,0.7455,-0.0023,both
+hemodynamic calculations,hemodynamic calculations,T0027,Mathematical Calculations,0.8061,T0039,Cardiac Monitoring,0.8083,-0.0022,closer_to_other
+cross memory services,cross memory services,T0283,Enterprise Platform Implementation,0.8257,T0131,Data Storage Management,0.8279,-0.0022,closer_to_other
+trauma,trauma,T0170,Behavior Intervention and Management,0.7514,T0312,Emergency Medical Triage,0.7535,-0.0021,both
+installation supervision,installation supervision,T0029,Team Supervision,0.8589,T0313,Installation Techniques,0.861,-0.0021,closer_to_other
+CoStar,costar,T0200,Epicor ERP System Modules,0.6806,T0140,Garment and Eyewear Fitting,0.6827,-0.0021,both
+eMarketer,emarketer,T0033,Business and Financial Analysis,0.7967,T0042,Data Analytics,0.7987,-0.002,closer_to_other
+medical office,medical office,T0074,Medical Procedures,0.7879,T0055,Medical Record Documentation,0.7898,-0.002,closer_to_other
+graphic design,graphic design,T0100,Digital Design and Visual Literacy,0.844,T0181,Layout Design,0.846,-0.002,closer_to_other
+package managers,package managers,T0156,Case Management Solutions,0.7559,T0086,Software Applications,0.7578,-0.0019,both
+sag-tension calculations,sag tension calculations,T0027,Mathematical Calculations,0.7332,T0192,Construction and Fabrication Techniques,0.735,-0.0018,both
+computer experience,computer experience,T0171,Site Experience Design,0.808,T0025,Desktop Computing,0.8098,-0.0018,closer_to_other
+subtasks,subtasks,T0006,Task Prioritization and Management,0.7975,T0172,Process Rework and Changeover,0.7991,-0.0016,closer_to_other
+public relations,public relations,T0124,Media Strategy and Buying,0.7736,T0001,Communication,0.7752,-0.0016,closer_to_other
+insurance knowledge,insurance knowledge,T0073,Insurance Coverage Forms,0.845,T0051,Industry and Technical Knowledge,0.8466,-0.0016,closer_to_other
+burn-in testing,burn in testing,T0242,Mechanical and Thermal Testing,0.7904,T0020,Software Testing Practices,0.792,-0.0015,closer_to_other
+QuickBooks,quickbooks,T0054,Accounting and Bookkeeping,0.8061,T0212,Financial Software Systems,0.8075,-0.0014,closer_to_other
+physiologic calibration,physiologic calibration,T0049,Measuring Instruments,0.8212,T0039,Cardiac Monitoring,0.8226,-0.0014,closer_to_other
+Oracle Project Accounting,oracle project accounting,T0141,Cost Accounting and Management,0.7899,T0054,Accounting and Bookkeeping,0.7912,-0.0013,closer_to_other
+custom alerts,custom alerts,T0126,System Monitoring Solutions,0.7676,T0132,Fire and Safety Protection Systems,0.7689,-0.0013,closer_to_other
+immunoassays,immunoassays,T0116,Laboratory Testing,0.8126,T0318,Biomedical Assay Development,0.8139,-0.0013,closer_to_other
+physical exam,physical exam,T0075,Diagnostic Imaging,0.7881,T0306,Diagnostic Testing,0.7893,-0.0011,closer_to_other
+references,references,T0030,Technical Documentation,0.7518,T0051,Industry and Technical Knowledge,0.7529,-0.0011,both
+metrics benchmarking,metrics benchmarking,T0032,Performance Monitoring,0.887,T0225,Business Metrics Management,0.888,-0.0011,closer_to_other
+qualitative methods,qualitative methods,T0076,Research Methodologies,0.8129,T0044,Agile Methodologies,0.8139,-0.001,closer_to_other
+data summarization,data summarization,T0284,Large-Scale Data Management,0.8555,T0098,Data Engineering and Management,0.8564,-0.001,closer_to_other
+policy coverages,policy coverages,T0073,Insurance Coverage Forms,0.8494,T0067,Organizational Policy Management,0.8503,-0.001,closer_to_other
+Integration Procedure,integration procedure,T0080,System Integration Architecture,0.8122,T0074,Medical Procedures,0.8131,-0.0009,closer_to_other
+subcontractor buyout,subcontractor buyout,T0205,Subcontractor and Line Management,0.791,T0175,Purchasing Processes,0.7919,-0.0009,closer_to_other
+employee service,employee service,T0068,Staffing and Personnel Management,0.8331,T0246,Food and Beverage Service Operations,0.834,-0.0009,closer_to_other
+Workfront,workfront,T0072,Task Scheduling,0.7538,T0068,Staffing and Personnel Management,0.7546,-0.0008,both
+clinical data management,clinical data management,T0310,Clinical Trial Management,0.872,T0173,Master Data Management,0.8728,-0.0008,closer_to_other
+application development,application development,T0086,Software Applications,0.8608,T0125,Web Application Development,0.8615,-0.0007,closer_to_other
+RAID,raid,T0131,Data Storage Management,0.7579,T0214,Load Balancing and Multithreading,0.7584,-0.0006,both
+Enterprise Lifecycle,enterprise lifecycle,T0056,Product Development Management,0.8381,T0128,Enterprise Resource Planning Systems,0.8386,-0.0005,closer_to_other
+commission models,commission models,T0287,Retention and Incentive Strategies,0.8049,T0095,Data and 3D Modeling,0.8053,-0.0004,closer_to_other
+ContentSquare,contentsquare,T0157,Content Strategy and Distribution,0.7836,T0012,Web Development Technologies,0.7841,-0.0004,closer_to_other
+electrical safety standards,electrical safety standards,T0022,Workplace Safety Practices,0.8504,T0071,Industry Standards,0.8508,-0.0004,closer_to_other
+alerting,alerting,T0126,System Monitoring Solutions,0.823,T0132,Fire and Safety Protection Systems,0.8234,-0.0003,closer_to_other
+help desk procedures,help desk procedures,T0089,IT Service Desk Support,0.8365,T0074,Medical Procedures,0.8369,-0.0003,closer_to_other
+ROI,roi,T0033,Business and Financial Analysis,0.7398,T0133,Cost Estimation Techniques,0.7401,-0.0003,both
+antibody characterization,antibody characterization,T0116,Laboratory Testing,0.7966,T0318,Biomedical Assay Development,0.7969,-0.0003,closer_to_other
+cybersecurity risk assessment,cybersecurity risk assessment,T0024,Information Security,0.8214,T0304,Threat Intelligence and Analysis,0.8217,-0.0003,closer_to_other
+blood collection,blood collection,T0039,Cardiac Monitoring,0.7628,T0191,Renal and Immunology Clinical Skills,0.7631,-0.0003,both
+literacy instruction,literacy instruction,T0090,Reading and Literacy Skills,0.8316,T0108,Instructional Design and Teaching Methods,0.8318,-0.0002,closer_to_other
+Service Requests module,service requests module,T0089,IT Service Desk Support,0.8105,T0061,REST API Development,0.8107,-0.0002,closer_to_other
+immigration,immigration,T0210,Data Center and Cloud Migration,0.7152,T0015,Multilingual Proficiency,0.7153,-1e-04,both
+plastic part design,plastic part design,T0084,Structural Design and Construction,0.8031,T0265,Parts Catalog Management,0.8032,-1e-04,closer_to_other
+document automation,document automation,T0250,Document Management and Cataloguing,0.8768,T0082,Automation Technologies,0.8769,-1e-04,closer_to_other
+golf technologies,golf technologies,T0077,Mobile Devices and Apps,0.7258,T0355,Fiber Optics & Laser Systems,0.7259,-1e-04,both
+SOAP UI,soapui,T0061,REST API Development,0.7225,T0123,User Interface and Experience Design,0.7226,-1e-04,both
+statements of work,statements of work,T0255,Project Scoping and Scope Management,0.7558,T0096,Professional Writing,0.7559,-0.0,both
+lens design,lens design,T0140,Garment and Eyewear Fitting,0.7768,T0181,Layout Design,0.7768,-0.0,closer_to_other
+health care industry,health care industry,T0073,Insurance Coverage Forms,0.7257,T0179,Patient-Centered Care,0.7257,-0.0,both
+Trauma Informed Care,trauma informed care,T0170,Behavior Intervention and Management,0.7644,T0312,Emergency Medical Triage,0.7644,-0.0,both
+land use,land use,T0031,Planning,0.7604,T0319,Environmental Management and Sustainability,0.7603,0.0,low_own_5pct
+fund administration,fund administration,T0054,Accounting and Bookkeeping,0.7643,T0059,Financial Planning and Investment Strategies,0.7643,1e-04,low_own_5pct
+legal terminology,legal terminology,T0055,Medical Record Documentation,0.7613,T0344,Procedural Rules Management,0.7607,0.0006,low_own_5pct
+visual smoke emissions,visual smoke emissions,T0132,Fire and Safety Protection Systems,0.7485,T0300,Visual Inspection,0.7478,0.0006,low_own_5pct
+charge capture,charge capture,T0254,Pricing Strategy and Management,0.7473,T0279,Sampling and Sample Handling,0.7466,0.0007,low_own_5pct
+L-10 meetings,l 10 meetings,T0072,Task Scheduling,0.7544,T0016,Time and Calendar Management,0.7538,0.0007,low_own_5pct
+spray booth,spray booth,T0239,Styling and Decorative Design,0.7286,T0063,Cleaning and Disinfection Procedures,0.7277,0.0009,low_own_5pct
+AT&T build requirements,at&t build requirements,T0062,Technical Specification Development,0.7273,T0308,Coding and Business Requirements,0.7262,0.0011,low_own_5pct
+hand carts,hand carts,T0058,Material Handling Equipment Operation,0.7456,T0050,Hand and Power Tools,0.7438,0.0019,low_own_5pct
+sleep stage scoring,sleep stage scoring,T0041,Assessment and Evaluation,0.7188,T0016,Time and Calendar Management,0.7164,0.0024,low_own_5pct
+JAX-RS,jax rs,T0012,Web Development Technologies,0.7359,T0061,REST API Development,0.7331,0.0028,low_own_5pct
+attribution,attribution,T0030,Technical Documentation,0.7334,T0287,Retention and Incentive Strategies,0.7303,0.0031,low_own_5pct
+Bitbucket,bitbucket,T0035,Shell Scripting,0.7609,T0012,Web Development Technologies,0.7578,0.0032,low_own_5pct
+Ingenious,ingenious,T0003,Creative and Strategic Thinking,0.7425,T0192,Construction and Fabrication Techniques,0.7391,0.0034,low_own_5pct
+insulin drip titration,insulin drip titration,T0039,Cardiac Monitoring,0.7364,T0207,IV and Injection Therapy,0.7328,0.0035,low_own_5pct
+distribution groups,distribution groups,T0157,Content Strategy and Distribution,0.7178,T0113,Statistical Analysis,0.7142,0.0036,low_own_5pct
+Form 1065,form 1065,T0073,Insurance Coverage Forms,0.7563,T0290,Tax Return Preparation,0.7525,0.0038,low_own_5pct
+serial interfaces,serial interfaces,T0123,User Interface and Experience Design,0.7645,T0147,Network Communication Protocols,0.7606,0.0039,low_own_5pct
+facial trauma reconstruction,facial trauma reconstruction,T0083,Equipment Repair Techniques,0.7125,T0074,Medical Procedures,0.7086,0.004,low_own_5pct
+Active VOS,active vos,T0043,Telephone and Telephony,0.7605,T0266,Switch and Switchgear Configuration,0.7564,0.0041,low_own_5pct
+effects of trauma,effects of trauma,T0170,Behavior Intervention and Management,0.7282,T0278,Incident Management,0.7239,0.0043,low_own_5pct
+Inventor,inventor,T0142,3D CAD and Design Software,0.7053,T0003,Creative and Strategic Thinking,0.7009,0.0044,low_own_5pct
+California health care programs,california health care programs,T0073,Insurance Coverage Forms,0.7371,T0186,Care Planning,0.7324,0.0047,low_own_5pct
+Fidelity,fidelity,T0054,Accounting and Bookkeeping,0.7389,T0059,Financial Planning and Investment Strategies,0.7342,0.0047,low_own_5pct
+Farcaster,farcaster,T0172,Process Rework and Changeover,0.6515,T0192,Construction and Fabrication Techniques,0.6468,0.0048,low_own_5pct
+Twistlock,twistlock,T0249,Keyboard and Typing Skills,0.7054,T0050,Hand and Power Tools,0.7005,0.005,low_own_5pct
+zoning,zoning,T0070,Construction and Safety Regulations,0.7583,T0031,Planning,0.753,0.0052,low_own_5pct
+GitLab,gitlab,T0035,Shell Scripting,0.7596,T0012,Web Development Technologies,0.7543,0.0053,low_own_5pct
+UEFI shell,uefi shell,T0035,Shell Scripting,0.748,T0299,Industrial Interface Standards,0.7427,0.0053,low_own_5pct
+lens options,lens options,T0140,Garment and Eyewear Fitting,0.7376,T0300,Visual Inspection,0.7322,0.0054,low_own_5pct
+punch list,punch list,T0140,Garment and Eyewear Fitting,0.7186,T0090,Reading and Literacy Skills,0.713,0.0056,low_own_5pct
+machinist experience,machinist experience,T0050,Hand and Power Tools,0.7256,T0117,Mechanical Engineering Skills,0.7196,0.006,low_own_5pct
+unloading devices,unloading devices,T0172,Process Rework and Changeover,0.7542,T0131,Data Storage Management,0.7478,0.0064,low_own_5pct
+YouTube,youtube,T0189,Video Production and AV Equipment,0.7613,T0157,Content Strategy and Distribution,0.7549,0.0064,low_own_5pct
+strand mapping,strand mapping,T0098,Data Engineering and Management,0.7647,T0274,Coding and Coding Systems,0.7582,0.0065,low_own_5pct
+Palo Alto XSOAR,palo alto xsoar,T0118,Cisco Network and Firewall,0.7209,T0266,Switch and Switchgear Configuration,0.714,0.0068,low_own_5pct
+independent work,independent work,T0255,Project Scoping and Scope Management,0.7437,T0145,Compensation and Benefits Administration,0.7366,0.0071,low_own_5pct
+plugin registration tool,plugin registration tool,T0086,Software Applications,0.7603,T0171,Site Experience Design,0.7529,0.0074,low_own_5pct
+dependency injection,dependency injection,T0197,Software Architecture Design,0.7607,T0125,Web Application Development,0.7533,0.0075,low_own_5pct
+medical history,medical history,T0055,Medical Record Documentation,0.7644,T0191,Renal and Immunology Clinical Skills,0.7568,0.0075,low_own_5pct
+Dell Powermax,dell powermax,T0266,Switch and Switchgear Configuration,0.7298,T0233,Hardware Engineering,0.7221,0.0077,low_own_5pct
+aircraft weight and balance,aircraft weight and balance,T0049,Measuring Instruments,0.7378,T0084,Structural Design and Construction,0.7301,0.0077,low_own_5pct
+Cyber Kill Chain,cyber kill chain,T0024,Information Security,0.7499,T0304,Threat Intelligence and Analysis,0.742,0.0079,low_own_5pct
+law enforcement agencies,law enforcement agencies,T0149,Operations Management and Support,0.7049,T0067,Organizational Policy Management,0.6968,0.0081,low_own_5pct
+Scrum ceremonies,scrum ceremonies,T0044,Agile Methodologies,0.7517,T0167,Event Management and Streaming,0.7427,0.009,low_own_5pct
+Miller Heiman,miller heiman,T0134,Order Management Processes,0.664,T0353,Food Equipment Operation,0.6546,0.0094,low_own_5pct
+HOA bylaws,hoa bylaws,T0026,Regulatory Frameworks,0.7429,T0344,Procedural Rules Management,0.7328,0.0101,low_own_5pct
+large deal execution,large deal execution,T0175,Purchasing Processes,0.7454,T0366,Transaction Processing and Management,0.7348,0.0106,low_own_5pct
+Apollo GraphQL,apollo graphql,T0007,Database Management,0.7647,T0187,Data Lake and Platform Technologies,0.7535,0.0112,low_own_5pct
+immunofluorescence,immunofluorescence,T0191,Renal and Immunology Clinical Skills,0.7564,T0330,Cell Culture and Flow Cytometry,0.7452,0.0112,low_own_5pct
+hot rolled products,hot rolled products,T0091,Recipe Development,0.749,T0328,Landscape and Galvanized Products,0.7377,0.0113,low_own_5pct
+audio consoles,audio consoles,T0189,Video Production and AV Equipment,0.7476,T0233,Hardware Engineering,0.7363,0.0113,low_own_5pct
+Six Sigma,six sigma,T0011,Process Improvement,0.7434,T0049,Measuring Instruments,0.7319,0.0115,low_own_5pct
+Swagger,swagger,T0036,Strategic Planning,0.7317,T0172,Process Rework and Changeover,0.7199,0.0118,low_own_5pct
+Form 5500,form 5500,T0073,Insurance Coverage Forms,0.7624,T0290,Tax Return Preparation,0.7498,0.0127,low_own_5pct
+O'Neal Steel product line,o'neal steel product line,T0084,Structural Design and Construction,0.7167,T0257,Equipment Setup and Operation,0.704,0.0128,low_own_5pct
+HTA submissions,hta submissions,T0055,Medical Record Documentation,0.7531,T0041,Assessment and Evaluation,0.7402,0.013,low_own_5pct
+calculus removal,calculus removal,T0027,Mathematical Calculations,0.7613,T0172,Process Rework and Changeover,0.7482,0.0131,low_own_5pct
+JAD sessions,jad sessions,T0034,Training Development,0.7115,T0171,Site Experience Design,0.6982,0.0133,low_own_5pct
+Raiser's Edge,raiser's edge,T0050,Hand and Power Tools,0.7151,T0192,Construction and Fabrication Techniques,0.7016,0.0135,low_own_5pct
+range of motion exercises,range of motion exercises,T0255,Project Scoping and Scope Management,0.7491,T0108,Instructional Design and Teaching Methods,0.7354,0.0137,low_own_5pct
+swimming technique,swimming technique,T0108,Instructional Design and Teaching Methods,0.7301,T0168,Following Work Instructions,0.7164,0.0137,low_own_5pct
+PTAB proceedings,ptab proceedings,T0030,Technical Documentation,0.7664,T0055,Medical Record Documentation,0.7524,0.0139,low_own_5pct
+e-sign,e sign,T0055,Medical Record Documentation,0.7161,T0252,Electrical Design and Systems,0.7021,0.014,low_own_5pct
+technical terms,technical terms,T0051,Industry and Technical Knowledge,0.7624,T0062,Technical Specification Development,0.7483,0.0141,low_own_5pct
+Bank Secrecy Act,bank secrecy act,T0026,Regulatory Frameworks,0.7596,T0053,Privacy and Data Protection,0.7454,0.0142,low_own_5pct
+zoning review,zoning review,T0070,Construction and Safety Regulations,0.7539,T0319,Environmental Management and Sustainability,0.7392,0.0147,low_own_5pct
+oil free air compressors,oil free air compressors,T0292,Hydraulic Systems,0.7644,T0208,HVAC and Refrigeration Systems,0.7494,0.015,low_own_5pct
+ProModel,promodel,T0095,Data and 3D Modeling,0.7329,T0094,Adobe Creative Suite Tools,0.7177,0.0153,low_own_5pct
+fluoride application,fluoride application,T0086,Software Applications,0.7571,T0158,Oral Hygiene Practices,0.7417,0.0154,low_own_5pct
+"fraud, waste and abuse","fraud, waste and abuse",T0064,Audit and Compliance Processes,0.7533,T0321,Investigation Techniques,0.7379,0.0154,low_own_5pct
+CSR Connect,csr connect,T0143,Stakeholder Engagement and Management,0.7548,T0089,IT Service Desk Support,0.7386,0.0162,low_own_5pct
+launch timelines,launch timelines,T0056,Product Development Management,0.7614,T0016,Time and Calendar Management,0.7445,0.0169,low_own_5pct
+progressive mobility,progressive mobility,T0077,Mobile Devices and Apps,0.7585,T0058,Material Handling Equipment Operation,0.7415,0.017,low_own_5pct
+LGBTQIA2S+ issues,lgbtqia2s+ issues,T0178,Problem and Issue Management,0.7223,T0012,Web Development Technologies,0.7051,0.0172,low_own_5pct
+ruler,ruler,T0049,Measuring Instruments,0.7441,T0027,Mathematical Calculations,0.7266,0.0175,low_own_5pct
+bakery,bakery,T0091,Recipe Development,0.7438,T0246,Food and Beverage Service Operations,0.7259,0.0179,low_own_5pct
+Medicare hospice benefit,medicare hospice benefit,T0073,Insurance Coverage Forms,0.7225,T0145,Compensation and Benefits Administration,0.7045,0.018,low_own_5pct
+MS-Excel pivot tables,microsoft excel pivot tables,T0007,Database Management,0.717,T0098,Data Engineering and Management,0.6989,0.018,low_own_5pct
+Bloomberg,bloomberg,T0093,Financial and Operational Forecasting,0.7079,T0269,News Writing and Editing,0.6898,0.0181,low_own_5pct
+Palo Alto,palo alto,T0118,Cisco Network and Firewall,0.6828,T0160,Operating System Administration,0.6647,0.0181,low_own_5pct
+Central Administration,central administration,T0067,Organizational Policy Management,0.7657,T0068,Staffing and Personnel Management,0.7475,0.0182,low_own_5pct
+terrestrial LiDAR,terrestrial lidar,T0049,Measuring Instruments,0.7581,T0333,Geographic Information Systems,0.7398,0.0182,low_own_5pct
+TypeLevel libraries,typelevel libraries,T0012,Web Development Technologies,0.7647,T0197,Software Architecture Design,0.7464,0.0183,low_own_5pct
+flux,flux,T0327,Electrical Testing and Measurement,0.7503,T0218,Chemistry and Materials Science,0.7317,0.0187,low_own_5pct
+12 passenger bus driving,12 passenger bus driving,T0058,Material Handling Equipment Operation,0.6968,T0356,Fleet Management Systems,0.678,0.0189,low_own_5pct
+clippers,clippers,T0050,Hand and Power Tools,0.7101,T0140,Garment and Eyewear Fitting,0.6913,0.0189,low_own_5pct
+async job execution,async job execution,T0167,Event Management and Streaming,0.7309,T0006,Task Prioritization and Management,0.7109,0.02,low_own_5pct
+Cerner,cerner,T0244,Issue and Project Tracking,0.7658,T0089,IT Service Desk Support,0.7456,0.0202,low_own_5pct
+surety bonds,surety bonds,T0352,Commercial Credit and Transactions,0.7441,T0175,Purchasing Processes,0.7238,0.0202,low_own_5pct
+Spring framework,spring framework,T0125,Web Application Development,0.7457,T0255,Project Scoping and Scope Management,0.7254,0.0203,low_own_5pct
+flighting,flighting,T0172,Process Rework and Changeover,0.7612,T0192,Construction and Fabrication Techniques,0.7409,0.0203,low_own_5pct
+Nortel Symposium,nortel symposium,T0167,Event Management and Streaming,0.728,T0051,Industry and Technical Knowledge,0.7076,0.0204,low_own_5pct
+GPU HW acceleration,gpu hw acceleration,T0080,System Integration Architecture,0.7383,T0233,Hardware Engineering,0.7175,0.0208,low_own_5pct
+Da Vinci XI,da vinci xi,T0100,Digital Design and Visual Literacy,0.7099,T0142,3D CAD and Design Software,0.6887,0.0212,low_own_5pct
+Constant Contact,constant contact,T0043,Telephone and Telephony,0.7663,T0001,Communication,0.745,0.0212,low_own_5pct
+Medi-Cal enrollment,medi cal enrollment,T0073,Insurance Coverage Forms,0.7342,T0302,Qualification Processes,0.7129,0.0213,low_own_5pct
+21 CFR 210,21 cfr 210,T0026,Regulatory Frameworks,0.7373,T0070,Construction and Safety Regulations,0.7157,0.0216,low_own_5pct
+conditional formatting,conditional formatting,T0250,Document Management and Cataloguing,0.7581,T0012,Web Development Technologies,0.7362,0.0219,low_own_5pct
+COBRA administration,cobra administration,T0067,Organizational Policy Management,0.7558,T0145,Compensation and Benefits Administration,0.733,0.0228,low_own_5pct
+aliquotting,aliquotting,T0192,Construction and Fabrication Techniques,0.7271,T0172,Process Rework and Changeover,0.7042,0.0229,low_own_5pct
+Great Plains Management Reporter,great plains management reporter,T0079,Business Reporting,0.7356,T0269,News Writing and Editing,0.7127,0.0229,low_own_5pct
+tobacco cessation programs,tobacco cessation programs,T0120,Nutrition Counseling and Diet Planning,0.7393,T0158,Oral Hygiene Practices,0.7161,0.0232,low_own_5pct
+locators,locators,T0244,Issue and Project Tracking,0.7652,T0134,Order Management Processes,0.7419,0.0233,low_own_5pct
+Early Start Denver Model,early start denver model,T0072,Task Scheduling,0.7329,T0095,Data and 3D Modeling,0.7095,0.0234,low_own_5pct
+corrective jaw surgery,corrective jaw surgery,T0074,Medical Procedures,0.7589,T0158,Oral Hygiene Practices,0.7355,0.0234,low_own_5pct
+Pasteurized Milk Ordinance,pasteurized milk ordinance,T0070,Construction and Safety Regulations,0.7557,T0144,Food Safety and Handling,0.7322,0.0235,low_own_5pct
+Glassdoor,glassdoor,T0042,Data Analytics,0.7591,T0151,Recruitment and Hiring,0.7355,0.0236,low_own_5pct
+cryptographic primitives,cryptographic primitives,T0024,Information Security,0.7525,T0274,Coding and Coding Systems,0.7288,0.0236,low_own_5pct
+Prometheus,prometheus,T0218,Chemistry and Materials Science,0.7174,T0187,Data Lake and Platform Technologies,0.6936,0.0237,low_own_5pct
+Hibernate,hibernate,T0131,Data Storage Management,0.7628,T0006,Task Prioritization and Management,0.739,0.0238,low_own_5pct
+Axiometrics,axiometrics,T0027,Mathematical Calculations,0.746,T0003,Creative and Strategic Thinking,0.7219,0.0241,low_own_5pct
+BLDC motors,bldc motors,T0336,Electric Motor Control,0.758,T0058,Material Handling Equipment Operation,0.7339,0.0241,low_own_5pct
+CAN-SPAM,can spam,T0111,Email Marketing,0.7646,T0357,Messaging Strategy,0.7403,0.0243,low_own_5pct
+Monday,monday,T0016,Time and Calendar Management,0.7621,T0072,Task Scheduling,0.7375,0.0246,low_own_5pct
+MaxPro,maxpro,T0094,Adobe Creative Suite Tools,0.7203,T0086,Software Applications,0.6956,0.0247,low_own_5pct
+tugger routes,tugger routes,T0356,Fleet Management Systems,0.7573,T0058,Material Handling Equipment Operation,0.7319,0.0253,low_own_5pct
+RISA 3D,risa 3d,T0142,3D CAD and Design Software,0.759,T0300,Visual Inspection,0.7335,0.0255,low_own_5pct
+CT,ct,T0075,Diagnostic Imaging,0.7313,T0191,Renal and Immunology Clinical Skills,0.7057,0.0256,low_own_5pct
+door strikes,door strikes,T0172,Process Rework and Changeover,0.7241,T0132,Fire and Safety Protection Systems,0.6984,0.0257,low_own_5pct
+Force.com,force.com,T0127,Salesforce Platform Development,0.7038,T0171,Site Experience Design,0.6776,0.0262,low_own_5pct
+retrospectives,retrospectives,T0224,Feedback and Needs Analysis,0.7407,T0171,Site Experience Design,0.7145,0.0262,low_own_5pct
+compactor,compactor,T0050,Hand and Power Tools,0.7635,T0172,Process Rework and Changeover,0.7372,0.0263,low_own_5pct
+extraoral photography,extraoral photography,T0075,Diagnostic Imaging,0.7455,T0189,Video Production and AV Equipment,0.7191,0.0265,low_own_5pct
+manual transmission driving,manual transmission driving,T0058,Material Handling Equipment Operation,0.7649,T0336,Electric Motor Control,0.7383,0.0267,low_own_5pct
+Textura,textura,T0015,Multilingual Proficiency,0.7401,T0012,Web Development Technologies,0.7134,0.0268,low_own_5pct
+parenting challenges knowledge,parenting challenges knowledge,T0194,Human Development and Learning,0.7558,T0365,Psychology Disciplines,0.7284,0.0274,low_own_5pct
+telehandler,telehandler,T0043,Telephone and Telephony,0.7344,T0050,Hand and Power Tools,0.7061,0.0282,low_own_5pct
+SAT,sat,T0090,Reading and Literacy Skills,0.7656,T0172,Process Rework and Changeover,0.7374,0.0283,low_own_5pct
+work centers,work centers,T0072,Task Scheduling,0.7505,T0145,Compensation and Benefits Administration,0.7219,0.0287,low_own_5pct
+firestop,firestop,T0132,Fire and Safety Protection Systems,0.7452,T0134,Order Management Processes,0.7164,0.0288,low_own_5pct
+Brachytherapy,brachytherapy,T0060,Therapeutic Treatment Planning,0.7617,T0206,Mechanical Ventilation and Airway Management,0.732,0.0296,low_own_5pct
+zsh,zsh,T0035,Shell Scripting,0.7129,T0187,Data Lake and Platform Technologies,0.6828,0.0301,low_own_5pct
+roto sander,roto sander,T0050,Hand and Power Tools,0.7143,T0192,Construction and Fabrication Techniques,0.6841,0.0302,low_own_5pct
+obsolescence,obsolescence,T0172,Process Rework and Changeover,0.7634,T0056,Product Development Management,0.7331,0.0303,low_own_5pct
+pivot tables,pivot tables,T0007,Database Management,0.7628,T0098,Data Engineering and Management,0.7324,0.0304,low_own_5pct
+SAN fabric,san fabric,T0140,Garment and Eyewear Fitting,0.7471,T0239,Styling and Decorative Design,0.716,0.031,low_own_5pct
+activities of daily living,activities of daily living,T0222,Organizational and Interpersonal Skills,0.7633,T0016,Time and Calendar Management,0.732,0.0313,low_own_5pct
+Adams Rite,adams rite,T0134,Order Management Processes,0.6898,T0344,Procedural Rules Management,0.6577,0.0321,low_own_5pct
+linen distribution,linen distribution,T0140,Garment and Eyewear Fitting,0.7464,T0146,Freight Forwarding and Shipping,0.7143,0.0321,low_own_5pct
+Canva Pro,canva pro,T0094,Adobe Creative Suite Tools,0.705,T0189,Video Production and AV Equipment,0.6726,0.0323,low_own_5pct
+transplant surgery,transplant surgery,T0074,Medical Procedures,0.7579,T0191,Renal and Immunology Clinical Skills,0.7253,0.0326,low_own_5pct
+immigration law,immigration law,T0026,Regulatory Frameworks,0.7599,T0344,Procedural Rules Management,0.7271,0.0329,low_own_5pct
+Category Theory,category theory,T0250,Document Management and Cataloguing,0.7479,T0003,Creative and Strategic Thinking,0.7143,0.0335,low_own_5pct
+FAR,far,T0172,Process Rework and Changeover,0.7284,T0015,Multilingual Proficiency,0.6947,0.0337,low_own_5pct
+sitz baths,sitz baths,T0063,Cleaning and Disinfection Procedures,0.7017,T0215,Water Treatment and Distribution Systems,0.6676,0.0341,low_own_5pct
+Omni channel,omni channel,T0124,Media Strategy and Buying,0.7218,T0189,Video Production and AV Equipment,0.6874,0.0344,low_own_5pct
+Sendgrid,sendgrid,T0111,Email Marketing,0.7666,T0146,Freight Forwarding and Shipping,0.7312,0.0354,low_own_5pct
+contact center,contact center,T0043,Telephone and Telephony,0.7657,T0089,IT Service Desk Support,0.7296,0.0361,low_own_5pct
+skate wheel rollers,skate wheel rollers,T0058,Material Handling Equipment Operation,0.7425,T0050,Hand and Power Tools,0.7057,0.0368,low_own_5pct
+Google Business profiles,google business profiles,T0042,Data Analytics,0.762,T0014,Sales Process Management,0.725,0.037,low_own_5pct
+vascular anomalies,vascular anomalies,T0039,Cardiac Monitoring,0.7575,T0191,Renal and Immunology Clinical Skills,0.7198,0.0377,low_own_5pct
+Philips Big Bore CT,philips big bore ct,T0075,Diagnostic Imaging,0.7534,T0049,Measuring Instruments,0.7155,0.0379,low_own_5pct
+scoreboards,scoreboards,T0181,Layout Design,0.7583,T0012,Web Development Technologies,0.72,0.0382,low_own_5pct
+WinRM,winrm,T0208,HVAC and Refrigeration Systems,0.7329,T0249,Keyboard and Typing Skills,0.6941,0.0389,low_own_5pct
+pediatric populations,pediatric populations,T0191,Renal and Immunology Clinical Skills,0.7318,T0136,Patient Interaction and Education,0.6926,0.0392,low_own_5pct
+product recall,product recall,T0369,Product Labeling and Compliance,0.7634,T0132,Fire and Safety Protection Systems,0.7242,0.0392,low_own_5pct
+autopsy,autopsy,T0191,Renal and Immunology Clinical Skills,0.759,T0039,Cardiac Monitoring,0.7194,0.0396,low_own_5pct
+journey building,journey building,T0171,Site Experience Design,0.7512,T0084,Structural Design and Construction,0.7096,0.0416,low_own_5pct
+exotic animal care,exotic animal care,T0144,Food Safety and Handling,0.752,T0350,Specialized Patient Care,0.7104,0.0416,low_own_5pct
+doctrine,doctrine,T0250,Document Management and Cataloguing,0.7247,T0255,Project Scoping and Scope Management,0.683,0.0417,low_own_5pct
+teletherapy,teletherapy,T0043,Telephone and Telephony,0.7615,T0060,Therapeutic Treatment Planning,0.718,0.0435,low_own_5pct
+Swift,swift,T0012,Web Development Technologies,0.7624,T0077,Mobile Devices and Apps,0.7181,0.0443,low_own_5pct
+RestSharp,restsharp,T0061,REST API Development,0.7572,T0131,Data Storage Management,0.7128,0.0444,low_own_5pct
+Genus,genus,T0250,Document Management and Cataloguing,0.7443,T0015,Multilingual Proficiency,0.6998,0.0445,low_own_5pct
+Citrix XenApp,citrix xenapp,T0166,Virtualization and Cloud Networking,0.7641,T0297,Software Deployment,0.7193,0.0448,low_own_5pct
+JSTL Tag Libraries,jstl tag libraries,T0012,Web Development Technologies,0.7632,T0061,REST API Development,0.7173,0.0459,low_own_5pct
+orthognathic surgery,orthognathic surgery,T0074,Medical Procedures,0.7362,T0158,Oral Hygiene Practices,0.6889,0.0473,low_own_5pct
+Florida labor laws,florida labor laws,T0026,Regulatory Frameworks,0.7654,T0070,Construction and Safety Regulations,0.7178,0.0476,low_own_5pct
+sodium hydroxide,sodium hydroxide,T0218,Chemistry and Materials Science,0.7264,T0368,Coating and Insulation Materials,0.6771,0.0493,low_own_5pct
+CEREC One Day Crowns,cerec one day crowns,T0158,Oral Hygiene Practices,0.7306,T0172,Process Rework and Changeover,0.6796,0.0509,low_own_5pct
+PLC,plc,T0115,Control Systems Engineering,0.7597,T0205,Subcontractor and Line Management,0.7078,0.0519,low_own_5pct
+Varian TrueBeam Linear Accelerators,varian truebeam linear accelerators,T0080,System Integration Architecture,0.7427,T0214,Load Balancing and Multithreading,0.6908,0.0519,low_own_5pct
+Einstein,einstein,T0218,Chemistry and Materials Science,0.7351,T0027,Mathematical Calculations,0.6829,0.0522,low_own_5pct
+waterfall,waterfall,T0215,Water Treatment and Distribution Systems,0.7507,T0172,Process Rework and Changeover,0.6979,0.0528,low_own_5pct
+PALANTIR,palantir,T0280,Pallet Jack Operation,0.7306,T0328,Landscape and Galvanized Products,0.6777,0.0529,low_own_5pct
+Elekta Unity MR Linear Accelerator,elekta unity mr linear accelerator,T0080,System Integration Architecture,0.7636,T0129,Analog and Digital Circuit Design,0.7104,0.0532,low_own_5pct
+political and economic developments,political and economic developments,T0159,Trend Analysis and Monitoring,0.7524,T0036,Strategic Planning,0.6976,0.0549,low_own_5pct
+Little Green Light,little green light,T0252,Electrical Design and Systems,0.7599,T0337,Low and High Voltage Electrical Systems,0.7042,0.0557,low_own_5pct
+ground tackle,ground tackle,T0192,Construction and Fabrication Techniques,0.7637,T0050,Hand and Power Tools,0.706,0.0576,low_own_5pct
+cold calling,cold calling,T0043,Telephone and Telephony,0.7572,T0172,Process Rework and Changeover,0.6995,0.0577,low_own_5pct
+foreign currency translation,foreign currency translation,T0015,Multilingual Proficiency,0.7628,T0324,Payment Processing,0.7045,0.0583,low_own_5pct
+Hubble,hubble,T0187,Data Lake and Platform Technologies,0.7585,T0075,Diagnostic Imaging,0.6995,0.059,low_own_5pct
+Telmar,telmar,T0043,Telephone and Telephony,0.7532,T0187,Data Lake and Platform Technologies,0.6935,0.0597,low_own_5pct
+Swiftpack,swiftpack,T0012,Web Development Technologies,0.7591,T0187,Data Lake and Platform Technologies,0.6994,0.0597,low_own_5pct
+iNews,inews,T0269,News Writing and Editing,0.7505,T0073,Insurance Coverage Forms,0.6898,0.0607,low_own_5pct
+NestJS,nestjs,T0012,Web Development Technologies,0.7577,T0255,Project Scoping and Scope Management,0.6955,0.0623,low_own_5pct
+Viptela,viptela,T0043,Telephone and Telephony,0.7425,T0357,Messaging Strategy,0.6802,0.0623,low_own_5pct
+TeamMate,teammate,T0002,Team Management and Teamcenter Tools,0.7626,T0172,Process Rework and Changeover,0.6989,0.0637,low_own_5pct
+news,news,T0269,News Writing and Editing,0.7605,T0124,Media Strategy and Buying,0.6966,0.0639,low_own_5pct
+Cocoa Touch,cocoa touch,T0077,Mobile Devices and Apps,0.7629,T0249,Keyboard and Typing Skills,0.6989,0.0641,low_own_5pct
+wage garnishments,wage garnishments,T0145,Compensation and Benefits Administration,0.7612,T0073,Insurance Coverage Forms,0.6953,0.0659,low_own_5pct
+Mockito,mockito,T0020,Software Testing Practices,0.743,T0012,Web Development Technologies,0.6771,0.0659,low_own_5pct
+New Orleans culture,new orleans culture,T0294,Cultural Competence,0.7028,T0239,Styling and Decorative Design,0.6353,0.0675,low_own_5pct
+CEREC Crowns,cerec crowns,T0158,Oral Hygiene Practices,0.7582,T0328,Landscape and Galvanized Products,0.6907,0.0675,low_own_5pct
+Lookback,lookback,T0172,Process Rework and Changeover,0.7474,T0012,Web Development Technologies,0.677,0.0704,low_own_5pct
+LESS,less,T0172,Process Rework and Changeover,0.763,T0027,Mathematical Calculations,0.6925,0.0705,low_own_5pct
+comics industry knowledge,comics industry knowledge,T0051,Industry and Technical Knowledge,0.7573,T0288,Digital Storytelling,0.6865,0.0707,low_own_5pct
+Dentrix,dentrix,T0158,Oral Hygiene Practices,0.7488,T0050,Hand and Power Tools,0.6759,0.0729,low_own_5pct
+jack hammers,jack hammers,T0280,Pallet Jack Operation,0.7422,T0050,Hand and Power Tools,0.669,0.0732,low_own_5pct
+MARS,mars,T0218,Chemistry and Materials Science,0.7551,T0187,Data Lake and Platform Technologies,0.6774,0.0777,low_own_5pct
+Fortinet,fortinet,T0200,Epicor ERP System Modules,0.7301,T0172,Process Rework and Changeover,0.6516,0.0785,low_own_5pct
+basketball knowledge,basketball knowledge,T0051,Industry and Technical Knowledge,0.765,T0168,Following Work Instructions,0.6737,0.0913,low_own_5pct

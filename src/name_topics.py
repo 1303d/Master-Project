@@ -42,6 +42,12 @@ MODEL = "qwen/qwen3.8-27b"
 URL = "https://api.groq.com/openai/v1/chat/completions"
 BATCH, N_EXTRA, N_REF, N_NB = 10, 10, 5, 3
 SETTINGS = {"temperature": 0.0, "response_format": "json_object", "reasoning_format": "hidden", "batch": BATCH}
+# --model gpt-oss (2026-11-05): Qwen's daily Groq quota was used by the v3 batch; names must come from one model.
+MODELS = {"qwen": (MODEL, SETTINGS, OUT),
+          "gpt-oss": ("openai/gpt-oss-120b", {"temperature": 0.0, "response_format": "json_object",
+                                              "reasoning_effort": "low", "include_reasoning": False, "batch": BATCH},
+                      ROOT / "reports/sprint4_naming")}
+CALLS_LOG = ROOT / "reports/token_calls.csv"
 FLAGS = {"ok", "vague", "mixed", "not_a_skill"}
 
 
@@ -72,8 +78,8 @@ def payloads():
 
 
 def call(system, batch, key):
-    body = {"model": MODEL, "temperature": 0.0, "response_format": {"type": "json_object"},
-            "reasoning_format": "hidden",
+    extra = {k: v for k, v in SETTINGS.items() if k not in ("temperature", "response_format", "batch")}
+    body = {"model": MODEL, "temperature": 0.0, "response_format": {"type": "json_object"}, **extra,
             "messages": [{"role": "system", "content": system},
                          {"role": "user", "content": json.dumps({"topics": batch}, ensure_ascii=False)}]}
     for i in range(8):
@@ -122,7 +128,12 @@ def main():
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--report-only", action="store_true")
     ap.add_argument("--delay", type=float, default=8.0, help="seconds between live calls")
+    ap.add_argument("--model", choices=MODELS, default="qwen")
+    ap.add_argument("--max-calls", type=int, default=0, help="stop after this many live calls (0 = no limit)")
     args = ap.parse_args()
+    global MODEL, SETTINGS, OUT
+    MODEL, SETTINGS, OUT = MODELS[args.model]
+    live = 0
     system = PROMPT.read_text(encoding="utf-8")
     psha = hashlib.sha256(system.encode()).hexdigest()
     P = payloads()
@@ -142,7 +153,7 @@ def main():
         f = CACHE / f"{ck}.json"
         if f.exists():
             ans = json.loads(f.read_text(encoding="utf-8"))["answer"]
-        elif args.report_only:
+        elif args.report_only or (args.max_calls and live >= args.max_calls):
             failed.append(i)
             continue
         else:
@@ -153,7 +164,12 @@ def main():
                 except (RuntimeError, ValueError, requests.RequestException) as e:
                     print(f"batch {i}: {e}", flush=True)
                     break
+                live += 1
                 tin, tout = tin + u.get("prompt_tokens", 0), tout + u.get("completion_tokens", 0)
+                with open(CALLS_LOG, "a", encoding="utf-8") as fh:
+                    fh.write(f"{time.strftime('%Y-%m-%dT%H:%M:%S+00:00', time.gmtime())},groq,{MODEL},"
+                             f"topic_naming_batch_v1,batch_{i:02d},{u.get('prompt_tokens', 0)},"
+                             f"{u.get('completion_tokens', 0)}\n")
                 if valid(a, batch):
                     ans = a
                     f.write_text(json.dumps({"model": MODEL, "prompt_sha256": psha, "settings": SETTINGS,

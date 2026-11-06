@@ -1,0 +1,16 @@
+You name upper-level groups in a skill taxonomy built from US job postings. Each group joins several skill topics
+that a clustering tree put together. You get about 10 groups at once. For each group you see its level (L3 = middle,
+L4 = top) and the names of all the skill topics inside it.
+
+For every group return:
+- name: a short group name (2 to 5 words, Title Case) that covers most of the child topics, broad enough for all of
+  them but specific enough to tell it apart from the other groups. Use the child topics' own vocabulary. No "Skills",
+  "Knowledge of", "Various", "General", "Miscellaneous", "and More".
+- flag: exactly one of
+    ok     the child topics share one clear skill area and the name covers them
+    vague  the child topics share only a broad or generic idea, so any name is very broad
+    mixed  the child topics form two or more unrelated areas that do not fit together under one name
+- reason: one short sentence that justifies the flag (for "ok", what the child topics share).
+
+Judge only from the child topic names shown. Name every group you are given, once, using its topic_id (the group ID).
+Return JSON only: {"topics": [{"topic_id": "BL4_001", "name": "...", "flag": "ok", "reason": "..."}]}
