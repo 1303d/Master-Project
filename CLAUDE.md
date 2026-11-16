@@ -12,7 +12,7 @@ Northeastern "Taxonomy of Work" capstone (15 weeks, 7 sprints). Team of 3, **Sec
 taxonomy** (Section A builds the task taxonomy). Framework: extract atomic skill statements from job
 postings → embed → cluster → label → hierarchy → (Sprint 5) map to Section A's tasks.
 Reference standards for Section B: **ESCO** and **Lightcast Open Skills**.
-Current phase: **Sprint 3 — Representation & Clustering** (Sprint 2 closed: final report
+Current phase: **Sprint 4 — Hierarchy, naming, ESCO evaluation** (Sprint 3 done and demoed; Sprint 2 report
 `reports/sprint2_final_report.md`). Prototype demo Friday 2026-10-23, 3 pm. End goal (brief): given a business
 initiative, return ranked tasks and skills with supporting postings.
 
@@ -100,7 +100,9 @@ Git repo (push to `main` only when asked). Python 3.11 at `C:\Users\dhanu\AppDat
 - `check_gold.py` word matching is noisy (e.g. "organization" vs "organized" flagged).
 - Teammate's gold drafts (v1/v2) contain 9 duplicate posting_ids, ~10 wrong sectors, and ~44/50 of
   her "final" labels are unchanged Claude drafts.
-- No Lightcast access (approval request unanswered); ESCO v1.2 + O\*NET 31.0 are the reference (rule E).
+- No Lightcast API access. Hand-copied Lightcast reference libraries (AI/Data, IT, Legal; 2026-11) are in
+  `sprint-5/*.xlsx` (gitignored) for Dhanush's manual labelling only — no script reads them (rules v5, rule E).
+  ESCO v1.2 + O\*NET 31.0 remain the reference for skill vs trait.
 - Two contact maskers: `make_gold_postings.py` (US phones only, gold set) and `gold_tool.hide_contacts`
   (broader, also masks some dates; used for the sample and Greenhouse). Do not change either: caches key on text.
 - Two project folders exist: this one and an older `C:\Master's Project` (space) with an ETL for a

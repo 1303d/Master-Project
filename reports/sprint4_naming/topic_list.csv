@@ -1,0 +1,375 @@
+topic_id,name,in_hierarchy,parent_group,flag,top_5_members
+T0001,Communication,yes,BL2_061,ok,communication; communications; effective communication; general communication; technical communication
+T0002,Team Management and Teamcenter Tools,yes,BL2_031,mixed,team collaboration; team leadership; team management; teamwork; team building
+T0003,Creative and Strategic Thinking,yes,BL2_059,ok,creative thinking; creative problem-solving; conceptual thinking; innovative thinking; ideation
+T0004,Microsoft Software Proficiency,yes,BL2_046,ok,Microsoft; Windows; MS software; Microsoft Office; Microsoft applications
+T0005,Verbal Communication,yes,BL2_061,ok,spoken communication; oral communication; verbal communication; written and verbal communication; speaking
+T0006,Task Prioritization and Management,yes,BL2_023,ok,workload prioritization; workload management; task prioritization; task management; priority management
+T0007,Database Management,yes,BL2_075,ok,SQL databases; database systems; database tables; database software; relational databases
+T0008,Cross‑Functional Collaboration,yes,BL2_031,ok,cross-functional collaboration; cross-team collaboration; cross-group collaboration; collaboration; collaboration tools
+T0009,Technical Troubleshooting,yes,BL2_047,ok,troubleshooting; hardware troubleshooting; system troubleshooting; troubleshoot; technical troubleshooting
+T0010,Client Relationship Management,yes,BL2_029,ok,client relationship management; client relationships; client relationship building; client relationship development; client interaction
+T0011,Process Improvement,yes,BL2_030,ok,process improvement; process development; process management; continuous process improvement; process design
+T0012,Web Development Technologies,yes,BL2_048,ok,web browser; HTML5; HTML; Node.js; JavaScript
+T0013,Leadership Styles,yes,BL2_027,ok,leadership; group leadership; people leadership; executive leadership; strategic leadership
+T0014,Sales Process Management,yes,BL2_010,ok,sales processes; sales; sales applications; sales management; sales tools
+T0015,Multilingual Proficiency,yes,BL2_060,ok,bilingual; multilingual; Spanish; second language; French
+T0016,Time and Calendar Management,yes,BL2_023,ok,deadline calendaring; time clock management; calendar management; time management; deadline management
+T0017,Data and Systems Analysis,yes,BL2_074,ok,analysis; data analysis; systems analysis; design analysis; title analysis
+T0018,Programming Languages and Tools,no,,mixed,Scala; Apache; Portal; Apache Beam; Confluence
+T0019,Project Management Methodologies,yes,BL2_032,ok,project management; project management methodologies; project management methodology; project management frameworks; IT project management
+T0020,Software Testing Practices,yes,BL2_068,ok,testing; test design; test development; quality testing; design testing
+T0021,Regulatory Compliance,yes,BL2_008,ok,compliance; audit compliance; compliance policies; regulatory compliance; compliance procedures
+T0022,Workplace Safety Practices,yes,BL2_006,ok,safety practices; safety; safety measures; safety guidelines; safety policies
+T0023,Presentation Development,yes,BL2_061,ok,presentation skills; presenting; presentation creation; presentation preparation; written presentation
+T0024,Information Security,yes,BL2_024,ok,security; systems security; IT security; security best practices; security controls
+T0025,Desktop Computing,yes,BL2_046,ok,desktop computers; desktop hardware; desktops; personal computers; desktop applications
+T0026,Regulatory Frameworks,yes,BL2_009,ok,regulations; laws and regulations; government regulations; federal regulations; state regulations
+T0027,Mathematical Calculations,yes,BL2_072,ok,mathematical calculations; calculations; math calculations; basic math; arithmetic
+T0028,Budget Management,yes,BL2_017,ok,budgeting; budget planning; budget process; budgeting procedures; financial budgeting
+T0029,Team Supervision,yes,BL2_029,ok,supervision; supervising; team supervision; supervisory skills; staff supervision
+T0030,Technical Documentation,yes,BL2_078,ok,documentation; software documentation; technical documentation; written documentation; system documentation
+T0031,Planning,yes,BL2_032,ok,planning; resource planning; plan development; planning techniques; work planning
+T0032,Performance Monitoring,yes,BL2_077,ok,performance monitoring; performance analysis; performance analysis tooling; performance tools; performance metrics
+T0033,Business and Financial Analysis,yes,BL2_074,ok,sales analysis; financial analysis; business analysis; market analysis; investment analysis
+T0034,Training Development,yes,BL2_059,ok,training; training design; training program development; training materials; training material development
+T0035,Shell Scripting,yes,BL2_051,ok,shell scripting; shell scripts; Bash scripting; scripting; scripting tools
+T0036,Strategic Planning,yes,BL2_032,ok,strategy; strategy development; strategy execution; basic strategy; strategic positioning
+T0037,Risk Management,yes,BL2_024,ok,risk management; Risk Management Framework; risk management strategies; risk analysis; risk
+T0038,Account Management,yes,BL2_014,ok,account management; account planning; account renewal management; accounts receivable; strategic account management
+T0039,Cardiac Monitoring,yes,BL2_001,ok,cardiac monitoring; cardiac monitors; vascular monitoring; hemodynamic monitoring; electrocardiography
+T0040,Container and Flexibility Concepts,no,,mixed,containers; chutes; flexibility; dock carts; assortment
+T0041,Assessment and Evaluation,yes,BL2_076,ok,assessment; patient assessment; outcome assessments; quality assessment; psychological assessment
+T0042,Data Analytics,yes,BL2_074,ok,analytics; analytics tools; data analytics; business analytics; content analytics
+T0043,Telephone and Telephony,yes,BL2_045,ok,telephony; telephone communication; telephone; telephone support; telephony support
+T0044,Agile Methodologies,yes,BL2_032,ok,Agile methodology; agile principles; Agile methodologies; Agile development; method development
+T0045,Negotiation Practices,yes,BL2_021,ok,offer negotiation; price negotiation; pricing negotiation; negotiation; contract negotiation
+T0046,Maintenance Operations,yes,BL2_040,ok,maintenance; equipment maintenance; general maintenance; facility maintenance; preventative maintenance
+T0047,Inventory Management,yes,BL2_022,ok,inventory systems; inventory management; inventory; inventory handling; inventory planning
+T0048,Social Media Management,yes,BL2_063,ok,social media; social platforms; social media platforms; social media engagement; social media campaigns
+T0049,Measuring Instruments,yes,BL2_072,ok,measuring instruments; measuring equipment; measurement tools; measurement equipment; measuring
+T0050,Hand and Power Tools,yes,BL2_041,ok,hand tools; tooling; cutting tools; mechanical hand tools; powered hand tools
+T0051,Industry and Technical Knowledge,yes,BL2_066,ok,technical knowledge; industry knowledge; technical product knowledge; technology knowledge; business knowledge
+T0052,Quality Management Systems,yes,BL2_007,ok,quality systems; quality management; quality assurance; quality policies; quality policy
+T0053,Privacy and Data Protection,yes,BL2_008,ok,patient privacy regulations; privacy guidelines; privacy compliance; privacy regulations; patient privacy
+T0054,Accounting and Bookkeeping,yes,BL2_014,ok,accounting; financial accounting; fund accounting; accounting policies; bookkeeping
+T0055,Medical Record Documentation,yes,BL2_078,ok,medical record documentation; electronic medical record; electronic medical documentation; clinical documentation; clinical record documentation
+T0056,Product Development Management,yes,BL2_032,ok,product development lifecycle; product development; product roadmap; product lifecycle management; product planning
+T0057,Software Development Tools,no,,ok,open source tools; .NET Core; core Java; ARC Core; GitHub
+T0058,Material Handling Equipment Operation,yes,BL2_039,ok,vehicle lifts operation; fork truck operation; forklift operation; lift operation; operating hand trucks
+T0059,Financial Planning and Investment Strategies,yes,BL2_013,ok,financial planning; investment planning; financial strategies; investment strategies; financial strategy
+T0060,Therapeutic Treatment Planning,yes,BL2_002,ok,therapeutic treatments; therapy treatments; treatment interventions; therapeutic intervention; therapy
+T0061,REST API Development,yes,BL2_048,ok,REST APIs; APIs; RESTful APIs; REST API; Web Services APIs
+T0062,Technical Specification Development,yes,BL2_007,ok,specifications development; design specifications; project specifications; specifications; User Requirement Specifications
+T0063,Cleaning and Disinfection Procedures,yes,BL2_005,ok,cleaning; scrubbing; equipment cleaning; cleaning procedures; aseptic cleaning
+T0064,Audit and Compliance Processes,yes,BL2_014,ok,auditing; audit; quality audits; audit processes; audit process
+T0065,Computer Networking Fundamentals,yes,BL2_042,ok,networking; computer networking; network infrastructure; computer networks; networking fundamentals
+T0066,Cloud Computing Solutions,yes,BL2_052,ok,cloud services; cloud solutions; cloud infrastructure; cloud computing; Service Cloud
+T0067,Organizational Policy Management,yes,BL2_016,ok,policy administration; policies and procedures; organizational policies; agency policies and procedures; policy advocacy
+T0068,Staffing and Personnel Management,yes,BL2_027,ok,staffing management; staff management; staffing planning; personnel management; staffing strategies
+T0069,SAP Enterprise Resource Planning,yes,BL2_054,ok,SAP; SAPs; SAP SD; SAP MM; SAP PS
+T0070,Construction and Safety Regulations,yes,BL2_009,ok,construction regulations; safety regulations; building regulations; building and safety regulations; OSHA regulations
+T0071,Industry Standards,yes,BL2_007,ok,quality standards; quality assurance standards; engineering standards; quality control standards; industry standards
+T0072,Task Scheduling,yes,BL2_023,ok,scheduling; job scheduling; scheduling tools; schedule management; program scheduling
+T0073,Insurance Coverage Forms,yes,BL2_016,ok,coverage forms; insurance; insurance forms; insurance coverages; health insurance
+T0074,Medical Procedures,yes,BL2_001,ok,procedures; medical procedures; surgical procedures; following procedures; health care procedures
+T0075,Diagnostic Imaging,yes,BL2_069,ok,imaging procedures; imaging; radiography; diagnostic imaging; dental imaging
+T0076,Research Methodologies,yes,BL2_066,ok,research; research methods; scientific research; design research; research methodologies
+T0077,Mobile Devices and Apps,yes,BL2_045,ok,mobile devices; mobile technologies; mobile applications; mobile platforms; mobile apps
+T0078,Speech-Language Therapy,yes,BL2_060,ok,speech therapy; speech-language therapy; speech-language assessments; speech language pathology; articulation
+T0079,Business Reporting,yes,BL2_014,ok,reporting; data reporting; report writing; statistical reporting; database reporting
+T0080,System Integration Architecture,yes,BL2_053,ok,integration architecture; integrated computer systems; system integration; integrated systems design; integrated solutions
+T0081,Reconciliation Processes,yes,BL2_012,ok,payment reconciliation; bank reconciliation; cash reconciliation; balance sheet reconciliation; invoice reconciliation
+T0082,Automation Technologies,yes,BL2_034,ok,automation; automation software; automation tools; Automation Hub; service automation
+T0083,Equipment Repair Techniques,yes,BL2_040,ok,repair; equipment repair; repair techniques; repair procedures; engine repair
+T0084,Structural Design and Construction,yes,BL2_040,ok,structural construction; structural work; structure design; structural; structural design
+T0085,Financial Reporting,yes,BL2_014,ok,financial reports; expense reporting; financial reporting; expense reports; income and expense reports
+T0086,Software Applications,yes,BL2_080,ok,software applications; software; applications; computer applications; computer software
+T0087,Microsoft Azure Cloud Services,yes,BL2_052,ok,Azure; Azure Web Apps; Azure security; Azure Application Gateway; Azure Firewall
+T0088,G‑Series Technical Acronyms,no,,mixed,GCS; GPC; GC/MS/MS; GCP; GRC
+T0089,IT Service Desk Support,yes,BL2_045,ok,service support; help desk support; enterprise support; IT support; technical support
+T0090,Reading and Literacy Skills,yes,BL2_058,ok,reading; print reading; trace reading; reading comprehension; reading English
+T0091,Recipe Development,yes,BL2_057,ok,cooking; recipe creation; recipes; recipe development; recipe comprehension
+T0092,AWS Cloud Services,yes,BL2_052,ok,AWS; AWS RDS; AWS Lambda; AWS S3; AWS SQS
+T0093,Financial and Operational Forecasting,yes,BL2_074,ok,forecasting; financial forecasting; production forecasting; cost forecasting; statistical forecasting
+T0094,Adobe Creative Suite Tools,yes,BL2_056,ok,Adobe Pro; Adobe; Adobe software; Adobe Suite; Adobe Creative Suite
+T0095,Data and 3D Modeling,yes,BL2_074,ok,modeling; data modeling; system modeling; data models; data modelling
+T0096,Professional Writing,yes,BL2_058,ok,writing; content writing; written skills; technical writing; business writing
+T0097,Customer Relationship Management,yes,BL2_065,ok,customer interaction; customer engagement; customer communication; customer relationships; customer focus
+T0098,Data Engineering and Management,yes,BL2_075,ok,data; data development; data mapping; data systems; data engineering
+T0099,Medication Management,yes,BL2_002,ok,medication management; medication administration; medications; medication inventory; medication dispensing
+T0100,Digital Design and Visual Literacy,yes,BL2_055,ok,digital design; digital; Digital Design Fundamentals; digital art; digital technology
+T0101,Cash Handling and Management,yes,BL2_012,ok,cash handling; cash transactions; cash register operation; cash management; cash register
+T0102,Crisis and Emergency Response,yes,BL2_025,ok,emergency response; incident response; medical crisis response; crisis de-escalation; escalation management
+T0103,Technical Acronym Systems,no,,mixed,AMS; MES; IMS; ATS; ANSYS
+T0104,CATIA and Related Standards,no,,mixed,cat5; cat6; CATIA V5; CAT5e; 5S
+T0105,Nursing Practice and Theory,yes,BL2_003,ok,nursing; nursing care; nursing process; practical nursing; nursing care planning
+T0106,Technical Drawing and Design,yes,BL2_058,ok,drawings; design drawings; drawing; building drawings; physical drawings
+T0107,Dispute and Complaint Resolution,yes,BL2_025,ok,dispute resolution; complaint resolution; dispute management; grievance resolution; customer complaint resolution
+T0108,Instructional Design and Teaching Methods,yes,BL2_059,ok,teaching techniques; instructional techniques; teaching methods; instructional strategies; instructional design
+T0109,Product Selling and Upselling Techniques,yes,BL2_010,ok,selling; selling products; selling techniques; solution selling; cross-sell
+T0110,CRM and Related Software Tools,yes,BL2_054,mixed,CRM; CRM systems; CRM platforms; CRM software; CRO management
+T0111,Email Marketing,yes,BL2_045,ok,emailing; email design; email communication; email; email campaigns
+T0112,Data Entry Software,yes,BL2_080,ok,data acquisition software; data acquisition; computer data entry; data entry; data acquisition systems
+T0113,Statistical Analysis,yes,BL2_074,ok,statistical analysis; statistical techniques; statistical methods; statistical inference; statistical models
+T0114,Data Validation and Verification,yes,BL2_007,ok,verification and validation; data verification; data validation; validation; computer validation
+T0115,Control Systems Engineering,yes,BL2_034,ok,system controls; control systems; controls; PLC controls; machine control
+T0116,Laboratory Testing,yes,BL2_071,ok,laboratory testing; lab testing; laboratory tests; laboratory test equipment; laboratory equipment
+T0117,Mechanical Engineering Skills,yes,BL2_040,ok,mechanical skills; mechanical work; mechanical practices; mechanical systems; mechanical design
+T0118,Cisco Network and Firewall,yes,BL2_042,ok,Cisco; Cisco networking; Cisco firewall; Cisco networks; Cisco routers
+T0119,Project Implementation Planning,yes,BL2_032,ok,project implementation; project design; project planning; solution planning; implementation planning
+T0120,Nutrition Counseling and Diet Planning,yes,BL2_002,ok,nutrition counseling; nutritional counseling; therapeutic diet planning; diet planning; dietary plan development
+T0121,Technical Acronym Cluster,no,,mixed,DFS; DXF; DMM; DFSMS/VMTM; DMP
+T0122,KPI Dashboard Management,yes,BL2_080,ok,KPI dashboards; KPI tracking; KPI trackers; KPI development; KPI analysis
+T0123,User Interface and Experience Design,yes,BL2_048,ok,user interface design; UI design; UI/UX design; interaction design; UX/UI concepts
+T0124,Media Strategy and Buying,yes,BL2_063,ok,media channels; media; online media; media delivery; media buying
+T0125,Web Application Development,yes,BL2_048,ok,web application development; web-based applications; web applications; enterprise web application design; full stack web development
+T0126,System Monitoring Solutions,yes,BL2_077,ok,monitoring; system monitoring; monitoring solutions; security monitoring; monitoring tools
+T0127,Salesforce Platform Development,yes,BL2_049,ok,Salesforce; Salesforce programming; Salesforce development; Salesforce administration; Salesforce Service Cloud
+T0128,Enterprise Resource Planning Systems,yes,BL2_054,ok,ERP; ERP systems; ERP software; ERP administration; ERP tools
+T0129,Analog and Digital Circuit Design,yes,BL2_033,ok,analog circuit design; circuit design; analog circuits; analog circuitry; digital circuit design
+T0130,Quality Inspection Procedures,yes,BL2_070,ok,inspection; quality inspection; inspection methods; equipment inspection; work inspection
+T0131,Data Storage Management,yes,BL2_075,ok,file management; storage management; storage systems; electronic file management system; distributed storage
+T0132,Fire and Safety Protection Systems,yes,BL2_006,ok,fire protection; fire alarm systems; protective systems; special hazard fire protection systems; fire prevention
+T0133,Cost Estimation Techniques,yes,BL2_074,ok,cost estimation; estimating; cost estimating; estimation; estimates
+T0134,Order Management Processes,yes,BL2_022,ok,order picking; Order Management; ordering; order implementation; order applications
+T0135,Acronym List,no,,not_a_skill,MSA; JPA; ASA; FMEA; RMA
+T0136,Patient Interaction and Education,yes,BL2_003,ok,patient instruction; patient interaction; patient teaching; patient communication; patient intake
+T0137,Standard Operating Procedures and ABAP Development,no,,mixed,SOPs; ARP; SOP development; ABAP; OSP
+T0138,Regulatory Affairs Documentation,yes,BL2_009,ok,regulatory guidelines; regulatory submissions; regulatory reporting; regulatory policies; regulatory inspections
+T0139,System and Software Architecture,yes,BL2_053,ok,system architecture; application architecture; enterprise architecture; service architecture; platform architecture
+T0140,Garment and Eyewear Fitting,yes,BL2_041,ok,garment fitting; garment pressing; eyewear fitting; fitting; tailoring
+T0141,Cost Accounting and Management,yes,BL2_017,ok,cost accounting; cost management; product costing; project cost accounting; job costing
+T0142,3D CAD and Design Software,yes,BL2_055,ok,3D CAD; 3D CAD software; CAD software; AutoCAD Civil 3D; Computer-Aided Design
+T0143,Stakeholder Engagement and Management,yes,BL2_028,ok,stakeholder relationships; stakeholder collaboration; stakeholder engagement; stakeholder partnering; stakeholder relations
+T0144,Food Safety and Handling,yes,BL2_006,ok,safe food handling; food safety; food handling regulations; food handling; food safety regulations
+T0145,Compensation and Benefits Administration,yes,BL2_016,ok,compensation administration; compensation policies; benefits administration; compensation; employee benefits administration
+T0146,Freight Forwarding and Shipping,yes,BL2_022,ok,freight forwarding; International Freight Forwarding; freight transfer; Ocean Freight Forwarding; freight processing
+T0147,Network Communication Protocols,yes,BL2_042,ok,IP protocols; network protocols; networking protocols; communication protocols; wireless network protocols
+T0148,Media Editing and Post‑Production,yes,BL2_056,ok,editing; image editing; graphic editing; photo editing; copyediting
+T0149,Operations Management and Support,yes,BL2_022,ok,operations; operational systems; operational planning; operations management; operational process
+T0150,Professional Ethics and Conduct,yes,BL2_008,ok,ethics; ethical conduct; professional ethics; ethical standards; ethical guidelines
+T0151,Recruitment and Hiring,yes,BL2_020,ok,recruitment; recruiting; staff recruitment; donor recruitment; campus recruiting
+T0152,Marketing Strategy Development,yes,BL2_065,ok,marketing strategies; marketing strategy; marketing; marketing plan; strategic marketing planning
+T0153,Vendor Management,yes,BL2_019,ok,vendor management; vendor coordination; vendor liaison; vendor relations; managing vendor partners
+T0154,Workflow Design and Management,yes,BL2_054,ok,workflows; workflow management; workflow development; workflow tools; workflow design
+T0155,CI/CD and Related Acronyms,no,,mixed,CI/CD; CI/CD tooling; CI/CD pipelines; CICS; CI
+T0156,Case Management Solutions,yes,BL2_025,ok,case management software; case management; legal case management software; caseload management; case strategy
+T0157,Content Strategy and Distribution,yes,BL2_063,ok,content distribution; content strategy; content strategies; content creation; content management
+T0158,Oral Hygiene Practices,yes,BL2_005,ok,oral hygiene; dental hygiene; oral hygiene dental treatment; dental cleanings; denture care
+T0159,Trend Analysis and Monitoring,yes,BL2_066,ok,market trends; trend research; trend analysis; trend monitoring; data trending
+T0160,Operating System Administration,yes,BL2_046,ok,Windows operating systems; Microsoft operating systems; operating systems; computer operating systems; OS
+T0161,RPA and Jira Tools,no,,mixed,RPA; RPA concepts; RCRA; RPA development; RPA methodologies
+T0162,R‑Related Technologies,no,,mixed,R Shiny; R; REDCap; RHEL; PLS-POLE
+T0163,Sanitation Standards,yes,BL2_005,ok,sanitation guidelines; sanitation standards; sanitation; sanitation regulations; sanitation requirements
+T0164,Valuation and Business Modeling,yes,BL2_074,ok,valuation models; value modeling; value model development; economic modeling; business models
+T0165,Electrical Wiring Design,yes,BL2_036,ok,wiring; wiring design; electrical wiring; wiring schematics; branch wiring
+T0166,Virtualization and Cloud Networking,yes,BL2_052,ok,virtualization; VMware; virtual machines; network virtualization; virtual networking
+T0167,Event Management and Streaming,yes,BL2_064,ok,event management; event planning; event streaming; event logistics; event execution
+T0168,Following Work Instructions,yes,BL2_058,ok,following instructions; follow written directions; following verbal instructions; following directions; written directions
+T0169,Deal and Financial Closing,yes,BL2_012,ok,deal closing; closing; contract closing; loan closing; month-end closing
+T0170,Behavior Intervention and Management,yes,BL2_059,ok,behavior intervention; behavior management; behavioral assessment; behavioral programs; behavior coaching
+T0171,Site Experience Design,yes,BL2_048,ok,site experience; site development; site planning; user journeys; sitemapping
+T0172,Process Rework and Changeover,yes,BL2_041,ok,restructuring; quantity take-offs; consolidating adjustments; disassembly; take-offs
+T0173,Master Data Management,yes,BL2_075,ok,data management; master data management; Data Management Tool; records management; data management software
+T0174,Optimization Strategies,yes,BL2_073,ok,algorithm optimization; performance optimization; optimization strategy; optimization techniques; process optimization
+T0175,Purchasing Processes,yes,BL2_011,ok,purchase agreements; purchasing; purchasing procedures; purchasing process; purchasing strategies
+T0176,Supplier Sourcing and Management,yes,BL2_019,ok,supplier sourcing; sourcing; supplier management; strategic sourcing; supplier relationship management
+T0177,Enterprise System Acronyms,no,,mixed,LTM; M2M; SEM; BOM; PLM
+T0178,Problem and Issue Management,yes,BL2_025,ok,problem resolution; problem identification; issue resolution; problem diagnosis and resolution; issue identification
+T0179,Patient-Centered Care,yes,BL2_003,ok,patient-centered care; patient care; patient and family centered care; patient-centric care; patient-family centered care
+T0180,Lead Generation and Management,yes,BL2_067,ok,lead generation; lead generation strategies; lead development; lead management system; lead prioritization
+T0181,Layout Design,yes,BL2_055,ok,layout design; layout; board layout and design; layout guidelines; layout tools
+T0182,Legal Document Drafting,yes,BL2_058,ok,legal drafting; legal document drafting; drafting legal documents; drafting; manual drafting
+T0183,Production Planning and Processes,yes,BL2_030,ok,production; production processes; production planning; production support; production tools
+T0184,SharePoint Administration and Development,yes,BL2_049,ok,SharePoint; SharePoint Online; SharePoint administration; SharePoint Online administration; SharePoint development
+T0185,Payroll Management,yes,BL2_018,ok,payroll; payroll accounting; payroll administration; payroll systems; payroll processing
+T0186,Care Planning,yes,BL2_003,ok,care planning; care plan development; plan of care development; plan of care; nursing plans of care
+T0187,Data Lake and Platform Technologies,yes,BL2_075,ok,Azure Data Lake; Data Platform; Data Lake; Databricks; Hadoop
+T0188,Digital Advertising,yes,BL2_063,ok,advertising; Google Ads; advertising technologies; digital advertising; paid advertising
+T0189,Video Production and AV Equipment,yes,BL2_056,ok,videography; video systems; audiovisual equipment; broadcast cameras; video infrastructure
+T0190,Material Preparation and Management,no,,ok,material preparation; material formulation; materials planning; board materials preparation; building materials
+T0191,Renal and Immunology Clinical Skills,yes,BL2_001,ok,dialysis; Urology; hematology; hemodialysis; immunology
+T0192,Construction and Fabrication Techniques,yes,BL2_041,mixed,crimping; rigging; sanding; ground rigging; grounding
+T0193,Art Creation and Painting Techniques,no,,ok,artworking; art techniques; painting; artwork analysis; impression materials
+T0194,Human Development and Learning,yes,BL2_059,ok,self-development; personal development; child development; human development; learning and development
+T0195,Artificial Intelligence and Machine Learning,yes,BL2_073,ok,AI/ML tools and frameworks; AI/ML; AI modelling; machine learning models; artificial intelligence
+T0196,Brand Strategy and Management,yes,BL2_065,ok,brand strategy; brand management; brand strategies; branding; brand guidelines
+T0197,Software Architecture Design,yes,BL2_053,ok,architectural frameworks; architecture design; architectural design; architectural patterns; architecture design patterns
+T0198,Enterprise Risk and Revenue Management,no,,ok,EMR; EDR; EMR software; AP/AR; EMR systems
+T0199,Printing Hardware and Ink Management,yes,BL2_058,ok,printers; printing; printer installation; printer configuration; print servers
+T0200,Epicor ERP System Modules,yes,BL2_054,ok,Epicor ERP; Epicor ERP Operations; Epicor ERP Advanced Production; Epicor; Epicor ERP CRM
+T0201,Wireless Networking,yes,BL2_042,ok,wireless; wireless networking; wireless connectivity; wireless infrastructure; wireless devices
+T0202,Manufacturing Processes,yes,BL2_030,ok,manufacturing processes; manufacturing process; manufacturing; manufacturing operations; industrial manufacturing
+T0203,Power BI and Business Intelligence Tools,yes,BL2_054,ok,BI software; Power BI Report Server architecture; Power BI Report Server; Power BI; Business Intelligence Publisher (BIP)
+T0204,Contract Management,yes,BL2_021,ok,contract management; contract lifecycle management; contract administration; contracting; contract management software
+T0205,Subcontractor and Line Management,yes,BL2_036,mixed,subcontractor management; subcontract management; subcontracts; peripheral line management; subcontractor coordination
+T0206,Mechanical Ventilation and Airway Management,yes,BL2_001,ok,mechanical ventilation; ventilation; intubation; ventilator; ventilator management
+T0207,IV and Injection Therapy,yes,BL2_001,ok,IV injections; IV infusion; IV infusion therapy; IV insertion; IM injections
+T0208,HVAC and Refrigeration Systems,yes,BL2_038,ok,HVAC systems; cooling systems; HVAC equipment; heating systems; refrigeration systems
+T0209,Acronym and Code Names,no,,not_a_skill,NX; IDX; AMX; fax; NXP
+T0210,Data Center and Cloud Migration,yes,BL2_052,ok,data center migration; data migration; cloud migration; large scale platform migration; data center engineering
+T0211,Acronymic Toolset,no,,not_a_skill,PAR; PLS-CADD; PLS; DOT; PIC/s
+T0212,Financial Software Systems,yes,BL2_011,ok,financials software; financial management software; finance software; financial reporting software; financial information systems
+T0213,Electrical Schematics Design,yes,BL2_034,ok,schematics; electronic schematics; electrical schematics; system level schematics; control schematics
+T0214,Load Balancing and Multithreading,yes,BL2_053,ok,load balancing; load balancers; load optimization; F5 load balancing; F5 load balancers
+T0215,Water Treatment and Distribution Systems,yes,BL2_038,ok,water treatment systems; irrigation systems; water distribution systems; sewer systems; stormwater systems
+T0216,Reliability and Engineering Management,yes,BL2_040,ok,reliability engineering; engineering; engineering practices; engineering processes; engineering design
+T0217,Corrective and Preventive Action Planning,yes,BL2_016,ok,corrective action plans; action planning; corrective and preventive actions; action plans; corrective action
+T0218,Chemistry and Materials Science,yes,BL2_072,ok,chemistry; science; special chemistry; spectroscopy; organic chemistry
+T0219,Ticketing and Store Operations Software,yes,BL2_022,ok,ticketing systems; ticket system; ticket management; ticketing; HR ticket system
+T0220,IT Infrastructure Architecture,yes,BL2_053,ok,infrastructure; infrastructure architecture; hybrid infrastructure; infrastructure solution designs; infrastructure provisioning
+T0221,Version Control Systems,yes,BL2_051,ok,version control; version control systems; source code management; source control management; version management
+T0222,Organizational and Interpersonal Skills,yes,BL2_059,ok,organizational skills; people skills; administrative skills; skills inventory; general administrative skills
+T0223,Data Cleaning and Curation,yes,BL2_075,ok,data cleaning; data cleansing; data curation; data reconciliation; data stewardship
+T0224,Feedback and Needs Analysis,yes,BL2_076,ok,user feedback analysis; constructive feedback; feedback application; feedback; marketing feedback
+T0225,Business Metrics Management,yes,BL2_077,ok,metrics; business metrics; metrics analysis; quality metrics; metrics reporting
+T0226,Prevention and Control Measures,yes,BL2_006,ok,infection prevention; disease prevention; infection prevention & control; prevention services; pollution prevention
+T0227,Specimen Handling Procedures,yes,BL2_070,ok,specimen handling; specimen processing; specimen collection; specimen analysis; biological specimen handling
+T0228,Oracle Cloud Applications,yes,BL2_052,ok,Oracle Fusion Cloud; Oracle Cloud Infrastructure; Oracle Integration Cloud Service; Oracle Financials Cloud; Oracle Cloud Applications architecture
+T0229,Design‑Related Terms,no,,mixed,Zoom; scaling; scales; scale-up; Ramp
+T0230,Welding Techniques and Equipment,yes,BL2_040,ok,welding; welding equipment; manual welding equipment; robotic welding; semi-automatic welding equipment
+T0231,Q‑Series Tools,no,,mixed,QMS; QMS software; QS9000; QR code systems; QDRO
+T0232,Procurement Management,yes,BL2_019,ok,procurement; supply procurement; procurement strategy; strategic procurement; direct procurement
+T0233,Hardware Engineering,yes,BL2_047,ok,hardware; computer hardware; hardware systems; hardware interfacing; hardware selection
+T0234,Various Vendor Products,no,,mixed,Avya; AVS; Akka; Avimark; Avaya
+T0235,Loan Origination Processes,yes,BL2_011,ok,loan origination; loan processing; lending; loan origination software; loan process
+T0236,Proposal Development,yes,BL2_020,ok,proposal development; request for proposal; proposal creation; proposals; Request for Proposal management
+T0237,Acronym Technical Terms,no,,mixed,EVT; PVT; IVT; SMT; ELT
+T0238,Interview Techniques,yes,BL2_062,ok,interviewing; interviews; user interviews; client interviews; video interviews
+T0239,Styling and Decorative Design,yes,BL2_055,ok,decorative designs; styling; food styling; style frames; stylesheets
+T0240,Coordination Management,yes,BL2_031,ok,coordination; program coordination; project coordination; resource coordination; service coordination
+T0241,Asset Management,yes,BL2_013,ok,asset management systems; asset management; asset management tools; Enterprise Asset Management system; digital asset management
+T0242,Mechanical and Thermal Testing,yes,BL2_068,ok,pressure gage testing; mechanical testing; temperature testing; pressure testing; vibration testing
+T0243,Plumbing Installation and Maintenance,yes,BL2_038,ok,plumbing; plumbing installation; plumbing system installation; plumbing repair; plumbing fixtures
+T0244,Issue and Project Tracking,yes,BL2_080,ok,tracking data; issue tracking; problem tracking; tracking tools; issue tracking systems
+T0245,Air and Material Handling Systems,no,,mixed,air handling units; AIR; Open Air; Airtable; material handling equipment
+T0246,Food and Beverage Service Operations,yes,BL2_022,ok,food and beverage service; food service; food service management; service delivery; Service
+T0247,Network Proxy and VPN Tools,yes,BL2_051,ok,web proxies; reverse proxy; forward proxy; proxies; web proxy administration
+T0248,Taxation Types and Regulations,yes,BL2_015,ok,taxation; tax; individual taxation; income tax; individual tax
+T0249,Keyboard and Typing Skills,yes,BL2_036,ok,keyboarding; computer keyboard; typing; keypunch; hot keys
+T0250,Document Management and Cataloguing,yes,BL2_078,ok,Document Management System; document management; paper catalog system; automated document templates; document automation
+T0251,Process Control Acronyms,no,,mixed,PoC; IPC; SPC; VPC; APC
+T0252,Electrical Design and Systems,yes,BL2_033,ok,electrical design; electrical systems; electrical technology; electrical concepts; electrical knowledge
+T0253,Qualification and Messaging Acronyms,no,,mixed,MQ; PQ; OQ; ETQ; BAQs
+T0254,Pricing Strategy and Management,yes,BL2_017,ok,pricing strategies; pricing tactics; pricing plans; pricing strategy; pricing management
+T0255,Project Scoping and Scope Management,yes,BL2_032,ok,project scoping; scoping; solution scoping; scope of practice; scope development
+T0256,Electrical Equipment Installation and Maintenance,yes,BL2_033,ok,electrical; electrical equipment; electrical installations; electric installations; electrical distribution equipment
+T0257,Equipment Setup and Operation,yes,BL2_039,ok,equipment; equipment setup; rack-mounted equipment; equipment use; workshop equipment
+T0258,Medical and Dental Charting,yes,BL2_079,ok,charting; electronic charting; charts; interactive charts; medication charting
+T0259,Equipment Testing and Diagnostics,yes,BL2_068,ok,equipment testing; equipment diagnostics; testing equipment; diagnostic equipment; test equipment
+T0260,Partnership Management and Taxation,yes,BL2_028,ok,partnership strategy; partnership accounting; partnership management; partnership allocations; partnership returns
+T0261,Claims Processing,yes,BL2_016,ok,claims processing; claims process; claims handling; claims documentation; claims evaluation
+T0262,Industry Standards and Codes,no,,mixed,AS9100; TS16949; Five9; IATF16949; ICH Q9
+T0263,Query Optimization,yes,BL2_075,ok,data querying; query optimization; query tuning; database optimization; indexing
+T0264,Billing Management,yes,BL2_018,ok,billing; insurance billing; medical billing; billing processes; billing systems
+T0265,Parts Catalog Management,yes,BL2_040,ok,parts catalogs; automotive parts; parts management; automobile parts; parts replacement
+T0266,Switch and Switchgear Configuration,yes,BL2_036,ok,switches; switching; switchgear; switch configuration management; Arista Switches
+T0267,Data Pipeline Development,yes,BL2_037,ok,pipelines; pipeline development; pipeline generation; pipeline architecture; pipeline strategies
+T0268,Cycle Time and Counting,yes,BL2_023,ok,cycle counts; sales cycles; cycle time; cycle counting; Cycle Time Analysis
+T0269,News Writing and Editing,yes,BL2_063,ok,news writing; news copy writing; news editing; news monitoring; newswriting
+T0270,Actuarial Analysis,yes,BL2_016,ok,P&C actuarial; actuarial tools; actuarial concepts; actuarial techniques; actuarial services
+T0271,Clinical Education,yes,BL2_002,ok,clinical instruction; clinical skills; clinical education; clinical knowledge; clinical nursing skills
+T0272,System Acronym Codes,no,,mixed,CMMS; CMM; CMS; LMS; REMS
+T0273,AD‑Related Acronyms,no,,mixed,ADB; ad lib; ADP; ADF; ADLs
+T0274,Coding and Coding Systems,yes,BL2_073,ok,coding; coding languages; data coding; equipment coding; Method Coding
+T0275,Fundraising and Outreach,yes,BL2_064,ok,fundraising; fundraising best practices; fundraising strategy; fundraising events; public outreach
+T0276,Technical Acronym Mix,no,,mixed,HLSL; GLSL; STL; DOL; BLS
+T0277,Machinery Operation,yes,BL2_039,ok,machinery operation; machine operation; operating machinery; equipment operation; machinery
+T0278,Incident Management,yes,BL2_025,ok,incident investigation; incident reporting; incident analysis; incident management; incident resolution
+T0279,Sampling and Sample Handling,yes,BL2_070,ok,field sampling; sampling methodology; data sampling; inspection sampling techniques; field sampling protocols
+T0280,Pallet Jack Operation,yes,BL2_039,ok,pallet jack; operating pallet jacks; powered pallet jacks; pallet jack operation; jacks
+T0281,Construction and Regulatory Codes,yes,BL2_009,ok,codes; electrical codes; construction codes; building codes; plan codes
+T0282,ISO Management Standards,yes,BL2_007,ok,ISO; ISO14001; ISO14000; ISO11783; ISO 9001
+T0283,Enterprise Platform Implementation,yes,BL2_053,ok,platform implementation; middleware platforms; platform administration; cross-platform applications; enterprise platforms
+T0284,Large-Scale Data Management,yes,BL2_075,ok,big data; real-world data; 3rd party data; large data sets; third-party data
+T0285,Warehouse Management Systems,yes,BL2_022,ok,warehouse management systems; warehouse management; warehousing; warehouse operations; warehouse procedures
+T0286,Data Processing Techniques,yes,BL2_073,mixed,real-time processing; stream processing; streaming processing; processing; data processing
+T0287,Retention and Incentive Strategies,yes,BL2_016,mixed,retention incentives; retention; retention strategies; performance incentives; performance-based incentives
+T0288,Digital Storytelling,yes,BL2_064,ok,storytelling; visual storytelling; video storytelling; digital storytelling; enterprise storytelling
+T0289,Animation and Motion Graphics,yes,BL2_056,ok,animation; animation techniques; camera animation; motion graphics; animation rigging
+T0290,Tax Return Preparation,yes,BL2_015,ok,tax returns; federal tax returns; state tax returns; individual tax returns; tax return review
+T0291,Scanner Operation,yes,BL2_069,ok,scanner equipment; scanning; scanner; portable scanners; scan tools
+T0292,Hydraulic Systems,yes,BL2_039,ok,hydraulic systems; hydraulic brakes; hydraulic tools; hydraulic; hydraulic technology
+T0293,Sewing and Brazing Techniques,no,,mixed,hand sewing; sewing; machine sewing; hand stitching; sewing equipment
+T0294,Cultural Competence,yes,BL2_060,ok,cultural diversity; cultural responsiveness; cultural sensitivity; multicultural experience; cultural competence
+T0295,X‑Series Technologies,no,,not_a_skill,XenDesktop; xDSL; XDR; XSD; X
+T0296,Corporate Finance,yes,BL2_011,ok,finance options; finance; business finance; corporate finance; equity offerings
+T0297,Software Deployment,yes,BL2_052,ok,deployment; automated deployment; deployment processes; software deployment; continuous deployment
+T0298,Litigation Practice,yes,BL2_026,ok,litigation; civil litigation; patent litigation; federal litigation; state litigation
+T0299,Industrial Interface Standards,yes,BL2_044,mixed,EDI; HMI; NPI; SPI; ICI implementation
+T0300,Visual Inspection,yes,BL2_069,ok,visual quality inspection; visual inspection; visual acuity; visual acuity testing; vision systems
+T0301,Software Development Lifecycle & SDN,yes,BL2_054,ok,SDS; SDN; SDLC; SDS log; SDLC tools
+T0302,Qualification Processes,yes,BL2_007,ok,qualification; Installation Qualification; eligibility determination; Performance Qualification; pre-qualification process
+T0303,System Configuration,yes,BL2_047,ok,system configuration; configuration; platform configuration; application configuration; configuration review
+T0304,Threat Intelligence and Analysis,yes,BL2_024,ok,threat analysis; threat detection; threat modeling; threat hunting; threat research
+T0305,Medical Coding Acronyms,no,,mixed,COGS; MCG; DRGs; DLG; MS-DRG
+T0306,Diagnostic Testing,yes,BL2_068,ok,diagnostic tests; diagnostic testing; diagnostics; diagnostic skills; diagnostics development
+T0307,Practice Acts and Regulations,yes,BL2_004,not_a_skill,Nurse Practice Act; Nursing Practice Act; State Nurse Practice Act; Texas Nurse Practice Act; Texas Nursing Practice Act
+T0308,Coding and Business Requirements,yes,BL2_007,ok,code requirements; coding guidelines; business requirements; DOT requirements; audit requirements
+T0309,Bid Management Process,yes,BL2_020,ok,bidding; bid preparation; bid requests; bid instructions; bid packages
+T0310,Clinical Trial Management,yes,BL2_002,ok,clinical trial management; clinical trials; Clinical Trial Management System; clinical trial monitoring; clinical study management
+T0311,RFI/RFP Response Management,yes,BL2_044,ok,RFI/RFP responses; RFP responses; RFI responses; RFQ/RFP; RFI
+T0312,Emergency Medical Triage,yes,BL2_001,ok,emergency medical procedures; incident triage; medical triage protocols; emergency procedures; triage
+T0313,Installation Techniques,yes,BL2_047,ok,installation; installation techniques; installation service; window installation; hardware installation
+T0314,Clinical Practice Guidelines,yes,BL2_007,ok,clinical practice guidelines; practice guidelines; medical guidelines; clinical practice standards; National Functional Guidelines
+T0315,Authorization and Authentication,yes,BL2_050,ok,authorizations; authorization; authentication; user authentication; authorization analysis
+T0316,Various API and Protocol Acronyms,no,,mixed,PPAP; OpenAPI; Web API; FastAPI; PPE protocol
+T0317,Portfolio Management,yes,BL2_013,ok,portfolio management; Strategic Portfolio Management; investment management; investment lifecycle management; portfolio configuration
+T0318,Biomedical Assay Development,yes,BL2_071,ok,bioassays; cell-based assays; functional assays; in vitro functional assays; quality control assays
+T0319,Environmental Management and Sustainability,yes,BL2_006,ok,environmental sustainability; environmental management; Environmental Management Systems; erosion control; sustainability
+T0320,Regression Modeling,yes,BL2_074,ok,multivariate regression; multivariate modeling; regression; linear regression; univariate modeling
+T0321,Investigation Techniques,yes,BL2_070,ok,investigation; environmental investigations; investigation techniques; investigative procedures; field investigation
+T0322,Game Development & Playbooks,no,,mixed,playbook development; game engines; RPG programming; games; table games
+T0323,Customization and Personalization,yes,BL2_055,mixed,customization; personalization; custom objects; form customization; custom flexible features
+T0324,Payment Processing,yes,BL2_018,ok,payment collection; payment processing; payment policies; payment terms; payment technology
+T0325,Banking and Loan Products,yes,BL2_011,ok,banking products; mortgage loan products; financial products; Corporate Banking products; banking products and services
+T0326,Consulting Services,yes,BL2_029,ok,consulting; business consulting; investment consulting; financial consulting; IT consulting
+T0327,Electrical Testing and Measurement,yes,BL2_033,ok,conductivity testing; electrical testing; electrical characterization; conductivity meters; circuit testing
+T0328,Landscape and Galvanized Products,yes,BL2_041,mixed,landscape products; landscaping products; galvanized products; landscaping; galvannealed products
+T0329,Soldering Techniques,yes,BL2_035,ok,soldering; solder paste; solder reflow; solder inspection; SMD soldering
+T0330,Cell Culture and Flow Cytometry,yes,BL2_071,ok,cell culture; cell culture processes; mammalian cell culture; cell biology; primary cell isolation
+T0331,Human Resources Management,yes,BL2_027,ok,human resources; HR; HR operations; HR processes; HR principles
+T0332,Algorithmic Trading Platforms,yes,BL2_010,ok,trading systems; trading strategies; trading platforms; capital markets; trading signals
+T0333,Geographic Information Systems,yes,BL2_080,ok,mapping software; GIS applications; geographic information systems; ArcGIS Online; GIS
+T0334,Consumer Market Insights,yes,BL2_065,ok,consumer insights; customer insights; shopper insights; consumer market research; consumer research
+T0335,Screening Procedures,yes,BL2_070,ok,screening; patient screening; candidate screening; telephone screening; phone screening
+T0336,Electric Motor Control,yes,BL2_034,ok,motor control; electric motor control; motor controller; motor control systems; electric controls
+T0337,Low and High Voltage Electrical Systems,yes,BL2_033,ok,low voltage circuitry; low voltage wiring; low voltage systems; low voltage products; low voltage repairs
+T0338,Technical Acronym Codes,no,,not_a_skill,FTB; FTP; FTTH; BBB; FTIR
+T0339,Underwriting Guidelines,yes,BL2_015,ok,underwriting guidelines; underwriting; loan underwriting; credit underwriting; FHLMS underwriting guidelines
+T0340,Miscellaneous Technical Acronyms,no,,not_a_skill,Cato; Ciso; QBO; Miro; HMO
+T0341,User Access Management,yes,BL2_050,ok,user management; user account management; user administration; permissions management; identity management
+T0342,Learning and Development Strategies,yes,BL2_073,mixed,learning; Rapid learning; Quick learning; fast learning; learning strategies
+T0343,Embedded Firmware Development,yes,BL2_047,ok,embedded firmware development; embedded firmware platform; embedded software; embedded software development; embedded software architecture
+T0344,Procedural Rules Management,yes,BL2_009,ok,state procedural rules; federal procedural rules; rule; house rules; business rules
+T0345,Retail Operations Management,yes,BL2_022,ok,retail management; retail management systems; retail operations; retail tactics; shop management
+T0346,Medical Equipment Handling,yes,BL2_039,ok,medical equipment; patient care equipment; nursing equipment; medical equipment operation; patient lift equipment
+T0347,Commercial Contract Management,yes,BL2_021,ok,contract terms; commercial contracts; carrier contracts; contract documents; contractual benefits
+T0348,Survey Design and Execution,yes,BL2_076,ok,surveys; survey design; site surveys; GPS survey; surveying
+T0349,ML Workflow Platforms,yes,BL2_054,ok,MLflow; DataFlow; Cloud Dataflow; TensorFlow; Kubeflow
+T0350,Specialized Patient Care,yes,BL2_001,ok,incontinent care; incontinence care; post-operative care; post-partum care; lactation care
+T0351,Menu Development,yes,BL2_057,ok,menu design; menu planning; menu development; menu formulation; menu creation
+T0352,Commercial Credit and Transactions,yes,BL2_011,mixed,commercial credit; commercial real estate transactions; credit acumen; credit memorandums; credit processing
+T0353,Food Equipment Operation,yes,BL2_039,mixed,kitchen equipment operation; food processing equipment; process equipment; commercial food preparation equipment; kiln operation
+T0354,Invoice Processing,yes,BL2_018,ok,invoice processing; invoicing; invoice management; invoice system; invoice auditing
+T0355,Fiber Optics & Laser Systems,yes,BL2_036,ok,fiber enclosures; fiber optic; fiber laser systems; fiber design; fiber shooting
+T0356,Fleet Management Systems,yes,BL2_022,ok,Fleet Management System; fleet management; transportation management system; transportation management; vehicle fleet knowledge
+T0357,Messaging Strategy,yes,BL2_045,ok,messaging; messaging strategy; sales messaging; brand messaging; message exchange
+T0358,Onboarding Processes,yes,BL2_029,ok,onboarding; customer onboarding; data onboarding; onboarding systems; Onboarding 2.0
+T0359,Piping and Ductwork,yes,BL2_037,ok,piping; pipetting; process piping construction; piping schematic; pipe fabrication
+T0360,Lease Administration,yes,BL2_021,ok,lease administration; lease terms; lease negotiation; lease review; leasing processes
+T0361,Licensing Agreements and Regulations,yes,BL2_009,ok,licensing guidelines; licensing agreements; licensing requirements; state licensing regulations; application licensing
+T0362,Flowchart and Diagramming Tools,yes,BL2_079,ok,flow diagrams; data flow diagrams; flow charting software; process flow diagrams; flowcharts
+T0363,Network and Signal Analyzer Tools,yes,BL2_077,ok,network analyzers; Network Traffic Analyzer; protocol analyzers; network analysis tools; wireless protocol analyzers
+T0364,Pump and Fluid System Design,yes,BL2_038,ok,pump design; pumps; centrifugal pump engineering; pump maintenance; feeding pumps
+T0365,Psychology Disciplines,yes,BL2_059,mixed,developmental psychology; psychology; cognitive psychology; general psychology; social psychology
+T0366,Transaction Processing and Management,yes,BL2_012,ok,transaction processing; transaction execution; transaction management; transaction structuring; transaction accounting
+T0367,PCB Design and Manufacturing,yes,BL2_035,ok,PCB programming; PCB design; PCB schematics; PCB testing; PCB layout verification
+T0368,Coating and Insulation Materials,yes,BL2_041,ok,coating materials; insulation materials; coatings; insulation methods; chemical coating
+T0369,Product Labeling and Compliance,yes,BL2_078,ok,product labeling; labeling; labelers; labelling regulations; label approval
+T0370,Pneumatic Equipment and Controls,yes,BL2_039,ok,pneumatic equipment; pneumatic systems; pneumatic valves; pneumatic tools; pneumatic tube system
+T0371,Digital Signal Technologies,no,,ok,DSC; DSPs; DSSS; DSUR; DS
+T0372,U.S. CFR Regulations,no,,ok,40CFR; 40G; 21CFR820; 49CFR; 25G
+T0373,Aruba Networking Solutions,yes,BL2_043,ok,Aruba switches; Aruba Central; Aruba WLAN; Aruba wireless access points; Aruba CPPM
+T0374,Virtual Desktop and Device Acronyms,no,,mixed,CVAD; AVD; MVPD; VDI; EDD

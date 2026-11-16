@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Sprint 4 Works</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: one reading column; a step rail, then an interactive tree "slice", then results. Deck colours: ink purple + gold. */
+:root {
+  --bg: #f7f5fa; --surface: #ffffff; --ink: #1c1530; --ink2: #5b5470; --line: #e2dcec;
+  --accent: #4b2a86; --accent-soft: #eee8f7; --gold: #a86b12; --good: #1f7a4d; --bad: #b3392f;
+  --g1: #4b2a86; --g2: #c27c1a; --g3: #1f8a68; --g4: #c2496b; --g5: #2f6fb5; --g6: #7a5c2e; --g7: #6a7f1f; --g8: #8f4fb0;
+  --display: "Newsreader", Georgia, "Times New Roman", serif;
+  --body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #15111f; --surface: #1e1930; --ink: #eeeaf6; --ink2: #b3abc6; --line: #352d4a;
+  --accent: #b9a1ec; --accent-soft: #2a2242; --gold: #e0a64a; --good: #5cc795; --bad: #ef7d72;
+  --g1: #b9a1ec; --g2: #e0a64a; --g3: #4fc79e; --g4: #ee86a3; --g5: #7fb0ec; --g6: #c9a46b; --g7: #a9c45a; --g8: #d39af0;
+  color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #15111f; --surface: #1e1930; --ink: #eeeaf6; --ink2: #b3abc6; --line: #352d4a;
+  --accent: #b9a1ec; --accent-soft: #2a2242; --gold: #e0a64a; --good: #5cc795; --bad: #ef7d72;
+  --g1: #b9a1ec; --g2: #e0a64a; --g3: #4fc79e; --g4: #ee86a3; --g5: #7fb0ec; --g6: #c9a46b; --g7: #a9c45a; --g8: #d39af0;
+  color-scheme: dark; }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font: 16px/1.6 var(--body); }
+.wrap { max-width: 880px; margin: 0 auto; padding-block: 40px 64px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2 { font-family: var(--display); font-weight: 700; text-wrap: balance; line-height: 1.15; margin: 0; }
+h1 { font-size: clamp(30px, 5vw, 44px); }
+h2 { font-size: clamp(22px, 3.4vw, 28px); margin-bottom: 8px; }
+.eyebrow { font: 600 12px/1 var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+.lede { color: var(--ink2); max-width: 62ch; margin: 12px 0 0; font-size: 17px; }
+section { margin-top: 48px; }
+p { max-width: 65ch; }
+.num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.store { margin-top: 22px; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.store div { border: 1px solid var(--line); background: var(--surface); border-radius: 10px; padding: 10px 12px; font-size: 14px; color: var(--ink2); }
+.store b { display: block; color: var(--ink); font-size: 15px; }
+.levels { margin-top: 14px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface);
+  font-size: 14px; color: var(--ink2); }
+.levels b { color: var(--ink); }
+.levels .note { display: block; margin-top: 4px; font-size: 13px; }
+
+/* step rail */
+.steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 16px; }
+.step { font: inherit; text-align: left; border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+  border-radius: 10px; padding: 10px 12px; cursor: pointer; min-width: 0; }
+.step span { display: block; font: 500 12px var(--mono); color: var(--ink2); }
+.step b { font-size: 15px; }
+.step[aria-selected="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.step:focus-visible, .cutbtn:focus-visible, .pbtn:focus-visible, input:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.panel { margin-top: 10px; border: 1px solid var(--line); background: var(--surface); border-radius: 12px; padding: 16px 18px; min-height: 150px; }
+.panel h3 { margin: 0 0 6px; font-size: 18px; }
+.panel ul { margin: 8px 0 0; padding-left: 20px; }
+.panel .big { font: 700 30px var(--display); color: var(--gold); }
+@media (max-width: 640px) { .steps { grid-template-columns: 1fr 1fr; } }
+
+/* tree */
+.treebox { margin-top: 14px; border: 1px solid var(--line); background: var(--surface); border-radius: 12px; padding: 14px; }
+.svgwrap { overflow-x: auto; }
+svg text { fill: var(--ink); font: 12px var(--body); }
+.ctrl { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 8px; }
+.ctrl label { font-weight: 600; }
+input[type=range] { flex: 1 1 220px; accent-color: var(--accent); }
+.pbtn { font: 600 14px var(--body); border: 1px solid var(--accent); background: var(--accent-soft); color: var(--ink);
+  border-radius: 999px; padding: 6px 14px; cursor: pointer; }
+.jump { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; font-size: 14px; color: var(--ink2); }
+.story { margin-top: 12px; border-top: 1px solid var(--line); padding-top: 12px; display: grid;
+  grid-template-columns: auto 1fr; gap: 2px 16px; align-items: baseline; min-height: 108px; }
+.story .count { font: 700 40px/1 var(--display); color: var(--gold); grid-row: span 3; font-variant-numeric: tabular-nums; min-width: 1.4em; }
+.story .lvl { font-weight: 600; }
+.story .why, .story .last { color: var(--ink2); font-size: 15px; min-width: 0; }
+.story .last b { color: var(--ink); }
+@keyframes glow { 0% { stroke-width: 7; opacity: .35 } 100% { stroke-width: 2.5; opacity: 1 } }
+@keyframes fadein { from { opacity: 0 } to { opacity: 1 } }
+@keyframes pop { 0% { transform: scale(1.25) } 100% { transform: scale(1) } }
+path.fresh { animation: glow .8s ease-out; }
+rect.fresh { animation: fadein .8s ease-out; }
+.story .count.fresh { animation: pop .5s ease-out; display: inline-block; }
+@media (prefers-reduced-motion: reduce) { path.fresh, rect.fresh, .story .count.fresh { animation: none; } }
+
+/* cuts table */
+.cuts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 14px; }
+.cutbtn { font: inherit; text-align: left; border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+  border-radius: 10px; padding: 12px; cursor: pointer; }
+.cutbtn[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.cutbtn .k { font: 700 22px var(--display); }
+.cutbtn .c { font: 500 13px var(--mono); color: var(--ink2); display: block; margin-top: 2px; }
+.pill { display: inline-block; font: 600 12px var(--body); padding: 2px 8px; border-radius: 999px; margin-top: 6px; }
+.pill.ok { color: var(--good); border: 1px solid var(--good); }
+.pill.no { color: var(--bad); border: 1px solid var(--bad); }
+.verdict { margin-top: 10px; color: var(--ink2); }
+@media (max-width: 640px) { .cuts { grid-template-columns: 1fr 1fr; } }
+
+/* results */
+.bars { display: grid; gap: 12px; margin-top: 12px; }
+.row { display: grid; grid-template-columns: 54px 1fr; gap: 10px; align-items: center; }
+.row .lv { font: 600 14px var(--mono); }
+.pair { display: grid; gap: 4px; min-width: 0; }
+.bar { height: 18px; border-radius: 0 4px 4px 0; position: relative; }
+.bar.before { background: var(--line); }
+.bar.after { background: var(--accent); }
+.bar em { position: absolute; left: calc(100% + 6px); top: -1px; font: 500 12px var(--mono); color: var(--ink2); font-style: normal; white-space: nowrap; }
+.legend { display: flex; gap: 16px; font-size: 13px; color: var(--ink2); margin-top: 8px; flex-wrap: wrap; }
+.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+.example { border-left: 3px solid var(--gold); padding: 6px 0 6px 14px; margin-top: 14px; }
+.limits { margin-top: 12px; padding-left: 20px; }
+.limits li { margin-bottom: 6px; }
+footer { margin-top: 48px; font-size: 13px; color: var(--ink2); border-top: 1px solid var(--line); padding-top: 14px; }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="eyebrow">Taxonomy of Work · Section B · Sprint 4</div>
+  <h1>How we turned 374 skill groups into a reviewed, 4-level taxonomy</h1>
+  <p class="lede">Picture a supermarket with 11,093 products (skills) already sorted onto 374 shelves (topics). In
+    Sprint 4 we named every shelf, checked the shelves, built aisles and departments on top, and compared the layout
+    with a reference store, the EU skills list ESCO.</p>
+  <div class="store" aria-label="supermarket analogy">
+    <div><b>Product</b>a skill, e.g. "Python"</div>
+    <div><b>Shelf (L1)</b>a topic, 330 after review</div>
+    <div><b>Aisle (L2)</b>80 groups</div>
+    <div><b>Section (L3)</b>25 groups</div>
+    <div><b>Department (L4)</b>8 + Cross-sector</div>
+  </div>
+  <p class="levels"><b>Sprint 4</b> | <b>Level 1</b> = skill topics (leaves, 293 + 37) | <b>Level 2</b> = skill families
+    (80) | <b>Level 3</b> = skill areas (25) | <b>Level 4</b> = skill domains (8 + Cross-sector Skills)
+    <span class="note">Our levels count from the bottom: Level 1 is the most specific. Section A's task taxonomy counts
+      from the top (its Level 1 is work domains).</span></p>
+
+  <section>
+    <div class="eyebrow">The process</div>
+    <h2>Five steps, in order</h2>
+    <p>Click a step to see what we did and what came out.</p>
+    <div class="steps" role="tablist" id="steps"></div>
+    <div class="panel" id="panel" role="tabpanel" aria-live="polite"></div>
+  </section>
+
+  <section>
+    <div class="eyebrow">Steps 3 and 4 up close</div>
+    <h2>Building the tree, then slicing it</h2>
+    <p>The tree is built bottom-up. First, the two most similar topics are joined. Then the next most similar pair,
+      and so on, until everything is one group. Each join sits at a height: the less similar the two parts, the higher
+      the join. A slice is a horizontal line: everything joined below the line becomes one group.</p>
+    <p>Press <b>Play</b> to watch the joins happen one by one, or drag the slider yourself. This toy tree has 16 real
+      topic names; our real tree has 293.</p>
+    <div class="treebox">
+      <div class="svgwrap"><svg id="tree" viewBox="0 0 905 345" width="100%" role="img" aria-label="tree of 16 topics with a movable slice line"></svg></div>
+      <div class="ctrl">
+        <button class="pbtn" id="play" type="button">▶ Play the joins</button>
+        <label for="h">Slice height</label>
+        <input id="h" type="range" min="0.5" max="9.8" step="0.05" value="3.3">
+      </div>
+      <div class="jump">Jump to a level:
+        <button class="pbtn" type="button" data-h="0.5">Shelves (L1)</button>
+        <button class="pbtn" type="button" data-h="3.3">Aisles (L2)</button>
+        <button class="pbtn" type="button" data-h="6.0">Sections (L3)</button>
+        <button class="pbtn" type="button" data-h="8.5">Departments (L4)</button>
+      </div>
+      <div class="story" id="story" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="eyebrow">Choosing the slice</div>
+    <h2>Four candidate cuts, one rule set beforehand</h2>
+    <p>Each cut places three lines (L2, L3, L4) on the real tree. Before looking at any results we fixed the rule:
+      about <b>40–80</b> aisles (L2) and <b>8–15</b> departments (L4). Click a cut to check it.</p>
+    <div class="cuts" id="cuts"></div>
+    <p class="verdict" id="verdict"></p>
+  </section>
+
+  <section>
+    <div class="eyebrow">Did it work?</div>
+    <h2>Checked against ESCO, before and after the review</h2>
+    <p><b>Purity minus luck</b>: how often the skills in one group share an ESCO category, minus what random groups of
+      the same size score. Above zero means better than chance.</p>
+    <div class="bars" id="bars"></div>
+    <div class="legend"><span><i style="background:var(--line)"></i>before review (335 topics)</span>
+      <span><i style="background:var(--accent)"></i>after review (293 + Cross-sector branch)</span></div>
+    <p style="margin-top:16px"><b>Stability</b> (do the top groups stay the same when we rebuild on 80% of the topics?)
+      rose from <span class="num">.543</span> to <span class="num">.677</span>. <b>Nearest neighbour</b>: a topic's most
+      similar topic sits in the same department <span class="num">84.6%</span> of the time, against
+      <span class="num">13.4%</span> by chance.</p>
+    <div class="example"><b>A real case.</b> "PICC line management" is a nursing skill (caring for an IV line). The
+      model put it on the shelf "Subcontractor and Line Management", only because both contain the word "line". The
+      review moved it to the nursing topic. It is one of 123 confirmed moves. Nothing was deleted: 3,859 touched skills
+      each carry a status.</div>
+  </section>
+
+  <section>
+    <div class="eyebrow">Limits</div>
+    <h2>What this does not show yet</h2>
+    <ul class="limits">
+      <li>The review was AI-assisted (Gemini, GPT, Claude) and approved by one team member. Human agreement was not measured.</li>
+      <li>Only the 10 skills nearest each topic's centre were reviewed. A full check later found 146 more that may sit in the wrong topic.</li>
+      <li>The model reads only skill names, so similar spellings get grouped (32 look-alike topics).</li>
+      <li>The group names are AI-generated and still pending team review.</li>
+    </ul>
+  </section>
+
+  <footer>Numbers from the project repository: reports/sprint4_review/apply_report.md,
+    hierarchy_library_separate/ (cuts_summary.csv, evaluation.csv), reports/sprint4_hierarchy/esco_purity.csv,
+    reports/sprint4_naming/naming_report.md. The 16-topic tree is a teaching example, not real join heights.
+    Dev data only. November 2026.</footer>
+</div>
+
+<script>
+const STEPS = [
+  {k:"Name", t:"Name every topic", big:"374 named", d:"One free AI model (gpt-oss-120b) named all 374 topics, 10 at a time, so the names are consistent.",
+   li:["Flags: 327 ok, 40 mixed, 7 not a skill", "Compared with Lochan's earlier names: 90 same, 240 close, 44 different", "Cost: 109,885 tokens"]},
+  {k:"Review", t:"Review the doubtful ones", big:"156 decisions", d:"Three sheets of about 59 items: flagged topics, name disagreements, random checks, group names and misplaced skills.",
+   li:["Mixed topics tagged LOOKALIKE 32, SPLIT 12, STRAYS 6, NOT_A_SKILL 1", "AI-assisted; approved by one team member", "Leaves 335 → 330 (6 removed, 1 reinstated)"]},
+  {k:"Tree", t:"Build the tree", big:"Ward linkage", d:"Join the two most similar topics, then the next two, step by step, using each topic's average skill vector.",
+   li:["ESCO is not used to build it, because ESCO is used to test it", "37 cross-sector topics (e.g. communication) form their own branch", "Tree built on the other 293 topics"]},
+  {k:"Slice", t:"Slice the tree into levels", big:"80 / 25 / 8", d:"Three horizontal cuts turn the tree into aisles, sections and departments. The rule was fixed first.",
+   li:["Rule: about 40–80 aisles and 8–15 departments", "Only cut B fits", "Plus the Cross-sector branch → 9 top groups"]},
+  {k:"Test", t:"Test against ESCO", big:"+.211 at L2", d:"Compare each level with ESCO, subtract the random-luck score, and rebuild on 80% samples to check stability.",
+   li:["Every level beats chance", "Top-level stability .543 → .677", "106 skills unscorable (ESCO file version differs)"]}
+];
+const stepsEl = document.getElementById("steps"), panel = document.getElementById("panel");
+function showStep(i) {
+  [...stepsEl.children].forEach((b, j) => b.setAttribute("aria-selected", i === j));
+  const s = STEPS[i];
+  panel.innerHTML = `<h3>${s.t}</h3><div class="big">${s.big}</div><p>${s.d}</p><ul>${s.li.map(x => `<li>${x}</li>`).join("")}</ul>`;
+}
+STEPS.forEach((s, i) => {
+  const b = document.createElement("button");
+  b.className = "step"; b.setAttribute("role", "tab"); b.id = "step-" + i; b.type = "button";
+  b.innerHTML = `<span>step ${i + 1}</span><b>${s.k}</b>`;
+  b.onclick = () => showStep(i);
+  stepsEl.appendChild(b);
+});
+showStep(0);
+
+/* ---- toy tree: 16 leaves with fixed join heights ---- */
+const LEAVES = ["Patient Care", "Clinical Nursing", "Medical Coding", "Pharmacy", "Accounting", "Payroll", "Budgeting",
+  "Auditing", "Python", "Cloud Platforms", "Networking", "Cybersecurity", "Marketing", "Sales", "Copywriting", "Social Media"];
+const H = { pair: [1.2, 2.0, 1.5, 2.6, 1.0, 2.3, 1.8, 2.8], quad: [4.2, 5.0, 3.8, 4.6], oct: [7.0, 7.8], root: 9.3 };
+const svg = document.getElementById("tree"), W = 880, topY = 16, base = 250, xs = i => 40 + i * 49;
+const y = h => base - (h / 10) * (base - topY);
+const COLORS = ["--g1","--g2","--g3","--g4","--g5","--g6","--g7","--g8"];
+const leafNodes = LEAVES.map((n, i) => ({ x: xs(i), h: 0, leaves: [i] }));
+const merges = [];
+function merge(a, b, h) { const n = { x: (a.x + b.x) / 2, h, leaves: a.leaves.concat(b.leaves), a, b }; merges.push(n); return n; }
+const lvl1 = [], lvl2 = [], lvl3 = [];
+for (let i = 0; i < 8; i++) lvl1.push(merge(leafNodes[2 * i], leafNodes[2 * i + 1], H.pair[i]));
+for (let i = 0; i < 4; i++) lvl2.push(merge(lvl1[2 * i], lvl1[2 * i + 1], H.quad[i]));
+for (let i = 0; i < 2; i++) lvl3.push(merge(lvl2[2 * i], lvl2[2 * i + 1], H.oct[i]));
+const root = merge(lvl3[0], lvl3[1], H.root);
+function clusters(cut) {
+  const out = [];
+  (function walk(n) { if (!n.a || n.h <= cut) out.push(n); else { walk(n.a); walk(n.b); } })(root);
+  return out;
+}
+const LEVEL = {
+  16: ["Shelves (L1)", "Every topic on its own. Our real tree has 293 of these."],
+  8:  ["Aisles (L2)", "Pairs of close topics. Our real cut B has 80 aisles."],
+  4:  ["Sections (L3)", "Aisles joined into bigger areas. Our real cut B has 25 sections."],
+  2:  ["Departments (L4)", "The top level. Our real cut B has 8 departments, plus the Cross-sector branch."],
+  1:  ["Everything in one group", "Too coarse to be useful, so we never slice here."]
+};
+const rangeEl = document.getElementById("h"), story = document.getElementById("story");
+const GUIDES = [[0, "L1 · 16 topics"], [3.3, "L2 · 8 aisles"], [6.0, "L3 · 4 sections"], [8.5, "L4 · 2 depts"]];
+const guideSvg = GUIDES.map(([h, t]) => {
+  const yy = h === 0 ? base : y(h);
+  return (h ? `<line x1="16" x2="792" y1="${yy}" y2="${yy}" stroke="var(--ink2)" stroke-opacity=".35" stroke-dasharray="2 4"/>` : "") +
+    `<text x="798" y="${yy + 4}" style="fill:var(--ink2);font:600 11.5px var(--body)">${t}</text>`;
+}).join("");
+svg.innerHTML = `<g id="guides">${guideSvg}</g><g id="gtree"></g>
+  <line id="cutline" x1="16" x2="792" stroke="var(--gold)" stroke-width="2" stroke-dasharray="6 5"/>
+  <text id="cutlbl" x="18" style="fill:var(--gold);font-weight:600;paint-order:stroke;stroke:var(--surface);stroke-width:5px">slice</text>`;
+const gtree = document.getElementById("gtree"), cutline = document.getElementById("cutline"), cutlbl = document.getElementById("cutlbl");
+let builtAt = null;
+function part(n) {
+  return n.leaves.length === 1 ? `<b>${LEAVES[n.leaves[0]]}</b>`
+    : `the group <b>${LEAVES[n.leaves[0]]} … ${LEAVES[n.leaves.at(-1)]}</b>`;
+}
+function rebuild(cut, prev) {
+  const lo = prev == null ? cut : Math.min(prev, cut), hi = prev == null ? cut : Math.max(prev, cut);
+  const up = prev != null && cut > prev;
+  const changed = prev == null ? [] : merges.filter(n => n.h > lo && n.h <= hi).sort((a, b) => a.h - b.h);
+  const cl = clusters(cut), colorOf = {};
+  cl.forEach((c, i) => c.leaves.forEach(l => colorOf[l] = `var(${COLORS[i % 8]})`));
+  let s = "";
+  cl.forEach((c, i) => {
+    if (c.leaves.length < 2) return;
+    const x1 = xs(c.leaves[0]) - 17, x2 = xs(c.leaves.at(-1)) + 17, y1 = y(c.h) - 10;
+    s += `<rect class="${up && changed.includes(c) ? "fresh" : ""}" x="${x1}" y="${y1}" width="${x2 - x1}" height="${base + 12 - y1}" rx="8" fill="var(${COLORS[i % 8]})" fill-opacity=".12"/>`;
+  });
+  merges.forEach(n => {
+    const on = n.h <= cut, col = on ? colorOf[n.leaves[0]] : "var(--ink2)";
+    s += `<path class="${up && on && changed.includes(n) ? "fresh" : ""}" d="M${n.a.x},${y(n.a.h)} V${y(n.h)} H${n.b.x} V${y(n.b.h)}" fill="none" stroke="${col}" stroke-width="${on ? 2.5 : 1.3}" stroke-opacity="${on ? 1 : .55}"/>`;
+  });
+  LEAVES.forEach((n, i) => {
+    s += `<circle cx="${xs(i)}" cy="${base}" r="5" fill="${colorOf[i]}"/>`;
+    s += `<text x="${xs(i) - 2}" y="${base + 14}" transform="rotate(40 ${xs(i) - 2} ${base + 14})">${n}</text>`;
+  });
+  gtree.innerHTML = s;
+
+  const n = cl.length, L = LEVEL[n];
+  let last;
+  if (!changed.length) last = "Press Play, or drag the slider up, to watch the topics join one pair at a time.";
+  else if (up) {
+    const m = changed.at(-1);
+    last = `Just joined: ${part(m.a)} + ${part(m.b)}. They are the most similar pair left, so they join next.`;
+  } else {
+    const m = changed[0];
+    last = `Slice moved down: ${part(m.a)} and ${part(m.b)} are separate groups again.`;
+  }
+  story.innerHTML = `<span class="count ${changed.length ? "fresh" : ""}">${n}</span>
+    <span class="lvl">${n} group${n > 1 ? "s" : ""}${L ? " · " + L[0] : " · between two levels"}</span>
+    <span class="why">${L ? L[1] : "Keep going: we name the levels at 16, 8, 4 and 2 groups."}</span>
+    <span class="last">${last}</span>`;
+}
+function draw() {
+  const cut = +rangeEl.value, yc = y(cut);
+  cutline.setAttribute("y1", yc); cutline.setAttribute("y2", yc); cutlbl.setAttribute("y", yc - 7);
+  const key = merges.filter(n => n.h <= cut).length;
+  if (builtAt === null || key !== merges.filter(n => n.h <= builtAt).length) {
+    rebuild(cut, builtAt);
+    builtAt = cut;
+  }
+}
+
+/* ---- animation: play, pause, jump ---- */
+const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+const playBtn = document.getElementById("play");
+let raf = null, timer = null, playing = false;
+function cancelAnim() { if (raf) cancelAnimationFrame(raf); raf = null; clearTimeout(timer); timer = null; }
+function tweenTo(target, ms, done) {
+  cancelAnim();
+  if (reduce) { rangeEl.value = target; draw(); if (done) timer = setTimeout(done, 300); return; }
+  const from = +rangeEl.value, t0 = performance.now();
+  (function frame(t) {
+    const k = Math.min(1, (t - t0) / ms), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+    rangeEl.value = (from + (target - from) * e).toFixed(2); draw();
+    if (k < 1) raf = requestAnimationFrame(frame); else { raf = null; if (done) done(); }
+  })(t0);
+}
+function stopPlay() { playing = false; cancelAnim(); playBtn.textContent = "▶ Play the joins"; }
+playBtn.onclick = () => {
+  if (playing) return stopPlay();
+  playing = true; playBtn.textContent = "❚❚ Pause";
+  const stops = [...new Set(merges.map(n => n.h))].sort((a, b) => a - b).map(h => +(h + 0.08).toFixed(2));
+  rangeEl.value = 0.5; draw();
+  let i = 0;
+  (function next() {
+    if (!playing) return;
+    if (i >= stops.length) return stopPlay();
+    tweenTo(stops[i++], 500, () => { timer = setTimeout(next, 1100); });
+  })();
+};
+document.querySelectorAll("[data-h]").forEach(b => b.onclick = () => { stopPlay(); tweenTo(+b.dataset.h, 800); });
+rangeEl.addEventListener("input", () => { if (playing) stopPlay(); draw(); });
+draw();
+
+/* ---- real cuts A-D ---- */
+const CUTS = [["A", 100, 30, 10], ["B", 80, 25, 8], ["C", 60, 20, 6], ["D", 40, 12, 5]];
+const cutsEl = document.getElementById("cuts"), verdict = document.getElementById("verdict");
+function why(c) {
+  const p = []; if (c[1] < 40 || c[1] > 80) p.push(`${c[1]} aisles is outside 40–80`);
+  if (c[3] < 8 || c[3] > 15) p.push(`${c[3]} departments is outside 8–15`); return p;
+}
+function pick(i) {
+  [...cutsEl.children].forEach((b, j) => b.setAttribute("aria-pressed", i === j));
+  const c = CUTS[i], p = why(c);
+  verdict.innerHTML = p.length ? `Cut ${c[0]} fails: ${p.join("; ")}.`
+    : `Cut ${c[0]} meets the rule. This is the one we used: 80 aisles, 25 sections, 8 departments, plus the Cross-sector branch.`;
+}
+CUTS.forEach((c, i) => {
+  const b = document.createElement("button"), ok = !why(c).length;
+  b.className = "cutbtn"; b.id = "cut-" + c[0]; b.type = "button";
+  b.innerHTML = `<span class="k">Cut ${c[0]}</span><span class="c">L2 ${c[1]} · L3 ${c[2]} · L4 ${c[3]}</span>
+    <span class="pill ${ok ? "ok" : "no"}">${ok ? "fits the rule" : "fails"}</span>`;
+  b.onclick = () => pick(i);
+  cutsEl.appendChild(b);
+});
+pick(1);
+
+/* ---- purity minus baseline, ESCO level 1 ---- */
+const BARS = [["Shelves", .239, .240], ["L2", .188, .211], ["L3", .153, .156], ["L4", .149, .146]];
+const max = .25;
+document.getElementById("bars").innerHTML = BARS.map(r => `<div class="row"><span class="lv">${r[0]}</span>
+  <div class="pair"><div class="bar before" style="width:${r[1] / max * 82}%"><em>${r[1].toFixed(3)}</em></div>
+  <div class="bar after" style="width:${r[2] / max * 82}%"><em>${r[2].toFixed(3)}</em></div></div></div>`).join("");
+</script>
+</body>
+</html>

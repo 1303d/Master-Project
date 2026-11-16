@@ -46,3 +46,6 @@ desktop.ini
 
 # batch worker logs
 logs/
+
+# Lightcast reference libraries (manual labelling only; never read by scripts)
+sprint-5/*.xlsx

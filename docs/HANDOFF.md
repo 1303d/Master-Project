@@ -1,4 +1,61 @@
-# HANDOFF — Section B Skill Taxonomy (Sprint 2)
+# HANDOFF — Section B Skill Taxonomy
+
+## ▶ RESUME HERE (2026-11-15) — Sprint 5: 3-sector eval set (180 postings), prompt v8 vs v9
+**The brief wins over everything below:** `docs/CLAUDE_CODE_BRIEF_eval180.md` (+ `data/gold/LABELING_RULES_v5.md`,
+`prompts/skill_extraction_v9.txt`, `scripts/sample_gold_3sectors.py`). Scope = 3 sectors: AI/Data, IT, Legal.
+Decisions 2026-11-15: model = Qwen on Groq for v8 and v9 (same settings, spread over days, cache resumes); after
+Mistral resets 2026-12-01 rerun only the winning prompt on the 150 dev. F5 confirmed (extract developer skills in IT
+postings, filter scope later). Old gold mapping for Task 4 = rule F3 (worker's duties), Mixed only if clear.
+Eval set = 180 postings: 150 dev (50/sector, unlabelled, for prompt diffs) + 30 surprise (10/sector, labelled by
+Dhanush, one final run only, never for tuning). Old gold: dev split only, never the test split.
+- **Lightcast xlsx files in `sprint-5/`** are for Dhanush's manual labelling only. No script or Claude reads them.
+- **Sprint 5 batch (2,000 postings, v8) is ON HOLD** until v8 vs v9 is compared on the eval set.
+- Cache key = model + prompt + call settings + text (checked 2026-11-15, `src/extract_skills.py:120`).
+
+**Sprint 4 final state (2026-11-06):** done. All 374 topics named (gpt-oss-120b); review applied → 330 leaves;
+cut B rebuilt (L2 80 / L3 25 / L4 8 + Cross-sector Skills branch); ESCO purity/coverage/NN eval; `sprint4_v1`
+Supabase tables. Report + figures: `reports/sprint4_final/` (commit `6c6eb27`, not pushed). Demo page:
+`site/sprint4/index.html` (share: `scripts\share_sprint4_page.cmd`, quick tunnel, URL changes each run) and
+claude.ai artifact WWuW1yvAFTMFPkytWDer6W. Speaker script: `learn/sprint4_speaker_script.html`.
+Sprint 3 embeddings (bge-small, 11,093 skills, Supabase `skill_embeddings`) are not needed for the eval work.
+
+**Next:** brief Task 1 (build 180 set) → Task 2 (v8 + v9 on 150 dev) → Task 3 (`compare_runs.py`) → Task 4 (old gold
+3-sector dev F1) → Task 5 (surprise labelling template). Run log: `data/eval/LOG.md`.
+
+# History
+
+## ⏸ RESUME HERE (frozen 2026-11-05 evening) — Sprint 4: hierarchy built, waiting on ESCO files + topic names
+**Git:** last commit `59c5600` (not pushed). Uncommitted: only `reports/token_calls.csv` (token log, commit with next work).
+Work between 10-27 and 11-05 (prompts v5–v8, gold v4 dev proposal, Mistral provider) is in commits `768d388`..`c37101f`
+and their reports (`reports/dev_diagnosis_2026-11-02.md`, `reports/batch_v8_mistral_status.md`); not re-summarised here.
+
+**Sprint 4 state:**
+1. **Leaves:** HDBSCAN run `hdbscan_10_umap10_ms1_2026-10-23` (374 topics) kept as leaves. k-means sweep done
+   (`reports/sprint4_kmeans/k_choice.md`: UMAP-10 K 250 chosen, K 350 sensitivity; no elbow, metrics disagree).
+2. **Frozen input:** `src/sprint4_lochan.py` = pinned wrapper for Lochan's freeze/features code (his commit `4389ed7`,
+   unchanged) → `data/processed/sprint4_input_<run>/`, `sprint4_features_<run>/`.
+3. **Hierarchy:** `src/build_hierarchy.py` → `reports/sprint4_hierarchy/` (report.md, hierarchy_A..D.csv, stability.csv,
+   cuts_summary.csv, excluded_topics.csv). 335 eligible leaves (39 excluded by Lochan's screens). Ward over leaf
+   centroids, 4 nested levels. Cuts L2/L3/L4: A 100/30/10, B 80/25/8, C 60/20/6, D 40/12/5. AMI falls with depth
+   (L2 ≈.70–.73, L4 .50–.67). Average linkage rejected (one giant group) → kept in `alt_average/`. ESCO NOT in distance.
+4. **ESCO purity per level: BLOCKED** — needs Lochan's ESCO v1.2.1 CSV folder (skillsHierarchy_en.csv,
+   broaderRelationsSkillPillar_en.csv, …). Then: `set ESCO_DIR=<folder>` and re-run `src/build_hierarchy.py`.
+5. **Topic naming: RUNNING** (`scripts/name_topics.cmd`, window "topic naming", loops every 10 min until done).
+   Groq `qwen/qwen3.8-27b`, prompt `prompts/topic_naming_batch_v1.txt`, 38 batches × ~10 topics. At freeze: 6/38 cached,
+   slowed by Groq 429 (200k tokens/day). Log: `logs/name_topics.log`. Output when done:
+   `reports/sprint4_naming_v2/topic_names.csv` + agreement with Lochan's names. Stop:
+   `taskkill /FI "WINDOWTITLE eq topic naming*" /T /F`. Re-run resumes from cache.
+6. **Paused batches (do not restart without the user):** Task Scheduler `SkillPipeline\QwenBatch` disabled (v3 is
+   superseded; it ate the Groq quota — `reports/qwen_v3_batch_paused.md`). Mistral v8 2,000-posting batch: 433 done,
+   $10 allowance used up, resets 2026-12-01; no extra accounts/pay-as-you-go (`reports/batch_v8_mistral_status.md`).
+
+**Next, in order:**
+1. Get Lochan's ESCO v1.2.1 folder → run ESCO purity per level → update report.md.
+2. When `topic_names.csv` exists: run `src/name_topics.py --report-only`, attach names to the hierarchy CSVs.
+3. Show the user cuts A–D with purity + names; the **user picks the final cut**.
+4. Decide the model for the 2,000-posting v8 batch (user is checking Gemini student credits / Haiku with professor OK /
+   NEU GPU). All 2,000 on one model; the 433 Mistral postings are a pilot only.
+5. Later Sprint 4: topic-ID matching across runs; noise review import (see the 10-27 section below, still pending).
 
 ## ⏸ RESUME HERE (frozen 2026-10-27) — Sprint 3 done + demoed; now the noise review
 **Git:** last commit `e9945ee` "tunnel server UI update" (not pushed). UNCOMMITTED: app/server.py, app.css, app.js

@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sprint 4 Speaker Script</title>
+<style>
+  :root {
+    --bg: #fcfcfb; --card: #ffffff; --ink: #0b0b0b; --ink2: #52514e; --line: #e4e3df;
+    --d: #2a78d6; --l: #1baf7a; --p: #eb6834; --ex: #fff7e6; --exline: #eda100;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #1a1a19; --card: #232321; --ink: #f0efec; --ink2: #c3c2b7; --line: #3a3936;
+            --d: #3987e5; --l: #199e70; --p: #d95926; --ex: #2e2817; --exline: #c98500; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 system-ui, Segoe UI, sans-serif; }
+  main { max-width: 860px; margin: 0 auto; padding: 24px 16px 60px; }
+  h1 { font-size: 24px; margin: 0 0 4px; }
+  .sub { color: var(--ink2); margin: 0 0 18px; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; position: sticky; top: 0;
+          background: var(--bg); padding: 10px 0; z-index: 2; }
+  .tabs button { border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 999px;
+                 padding: 7px 14px; font: inherit; cursor: pointer; }
+  .tabs button.on { border-color: var(--ink); font-weight: 600; }
+  .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; }
+  .example { background: var(--ex); border-left: 4px solid var(--exline); border-radius: 8px; padding: 12px 14px;
+             margin: 0 0 18px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px;
+          margin: 0 0 12px; }
+  .card header { display: flex; justify-content: space-between; align-items: baseline; gap: 10px;
+                 cursor: pointer; }
+  .card h2 { font-size: 17px; margin: 0; }
+  .who { font-size: 13px; font-weight: 600; white-space: nowrap; }
+  .card .body { margin-top: 8px; }
+  .card.closed .body { display: none; }
+  .say { margin: 6px 0; }
+  .tip { color: var(--ink2); font-size: 14px; margin: 6px 0 0; }
+  .hand { color: var(--ink2); font-size: 14px; font-style: italic; margin: 8px 0 0; }
+  .time { color: var(--ink2); font-size: 13px; }
+  table { border-collapse: collapse; width: 100%; font-size: 15px; }
+  td, th { border-bottom: 1px solid var(--line); padding: 6px 4px; text-align: left; vertical-align: top; }
+  .qa summary { cursor: pointer; font-weight: 600; }
+  .qa p { margin: 6px 0 10px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Sprint 4 speaker script</h1>
+  <p class="sub">16 slides · about 15 minutes · 3 speakers. Click a name to see only that person's slides.
+    Click a slide title to open or close it.</p>
+
+  <div class="tabs" id="tabs">
+    <button data-f="all" class="on">All slides</button>
+    <button data-f="D"><span class="dot" style="background:var(--d)"></span>Dhanush</button>
+    <button data-f="L"><span class="dot" style="background:var(--l)"></span>Lochan</button>
+    <button data-f="P"><span class="dot" style="background:var(--p)"></span>Priyanka</button>
+    <button data-f="qa">Q&amp;A prep</button>
+  </div>
+
+  <div class="example">
+    <b>Running example for the whole talk: a supermarket.</b> Our 11,093 skills are products. A topic is a shelf.
+    L2 to L4 are aisles, sections and departments. ESCO is a "reference store" whose layout we compare against.
+    <br><b>One real case to repeat:</b> "PICC line management" (a nursing skill: managing an IV line) landed on the
+    shelf "Subcontractor and <i>Line</i> Management", only because both names contain the word "line". The
+    review moved it to its real shelf (T0207, nursing). That case shows our main problem (names fool the model)
+    and our main rule (we move things; we never throw them away).
+  </div>
+
+  <div id="slides"></div>
+
+  <div id="qa" style="display:none">
+    <div class="card"><h2>Likely questions and short answers</h2>
+      <div class="qa">
+        <details><summary>Why not just use k-means, since it is more stable?</summary>
+          <p>We fixed the rule before the check: the higher ESCO purity minus baseline wins. HDBSCAN won, +.263 against
+            +.232, with every skill assigned. k-means stays in the report as the answer to the optimal-K question.</p></details>
+        <details><summary>Was the review really done by hand?</summary>
+          <p>No, not fully. Gemini, GPT and Claude proposed the decisions, and Dhanush approved them. Human agreement was
+            not measured. We say this on the limitations slide.</p></details>
+        <details><summary>What does "purity minus baseline" mean?</summary>
+          <p>Purity is how often the skills in one group share an ESCO parent. Small groups look pure by chance, so we
+            shuffle the labels and subtract that chance score. What is left is real agreement.</p></details>
+        <details><summary>Why a separate Cross-sector Skills branch?</summary>
+          <p>Skills like communication appear in every sector. Inside the tree they pull unrelated groups together.
+            As a separate branch, L2 purity minus baseline went from .183 to .211, and top-level stability went up.
+            We kept their 908 links to the domain topics.</p></details>
+        <details><summary>Why are some group names flagged "mixed"?</summary>
+          <p>The model that named them flagged 4 of 33 groups as mixed. All 33 domain group names are still pending
+            team review.</p></details>
+        <details><summary>Why is the v8 batch stuck at 433 of 2,000?</summary>
+          <p>Mistral's free allowance is $10 a month, and it ran out. It resets on 1 December. We will not mix models,
+            so all 2,000 postings will run on one approved model.</p></details>
+        <details><summary>How many tokens did Sprint 4 use?</summary>
+          <p>Naming used 109,885 tokens for 374 topics, and group naming used 26,225. The full table by step is in the
+            report and on slide 15.</p></details>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script>
+const S = [
+ {n:1, who:"D", t:"Title", time:"0:30",
+  say:["Hi everyone. We are Section B, the skill taxonomy team: Dhanush, Lochan and Priyanka.",
+       "Today we show how we named our 374 skill topics, built levels above them, compared them with ESCO, and reviewed them.",
+       "Think of a supermarket. Sprint 3 put the products on shelves. Sprint 4 gives the shelves names and builds the aisles and departments."],
+  hand:"I'll start with the summary."},
+ {n:2, who:"D", t:"Sprint 4 at a glance", time:"0:45",
+  say:["Four numbers. 374 topics, all named by one free model. 330 leaf topics after the review.",
+       "9 top-level groups: 8 domain groups plus one Cross-sector Skills branch.",
+       "And 3,859 rows in a member status table. That table is how we keep our promise that nothing is deleted.",
+       "The review was AI-assisted. We come back to that on the limitations slide."],
+  tip:"This slide needs fix #3: say 'AI-assisted', not 'by hand'."},
+ {n:3, who:"D", t:"Where Sprint 3 left us", time:"0:45",
+  say:["Sprint 3 gave us 28,777 skill mentions from 1,931 job postings.",
+       "After cleaning duplicate names, we had 11,093 skills. HDBSCAN grouped them into 374 topics, with stability 0.84.",
+       "We also had a library of 196 cross-sector skills, like communication.",
+       "In supermarket terms: the products were on shelves, but the shelves had no labels and there were no aisles."]},
+ {n:4, who:"D", t:"The four goals for Sprint 4", time:"0:40",
+  say:["The brief asks for four things this sprint: name every topic, build the hierarchy, evaluate against ESCO, and review by hand.",
+       "The professor also asked a question: what does k-means with the optimal K give? Lochan will answer that first."],
+  hand:"Over to Lochan."},
+ {n:5, who:"L", t:"k-means with the optimal K", time:"1:15",
+  say:["We tried k-means with K from 50 to 600, five seeds and five 80% samples, in two spaces.",
+       "Supermarket question: how many shelves is the right number? We looked at five measures.",
+       "There is no clear elbow. Silhouette keeps rising with K. Davies-Bouldin and Calinski-Harabasz do not agree on a K either.",
+       "Stability is the useful signal. In the 10-dimension UMAP space it is flat, AMI .887 to .889, for K 200 to 350.",
+       "So our answer: K 200 to 350 is equally good, and we chose 250 at the elbow region. The raw 384-d space is unstable at every K."]},
+ {n:6, who:"L", t:"Why HDBSCAN stayed as the leaves", time:"1:00",
+  say:["Purity rises with K by itself, because small groups look pure by chance. So we subtract a shuffled baseline.",
+       "We set the rule before looking: the higher purity minus baseline wins.",
+       "HDBSCAN scored +.263 with every skill assigned. k-means K 250 scored +.232. So HDBSCAN stays.",
+       "k-means is more stable, .889 against .842. But HDBSCAN's shelves match the reference store better."],
+  hand:"Priyanka will now show how we named the shelves."},
+ {n:7, who:"P", t:"Naming every topic", time:"1:00",
+  say:["One free model, gpt-oss-120b on Groq, named all 374 topics, 10 per call. One model means consistent names.",
+       "We started with Qwen. It stopped after 100 topics, because our other Qwen job had used its daily quota.",
+       "The model also flagged each topic: 327 ok, 40 mixed, 7 not a skill.",
+       "Against Lochan's earlier names: 90 exact, 240 close, 44 different. It cost 109,885 tokens."]},
+ {n:8, who:"P", t:"How the review worked", time:"1:00",
+  say:["Each of us got a sheet of 58 to 59 items: flagged topics, the biggest name disagreements, random topics, group names and misfit skills.",
+       "The 51 mixed topics got one of four tags. LOOKALIKE, 32: grouped by spelling, like acronyms. SPLIT, 12: two real groups. STRAYS, 6: a good core with a few wrong members. And 1 NOT_A_SKILL.",
+       "Our example: the shelf 'Subcontractor and Line Management' got the tag SPLIT, because PICC line management is nursing, not subcontracting.",
+       "156 final decisions in total. They were AI-assisted."]},
+ {n:9, who:"P", t:"What changed, and nothing is deleted", time:"1:00",
+  say:["Leaves went from 335 to 330: 6 removed and 1 put back, Sewing Techniques. 20 topics were renamed.",
+       "PICC line management moved to the nursing topic. That is one of 123 confirmed moves.",
+       "Most important: nothing is deleted. Every touched skill has a status. 760 wait for a posting check and 847 for a manual review.",
+       "In the supermarket, an unclear product goes to the back room with a label. It is never thrown away."],
+  hand:"Lochan will show the hierarchy we built on these 330 shelves."},
+ {n:10, who:"L", t:"The hierarchy", time:"1:00",
+  say:["We used Ward linkage on the topic centres. ESCO is not used to build the tree, because we use ESCO to test it.",
+       "The cut rule was fixed beforehand: about 40 to 80 parents and 8 to 15 top groups. Only cut B meets it: 80, 25 and 8 groups.",
+       "Plus one separate branch, Cross-sector Skills, with 37 topics like communication. Like a checkout aisle that every department uses.",
+       "The group names are AI-generated and still pending our review."],
+  tip:"The figure is small on Zoom. Read 2 or 3 department names out loud, for example Clinical Nursing Practice and Financial Management and Accounting."},
+ {n:11, who:"L", t:"Evaluation against ESCO, per level", time:"1:00",
+  say:["Left chart: purity minus random baseline. Every level beats chance. At L2 it is +.211.",
+       "Middle chart: nearest-neighbour agreement. Is each shelf's closest shelf in the same aisle? At L4 it is .846, against .134 by chance.",
+       "Coverage is .975 at L2 and complete at L3 and L4.",
+       "The match with ESCO gets weaker as groups get bigger, which is what we expect."]},
+ {n:12, who:"L", t:"Before vs after the review", time:"0:45",
+  say:["After the review, L2 purity minus baseline went from .188 to .211.",
+       "Top-level stability went from .543 to .677.",
+       "The main reason is the separate Cross-sector branch. The cost is 8 parent groups with only one topic."],
+  tip:"Fix #1 first: the chart labels must say L2 / L3 / L4, with 3 decimals.",
+  hand:"Dhanush will go through the limitations."},
+ {n:13, who:"D", t:"Limitations", time:"1:00",
+  say:["We want to be clear about five limits.",
+       "One: the review was AI-assisted. Gemini, GPT and Claude proposed, I approved. Human agreement was not measured.",
+       "Two: we reviewed only the 10 members closest to each centre. A later full check found 146 more members closer to another topic.",
+       "Three: skills are embedded by name only, so spelling fools the model. That is our PICC 'line' example, and the reason for the 32 look-alike topics.",
+       "Four: some kept topics are still noisy, and 3 have a wrong parent. Five: 106 ESCO links cannot be scored because of an ESCO version difference, and the taxonomy still uses the old v3 extraction."],
+  hand:"Priyanka will cover the extraction work."},
+ {n:14, who:"P", t:"Extraction work this sprint", time:"1:00",
+  say:["We audited the gold set. Gold v4 has 737 labels and 77 changes. The changes were AI-proposed and approved, not labelled independently.",
+       "Our new prompt v8 beats v3 by +.057 strict F1 on Haiku, with a 95% interval of .022 to .090.",
+       "Among free models, Mistral Large 4 is best at .707, but no free model reaches Haiku at .763.",
+       "The 2,000-posting v8 batch stopped at 433, because Mistral's free allowance ran out. It resets on 1 December."],
+  hand:"Back to Dhanush for next steps."},
+ {n:15, who:"D", t:"Next steps and Claude Code use", time:"1:00",
+  say:["Sprint 5: run v8 on one approved model for all 2,000 postings, and embed name plus description, so spelling stops fooling the model.",
+       "Work the review queue: 760 posting checks and 847 manual reviews. Then the 22 look-alike clusters and the task-skill join with Section A.",
+       "Claude Code ran each pipeline step from written instructions and logged every API call. The naming cost 109,885 plus 26,225 tokens.",
+       "Still pending: the 33 group names, a human agreement check, and the over- and under-merge write-up."]},
+ {n:16, who:"D", t:"Thank you", time:"0:15",
+  say:["Thank you. We are happy to take questions. Lochan can answer clustering questions, and Priyanka can answer naming and extraction questions."]}
+];
+const name = {D:"Dhanush", L:"Lochan", P:"Priyanka"}, col = {D:"var(--d)", L:"var(--l)", P:"var(--p)"};
+const box = document.getElementById("slides");
+function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+box.innerHTML = S.map(s => `
+  <section class="card" data-who="${s.who}">
+    <header><h2>Slide ${s.n} · ${esc(s.t)}</h2>
+      <span class="who" style="color:${col[s.who]}">${name[s.who]} <span class="time">· ${s.time}</span></span></header>
+    <div class="body">
+      ${s.say.map(x => `<p class="say">${esc(x)}</p>`).join("")}
+      ${s.tip ? `<p class="tip">Tip: ${esc(s.tip)}</p>` : ""}
+      ${s.hand ? `<p class="hand">Hand-off: "${esc(s.hand)}"</p>` : ""}
+    </div>
+  </section>`).join("");
+box.querySelectorAll(".card header").forEach(h => h.onclick = () => h.parentElement.classList.toggle("closed"));
+document.getElementById("tabs").onclick = e => {
+  const b = e.target.closest("button"); if (!b) return;
+  document.querySelectorAll(".tabs button").forEach(x => x.classList.toggle("on", x === b));
+  const f = b.dataset.f;
+  document.getElementById("qa").style.display = f === "qa" ? "" : "none";
+  box.style.display = f === "qa" ? "none" : "";
+  box.querySelectorAll(".card").forEach(c => c.style.display = (f === "all" || c.dataset.who === f) ? "" : "none");
+};
+</script>
+</body>
+</html>
