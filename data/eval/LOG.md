@@ -50,3 +50,16 @@ One line per run (or block). Settings in each run folder's `run.json`.
 - Ties go to the cheaper model.
 - Review sets: blinded consistent-difference sheets (Haiku vs Sonnet, Opus vs Sonnet), 15 items per side per sector;
   wrong rate and bootstrap 95% CI over postings as in the v8 vs v9 rule.
+
+## Step 4 runs (prompt v9, Batch API, effort medium, cached system prompt; 2026-11-16)
+
+| date | prompt | model | postings | result | run folder |
+|---|---|---|---|---|---|
+| 2026-11-16 | v9 | claude-haiku-5-5 | dev_150 (all) | 150/150, 3,537 items, $0.100 | runs/v9_claude-haiku-5-5_2026-11-16 (msgbatch_01LA3YpoYYJUZF43HwaFHusr) |
+| 2026-11-16 | v9 | claude-opus-5-5 | dev_150 (all) | 150/150, 3,968 items, $1.800 | runs/v9_claude-opus-5-5_2026-11-16 (msgbatch_0124kFX91CmA8h622BSmcZdE) |
+| 2026-11-16 | v9 (repeat 1, noise) | claude-haiku-5-5 | 30 (10/sector, seed 3) | 30/30, 707 items, $0.019 | runs/v9_repeat1_claude-haiku-5-5_2026-11-16 (msgbatch_016PqHDwo1QbkmtaNeRJRrRZ) |
+| 2026-11-16 | v9 (repeat 1, noise) | claude-opus-5-5 | 30 (10/sector, seed 3) | 30/30, 783 items, $0.358 | runs/v9_repeat1_claude-opus-5-5_2026-11-16 (msgbatch_01K383Wx3oDXg1KhD96cg44X) |
+
+Sonnet noise uses the existing v9_repeat1 Sonnet run (same settings, all 150) restricted to the same 30 postings; no new
+Sonnet calls. Blinded sheets: `review_haiku_vs_sonnet_BLIND.xlsx`, `review_opus_vs_sonnet_BLIND.xlsx` (90 rows each,
+15 per side per sector, seed 42, shuffled seed 7, near-matches excluded); keys in `*_KEY.csv`, not opened by Dhanush.
