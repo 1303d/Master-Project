@@ -42,3 +42,11 @@ One line per run (or block). Settings in each run folder's `run.json`.
   ±0.08, still unlikely to resolve a 3-point difference. Decision: v8 and v9 judged equivalent within measurement
   precision; v9 chosen on secondary grounds (Legal stability 0.83 vs 0.79, 0 real certification leaks in both,
   alignment with rules v5, v9a builds on v9). Final prompt will be tested on the surprise set.
+
+## Pre-registered decision rule: model choice, prompt v9 (written 2026-11-16, before any Haiku/Opus run)
+
+- Haiku vs Sonnet: choose Haiku unless the interval for (Haiku wrong − Sonnet wrong) lies entirely above 0.
+- Opus vs Sonnet: choose Opus only if the interval for (Sonnet wrong − Opus wrong) lies entirely above 0.
+- Ties go to the cheaper model.
+- Review sets: blinded consistent-difference sheets (Haiku vs Sonnet, Opus vs Sonnet), 15 items per side per sector;
+  wrong rate and bootstrap 95% CI over postings as in the v8 vs v9 rule.
