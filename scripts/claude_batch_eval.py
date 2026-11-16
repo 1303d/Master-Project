@@ -189,7 +189,7 @@ def write_run(a, system, settings, prompt_sha, run_dir):
                  for i, s in enumerate(skills, 1)]
     X.PROCESSED = run_dir
     X.write_outputs(SimpleNamespace(tag=f"eval180dev_{a.prompt}", typed=True), a.model, PROMPTS[a.prompt].stem,
-                    posts, rows, done, failed, 0, 0, "anthropic")
+                    posts, rows, done, failed, 0, 0, 0, "anthropic")
     print(f"{run_dir.name}: {len(done)} done, {len(failed)} not done (failed or pending), {len(rows)} items")
 
 

@@ -105,7 +105,12 @@ def write_md():
            f"**Cumulative: ${usd(rs):.4f}** over {len(rs)} responses.", "", "## Per run", "",
            "| run | model | responses | input | cache write | cache read | output | USD | USD/response |",
            "|---|---|---:|---:|---:|---:|---:|---:|---:|"]
-    for run, g in agg("run_id").items():
+    by_run_model = {}
+    for r in rs:
+        by_run_model.setdefault(r["run_id"], []).append(r)
+    by_run_model = {f"{run} / {m}": [r for r in g if r["model"] == m]
+                    for run, g in by_run_model.items() for m in dict.fromkeys(r["model"] for r in g)}
+    for run, g in by_run_model.items():
         out.append(f"| {run} | {g[0]['model']} | {len(g)} | {tok(g, 'input_tokens'):,} | "
                    f"{tok(g, 'cache_write_5m') + tok(g, 'cache_write_1h'):,} | {tok(g, 'cache_read'):,} | "
                    f"{tok(g, 'output_tokens'):,} | ${usd(g):.4f} | ${usd(g) / len(g):.5f} |")
