@@ -60,6 +60,12 @@ def load_posts():
     return posts
 
 
+def noise_sample(posts, n, seed):
+    """n dev postings for a noise repeat: n/3 per sector (seed), so per-sector noise is balanced."""
+    k = n // posts.sector.nunique()
+    return pd.concat(g.sample(n=k, random_state=seed) for _, g in posts.groupby("sector"))
+
+
 def key_for(a, system, settings, prompt_sha, text):
     return X.cache_key(a.model, prompt_sha, settings, text)
 
@@ -83,6 +89,8 @@ def submit(a, client):
     posts = load_posts()
     if a.first:
         posts = posts.head(a.first)
+    if a.sample:
+        posts = noise_sample(posts, a.sample, a.seed)
     batches_f = run_dir / "batches.json"
     batches = json.loads(batches_f.read_text()) if batches_f.exists() else []
     pending = {pid for b in batches if b["status"] != "collected" for pid in b["posting_ids"]}
@@ -99,9 +107,9 @@ def submit(a, client):
                                            messages=[{"role": "user", "content": "x"}]).input_tokens
     out_tok = est_out(a.model)
     # worst case for caching: no cache hits at all (each request pays a cache write on the system prompt)
-    usage = {"input_tokens": sum(n_in) - len(todo) * sys_tok, "cache_write_5m": len(todo) * sys_tok,
-             "cache_write_1h": 0, "cache_read": 0, "output_tokens": int(out_tok * len(todo))}
-    projected = S.cost(a.model, usage, batch=True)
+    # per posting (Haiku's >100K-token price tier applies per request, not to the batch total)
+    projected = sum(S.cost(a.model, {"input_tokens": n - sys_tok, "cache_write_5m": sys_tok, "cache_write_1h": 0,
+                                     "cache_read": 0, "output_tokens": int(out_tok)}, batch=True) for n in n_in)
     print(f"{a.prompt} on {a.model}: {len(todo)} postings, input ~{sum(n_in):,} tokens (system {sys_tok:,} each), "
           f"output ~{out_tok:,.0f}/posting ({'measured' if out_tok != EST_OUT_FIRST else 'guess'})")
     print(f"projected cost (Batch API, no cache hits assumed): ${projected:.4f}  (${projected / len(todo):.5f}/posting)")
@@ -205,6 +213,8 @@ def main():
     ap.add_argument("--model", choices=list(S.PRICES), required=True)
     ap.add_argument("--effort", default="medium", choices=["low", "medium", "high", "xhigh", "max"])
     ap.add_argument("--first", type=int, default=None, help="only the first N dev postings (N=10 for block 1)")
+    ap.add_argument("--sample", type=int, default=None, help="noise repeat: N dev postings, N/3 per sector")
+    ap.add_argument("--seed", type=int, default=3, help="seed for --sample")
     ap.add_argument("--dry-run", action="store_true", help="print the projected cost, do not submit")
     ap.add_argument("--repeat", type=int, default=0, help="noise check: rerun the same requests as repeat N")
     ap.add_argument("--continue-over-budget", action="store_true", help="only after Dhanush says continue")
