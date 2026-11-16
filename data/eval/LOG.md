@@ -26,3 +26,6 @@ One line per run (or block). Settings in each run folder's `run.json`.
 - **Decision (overall):** choose **v9** unless the overall CI for D lies entirely above 0 (then choose v8).
   If the CI includes 0 but the point estimate leans toward v8 (D > 0), Dhanush reviews the remaining rows of
   the full sheet before deciding. Per-sector intervals are reported but do not decide.
+- 2026-11-15: **Review done blind to prompt.** Dhanush fills `verdict` in `review_sample_150_BLIND.xlsx` (no found_in /
+  type columns, rows shuffled with seed 7, `row_id` added). The prompt key (`row_id` → found_in, type) is in
+  `review_sample_150_KEY.csv`, which Dhanush does not open; `score_review.py` joins verdicts to it by `row_id`.

@@ -1,6 +1,6 @@
 """eval180: score Dhanush's verdicts on a v8 vs v9 review sheet (pre-registered rule in data/eval/LOG.md).
 
-  python scripts/score_review.py                                   # data/eval/review/review_sample_150.xlsx
+  python scripts/score_review.py                                   # blinded sheet review_sample_150_BLIND.xlsx + its _KEY.csv
   python scripts/score_review.py --sheet data/eval/review/consistent_v8_vs_v9.xlsx
 
 Per sector and overall, for each prompt: rows, correct, wrong, unsure, blank; wrong rate = wrong / (correct + wrong)
@@ -47,9 +47,17 @@ def boot(df, strata, rng):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--sheet", type=Path, default=REVIEW / "review_sample_150.xlsx")
+    ap.add_argument("--sheet", type=Path, default=REVIEW / "review_sample_150_BLIND.xlsx")
+    ap.add_argument("--key", type=Path, default=None,
+                    help="row_id -> found_in, type (default for a *_BLIND.xlsx sheet: the matching *_KEY.csv)")
     a = ap.parse_args()
     df = pd.read_excel(a.sheet)
+    if "found_in" not in df.columns:  # blinded sheet: prompts come only from the key, joined by row_id
+        key = a.key or a.sheet.with_name(a.sheet.stem.replace("_BLIND", "_KEY") + ".csv")
+        k = pd.read_csv(key)
+        df = df.merge(k, on="row_id", how="left", validate="one_to_one")
+        if df.found_in.isna().any() or len(df) != len(k):
+            raise SystemExit(f"row_id mismatch between {a.sheet.name} and {key.name}")
     df["prompt"] = df.found_in.str.extract(r"^(v8|v9)")[0]
     df["verdict"] = df.verdict.fillna("").astype(str).str.strip().str.lower()
     bad = ~df.verdict.isin(["", "correct", "wrong", "unsure"])
