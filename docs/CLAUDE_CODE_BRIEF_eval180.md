@@ -2,6 +2,20 @@
 
 Date: 2026-11-15. Owner: Dhanush. Read this whole file before writing code.
 
+> **Change of plan (2026-11-15, later; overrides Task 2 and hard rule 3 below).** The professor approved his
+> Anthropic API key for the pipeline. **Production model is now Claude** (Haiku 5.5, Sonnet 5.5 or Opus 5.5),
+> decided by the model comparison. The Qwen/Groq v8/v9 runs are abandoned (`data/eval/runs/ABANDONED_qwen/`, never
+> compared). The Mistral recheck on 2026-12-01 is cancelled. The 2,000-posting batch stays on hold until step 4.
+> - **Step 3 (prompt comparison):** v8 vs v9 on `claude-sonnet-5-5`, all 150 dev, identical settings, Batch API,
+>   cached system prompt (`scripts/claude_batch_eval.py`). First block of 10 per prompt, then Dhanush's OK.
+> - **Step 4 (model comparison):** the winning prompt on Haiku 5.5, Sonnet 5.5 (reuse) and Opus 5.5; review sheets
+>   Haiku vs Sonnet and Opus vs Sonnet, violation table, cost per posting.
+> - **Settings:** temperature cannot be set on these models (removed from SDK/API) and is recorded as "not
+>   settable"; effort is set explicitly (same for every run); thinking = model default (adaptive).
+> - **Spend:** `scripts/spend_tracker.py` → `data/eval/SPEND.md`; projected cost printed before every batch; stop at
+>   $25 cumulative unless Dhanush says continue.
+> - Unchanged: v8/v9 frozen, surprise set untouched, no LLM judges, Lightcast never read.
+
 ## 1. Context
 
 Section B extracts skills from job postings with an LLM. The use case (HR job-description builder) starts

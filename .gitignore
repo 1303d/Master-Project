@@ -54,3 +54,6 @@ sprint-5/*.xlsx
 data/eval/*
 !data/eval/eval_set_180_ids.csv
 !data/eval/FROZEN.txt
+!data/eval/LOG.md
+!data/eval/SPEND.md
+!data/eval/spend_ledger.csv

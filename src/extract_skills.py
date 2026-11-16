@@ -145,6 +145,15 @@ def test_ids():
     return set(split.loc[split.split == "test", "posting_id"])
 
 
+def surprise_ids():
+    """posting_ids of the eval180 surprise set (data/eval/eval_set_180_ids.csv, committed)."""
+    f = ROOT / "data" / "eval" / "eval_set_180_ids.csv"
+    if not f.exists():
+        return set()
+    ids = pd.read_csv(f)
+    return set(ids.loc[ids.split == "surprise", "posting_id"])
+
+
 def slug(model):
     """File-safe model name: 'qwen/qwen3.8-27b' -> 'qwen_qwen3.8-27b'."""
     return re.sub(r"[^\w.-]", "_", model)
@@ -366,6 +375,9 @@ def main():
     ap.add_argument("--temperature", type=float, default=0.0,
                     help="sampling temperature (default 0, as in all earlier runs; part of the cache key)")
     ap.add_argument("--allow-test", action="store_true", help="allow test postings (final evaluation only)")
+    ap.add_argument("--allow-surprise", action="store_true",
+                    help="allow eval180 surprise postings (final run only, when Dhanush says 'final run')")
+    ap.add_argument("--out-dir", type=Path, default=None, help="write run outputs here instead of data/processed")
     ap.add_argument("--legacy-cache-key", action="store_true",
                     help="reuse caches written before call settings joined the key (reproduces old runs for free)")
     ap.add_argument("--repeat", type=int, default=0,
@@ -374,6 +386,9 @@ def main():
     ap.add_argument("--types", default=",".join(DEFAULT_TYPES),
                     help="with --typed: comma list of allowed types (default: all 8); part of the cache key")
     args = ap.parse_args()
+    global PROCESSED
+    if args.out_dir:
+        PROCESSED = args.out_dir
     if args.typed:
         use_typed_schema([t.strip() for t in args.types.split(",") if t.strip()])
     global TEMPERATURE, REPEAT
@@ -400,6 +415,10 @@ def main():
     if n_test and not args.allow_test:
         sys.exit(f"{n_test} of these postings are TEST postings (gold_split.csv). The held-out set is for the "
                  f"final evaluation only: pass --allow-test to run it.")
+    n_surprise = int(posts.posting_id.isin(surprise_ids()).sum())
+    if n_surprise and not args.allow_surprise:
+        sys.exit(f"{n_surprise} of these postings are eval180 SURPRISE postings. They are for the final run only: "
+                 f"pass --allow-surprise when Dhanush says 'final run'.")
     settings = call_settings(args.provider, model, args.typed)
     if args.legacy_cache_key:
         print("  note: --legacy-cache-key: cache key without call settings (pre-2026-10-30 caches)", flush=True)

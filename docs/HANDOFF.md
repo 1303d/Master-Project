@@ -3,13 +3,19 @@
 ## ▶ RESUME HERE (2026-11-15) — Sprint 5: 3-sector eval set (180 postings), prompt v8 vs v9
 **The brief wins over everything below:** `docs/CLAUDE_CODE_BRIEF_eval180.md` (+ `data/gold/LABELING_RULES_v5.md`,
 `prompts/skill_extraction_v9.txt`, `scripts/sample_gold_3sectors.py`). Scope = 3 sectors: AI/Data, IT, Legal.
-Decisions 2026-11-15: model = Qwen on Groq for v8 and v9 (same settings, spread over days, cache resumes); after
-Mistral resets 2026-12-01 rerun only the winning prompt on the 150 dev. F5 confirmed (extract developer skills in IT
-postings, filter scope later). Old gold mapping for Task 4 = rule F3 (worker's duties), Mixed only if clear.
+**Change of plan 2026-11-15 (later): production model = Claude** (Haiku 5.5 / Sonnet 5.5 / Opus 5.5, decided in
+step 4); professor approved his Anthropic key for the pipeline. Qwen v8/v9 runs ABANDONED (`data/eval/runs/
+ABANDONED_qwen/`, ~10 postings each, never compared); Mistral recheck 2026-12-01 CANCELLED; NightlyGreenhouse
+re-enabled. Step 3 = v8 vs v9 on Sonnet 5.5 (Batch API, cached system prompt, effort medium, temperature not
+settable) via `scripts/claude_batch_eval.py submit|status|collect`; spend in `data/eval/SPEND.md`
+(`scripts/spend_tracker.py`, $25 stop). Step 4 = winning prompt on Haiku/Sonnet/Opus.
+**Security note:** `C:\master` is a Google Drive sync root (DriveFS roots table); `.env` has a cloud copy from
+2026-10-23. Sync paused since 2026-11-02. Decision pending with Dhanush (see chat 2026-11-15).
+F5 confirmed (extract developer skills in IT postings, filter scope later). Old gold mapping for Task 4 = rule F3 (worker's duties), Mixed only if clear.
 Eval set = 180 postings: 150 dev (50/sector, unlabelled, for prompt diffs) + 30 surprise (10/sector, labelled by
 Dhanush, one final run only, never for tuning). Old gold: dev split only, never the test split.
 - **Lightcast xlsx files in `sprint-5/`** are for Dhanush's manual labelling only. No script or Claude reads them.
-- **Sprint 5 batch (2,000 postings, v8) is ON HOLD** until v8 vs v9 is compared on the eval set.
+- **Sprint 5 batch (2,000 postings) is ON HOLD** until step 4 (model comparison) is reviewed.
 - Cache key = model + prompt + call settings + text (checked 2026-11-15, `src/extract_skills.py:120`).
 
 **Sprint 4 final state (2026-11-06):** done. All 374 topics named (gpt-oss-120b); review applied → 330 leaves;
@@ -21,11 +27,10 @@ Sprint 3 embeddings (bge-small, 11,093 skills, Supabase `skill_embeddings`) are 
 
 **Task 1 done 2026-11-15:** `data/eval/` (raw text gitignored; git has `eval_set_180_ids.csv` + `FROZEN.txt`).
 4 replacements (3 dev, 1 surprise → refrozen) in `data/eval/replacements.csv` via `scripts/replace_eval_posting.py`;
-`scripts/eval_set_report.py --check` verifies the surprise hash. **NightlyGreenhouse task DISABLED for the v8/v9 run
-week** (re-enable after: `Enable-ScheduledTask -TaskPath "\SkillPipeline\" -TaskName NightlyGreenhouse`).
-Token estimate: ~2,900 tokens/call, 300 calls ≈ 860k ≈ 5 days at Groq's 200k/day.
-**Next:** brief Task 1 (build 180 set) → Task 2 (v8 + v9 on 150 dev) → Task 3 (`compare_runs.py`) → Task 4 (old gold
-3-sector dev F1) → Task 5 (surprise labelling template). Run log: `data/eval/LOG.md`.
+`scripts/eval_set_report.py --check` verifies the surprise hash. Dev input for all runs: `data/eval/dev_150.csv`
+(contacts masked with `gold_tool.hide_contacts`; order = rank, then sector).
+**Next:** step 3 block 1 (10 postings per prompt) → Dhanush OK → rest of 150 → `compare_runs.py` (Task 3) → review
+→ step 4 → Task 4 (old gold 3-sector dev F1) / Task 5 (surprise labelling workbook). Run log: `data/eval/LOG.md`.
 
 # History
 

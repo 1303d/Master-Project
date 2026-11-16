@@ -112,6 +112,6 @@ Git repo (push to `main` only when asked). Python 3.11 at `C:\Users\dhanu\AppDat
 <!-- claude-reflect: learned rules (saved from the band; edit freely) -->
 ## Learned rules
 - Classify extracted skills strictly according to ESCO and O*NET definitions, not as traits, and treat them as the grounding rule book.
-- Do not use the professor's provided model or API key for pipeline work; it is only for Claude Code and research.
+- The professor approved his Anthropic API key for pipeline work on 2026-11-15 (Haiku/Sonnet/Opus 5.5; model picked by the eval180 step 4). Key only in `.env`; never print, log or commit it. Eval spend stop: $25 cumulative (`data/eval/SPEND.md`).
 - Never score partial benchmark results against a baseline; wait until all postings finish, then score once.
 <!-- end claude-reflect -->
