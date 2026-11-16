@@ -13,3 +13,16 @@ One line per run (or block). Settings in each run folder's `run.json`.
 | 2026-11-15 | v9 (repeat 1, noise check; NOT in the comparison) | claude-sonnet-5-5 | as block 1 + repeat=1 (new cache key) | dev_150 first 10 | 10/10 done, 244 items, $0.060 | runs/v9_repeat1_claude-sonnet-5-5_2026-11-15 (msgbatch_01DXBWbPMypabefHGH2kK7Px) |
 | 2026-11-15 | v8 (repeat 1, noise) | claude-sonnet-5-5 | as block 1 + repeat=1 | dev_150 (all) | 150/150 done, 3,574 items, $0.889 | runs/v8_repeat1_claude-sonnet-5-5_2026-11-15 (msgbatch_01TYJKrwFxz3svBQF8vsFPio) |
 | 2026-11-15 | v9 (repeat 1, noise; first 10 earlier) | claude-sonnet-5-5 | as block 1 + repeat=1 | dev_150 (all) | 150/150 done, 3,585 items, $0.921 total | runs/v9_repeat1_claude-sonnet-5-5_2026-11-15 (+ msgbatch_01617Jm5Z8Hc1kx1x6uJJoL3) |
+
+## Pre-registered decision rule: v8 vs v9 (written 2026-11-15, before any verdict was filled)
+
+- Review set: `data/eval/review/review_sample_150.xlsx` = random sample (seed 42) of the consistent-difference rows
+  (`consistent_v8_vs_v9.xlsx`, rows with an empty `possible_same` only): 25 "v8 only (both runs)" + 25 "v9 only
+  (both runs)" per sector (fewer if a cell has fewer rows). Dhanush fills `verdict` (correct / wrong / unsure).
+- Metric: per prompt, wrong rate = wrong / (correct + wrong). "unsure" is excluded from the rate and its count is
+  reported separately; blank rows are not scored.
+- Interval: bootstrap 95% CI (10,000 resamples, seed 42, resampling postings) for D = v9 wrong rate − v8 wrong rate,
+  per sector and overall (`scripts/score_review.py`).
+- **Decision (overall):** choose **v9** unless the overall CI for D lies entirely above 0 (then choose v8).
+  If the CI includes 0 but the point estimate leans toward v8 (D > 0), Dhanush reviews the remaining rows of
+  the full sheet before deciding. Per-sector intervals are reported but do not decide.
