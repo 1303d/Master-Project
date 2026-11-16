@@ -184,8 +184,8 @@ def main():
     # ---- (b) violations ----
     va = violations(ia, posts, both, a.name_a)
     vb = violations(ib, posts, both, a.name_b)
-    va.to_csv(OUT_PRIVATE / f"violations_{a.name_a}.csv", index=False)
-    vb.to_csv(OUT_PRIVATE / f"violations_{a.name_b}.csv", index=False)
+    va.to_csv(OUT_PRIVATE / f"violations_{tag}_{a.name_a}.csv", index=False)
+    vb.to_csv(OUT_PRIVATE / f"violations_{tag}_{a.name_b}.csv", index=False)
     n_sec = posts.groupby("sector").size()
 
     def per100(v):
