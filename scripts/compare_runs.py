@@ -30,6 +30,9 @@ OUT_REPORT = ROOT / "reports" / "eval180"
 CERT_WORDS = r"\b(certified|certification|certifications|certificate|certificates|license|licence|licensed|licensure)\b"
 CERT_LIST = ["comptia a+", "a+", "network+", "security+", "ccna", "ccnp", "cissp", "cism", "pmp", "itil foundation",
              "series 7", "series 63", "series 66", "bar admission", "admitted to the bar", "bar membership"]
+# Allow-list (Dhanush, 2026-11-15): skills that contain a credential word but are not credentials --
+# managing SSL/TLS or digital certificates, managing software licences, and license agreements (contracts).
+CERT_ALLOW = r"(certificate|certificates) management|(license|licence|licensing) management|agreement"
 TRAITS = ["attention to detail", "self-starter", "self starter", "team player", "detail-oriented", "detail oriented",
           "passionate", "independent", "adaptable", "analytical", "dependable"]
 DUTY_WORDS = ["filing", "answering phones", "data entry", "reset passwords", "attend meetings"]
@@ -101,7 +104,7 @@ def violations(items, posts, ids, run):
                                  evidence=r.evidence))
             cert = (re.search(CERT_WORDS, it) or it in CERT_LIST
                     or any(re.search(rf"(^|\W){re.escape(c)}($|\W)", it) for c in CERT_LIST if c != "a+"))
-            if cert and "agreement" not in it:  # "license agreements" are contracts, not credentials
+            if cert and not re.search(CERT_ALLOW, it):  # allow-list: skills, not credentials
                 add("certification_leaked")
             if it in TRAITS:
                 add("trait_leaked")
@@ -124,6 +127,7 @@ def main():
     ap.add_argument("--name-a", required=True)
     ap.add_argument("--name-b", required=True)
     ap.add_argument("--no-sheet", action="store_true", help="summary only (e.g. the noise check)")
+    ap.add_argument("--note", default="", help="reviewer note added under the violation table")
     a = ap.parse_args()
     posts = pd.read_csv(DEV, encoding="utf-8-sig")
     ia, ok_a = load_run(a.a)
@@ -214,6 +218,9 @@ def main():
           f"`possible_same_pairs` = near-matches (containment or spelling ratio >= 0.8), for Dhanush to mark.", "",
           "## Agreement", "", s.to_markdown(), "",
           "## Rule violations per 100 postings", "", side.to_markdown(), "",
+          "certification_leaked is counted after the allow-list (certificate management, license management, "
+          "license agreements are skills/contracts, not credentials).", ""] + ([f"**Note:** {a.note}", ""] if a.note
+                                                                                else []) + [
           f"Review sheet rows: {len(diff)} (" + ", ".join(f"{k} {v}" for k, v in
                                                          diff.groupby("sector").size().items()) + ")" if len(diff) else
           "Review sheet rows: 0"]
