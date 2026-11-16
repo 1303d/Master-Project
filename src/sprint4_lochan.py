@@ -13,6 +13,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+from env_file import ENV_FILE  # secrets file outside the synced repo folder (CLAUDE.md "Secrets file")
+
 ROOT = Path(__file__).resolve().parent.parent
 LOCHAN = ROOT / "lochan"
 LOCHAN_COMMIT = "4389ed7d309db60062c9fb0b3783b4f59a1e81d7"
@@ -36,7 +38,7 @@ def main():
     if cmd == "check":
         print(f"OK: lochan/ pinned at {LOCHAN_COMMIT[:7]}, src unmodified; run {fz.RUN_ID}")
     elif cmd == "freeze":
-        with fz.connect(str(ROOT / ".env")) as con:
+        with fz.connect(str(ENV_FILE)) as con:
             raw, again = fz.fetch(con), fz.fetch(con)
         out, m = fz.export(raw, ROOT, f"lochan@{LOCHAN_COMMIT}", again)
         print(f"snapshot -> {out.relative_to(ROOT)} | counts {m['counts']}")

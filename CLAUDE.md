@@ -38,7 +38,7 @@ Newer parts (pipeline, Supabase, UI, tests) are listed in README.md "Live pipeli
 ## Setup & commands (Windows; use `py`, not `python` — `python` points to a venv without pip)
 ```
 py -m pip install -r requirements.txt
-copy .env.example .env          # then fill GEMINI_API_KEY, LIGHTCAST_CLIENT_ID, LIGHTCAST_CLIENT_SECRET
+copy .env.example %USERPROFILE%\secrets\taxonomy.env   # then fill the keys (see "Secrets file" below)
 py src/download_data.py         # ~160 MB download, unzips into data/raw/linkedin
 py src/clean_postings.py        # writes data/interim/postings_clean.parquet
 py src/make_gold_sample.py      # only if data/gold/gold_labels.csv does not exist
@@ -88,7 +88,11 @@ Git repo (push to `main` only when asked). Python 3.11 at `C:\Users\dhanu\AppDat
   simple English (see `~/.claude/CLAUDE.md`). Long explanations → interactive HTML in `learn/`.
 - Before code changes: state what/why in 2–3 bullets; after: say how to verify. Verify by running.
 - Follow `karpathy-guidelines` skill on coding tasks (user memory). Minimal, surgical changes.
-- Never commit/print secrets; keys only in `.env` (gitignored). Cache every API/LLM call to disk.
+- **Secrets file (one setting):** `%USERPROFILE%\secrets\taxonomy.env` (outside C:\master, which is a Google Drive
+  sync root). Path is set only in `src/env_file.py` (`ENV_FILE`, override with env var `TAXONOMY_ENV_FILE`); every
+  script loads keys through it (`scripts\share_ui.cmd` uses the same default). Nothing may read a `.env` inside
+  C:\master. Never commit/print secrets. Cache every
+  API/LLM call to disk.
 - When labelling with the user: show the **full** posting text, bold suggested skills, list what is
   not labelled and why, then save with `gold_tool.py` (normalise filler words, tell the user what changed).
 
@@ -112,6 +116,6 @@ Git repo (push to `main` only when asked). Python 3.11 at `C:\Users\dhanu\AppDat
 <!-- claude-reflect: learned rules (saved from the band; edit freely) -->
 ## Learned rules
 - Classify extracted skills strictly according to ESCO and O*NET definitions, not as traits, and treat them as the grounding rule book.
-- The professor approved his Anthropic API key for pipeline work on 2026-11-15 (Haiku/Sonnet/Opus 5.5; model picked by the eval180 step 4). Key only in `.env`; never print, log or commit it. Eval spend stop: $25 cumulative (`data/eval/SPEND.md`).
+- The professor approved his Anthropic API key for pipeline work on 2026-11-15 (Haiku/Sonnet/Opus 5.5; model picked by the eval180 step 4). Key only in the secrets file; never print, log or commit it. Eval spend stop: $25 cumulative (`data/eval/SPEND.md`).
 - Never score partial benchmark results against a baseline; wait until all postings finish, then score once.
 <!-- end claude-reflect -->

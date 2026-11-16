@@ -12,10 +12,10 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import psycopg
-from dotenv import load_dotenv
+from env_file import load as load_env
 
 ROOT = Path(__file__).resolve().parent.parent
-load_dotenv(ROOT / ".env")
+load_env()
 TABLES = ["postings", "skill_statements", "skill_links", "review_decisions", "pipeline_runs", "pipeline_events",
           "skill_aliases", "cluster_runs", "topics", "run_clusters", "skill_topics", "skill_relations",
           "skill_library", "library_links"]

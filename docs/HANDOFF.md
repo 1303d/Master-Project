@@ -10,7 +10,10 @@ re-enabled. Step 3 = v8 vs v9 on Sonnet 5.5 (Batch API, cached system prompt, ef
 settable) via `scripts/claude_batch_eval.py submit|status|collect`; spend in `data/eval/SPEND.md`
 (`scripts/spend_tracker.py`, $25 stop). Step 4 = winning prompt on Haiku/Sonnet/Opus.
 **Security note:** `C:\master` is a Google Drive sync root (DriveFS roots table); `.env` has a cloud copy from
-2026-10-23. Sync paused since 2026-11-02. Decision pending with Dhanush (see chat 2026-11-15).
+2026-10-23. Sync paused since 2026-11-02 (do NOT resume until Dhanush decides). **Option A done 2026-11-15:** secrets
+moved to `%USERPROFILE%\secrets\taxonomy.env` (outside Drive and OneDrive); `src/env_file.py` is the one setting; no
+`.env` left in C:\master. Still open (Dhanush): delete the Drive copy of `.env`, ask the professor about key rotation
+(see PROJECT_CHECKLIST B1). Known pre-existing failure: `tests/test_core.py::test_reproduce_official_test_score`.
 F5 confirmed (extract developer skills in IT postings, filter scope later). Old gold mapping for Task 4 = rule F3 (worker's duties), Mixed only if clear.
 Eval set = 180 postings: 150 dev (50/sector, unlabelled, for prompt diffs) + 30 surprise (10/sector, labelled by
 Dhanush, one final run only, never for tuning). Old gold: dev split only, never the test split.

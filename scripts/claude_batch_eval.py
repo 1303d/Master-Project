@@ -21,7 +21,6 @@ from pathlib import Path
 from types import SimpleNamespace
 
 import pandas as pd
-from dotenv import load_dotenv
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
@@ -44,10 +43,12 @@ def setup(a):
     settings = {**X.call_settings("anthropic", a.model, True), "effort": a.effort, "batch": True,
                 "system_cache_control": "ephemeral_5m", "max_tokens": MAX_TOKENS, "thinking": "model default (adaptive)",
                 "structured_output": "json_schema strict"}
+    if a.repeat:  # noise check: same request, new cache key and own run folder ("<prompt>_repeat<N>")
+        settings["repeat"] = a.repeat
     prompt_sha = hashlib.sha256(system.encode()).hexdigest()
-    slug = a.model
-    found = sorted((E / "runs").glob(f"{a.prompt}_{slug}_*"))
-    run_dir = found[0] if found else E / "runs" / f"{a.prompt}_{slug}_{date.today()}"
+    label = f"{a.prompt}_repeat{a.repeat}" if a.repeat else a.prompt
+    found = sorted((E / "runs").glob(f"{label}_{a.model}_*"))
+    run_dir = found[0] if found else E / "runs" / f"{label}_{a.model}_{date.today()}"
     return system, settings, prompt_sha, run_dir
 
 
@@ -104,7 +105,11 @@ def submit(a, client):
     print(f"{a.prompt} on {a.model}: {len(todo)} postings, input ~{sum(n_in):,} tokens (system {sys_tok:,} each), "
           f"output ~{out_tok:,.0f}/posting ({'measured' if out_tok != EST_OUT_FIRST else 'guess'})")
     print(f"projected cost (Batch API, no cache hits assumed): ${projected:.4f}  (${projected / len(todo):.5f}/posting)")
-    S.check_budget(projected, a.continue_over_budget)
+    # pending = projected cost of batches submitted but not yet collected (any run), so they count too
+    pending_usd = sum(b.get("projected_usd", 0) for f in (E / "runs").glob("*/batches.json")
+                      for b in json.loads(f.read_text()) if b["status"] != "collected")
+    print(f"pending (submitted, not collected): ${pending_usd:.4f}")
+    S.check_budget(projected + pending_usd, a.continue_over_budget)
     if a.dry_run:
         return
     from anthropic.types.messages.batch_create_params import Request
@@ -201,9 +206,11 @@ def main():
     ap.add_argument("--effort", default="medium", choices=["low", "medium", "high", "xhigh", "max"])
     ap.add_argument("--first", type=int, default=None, help="only the first N dev postings (N=10 for block 1)")
     ap.add_argument("--dry-run", action="store_true", help="print the projected cost, do not submit")
+    ap.add_argument("--repeat", type=int, default=0, help="noise check: rerun the same requests as repeat N")
     ap.add_argument("--continue-over-budget", action="store_true", help="only after Dhanush says continue")
     a = ap.parse_args()
-    load_dotenv(ROOT / ".env")
+    from env_file import load as load_env
+    load_env()
     import anthropic
     client = anthropic.Anthropic()
     if a.action == "submit":

@@ -36,7 +36,7 @@ from pathlib import Path
 
 import pandas as pd
 import requests
-from dotenv import load_dotenv
+from env_file import load as load_env
 
 ROOT = Path(__file__).resolve().parents[1]
 POSTINGS = ROOT / "data" / "gold" / "gold_postings_dev.csv"  # default: dev only (was all 100 gold postings)
@@ -396,7 +396,7 @@ def main():
     if args.examples and not args.examples_file:
         sys.exit("--examples needs --examples-file (labelled postings that are not test postings).")
     prompt_version = args.prompt.stem + (f"+knn{args.examples}-{args.examples_file.stem}" if args.examples else "")
-    load_dotenv(ROOT / ".env")
+    load_env()
     Backend = BACKENDS[args.provider]
 
     if args.list_models:

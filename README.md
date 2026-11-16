@@ -134,7 +134,8 @@ flowchart LR
 ## Setup (Windows: use `py`)
 
 1. Install packages: `py -m pip install -r requirements.txt`
-2. Copy `.env.example` to `.env` and add your keys (`GROQ_API_KEY`, `GEMINI_API_KEY`; for the pipeline also
+2. Copy `.env.example` to `%USERPROFILE%\secrets\taxonomy.env` (outside the repo; path set in `src/env_file.py`,
+   override with `TAXONOMY_ENV_FILE`) and add your keys (`GROQ_API_KEY`, `GEMINI_API_KEY`; for the pipeline also
    `SUPABASE_DB_URL` = Supabase "Session pooler" URI; optional `LANGFUSE_PUBLIC_KEY`, `LANGFUSE_SECRET_KEY`,
    `LANGFUSE_HOST`). Never commit `.env`.
 3. Get the data: download it with `py src/download_data.py`, then run `py src/clean_postings.py`,

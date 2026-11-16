@@ -16,7 +16,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
-from dotenv import load_dotenv
+from env_file import load as load_env
 from openpyxl.styles import Alignment, Font
 from openpyxl.worksheet.datavalidation import DataValidation
 
@@ -82,7 +82,7 @@ def name_items(items, tag="rebuild_group_batch"):
 def name_batches(batches, tag="group_batch"):
     system = GPROMPT.read_text(encoding="utf-8")
     psha = hashlib.sha256(system.encode()).hexdigest()
-    load_dotenv(ROOT / ".env")
+    load_env()
     key = os.getenv("GROQ_API_KEY")
     GCACHE.mkdir(parents=True, exist_ok=True)
     pairs = []

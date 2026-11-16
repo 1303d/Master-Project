@@ -49,8 +49,8 @@ def sha256(path):
 def check_db(X, keys, sha):
     try:
         import os
-        from dotenv import load_dotenv
-        load_dotenv(ROOT / ".env")
+        from env_file import load as load_env
+        load_env()
         if not os.getenv("SUPABASE_DB_URL"):
             return {"status": "not checked (SUPABASE_DB_URL missing)"}
         from db import connect

@@ -27,7 +27,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 import requests
-from dotenv import load_dotenv
+from env_file import load as load_env
 
 ROOT = Path(__file__).resolve().parent.parent
 RUN = "hdbscan_10_umap10_ms1_2026-10-23"
@@ -142,7 +142,7 @@ def main():
     if args.dry_run:
         print(json.dumps(batches[0][:2], indent=1, ensure_ascii=False))
         return
-    load_dotenv(ROOT / ".env")
+    load_env()
     key = os.getenv("GROQ_API_KEY")
     CACHE.mkdir(parents=True, exist_ok=True)
     OUT.mkdir(parents=True, exist_ok=True)
