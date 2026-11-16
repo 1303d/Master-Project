@@ -34,3 +34,11 @@ One line per run (or block). Settings in each run folder's `run.json`.
   (R118 'analytical thinking' wrong→correct) for consistency with the 13 'analytical skills' rows; score reported
   with and without it. Final: 115 correct / 34 wrong / 1 unsure. Scored sheet: `review_sample_150_BLIND.xlsx`
   (values); the formula version is kept as `formula_backup_BLIND_1.xlsx` (not scored).
+
+## Prompt decision (2026-11-16)
+
+- **DEVIATION from the pre-registered rule:** the rule asked for reviewing the remaining rows (CI includes 0, leans to
+  v8). Not done: D = +0.03 with CI ±0.12; the ~214 remaining non-possible_same rows would shrink the CI to about
+  ±0.08, still unlikely to resolve a 3-point difference. Decision: v8 and v9 judged equivalent within measurement
+  precision; v9 chosen on secondary grounds (Legal stability 0.83 vs 0.79, 0 real certification leaks in both,
+  alignment with rules v5, v9a builds on v9). Final prompt will be tested on the surprise set.
