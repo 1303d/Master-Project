@@ -29,3 +29,8 @@ One line per run (or block). Settings in each run folder's `run.json`.
 - 2026-11-15: **Review done blind to prompt.** Dhanush fills `verdict` in `review_sample_150_BLIND.xlsx` (no found_in /
   type columns, rows shuffled with seed 7, `row_id` added). The prompt key (`row_id` → found_in, type) is in
   `review_sample_150_KEY.csv`, which Dhanush does not open; `score_review.py` joins verdicts to it by `row_id`.
+- 2026-11-16: **Second human pass:** Dhanush re-judged all 150 rows after Claude's rule-consistency check; verdicts
+  entered via an Excel formula listing the rows he judged wrong, then converted to values. Claude changed one verdict
+  (R118 'analytical thinking' wrong→correct) for consistency with the 13 'analytical skills' rows; score reported
+  with and without it. Final: 115 correct / 34 wrong / 1 unsure. Scored sheet: `review_sample_150_BLIND.xlsx`
+  (values); the formula version is kept as `formula_backup_BLIND_1.xlsx` (not scored).
