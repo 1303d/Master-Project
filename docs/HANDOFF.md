@@ -19,6 +19,11 @@ Supabase tables. Report + figures: `reports/sprint4_final/` (commit `6c6eb27`, n
 claude.ai artifact WWuW1yvAFTMFPkytWDer6W. Speaker script: `learn/sprint4_speaker_script.html`.
 Sprint 3 embeddings (bge-small, 11,093 skills, Supabase `skill_embeddings`) are not needed for the eval work.
 
+**Task 1 done 2026-11-15:** `data/eval/` (raw text gitignored; git has `eval_set_180_ids.csv` + `FROZEN.txt`).
+4 replacements (3 dev, 1 surprise → refrozen) in `data/eval/replacements.csv` via `scripts/replace_eval_posting.py`;
+`scripts/eval_set_report.py --check` verifies the surprise hash. **NightlyGreenhouse task DISABLED for the v8/v9 run
+week** (re-enable after: `Enable-ScheduledTask -TaskPath "\SkillPipeline\" -TaskName NightlyGreenhouse`).
+Token estimate: ~2,900 tokens/call, 300 calls ≈ 860k ≈ 5 days at Groq's 200k/day.
 **Next:** brief Task 1 (build 180 set) → Task 2 (v8 + v9 on 150 dev) → Task 3 (`compare_runs.py`) → Task 4 (old gold
 3-sector dev F1) → Task 5 (surprise labelling template). Run log: `data/eval/LOG.md`.
 

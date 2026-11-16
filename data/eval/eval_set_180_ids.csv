@@ -1,0 +1,226 @@
+posting_id,job_id,sector,role_group,split,rank
+li_3898155827,3898155827,AI/Data,ML / AI engineer,dev,1
+li_3895487876,3895487876,AI/Data,data analyst,dev,2
+li_3887571898,3887571898,AI/Data,data engineer,dev,3
+li_3903456425,3903456425,AI/Data,data scientist,dev,4
+li_3902843634,3902843634,AI/Data,ML / AI engineer,dev,5
+li_3887707573,3887707573,AI/Data,data analyst,dev,6
+li_3905375426,3905375426,AI/Data,data engineer,dev,7
+li_3885103563,3885103563,AI/Data,data scientist,dev,8
+li_3901908139,3901908139,AI/Data,ML / AI engineer,dev,9
+li_3902741548,3902741548,AI/Data,data analyst,dev,10
+li_3899522601,3899522601,AI/Data,data engineer,dev,11
+li_3889288309,3889288309,AI/Data,data scientist,dev,12
+li_3887911260,3887911260,AI/Data,ML / AI engineer,dev,13
+li_3901361454,3901361454,AI/Data,data analyst,dev,14
+li_3904409346,3904409346,AI/Data,data engineer,dev,15
+li_3891075420,3891075420,AI/Data,data scientist,dev,16
+li_3894881808,3894881808,AI/Data,ML / AI engineer,dev,17
+li_3891273271,3891273271,AI/Data,data analyst,dev,18
+li_3894559908,3894559908,AI/Data,data engineer,dev,19
+li_3904989573,3904989573,AI/Data,data scientist,dev,20
+li_3902780924,3902780924,AI/Data,ML / AI engineer,dev,21
+li_3903469466,3903469466,AI/Data,data analyst,dev,22
+li_3894209277,3894209277,AI/Data,data engineer,dev,23
+li_3901962027,3901962027,AI/Data,data scientist,dev,24
+li_3899542407,3899542407,AI/Data,ML / AI engineer,dev,25
+li_3902866592,3902866592,AI/Data,data analyst,dev,26
+li_3905296870,3905296870,AI/Data,data engineer,dev,27
+li_3906252346,3906252346,AI/Data,data scientist,dev,28
+li_3891088945,3891088945,AI/Data,ML / AI engineer,dev,29
+li_3898172866,3898172866,AI/Data,data analyst,dev,30
+li_3905241070,3905241070,AI/Data,data engineer,dev,31
+li_3903870462,3903870462,AI/Data,data scientist,dev,32
+li_3905869890,3905869890,AI/Data,ML / AI engineer,dev,33
+li_3886482728,3886482728,AI/Data,data analyst,dev,34
+li_3903434376,3903434376,AI/Data,data engineer,dev,35
+li_3898177352,3898177352,AI/Data,data scientist,dev,36
+li_3903807727,3903807727,AI/Data,ML / AI engineer,dev,37
+li_3901950666,3901950666,AI/Data,data analyst,dev,38
+li_3894899896,3894899896,AI/Data,data engineer,dev,39
+li_3902843609,3902843609,AI/Data,data scientist,dev,40
+li_3901355650,3901355650,AI/Data,ML / AI engineer,dev,41
+li_3888036167,3888036167,AI/Data,data analyst,dev,42
+li_3901979221,3901979221,AI/Data,data engineer,dev,43
+li_3885867241,3885867241,AI/Data,data scientist,dev,44
+li_3901942525,3901942525,AI/Data,ML / AI engineer,dev,45
+li_3902755168,3902755168,AI/Data,data analyst,dev,46
+li_3902942220,3902942220,AI/Data,data engineer,dev,47
+li_3885807632,3885807632,AI/Data,data scientist,dev,48
+li_3904722404,3904722404,AI/Data,ML / AI engineer,replaced,49
+li_3889756865,3889756865,AI/Data,data analyst,dev,50
+li_3904949748,3904949748,AI/Data,data engineer,surprise,51
+li_3887716629,3887716629,AI/Data,data scientist,surprise,52
+li_3894617510,3894617510,AI/Data,ML / AI engineer,surprise,53
+li_3898166023,3898166023,AI/Data,data analyst,surprise,54
+li_3906078751,3906078751,AI/Data,data engineer,surprise,55
+li_3904716772,3904716772,AI/Data,data scientist,surprise,56
+li_3902861372,3902861372,AI/Data,ML / AI engineer,surprise,57
+li_3895542866,3895542866,AI/Data,data analyst,surprise,58
+li_3889717585,3889717585,AI/Data,data engineer,replaced,59
+li_3906224972,3906224972,AI/Data,data scientist,surprise,60
+li_3903445676,3903445676,AI/Data,ML / AI engineer,dev,61
+li_3904509643,3904509643,AI/Data,data analyst,spare,62
+li_3904422371,3904422371,AI/Data,data engineer,surprise,63
+li_3891018156,3891018156,AI/Data,data scientist,spare,64
+li_3895587299,3895587299,AI/Data,ML / AI engineer,spare,65
+li_3901950460,3901950460,AI/Data,data analyst,spare,66
+li_3902863709,3902863709,AI/Data,data engineer,spare,67
+li_3905296639,3905296639,AI/Data,data scientist,spare,68
+li_3902868262,3902868262,AI/Data,ML / AI engineer,spare,69
+li_3884995028,3884995028,AI/Data,data analyst,spare,70
+li_3902356378,3902356378,AI/Data,data engineer,spare,71
+li_3901959349,3901959349,AI/Data,data scientist,spare,72
+li_3905849923,3905849923,AI/Data,ML / AI engineer,spare,73
+li_3901685711,3901685711,AI/Data,data analyst,spare,74
+li_3899534063,3899534063,AI/Data,data engineer,spare,75
+li_3906081948,3906081948,Legal,attorney / counsel,dev,1
+li_3901350233,3901350233,Legal,compliance,dev,2
+li_3898167143,3898167143,Legal,contracts,dev,3
+li_3904087483,3904087483,Legal,paralegal / legal assistant,dev,4
+li_3898162536,3898162536,Legal,attorney / counsel,dev,5
+li_3895200139,3895200139,Legal,compliance,dev,6
+li_3902360504,3902360504,Legal,contracts,dev,7
+li_3894864989,3894864989,Legal,paralegal / legal assistant,dev,8
+li_3903832220,3903832220,Legal,attorney / counsel,dev,9
+li_3904954917,3904954917,Legal,compliance,dev,10
+li_3884836185,3884836185,Legal,contracts,dev,11
+li_3884800424,3884800424,Legal,paralegal / legal assistant,dev,12
+li_3884436199,3884436199,Legal,attorney / counsel,dev,13
+li_3899545034,3899545034,Legal,compliance,dev,14
+li_3894944308,3894944308,Legal,contracts,replaced,15
+li_3904974651,3904974651,Legal,paralegal / legal assistant,dev,16
+li_3904086114,3904086114,Legal,attorney / counsel,dev,17
+li_3888031921,3888031921,Legal,compliance,dev,18
+li_3901368982,3901368982,Legal,contracts,dev,19
+li_3901985206,3901985206,Legal,paralegal / legal assistant,dev,20
+li_3903823464,3903823464,Legal,attorney / counsel,dev,21
+li_3904950475,3904950475,Legal,compliance,dev,22
+li_3901986961,3901986961,Legal,contracts,dev,23
+li_3887488819,3887488819,Legal,paralegal / legal assistant,dev,24
+li_3905291266,3905291266,Legal,attorney / counsel,dev,25
+li_3901365915,3901365915,Legal,compliance,dev,26
+li_3902758488,3902758488,Legal,contracts,dev,27
+li_3891073771,3891073771,Legal,paralegal / legal assistant,dev,28
+li_3894874958,3894874958,Legal,attorney / counsel,dev,29
+li_3905375118,3905375118,Legal,compliance,dev,30
+li_3901977915,3901977915,Legal,contracts,dev,31
+li_3884914674,3884914674,Legal,paralegal / legal assistant,dev,32
+li_3900072176,3900072176,Legal,attorney / counsel,dev,33
+li_3906086115,3906086115,Legal,compliance,dev,34
+li_3906265414,3906265414,Legal,contracts,dev,35
+li_3888404607,3888404607,Legal,paralegal / legal assistant,dev,36
+li_3901344639,3901344639,Legal,attorney / counsel,dev,37
+li_3904934666,3904934666,Legal,compliance,dev,38
+li_3902866494,3902866494,Legal,contracts,dev,39
+li_3902364201,3902364201,Legal,paralegal / legal assistant,dev,40
+li_3905297318,3905297318,Legal,attorney / counsel,dev,41
+li_3902867172,3902867172,Legal,compliance,dev,42
+li_3901360163,3901360163,Legal,contracts,dev,43
+li_3902811659,3902811659,Legal,paralegal / legal assistant,dev,44
+li_3898164287,3898164287,Legal,attorney / counsel,dev,45
+li_3901623088,3901623088,Legal,compliance,replaced,46
+li_3900960595,3900960595,Legal,contracts,dev,47
+li_3901943959,3901943959,Legal,paralegal / legal assistant,dev,48
+li_3885112302,3885112302,Legal,attorney / counsel,dev,49
+li_3906225386,3906225386,Legal,compliance,dev,50
+li_3901936848,3901936848,Legal,contracts,surprise,51
+li_3902738269,3902738269,Legal,paralegal / legal assistant,surprise,52
+li_3895486961,3895486961,Legal,attorney / counsel,surprise,53
+li_3898169437,3898169437,Legal,compliance,surprise,54
+li_3902760273,3902760273,Legal,contracts,surprise,55
+li_3891004074,3891004074,Legal,paralegal / legal assistant,surprise,56
+li_3901674501,3901674501,Legal,attorney / counsel,surprise,57
+li_3884819793,3884819793,Legal,compliance,surprise,58
+li_3905286627,3905286627,Legal,contracts,surprise,59
+li_3905847788,3905847788,Legal,paralegal / legal assistant,surprise,60
+li_3905213512,3905213512,Legal,attorney / counsel,spare,61
+li_3901944499,3901944499,Legal,compliance,dev,62
+li_3901395013,3901395013,Legal,contracts,dev,63
+li_3884810526,3884810526,Legal,paralegal / legal assistant,spare,64
+li_3903435094,3903435094,Legal,attorney / counsel,spare,65
+li_3904975163,3904975163,Legal,compliance,spare,66
+li_3898165992,3898165992,Legal,contracts,spare,67
+li_3891075484,3891075484,Legal,paralegal / legal assistant,spare,68
+li_3901945690,3901945690,Legal,attorney / counsel,spare,69
+li_3905285765,3905285765,Legal,compliance,spare,70
+li_3905300733,3905300733,Legal,contracts,spare,71
+li_3905253490,3905253490,Legal,paralegal / legal assistant,spare,72
+li_3898170799,3898170799,Legal,attorney / counsel,spare,73
+li_3905241105,3905241105,Legal,compliance,spare,74
+li_3884445235,3884445235,Legal,contracts,spare,75
+li_3901943010,3901943010,IT,IT management / DBA,dev,1
+li_3905834120,3905834120,IT,cloud / devops / SRE,dev,2
+li_3901345529,3901345529,IT,security,dev,3
+li_3905208188,3905208188,IT,support / help desk,dev,4
+li_3901941083,3901941083,IT,systems / network admin,dev,5
+li_3905863389,3905863389,IT,IT management / DBA,dev,6
+li_3902349685,3902349685,IT,cloud / devops / SRE,dev,7
+li_3886211687,3886211687,IT,security,dev,8
+li_3905692157,3905692157,IT,support / help desk,dev,9
+li_3904949273,3904949273,IT,systems / network admin,dev,10
+li_3902867230,3902867230,IT,IT management / DBA,dev,11
+li_3901938392,3901938392,IT,cloud / devops / SRE,dev,12
+li_3885814279,3885814279,IT,security,dev,13
+li_3898162705,3898162705,IT,support / help desk,dev,14
+li_3906093623,3906093623,IT,systems / network admin,dev,15
+li_3904968230,3904968230,IT,IT management / DBA,dev,16
+li_3900963563,3900963563,IT,cloud / devops / SRE,dev,17
+li_3901946617,3901946617,IT,security,dev,18
+li_3890887428,3890887428,IT,support / help desk,dev,19
+li_3906091076,3906091076,IT,systems / network admin,dev,20
+li_3901998146,3901998146,IT,IT management / DBA,dev,21
+li_3903830929,3903830929,IT,cloud / devops / SRE,dev,22
+li_3904930975,3904930975,IT,security,dev,23
+li_3889748746,3889748746,IT,support / help desk,dev,24
+li_3904941931,3904941931,IT,systems / network admin,dev,25
+li_3902926414,3902926414,IT,IT management / DBA,dev,26
+li_3900954890,3900954890,IT,cloud / devops / SRE,dev,27
+li_3891029822,3891029822,IT,security,dev,28
+li_3904095949,3904095949,IT,support / help desk,dev,29
+li_3901676084,3901676084,IT,systems / network admin,dev,30
+li_3894905126,3894905126,IT,IT management / DBA,dev,31
+li_3904099221,3904099221,IT,cloud / devops / SRE,dev,32
+li_3905290997,3905290997,IT,security,dev,33
+li_3891071593,3891071593,IT,support / help desk,dev,34
+li_3902941367,3902941367,IT,systems / network admin,dev,35
+li_3904388978,3904388978,IT,IT management / DBA,dev,36
+li_3901390322,3901390322,IT,cloud / devops / SRE,dev,37
+li_3902863902,3902863902,IT,security,dev,38
+li_3905352027,3905352027,IT,support / help desk,dev,39
+li_3901979568,3901979568,IT,systems / network admin,dev,40
+li_3899534505,3899534505,IT,IT management / DBA,dev,41
+li_3904955087,3904955087,IT,cloud / devops / SRE,dev,42
+li_3899536173,3899536173,IT,security,dev,43
+li_3901982793,3901982793,IT,support / help desk,dev,44
+li_3887719352,3887719352,IT,systems / network admin,dev,45
+li_3894864875,3894864875,IT,IT management / DBA,dev,46
+li_3904934749,3904934749,IT,cloud / devops / SRE,dev,47
+li_3901944960,3901944960,IT,security,dev,48
+li_3891077188,3891077188,IT,support / help desk,dev,49
+li_3903476353,3903476353,IT,systems / network admin,dev,50
+li_3903807200,3903807200,IT,IT management / DBA,surprise,51
+li_3903450152,3903450152,IT,cloud / devops / SRE,surprise,52
+li_3904966985,3904966985,IT,security,surprise,53
+li_3904398740,3904398740,IT,support / help desk,surprise,54
+li_3905374020,3905374020,IT,systems / network admin,surprise,55
+li_3894567032,3894567032,IT,IT management / DBA,surprise,56
+li_3904391894,3904391894,IT,cloud / devops / SRE,surprise,57
+li_3902760111,3902760111,IT,security,surprise,58
+li_3887709861,3887709861,IT,support / help desk,surprise,59
+li_3890891579,3890891579,IT,systems / network admin,surprise,60
+li_3901379325,3901379325,IT,IT management / DBA,spare,61
+li_3886213828,3886213828,IT,cloud / devops / SRE,spare,62
+li_3903474310,3903474310,IT,security,spare,63
+li_3902942441,3902942441,IT,support / help desk,spare,64
+li_3885112462,3885112462,IT,systems / network admin,spare,65
+li_3905358594,3905358594,IT,IT management / DBA,spare,66
+li_3891073983,3891073983,IT,cloud / devops / SRE,spare,67
+li_3902356312,3902356312,IT,security,spare,68
+li_3903820985,3903820985,IT,support / help desk,spare,69
+li_3888436243,3888436243,IT,systems / network admin,spare,70
+li_3885856472,3885856472,IT,IT management / DBA,spare,71
+li_3891251524,3891251524,IT,cloud / devops / SRE,spare,72
+li_3904390462,3904390462,IT,security,spare,73
+li_3901994302,3901994302,IT,support / help desk,spare,74
+li_3905880057,3905880057,IT,systems / network admin,spare,75

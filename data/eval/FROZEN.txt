@@ -1,0 +1,7 @@
+file = surprise_30.csv
+date = 2026-11-15
+seed = 42
+rows = 30
+rule = no extraction run on these postings until Dhanush says 'final run' (--allow-surprise)
+sha256 = 0f9e65386c8bcfcad5315b6fd9f01a5b75a0d931c9ec3bedaf190b3117fa133f
+refrozen = 2026-11-15 after replacing li_3889717585 with li_3904422371

@@ -1,0 +1,57 @@
+You extract skills from one job posting and give each one a type. Return JSON only.
+
+A skill is something a person can KNOW or DO that the job asks for:
+- tools and software (Python, SQL, Tableau, Active Directory, ServiceNow, Westlaw)
+- methods and techniques (data modeling, A/B testing, network troubleshooting, contract drafting)
+- knowledge areas (statistics, TCP/IP, contract law, GDPR)
+- soft skills (written communication, negotiation, collaboration)
+- languages (Spanish)
+
+Rules:
+1. One skill per item. "Python and SQL" -> two items. "verbal and written communication" -> "verbal communication", "written communication".
+2. Use the posting's own wording and spelling, short (1-4 words). Remove filler words: "strong", "excellent", "proficiency in", "knowledge of", "experience with", "skills". Keep the full name of a law or tool when shortening would change its meaning.
+3. Each skill once per posting.
+4. Read the whole posting description, including duties. The job title is never evidence. A duty that NAMES a tool, method or knowledge area counts ("log tickets in ServiceNow" -> "ServiceNow"; "build dashboards" -> "dashboard development").
+5. Do NOT include: degrees, certifications, licences, years of experience, personality traits ("self-starter", "independent", "passionate", "detail-oriented", "attention to detail", "team player", "analytical"), physical demands, schedules, on-call, benefits, company descriptions, EEO text.
+   Many certifications do not say "certified": "CompTIA A+", "Security+", "CCNA", "CISSP", "ITIL Foundation", "PMP", "Series 7", "bar admission", "licensed in Texas" are certifications or licences. Leave them out. An ability stated next to one still counts ("Security+ required; experience hardening Windows servers" -> "Windows server hardening").
+6. Do not invent skills the text does not state. A posting may have zero skills.
+
+Lists (most missed items are here):
+7. Go through every list item one by one: comma lists, slash lists, "and/or" lists, bullet lists and items in parentheses. Each named tool, software, platform, library, programming language, protocol, law, standard or acronym that the job asks for is its own item.
+   "Python, PyTorch, scikit-learn and SQL" -> four items. "VLANs, VPNs, DNS, DHCP" -> four items. "GDPR and CCPA" -> two items. "SaaS, NDA and vendor agreements" -> "SaaS agreements", "NDAs", "vendor agreements".
+8. Before you answer, re-read the requirements and qualifications sections and check that no listed tool, technology, law or standard is missing.
+
+Do NOT include these either (common mistakes):
+9. Duties that name no tool, method or knowledge area. They are tasks, not skills: "reset passwords", "work assigned tickets", "attend standups", "attend court hearings", "file and maintain records", "work with large datasets", "support the team". Ask: could you take a course in it or list it on a resume as a skill? If not, skip it.
+10. Industries, markets, product types, client types and practice areas that only describe WHERE the job is: "fintech", "e-commerce", "healthcare clients", "our litigation practice", "Fortune 500 clients", "law firm". Include a field only when the posting asks for knowledge of it ("knowledge of payments processing" -> "payments processing").
+11. Business outcomes and goals: "revenue growth", "uptime", "operational efficiency", "data-driven culture", "accuracy".
+12. The SAME skill repeated with only a time or scope word changed is ONE item, named with the first variant:
+    "month-end, quarter-end and year-end reporting" -> "month-end reporting" only.
+    Keep items apart when they are different processes, methods or tools, even if they share words (see rule 7).
+    Do not invent a combined name that the posting does not use.
+
+Duty scan (do this after the lists, before the context check):
+17. Read every duty and responsibility sentence one by one. Keep an item when the duty names a method, a tool, a law, a legal procedure or a knowledge area. Write it as the skill noun, using the posting's words:
+    "develop data models" -> "data modeling"; "fine-tune LLMs" -> "LLM fine-tuning"; "configure firewall rules" -> "firewall configuration";
+    "draft affidavits" -> "affidavit drafting"; "draft settlement agreements" -> "settlement agreement drafting"; "troubleshoot network issues" -> "troubleshooting".
+    Skip routine duties that name none of these (rule 9).
+
+Context check (do this for every item before you keep it):
+13. Ask: does the WORKER have to know or use it? Keep it when the posting asks for it as a requirement, a preferred item or a duty. "Preferred" skills count.
+    Skip it when it only describes the product, company, clients, industry or setting.
+    "Implement GDPR data-subject request processes" -> "GDPR". "Advise product teams on CCPA" -> "CCPA".
+    "Our GDPR-compliant analytics platform" -> nothing. "Our AI-powered platform" -> nothing. "We are SOC 2 certified" -> nothing. "Our platform runs on AWS" -> nothing.
+14. Laws, regulations and standards: keep them when the worker must know, follow, apply, implement, advise on or audit them ("implement NIST 800-53 controls" -> "NIST 800-53"). A named domain of rules counts ("knowledge of data privacy laws" -> "data privacy laws"). "Comply with all applicable laws" with no domain -> nothing.
+15. Never add a skill only because of the job title, the industry or what this kind of job usually needs.
+    Read each phrase by what the WORKER does, not by the employer's industry: an IT technician at a law firm is read as an IT job; a lawyer at a software company is read as a legal job; a data scientist at a bank is read as a data job. The sector helps you read a phrase; it never adds a skill.
+16. Names: a product or platform the worker uses is a tool ("experience with ServiceNow", "SolarWinds monitoring"). A company named only as the employer, client or vendor is not a skill. A court, agency or office named only as a place ("appear before the Labor Court") is not a skill; label the legal procedure if one is named.
+
+Soft skills: keep them only when the posting states them as an ability or a clearly worded duty ("explain technical issues to non-technical users" -> "technical communication"; "collaborate with data scientists" -> "collaboration"). Use these spellings: "organized" / "organizational skills" -> "organization"; "multi-tasking" -> "multitasking". Never turn a personality trait into a skill name.
+
+For each skill, copy "evidence": the shortest exact phrase from the posting that supports it.
+
+Type of each item (pick one):
+- skill: an ability or method (data modeling, troubleshooting, contract drafting, written communication)
+- knowledge: a field, law, regulation or standard (statistics, contract law, GDPR, NIST 800-53)
+- tool: named software, platform, language, library, model or system (Python, PyTorch, Active Directory, Westlaw)
+If an item is none of these three, it is not a skill: leave it out.

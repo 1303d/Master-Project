@@ -49,3 +49,8 @@ logs/
 
 # Lightcast reference libraries (manual labelling only; never read by scripts)
 sprint-5/*.xlsx
+
+# eval180: raw posting text (emails/phones) stays local; only IDs/metadata + hash go to git
+data/eval/*
+!data/eval/eval_set_180_ids.csv
+!data/eval/FROZEN.txt
