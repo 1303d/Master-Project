@@ -63,3 +63,9 @@ One line per run (or block). Settings in each run folder's `run.json`.
 Sonnet noise uses the existing v9_repeat1 Sonnet run (same settings, all 150) restricted to the same 30 postings; no new
 Sonnet calls. Blinded sheets: `review_haiku_vs_sonnet_BLIND.xlsx`, `review_opus_vs_sonnet_BLIND.xlsx` (90 rows each,
 15 per side per sector, seed 42, shuffled seed 7, near-matches excluded); keys in `*_KEY.csv`, not opened by Dhanush.
+
+## Model decision so far (2026-11-16, before any model review scoring)
+
+- **DEVIATION:** Haiku 5.5 rejected without human review, on stability and evidence grounds added after seeing the noise
+  results (Legal noise 0.50 vs Sonnet 0.83; evidence-not-verbatim 8.7 vs 1.3 per 100 postings). The pre-registered
+  rule covered wrong rates only. Haiku review sheet not filled.

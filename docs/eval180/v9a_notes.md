@@ -27,3 +27,8 @@ e. **v9's extra IT errors are mostly routine duties** (verb + generic object: se
 f. **Vague objects** ("work with clusters", "develop mitigation strategies") need a named technology or method
    (e.g. "Kubernetes clusters") to count. Both prompts make this error.
 g. **Do not generalize a label** beyond the evidence ("network layer" -> "networking").
+
+## From the model comparison (step 4, 2026-11-16)
+
+h. **Label length on Opus:** labels over 4 words are 15.3 per 100 postings on Opus 5.5 (Sonnet 4.0). Consider a
+   stricter length example in v9a (short noun phrase; drop the rest of the evidence sentence).
