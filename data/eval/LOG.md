@@ -92,3 +92,11 @@ Sonnet calls. Blinded sheets: `review_haiku_vs_sonnet_BLIND.xlsx`, `review_opus_
 - Rules v5.1 written as `data/gold/LABELING_RULES_v5.1.md` (v5 kept), incl. the G3 document rule.
 - Run plan: v9a + v9a_repeat on dev_150, claude-sonnet-5-5, same settings as v9 (Batch API, effort medium, cached
   system prompt). Worst-case projection $1.74 per run; v9a submitted first, repeat only if total stays under $3.
+
+| date | prompt | model | settings | postings | result | run folder |
+|---|---|---|---|---|---|---|
+| 2026-11-17 | v9a | claude-sonnet-5-5 | as v9 | dev_150 (all) | 150/150, 3,281 items, $0.774 | runs/v9a_claude-sonnet-5-5_2026-11-17 (msgbatch_01KRZdkVbsZfByGK9gLy3CM8) |
+| 2026-11-17 | v9a (repeat 1, noise) | claude-sonnet-5-5 | as v9 + repeat=1 | dev_150 (all) | 150/150, 3,258 items, $0.760 | runs/v9a_repeat1_claude-sonnet-5-5_2026-11-17 (msgbatch_016WeCcaJvxVUBmZe4DTjLSM) |
+
+Blind sheet `review_v9_vs_v9a_BLIND.xlsx` (90 rows: 15 per side per sector from the consistent differences, near-matches
+excluded, seed 42, shuffled seed 7); key `review_v9_vs_v9a_KEY.csv` (not opened by Dhanush).

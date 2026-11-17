@@ -1,8 +1,8 @@
 # Anthropic spend (eval runs)
 
-Prices: official pricing page, checked 2026-11-15. Batch API = 50% off. Budget $25. Rebuilt 2026-11-16 01:06.
+Prices: official pricing page, checked 2026-11-15. Batch API = 50% off. Budget $25. Rebuilt 2026-11-17 02:21.
 
-**Cumulative: $5.8911** over 963 responses.
+**Cumulative: $7.4252** over 1263 responses.
 
 ## Per run
 
@@ -19,11 +19,13 @@ Prices: official pricing page, checked 2026-11-15. Batch API = 50% off. Budget $
 | v9_claude-opus-5-5_2026-11-16 / claude-opus-5-5 | claude-opus-5-5 | 150 | 166,460 | 2,796 | 416,604 | 141,842 | $1.8001 | $0.01200 |
 | v9_repeat1_claude-haiku-5-5_2026-11-16 / claude-haiku-5-5 | claude-haiku-5-5 | 30 | 34,939 | 0 | 83,880 | 67,836 | $0.0191 | $0.00064 |
 | v9_repeat1_claude-opus-5-5_2026-11-16 / claude-opus-5-5 | claude-opus-5-5 | 30 | 34,939 | 0 | 83,880 | 27,970 | $0.3580 | $0.01193 |
+| v9a_claude-sonnet-5-5_2026-11-17 / claude-sonnet-5-5 | claude-sonnet-5-5 | 150 | 166,460 | 9,330 | 690,420 | 112,216 | $0.7737 | $0.00516 |
+| v9a_repeat1_claude-sonnet-5-5_2026-11-17 / claude-sonnet-5-5 | claude-sonnet-5-5 | 150 | 166,460 | 4,665 | 695,085 | 110,673 | $0.7604 | $0.00507 |
 
 ## Per model
 
 | model | responses | USD |
 |---|---:|---:|
 | claude-haiku-5-5 | 181 | $0.1195 |
-| claude-sonnet-5-5 | 601 | $3.6134 |
+| claude-sonnet-5-5 | 901 | $5.1475 |
 | claude-opus-5-5 | 181 | $2.1582 |
