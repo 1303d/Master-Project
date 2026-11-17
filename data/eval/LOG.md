@@ -100,3 +100,11 @@ Sonnet calls. Blinded sheets: `review_haiku_vs_sonnet_BLIND.xlsx`, `review_opus_
 
 Blind sheet `review_v9_vs_v9a_BLIND.xlsx` (90 rows: 15 per side per sector from the consistent differences, near-matches
 excluded, seed 42, shuffled seed 7); key `review_v9_vs_v9a_KEY.csv` (not opened by Dhanush).
+
+## Pre-registered decision rule: v9 vs v9a (written 2026-11-17, before any verdict on review_v9_vs_v9a_BLIND.xlsx)
+
+Pre-registered v9 vs v9a rule: from the blind review, estimate w1 = wrong share of v9-only items, w2 = wrong share of
+v9a-only items (unsure excluded). Net benefit of v9a = 535·(2·w1 − 1) + 346·(1 − 2·w2) (wrong items removed and correct
+items gained count +1; correct items lost and wrong items added count −1). Bootstrap 95% CI over postings. Choose v9a
+unless the CI lies entirely below 0. Ties go to v9a.
+(535 / 346 = consistent-difference rows "v9 only (both runs)" / "v9a only (both runs)", reports/eval180/consistency_v9_vs_v9a.md.)
