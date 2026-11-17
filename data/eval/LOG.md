@@ -119,3 +119,17 @@ unless the CI lies entirely below 0. Ties go to v9a.
 - Checked before scoring: both files have the 90 row_ids of `review_v9_vs_v9a_KEY.csv` exactly (no duplicates, no
   prompt column); posting_id, item and sector match the blind sheet.
 - Scoring: `score_review.py`, pre-registered net-benefit rule (above), each file separately.
+
+## v9 vs v9a scored, and LOCK (2026-11-17)
+
+| Review (AI, see deviation above) | w1 v9-only wrong | w2 v9a-only wrong | unsure v9 / v9a | net benefit of v9a | 95% CI | pre-registered decision |
+|---|---|---|---|---|---|---|
+| natural_notes (GPT options, Dhanush chose) | 0.400 | 0.265 | 10 / 11 | +55.8 | −162.2 to +277.9 | v9a (tie rule) |
+| CLAUDE (independent, blind) | 0.622 | 0.400 | 0 / 0 | +200.0 | +21.0 to +379.2 | v9a |
+
+Reports: `reports/eval180/score_review_review_v9_vs_v9a_natural_notes.md`, `..._CLAUDE.md`.
+
+**LOCKED: prompt v9a (`prompts/skill_extraction_v9a.txt`) + claude-sonnet-5-5**, Batch API, effort medium, cached system
+prompt, thinking default. Grounds: equal stability (Jaccard with own repeat 0.846 for v9 and v9a), 0 evidence-not-verbatim
+and 0 generic-duty-word violations (v9: 1.3 and 0.7 per 100), the 11 v9 bugs fixed, the pre-registered tie rule, and both
+AI reviews choosing v9a. Caveat: no fully human review of v9 vs v9a; the surprise set (human labels) is the final check.
