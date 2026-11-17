@@ -57,3 +57,7 @@ data/eval/*
 !data/eval/LOG.md
 !data/eval/SPEND.md
 !data/eval/spend_ledger.csv
+
+# Sprint 5 production batch: posting text local only; ID list in git
+data/batch/*
+!data/batch/batch3s_2000_ids.csv

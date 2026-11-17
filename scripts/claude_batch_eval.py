@@ -30,6 +30,7 @@ import spend_tracker as S  # noqa: E402
 
 E = ROOT / "data" / "eval"
 DEV = E / "dev_150.csv"
+BATCH_RUNS = ROOT / "data" / "batch" / "runs"
 PROMPTS = {"v8": ROOT / "prompts" / "skill_extraction_v8.txt", "v9": ROOT / "prompts" / "skill_extraction_v9.txt",
            "v9a": ROOT / "prompts" / "skill_extraction_v9a.txt"}
 TYPES = ["skill", "knowledge", "tool"]
@@ -48,16 +49,23 @@ def setup(a):
         settings["repeat"] = a.repeat
     prompt_sha = hashlib.sha256(system.encode()).hexdigest()
     label = f"{a.prompt}_repeat{a.repeat}" if a.repeat else a.prompt
-    found = sorted((E / "runs").glob(f"{label}_{a.model}_*"))
-    run_dir = found[0] if found else E / "runs" / f"{label}_{a.model}_{date.today()}"
+    runs = E / "runs"
+    if a.tag:  # production batch: own folder tree (data/batch/runs/<tag>_<prompt>_<model>_<date>)
+        label, runs = f"{a.tag}_{label}", BATCH_RUNS
+    found = sorted(runs.glob(f"{label}_{a.model}_*"))
+    run_dir = found[0] if found else runs / f"{label}_{a.model}_{date.today()}"
     return system, settings, prompt_sha, run_dir
 
 
-def load_posts():
-    posts = pd.read_csv(DEV, encoding="utf-8-sig")
+def load_posts(a):
+    f = a.postings or DEV
+    posts = pd.read_csv(f, encoding="utf-8-sig")
     bad = posts.posting_id.isin(X.surprise_ids()) | posts.posting_id.isin(X.test_ids())
     if bad.any():
-        sys.exit(f"{bad.sum()} surprise/test postings in {DEV}: refusing.")
+        sys.exit(f"{bad.sum()} surprise/test postings in {f}: refusing.")
+    if a.chunk:  # chunk k of N, in file order
+        size = -(-len(posts) // a.chunks)
+        posts = posts.iloc[(a.chunk - 1) * size:a.chunk * size]
     return posts
 
 
@@ -87,7 +95,7 @@ def est_out(model):
 
 def submit(a, client):
     system, settings, prompt_sha, run_dir = setup(a)
-    posts = load_posts()
+    posts = load_posts(a)
     if a.first:
         posts = posts.head(a.first)
     if a.sample:
@@ -115,7 +123,7 @@ def submit(a, client):
           f"output ~{out_tok:,.0f}/posting ({'measured' if out_tok != EST_OUT_FIRST else 'guess'})")
     print(f"projected cost (Batch API, no cache hits assumed): ${projected:.4f}  (${projected / len(todo):.5f}/posting)")
     # pending = projected cost of batches submitted but not yet collected (any run), so they count too
-    pending_usd = sum(b.get("projected_usd", 0) for f in (E / "runs").glob("*/batches.json")
+    pending_usd = sum(b.get("projected_usd", 0) for f in [*(E / "runs").glob("*/batches.json"), *BATCH_RUNS.glob("*/batches.json")]
                       for b in json.loads(f.read_text()) if b["status"] != "collected")
     print(f"pending (submitted, not collected): ${pending_usd:.4f}")
     S.check_budget(projected + pending_usd, a.continue_over_budget)
@@ -131,14 +139,15 @@ def submit(a, client):
     batches_f.write_text(json.dumps(batches, indent=1))
     (run_dir / "run.json").write_text(json.dumps(
         {"prompt": PROMPTS[a.prompt].name, "prompt_sha256": prompt_sha, "model": a.model, "provider": "anthropic",
-         "api": "Message Batches", "temperature": "not settable", "settings": settings, "postings_file": str(DEV.name),
+         "api": "Message Batches", "temperature": "not settable", "settings": settings, "postings_file": str((a.postings or DEV).name),
          "contacts_masked": True, "types_scored": TYPES}, indent=1))
     print(f"submitted batch {b.id} ({len(todo)} requests) -> {batches_f}")
 
 
 def collect(a, client):
+    a.chunk = 0  # collect every submitted chunk of this run
     system, settings, prompt_sha, run_dir = setup(a)
-    posts = load_posts().set_index("posting_id")
+    posts = load_posts(a).set_index("posting_id")
     batches_f = run_dir / "batches.json"
     batches = json.loads(batches_f.read_text()) if batches_f.exists() else []
     run_id = run_dir.name
@@ -182,7 +191,7 @@ def collect(a, client):
 
 def write_run(a, system, settings, prompt_sha, run_dir):
     """Rebuild the run's statement files from the disk cache for every submitted posting (extract_skills format)."""
-    posts = load_posts()
+    posts = load_posts(a)
     batches = json.loads((run_dir / "batches.json").read_text())
     ids = [pid for b in batches for pid in b["posting_ids"]]
     posts = posts[posts.posting_id.isin(ids)]
@@ -202,7 +211,7 @@ def write_run(a, system, settings, prompt_sha, run_dir):
                   "provider": "anthropic", "model": a.model, "prompt_version": PROMPTS[a.prompt].stem, "type": s["type"]}
                  for i, s in enumerate(skills, 1)]
     X.PROCESSED = run_dir
-    X.write_outputs(SimpleNamespace(tag=f"eval180dev_{a.prompt}", typed=True), a.model, PROMPTS[a.prompt].stem,
+    X.write_outputs(SimpleNamespace(tag=f"{a.tag or 'eval180dev'}_{a.prompt}", typed=True), a.model, PROMPTS[a.prompt].stem,
                     posts, rows, done, failed, 0, 0, 0, "anthropic")
     print(f"{run_dir.name}: {len(done)} done, {len(failed)} not done (failed or pending), {len(rows)} items")
 
@@ -216,6 +225,10 @@ def main():
     ap.add_argument("--first", type=int, default=None, help="only the first N dev postings (N=10 for block 1)")
     ap.add_argument("--sample", type=int, default=None, help="noise repeat: N dev postings, N/3 per sector")
     ap.add_argument("--seed", type=int, default=3, help="seed for --sample")
+    ap.add_argument("--postings", type=Path, default=None, help="postings CSV instead of dev_150 (production batch)")
+    ap.add_argument("--tag", default="", help="run-folder prefix for a production batch (outputs in data/batch/runs/)")
+    ap.add_argument("--chunk", type=int, default=0, help="submit only chunk K of --chunks (file order)")
+    ap.add_argument("--chunks", type=int, default=4)
     ap.add_argument("--dry-run", action="store_true", help="print the projected cost, do not submit")
     ap.add_argument("--repeat", type=int, default=0, help="noise check: rerun the same requests as repeat N")
     ap.add_argument("--continue-over-budget", action="store_true", help="only after Dhanush says continue")

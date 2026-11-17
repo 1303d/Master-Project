@@ -133,3 +133,18 @@ Reports: `reports/eval180/score_review_review_v9_vs_v9a_natural_notes.md`, `..._
 prompt, thinking default. Grounds: equal stability (Jaccard with own repeat 0.846 for v9 and v9a), 0 evidence-not-verbatim
 and 0 generic-duty-word violations (v9: 1.3 and 0.7 per 100), the 11 v9 bugs fixed, the pre-registered tie rule, and both
 AI reviews choosing v9a. Caveat: no fully human review of v9 vs v9a; the surprise set (human labels) is the final check.
+
+## Sprint 5 production batch: batch3s (logged 2026-11-17, before submitting)
+
+- Sample: 2,000 postings from the 3-sector pool (`scripts/make_batch3s.py`): IT 667, Legal 667, AI/Data 666, seed 42;
+  same filters and classifier as the eval set (800–8,000 chars, mostly English, duplicate texts dropped); pool 4,378 →
+  4,143 after excluding every eval180 posting (dev + surprise + spares) and the old gold, by job ID and identical text
+  (235 removed). Rows shuffled (seed 42); contacts masked with gold_tool.hide_contacts. Overlap with eval180 / gold: 0.
+  IDs: `data/batch/batch3s_2000_ids.csv` (committed); text: `data/batch/batch3s_2000.csv` (gitignored).
+- Run: prompt v9a + claude-sonnet-5-5, Batch API, effort medium, cached system prompt (same settings as the eval
+  runs), 4 chunks of 500 in file order (chunk sectors: 1 IT 182 / AI 172 / Legal 146; 2 169/162/169; 3 167/142/191;
+  4 156/183/161). Outputs: `data/batch/runs/batch3s_v9a_claude-sonnet-5-5_<date>/`.
+- **Cost rule (replaces "projected ≤ $12"):** submit chunk 1; when it returns, compare its actual cost per posting with
+  the measured v9a dev cost ($0.0052). Continue automatically only if within +30% (≤ $0.00676/posting) and cumulative
+  actual spend stays under $25 (each next chunk also needs cumulative actual + its worst-case projection < $25);
+  otherwise stop and report. (Applied after every chunk, not only chunk 1.)
