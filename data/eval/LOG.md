@@ -148,3 +148,7 @@ AI reviews choosing v9a. Caveat: no fully human review of v9 vs v9a; the surpris
   the measured v9a dev cost ($0.0052). Continue automatically only if within +30% (≤ $0.00676/posting) and cumulative
   actual spend stays under $25 (each next chunk also needs cumulative actual + its worst-case projection < $25);
   otherwise stop and report. (Applied after every chunk, not only chunk 1.)
+
+| date | prompt | model | postings | result | run folder |
+|---|---|---|---|---|---|
+| 2026-11-17 | v9a (production, batch3s) | claude-sonnet-5-5 | batch3s_2000, 4 chunks | 2,000/2,000 done, 0 failed, 39,821 items (5 postings with 0 items), $9.42 ($0.00471/posting; chunks $0.00479 / 0.00470 / 0.00472 / 0.00464, all within the cost rule); cumulative $16.85 | data/batch/runs/batch3s_v9a_claude-sonnet-5-5_2026-11-17 (msgbatch_01WeyDkiMQ37CpirJVLkjgU2, _01M2akWpfH5TEfh57TgaCFMP, _016tS5DPqTt5utxderjRmgUA, _01AQF3LWizi934WzoVc9fmaw) |
