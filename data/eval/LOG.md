@@ -108,3 +108,14 @@ v9a-only items (unsure excluded). Net benefit of v9a = 535·(2·w1 − 1) + 346�
 items gained count +1; correct items lost and wrong items added count −1). Bootstrap 95% CI over postings. Choose v9a
 unless the CI lies entirely below 0. Ties go to v9a.
 (535 / 346 = consistent-difference rows "v9 only (both runs)" / "v9a only (both runs)", reports/eval180/consistency_v9_vs_v9a.md.)
+
+## v9 vs v9a review (logged 2026-11-17, before scoring)
+
+- **DEVIATION from a fully human review.** Both review files are AI reviews, not human reviews:
+  - `review_v9_vs_v9a_natural_notes.xlsx` (sheet "Review") = AI-assisted: GPT proposed verdict options per row,
+    Dhanush chose each one; notes written by GPT. 46 correct / 23 wrong / 21 unsure.
+  - `review_v9_vs_v9a_CLAUDE.xlsx` = independent Claude review, blind to prompt, judged under v9a / rules v5.1.
+    44 correct / 46 wrong / 0 unsure.
+- Checked before scoring: both files have the 90 row_ids of `review_v9_vs_v9a_KEY.csv` exactly (no duplicates, no
+  prompt column); posting_id, item and sector match the blind sheet.
+- Scoring: `score_review.py`, pre-registered net-benefit rule (above), each file separately.
