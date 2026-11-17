@@ -152,3 +152,13 @@ AI reviews choosing v9a. Caveat: no fully human review of v9 vs v9a; the surpris
 | date | prompt | model | postings | result | run folder |
 |---|---|---|---|---|---|
 | 2026-11-17 | v9a (production, batch3s) | claude-sonnet-5-5 | batch3s_2000, 4 chunks | 2,000/2,000 done, 0 failed, 39,821 items (5 postings with 0 items), $9.42 ($0.00471/posting; chunks $0.00479 / 0.00470 / 0.00472 / 0.00464, all within the cost rule); cumulative $16.85 | data/batch/runs/batch3s_v9a_claude-sonnet-5-5_2026-11-17 (msgbatch_01WeyDkiMQ37CpirJVLkjgU2, _01M2akWpfH5TEfh57TgaCFMP, _016tS5DPqTt5utxderjRmgUA, _01AQF3LWizi934WzoVc9fmaw) |
+
+- 2026-11-17: the 5 batch3s postings with 0 items (li_3898177418, li_3894285308, li_3901341715, li_3894284415,
+  li_3891247863; all Legal) are **correctly empty**: pitch-style attorney ads; practice-area experience is excluded by
+  the v9a / rules v5.1 "broad occupational experience" rule. li_3891247863: title "Paralegal" but the text hires a
+  first-year attorney (title/role mismatch noted). No rerun.
+- 2026-11-17: surprise labelling workbooks built (`scripts/make_surprise_split.py`, seed 21, stratified round-robin):
+  Dhanush AI/Data 4 · IT 3 · Legal 3; Priyanka IT 4 · AI/Data 3 · Legal 3; Lochan Legal 4 · AI/Data 3 · IT 3
+  (`data/eval/surprise_assignment.csv`, local). Row 1 note: "Label by hand from the posting text only. No AI tools, no
+  model output." Surprise hash checked unchanged before building. `src/evaluate.py --allow-surprise --run` built and
+  tested on dev postings with made-up labels (the surprise set was not scored).

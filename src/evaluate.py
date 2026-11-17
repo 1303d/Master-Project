@@ -143,9 +143,82 @@ def prf(tp, n_pred, n_gold):
     return p, r, (2 * p * r / (p + r) if p + r else 0.0)
 
 
+SURPRISE_BOOKS = [ROOT / "data" / "eval" / f"surprise_labelling_{p}.xlsx" for p in ("Dhanush", "Priyanka", "Lochan")]
+ALIASES = ROOT / "config" / "skill_aliases_manual.csv"
+
+
+def surprise_main(args):
+    """Final check on the eval180 surprise set: human labels (3 workbooks) vs one run folder (claude_batch_eval).
+    Refuses partial data: every surprise posting must be labelled ('-' = no skills) and done in the run."""
+    from extract_skills import surprise_ids
+    if not args.allow_surprise:
+        raise SystemExit("surprise scoring needs --allow-surprise (only after Dhanush says 'final run').")
+    books = [pd.read_excel(b, sheet_name="Label", header=1) for b in (args.surprise_gold or SURPRISE_BOOKS)]
+    gold = pd.concat(books, ignore_index=True)[["posting_id", "sector", "gold_skills"]]
+    want = set(surprise_ids())
+    if gold.posting_id.duplicated().any() or set(gold.posting_id) != want:
+        raise SystemExit(f"labelled postings != the {len(want)} surprise postings (missing "
+                         f"{sorted(want - set(gold.posting_id))}, duplicated {gold.posting_id[gold.posting_id.duplicated()].tolist()})")
+    blank = gold.gold_skills.isna() | (gold.gold_skills.astype(str).str.strip() == "")
+    if blank.any():
+        raise SystemExit(f"{blank.sum()} postings have blank gold_skills (write '-' for no skills): "
+                         f"{gold.posting_id[blank].tolist()}")
+    gold["gold_skills"] = gold.gold_skills.astype(str).str.strip().replace("-", "")
+    run = Path(args.run)
+    pred = pd.read_csv(next(run.glob("statements_*.csv")))
+    done = pd.read_csv(next(run.glob("extraction_postings_*.csv")))
+    done = set(done.loc[done.status == "done", "posting_id"])
+    if want - done:
+        raise SystemExit(f"run {run.name} has not finished {len(want - done)} surprise postings: not scoring partial results.")
+    gold = gold.reset_index(drop=True)
+    gold["n"], gold["sector_eval"] = gold.index + 1, gold.sector
+    by_post = pred[pred.posting_id.isin(want)].groupby("posting_id").skill.apply(list).to_dict()
+    canon = load_aliases(args.aliases or ALIASES)
+    df, _, _ = score(gold, by_post, canon)
+    errs = []
+    for r in gold.itertuples():
+        g, p = split(r.gold_skills), by_post.get(r.posting_id, [])
+        for mode, len_ in (("strict", False), ("lenient", True)):
+            _, fn, fp = match(g, p, lenient=len_)
+            errs += [(mode, "missed", r.posting_id, r.sector, x) for x in fn]
+            errs += [(mode, "extra", r.posting_id, r.sector, x) for x in fp]
+    errs = pd.DataFrame(errs, columns=["mode", "error", "posting_id", "sector", "skill"])
+    errs.to_csv(ROOT / "data" / "eval" / f"surprise_errors_{run.name}.csv", index=False)
+
+    def line(d, label):
+        cells = []
+        for col in ("tp_strict", "tp_lenient", "tp_alias"):
+            cells += [f"{v:.2f}" for v in prf(d[col].sum(), d.pred.sum(), d.gold.sum())]
+        return f"| {label} | {len(d)} | {d.gold.sum()} | {d.pred.sum()} | " + " | ".join(cells) + " |"
+
+    head = ("| Group | Postings | Gold | Predicted | P strict | R strict | F1 strict | P lenient | R lenient | F1 lenient "
+            "| P alias | R alias | F1 alias |\n|" + "---|" * 13)
+    out = [f"# Surprise set: final score of `{run.name}`", "",
+           f"- Gold: {len(gold)} postings labelled by hand (no AI tools), {int(df.gold.sum())} skills, from "
+           f"{', '.join(b.name for b in (args.surprise_gold or SURPRISE_BOOKS))}.",
+           f"- Predictions: `{run}` ({pred.model.iloc[0] if len(pred) else '?'}, prompt "
+           f"{pred.prompt_version.iloc[0] if len(pred) else '?'}).",
+           f"- strict+alias: names mapped with `{Path(args.aliases or ALIASES).name}`, then strict matching.",
+           "", "## Overall (micro-averaged)", "", head, line(df, "**All**"), "", "## By sector", "", head]
+    out += [line(d, s) for s, d in df.groupby("sector")]
+    for mode in ("strict", "lenient"):
+        for kind in ("missed", "extra"):
+            e = errs[(errs["mode"] == mode) & (errs.error == kind)]
+            out += ["", f"## {kind.capitalize()} ({mode}, {len(e)})", ""]
+            out += [f"- {r.sector} {r.posting_id}: {r.skill}" for r in e.itertuples()]
+    rep = ROOT / "reports" / "eval180" / f"surprise_score_{run.name}.md"
+    rep.write_text("\n".join(out) + "\n", encoding="utf-8")
+    print("\n".join(out[:16]))
+    print(f"\nReport -> {rep.relative_to(ROOT)}; error lists -> data/eval/surprise_errors_{run.name}.csv")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--model", required=True, help="model id used in extract_skills.py")
+    ap.add_argument("--allow-surprise", action="store_true",
+                    help="score the eval180 surprise set (final run only): needs --run; gold = the 3 labelling workbooks")
+    ap.add_argument("--run", default=None, help="run folder from claude_batch_eval.py (surprise mode)")
+    ap.add_argument("--surprise-gold", type=Path, nargs="+", default=None, help="labelling workbooks (default: the 3)")
+    ap.add_argument("--model", default=None, help="model id used in extract_skills.py")
     ap.add_argument("--tag", default="", help="same --tag as extract_skills.py")
     ap.add_argument("--split", choices=["all", "dev", "test"], default="dev",
                     help="gold half to score (gold_split.csv). Default dev; test is for the final evaluation only")
@@ -160,6 +233,10 @@ def main():
     ap.add_argument("--sector-source", choices=["gold", "split"], default="gold",
                     help="gold: sector_fixed, else sector, from the gold file (as before); split: gold_split.csv sector_eval")
     args = ap.parse_args()
+    if args.run or args.allow_surprise:
+        return surprise_main(args)
+    if not args.model:
+        ap.error("--model is required (or --allow-surprise --run <folder> for the surprise set)")
     m = run_name(args.model, args.tag)
     PRED, DONE = PROCESSED / f"statements_{m}.csv", PROCESSED / f"extraction_postings_{m}.csv"
     name = m if args.split == "all" else f"{m}_{args.split}"
@@ -180,6 +257,9 @@ def main():
         gold["sector_eval"] = gold.sector_fixed.fillna(gold.sector) if "sector_fixed" in gold else gold.sector
     if args.split != "all":
         gold = gold[gold.posting_id.isin(halves.loc[halves.split == args.split, "posting_id"])]
+    from extract_skills import surprise_ids
+    if gold.posting_id.isin(surprise_ids()).any():
+        raise SystemExit("gold file contains eval180 surprise postings: use --allow-surprise --run (final run only).")
     pred = pd.read_csv(PRED)
     if args.links:
         links = pd.read_csv(args.links)

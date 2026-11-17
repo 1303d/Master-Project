@@ -35,8 +35,10 @@ Full history: `data/eval/LOG.md` (every run, rule and decision, in order). Use t
 
 ## Open task: surprise set (final check)
 - 30 postings (`data/eval/surprise_30.csv`, frozen: `python scripts/eval_set_report.py --check`). **Humans label only**,
-  with no LLM output and no LLM suggestions: 10 each for Dhanush, Priyanka and Lochan, in
-  `data/eval/surprise_30_labelling.xlsx` (rules v5.1).
-- Then **one** final scored run of v9a + Sonnet on the 30 postings, and nothing else. To do first: an
-  `--allow-surprise` option in `scripts/claude_batch_eval.py` (it refuses surprise IDs today) and in `src/evaluate.py`
-  (not built yet). Run only when Dhanush says "final run". Never tune anything on the surprise set.
+  with no AI tools, no model output and no LLM suggestions. Workbooks (local only, not in git):
+  `data/eval/surprise_labelling_Dhanush.xlsx`, `_Priyanka.xlsx`, `_Lochan.xlsx` (10 each, 3–4 per sector; sheet
+  "Rules" = rules v5.1 + v9a decisions). Fill `gold_skills` (`;`-separated); write `-` for a posting with no skills.
+- Then **one** final run of v9a + Sonnet on the 30 postings, only when Dhanush says "final run". Scoring is built:
+  `python src/evaluate.py --allow-surprise --run <run folder>` (strict, lenient, strict+alias; per sector; miss/extra
+  lists). It refuses blank labels and unfinished postings. Still to build: an `--allow-surprise` option in
+  `scripts/claude_batch_eval.py` (it refuses surprise IDs today). Never tune anything on the surprise set.
