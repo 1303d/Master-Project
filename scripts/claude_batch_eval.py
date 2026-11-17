@@ -30,7 +30,8 @@ import spend_tracker as S  # noqa: E402
 
 E = ROOT / "data" / "eval"
 DEV = E / "dev_150.csv"
-PROMPTS = {"v8": ROOT / "prompts" / "skill_extraction_v8.txt", "v9": ROOT / "prompts" / "skill_extraction_v9.txt"}
+PROMPTS = {"v8": ROOT / "prompts" / "skill_extraction_v8.txt", "v9": ROOT / "prompts" / "skill_extraction_v9.txt",
+           "v9a": ROOT / "prompts" / "skill_extraction_v9a.txt"}
 TYPES = ["skill", "knowledge", "tool"]
 MAX_TOKENS = 16000
 CACHE = ROOT / "cache" / "anthropic"

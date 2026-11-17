@@ -81,3 +81,14 @@ Sonnet calls. Blinded sheets: `review_haiku_vs_sonnet_BLIND.xlsx`, `review_opus_
   Human verdicts remain PRIMARY; the vote is SECONDARY only.
 - Checked before scoring: row_ids match `review_opus_vs_sonnet_KEY.csv` exactly (90, no duplicates); items and
   sectors match the blind sheet; final_verdict differs from verdict_mapped only on the 24 unsure rows.
+
+## Prompt v9a (2026-11-17)
+
+- `prompts/skill_extraction_v9a.txt` = merged version (renamed from `skill_extraction_v9a_merged.txt` on Dhanush's
+  confirmation; contains "coach and train new analysts", not "eager listener"). Changes: `prompts/v9a_CHANGES.md`.
+- Leakage check (mechanical; no surprise text displayed): all 183 quoted phrases and 1,775 five-word sequences of the
+  prompt vs dev_150 and surprise_30. 0 five-word matches; quoted matches only generic labels (1–2 words) or phrases
+  already in v9 / rules v5. Passed.
+- Rules v5.1 written as `data/gold/LABELING_RULES_v5.1.md` (v5 kept), incl. the G3 document rule.
+- Run plan: v9a + v9a_repeat on dev_150, claude-sonnet-5-5, same settings as v9 (Batch API, effort medium, cached
+  system prompt). Worst-case projection $1.74 per run; v9a submitted first, repeat only if total stays under $3.
