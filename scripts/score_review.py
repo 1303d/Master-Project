@@ -39,10 +39,31 @@ def rule_opus(lo, hi, d):
             "choose Sonnet (CI for Sonnet wrong - Opus wrong is not entirely above 0; tie goes to the cheaper model)")
 
 
-# sides -> (X, Y, rule): D = wrong rate X - wrong rate Y
-RULES = {frozenset({"v8", "v9"}): ("v9", "v8", rule_v8_v9),
-         frozenset({"haiku", "sonnet"}): ("haiku", "sonnet", rule_haiku),
-         frozenset({"opus", "sonnet"}): ("sonnet", "opus", rule_opus)}
+def rule_v9a(lo, hi, d):
+    return ("choose v9 (CI for the net benefit of v9a lies entirely below 0)" if hi < 0 else
+            "choose v9a (CI for the net benefit of v9a is not entirely below 0; ties go to v9a)")
+
+
+# consistent-difference rows (v9 only, v9a only) from reports/eval180/consistency_v9_vs_v9a.md; "All" = the
+# pre-registered 535 / 346. Sector rows use their own counts (information only; the decision uses "All").
+N_ONLY_V9A = {"All": (535, 346), "AI/Data": (177, 100), "IT": (181, 134), "Legal": (177, 112)}
+
+
+def diff(wx, wy, sec):
+    return wx - wy
+
+
+def net_v9a(w1, w2, sec):
+    """Net benefit of v9a: n1*(2*w1 - 1) + n2*(1 - 2*w2); w1 = wrong share v9-only, w2 = wrong share v9a-only."""
+    n1, n2 = N_ONLY_V9A[sec]
+    return n1 * (2 * w1 - 1) + n2 * (1 - 2 * w2)
+
+
+# sides -> (X, Y, rule, statistic, name): statistic(wrong rate X, wrong rate Y, sector)
+RULES = {frozenset({"v8", "v9"}): ("v9", "v8", rule_v8_v9, diff, "D = v9 - v8"),
+         frozenset({"haiku", "sonnet"}): ("haiku", "sonnet", rule_haiku, diff, "D = haiku - sonnet"),
+         frozenset({"opus", "sonnet"}): ("sonnet", "opus", rule_opus, diff, "D = sonnet - opus"),
+         frozenset({"v9", "v9a"}): ("v9", "v9a", rule_v9a, net_v9a, "net benefit of v9a")}
 
 
 def rates(df, sides):
@@ -55,8 +76,8 @@ def rates(df, sides):
     return out
 
 
-def boot(df, sides, rng):
-    """Bootstrap D over postings, stratified by sector so each sector keeps its posting count."""
+def boot(df, sides, rng, stat, sec):
+    """Bootstrap the statistic over postings, stratified by sector so each sector keeps its posting count."""
     groups = {s: [g for _, g in d.groupby("posting_id")] for s, d in df.groupby("sector")}
     ds = []
     for _ in range(N_BOOT):
@@ -66,7 +87,7 @@ def boot(df, sides, rng):
             parts += [gs[i] for i in idx]
         rx, ry = rates(pd.concat(parts), sides)
         if not (np.isnan(rx) or np.isnan(ry)):
-            ds.append(rx - ry)
+            ds.append(stat(rx, ry, sec))
     return (np.percentile(ds, 2.5), np.percentile(ds, 97.5)) if ds else (np.nan, np.nan)
 
 
@@ -87,7 +108,7 @@ def main():
     pair = frozenset(df.side.unique())
     if pair not in RULES:
         raise SystemExit(f"no pre-registered rule for sides {sorted(pair)}")
-    X, Y, rule = RULES[pair]
+    X, Y, rule, stat, dname = RULES[pair]
     sides = (X, Y)
     df["verdict"] = df.verdict.fillna("").astype(str).str.strip().str.lower()
     bad = ~df.verdict.isin(["", "correct", "wrong", "unsure"])
@@ -95,18 +116,17 @@ def main():
         raise SystemExit(f"{bad.sum()} rows have a verdict other than correct / wrong / unsure: fix them first")
     rng = np.random.default_rng(SEED)
     rows = []
-    dname = f"D = {X} - {Y}"
     for sec in sorted(df.sector.unique()) + ["All"]:
         d = df if sec == "All" else df[df.sector == sec]
         rx, ry = rates(d, sides)
-        lo, hi = boot(d, sides, rng)
+        lo, hi = boot(d, sides, rng, stat, sec)
         row = {"sector": sec, "postings": d.posting_id.nunique()}
         for p in sorted(sides):
             g = d[d.side == p]
             row.update({f"{p} rows": len(g), f"{p} correct": (g.verdict == "correct").sum(),
                         f"{p} wrong": (g.verdict == "wrong").sum(), f"{p} unsure": (g.verdict == "unsure").sum(),
                         f"{p} blank": (g.verdict == "").sum()})
-        row.update({f"{X} wrong rate": rx, f"{Y} wrong rate": ry, dname: rx - ry, "95% CI low": lo,
+        row.update({f"{X} wrong rate": rx, f"{Y} wrong rate": ry, dname: stat(rx, ry, sec), "95% CI low": lo,
                     "95% CI high": hi})
         rows.append(row)
     t = pd.DataFrame(rows).set_index("sector")
@@ -115,7 +135,7 @@ def main():
                                                                                      o["95% CI high"], o[dname])
     blank = int(t.loc["All", [f"{p} blank" for p in sides]].sum())
     md = [f"# Review score: {a.sheet.name}", "",
-          f"Wrong rate = wrong / (correct + wrong); unsure and blank rows are not in the rate. {dname} wrong rate; "
+          f"Wrong rate = wrong / (correct + wrong); unsure and blank rows are not in the rate. Statistic: {dname}; "
           f"bootstrap 95% CI over postings ({N_BOOT:,} resamples, seed {SEED}, stratified by sector).", "",
           t.round(3).to_markdown(), "",
           f"Blank verdicts: {blank}" + (" (score is PARTIAL)" if blank else ""), "",

@@ -1,6 +1,6 @@
 # Review score: review_sample_150_BLIND.xlsx
 
-Wrong rate = wrong / (correct + wrong); unsure and blank rows are not in the rate. D = v9 - v8 wrong rate; bootstrap 95% CI over postings (10,000 resamples, seed 42, stratified by sector).
+Wrong rate = wrong / (correct + wrong); unsure and blank rows are not in the rate. Statistic: D = v9 - v8; bootstrap 95% CI over postings (10,000 resamples, seed 42, stratified by sector).
 
 | sector   |   postings |   v8 rows |   v8 correct |   v8 wrong |   v8 unsure |   v8 blank |   v9 rows |   v9 correct |   v9 wrong |   v9 unsure |   v9 blank |   v9 wrong rate |   v8 wrong rate |   D = v9 - v8 |   95% CI low |   95% CI high |
 |:---------|-----------:|----------:|-------------:|-----------:|------------:|-----------:|----------:|-------------:|-----------:|------------:|-----------:|----------------:|----------------:|--------------:|-------------:|--------------:|
