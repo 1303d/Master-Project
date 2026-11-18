@@ -65,3 +65,6 @@ data/batch/*
 # intrusion test answer keys stay local until scored
 reports/intrusion_final/key.json
 reports/intrusion_final/key.csv
+
+# per-labeller initiative packs (local only)
+data/gold/labelling/

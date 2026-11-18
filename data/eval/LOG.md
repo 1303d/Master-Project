@@ -472,3 +472,21 @@ AI reviews choosing v9a. Caveat: no fully human review of v9 vs v9a; the surpris
   `noise_display.csv`: 1,714 noise skills → 911 assigned (low confidence), 803 Unassigned; median margin 0.012.
   Gold template `data/gold/initiatives_30.csv` (I01–I30; dev 10 = AI/Data 4, IT 3, Legal 3; labels empty) +
   `data/gold/INITIATIVES_LABELING.md` + lookups `data/gold/lookups/` (tasks, skills incl. noise, topics). Cost $0.
+
+## 2026-11-18: Initiative texts (gold set, 30)
+- `data/gold/initiatives_30_texts_reviewed.csv` = **final initiative texts**: drafted by Claude; 4 texts reworded by
+  GPT for precision (**I19, I21, I24, I30**); all reviewed by Dhanush. Merged into `data/gold/initiatives_30.csv` by
+  initiative_id (dev split unchanged: AI/Data I01–I04, IT I11–I13, Legal I21–I23). Labels still empty.
+- Note for the report: the initiatives are LLM-drafted and human-reviewed (not written from scratch by people, as the
+  plan proposed).
+- Labelling split into 3 local files of 10 (balanced by sector, dev and test mixed): `_Dhanush`, `_Priyanka`, `_Lochan`
+  (outside git).
+- **Task → topic join + query path (no paid calls, weights PROVISIONAL, untuned):** `scripts/task_map.py` →
+  `tasks/task_topic_map.csv` (352 tasks × 481 nodes, top 10 each; components sim / role_prior / onet_prior kept);
+  weights `config/task_map_weights.json` (w_sim 1.0, w_role 0.3, w_onet 0.1, untuned). `scripts/query_initiative.py`
+  (bge query prefix → top 10 tasks → topics → skills by role-group postings → supporting postings with ≥ 2 skills).
+  Smoke test on 2 initiatives written ad hoc. **Contamination note:** one of them ("Roll out multi-factor
+  authentication … retire the old VPN", IT) turned out to be close to gold **I14** (test split). No weights were set
+  or changed from it; I14's labeller (Priyanka) should label without seeing that output. No gold initiative was run.
+  Finding (not acted on): generic hub topics/skills (Microsoft, communication, collaboration) rank high for most
+  queries via the role prior and posting counts → to be handled when weights are set on the 10 dev initiatives.

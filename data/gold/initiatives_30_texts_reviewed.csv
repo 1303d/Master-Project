@@ -1,0 +1,31 @@
+initiative_id,sector,initiative_text
+I01,AI/Data,Build a customer churn prediction model for our subscription business and put it into production so the retention team gets weekly risk scores.
+I02,AI/Data,"Launch an internal chatbot that answers employee questions from our HR and IT policy documents, using our existing document store."
+I03,AI/Data,Migrate our on-premise data warehouse to a cloud data platform and rebuild the nightly ETL pipelines.
+I04,AI/Data,Set up an A/B testing program for our e-commerce site so product teams can measure the impact of new features.
+I05,AI/Data,"Create executive dashboards that track sales, margin and inventory across all regions, refreshed daily."
+I06,AI/Data,Forecast demand for our top 500 products to reduce stockouts and overstock in our warehouses.
+I07,AI/Data,Detect fraudulent insurance claims automatically before they are paid out.
+I08,AI/Data,Build a recommendation engine that suggests related products to customers on our website and in emails.
+I09,AI/Data,"Introduce MLOps practices so our data science models are versioned, monitored and retrained automatically."
+I10,AI/Data,Improve data quality and governance across our customer databases ahead of a CRM consolidation.
+I11,IT,"Move our company email, file storage and collaboration tools to Microsoft 365 for 800 employees."
+I12,IT,Replace our aging office network with a new switched and wireless network across three office buildings.
+I13,IT,Set up a 24/7 security operations capability to detect and respond to cyber attacks.
+I14,IT,Roll out multi-factor authentication and single sign-on for all company applications.
+I15,IT,Migrate our customer-facing web applications from our own data center to AWS.
+I16,IT,"Introduce a service desk with ticketing, a knowledge base and defined service levels for internal IT support."
+I17,IT,Put backup and disaster recovery in place so critical systems can be restored within four hours.
+I18,IT,"Manage and secure 1,200 company laptops and phones, including remote updates and lost-device wiping."
+I19,IT,"Prepare our security controls, supporting evidence and relevant business processes for an independent SOC 2 examination within the next six months."
+I20,IT,Containerise our internal applications and run them on Kubernetes with automated deployments.
+I21,Legal,Ensure our product and related data handling meet applicable GDPR and CCPA privacy requirements before expanding to European and California customers.
+I22,Legal,"Set up a contract management process so all vendor and customer agreements are drafted, reviewed and tracked centrally."
+I23,Legal,Defend the company in a product liability lawsuit filed in federal court.
+I24,Legal,Assess patent protection for eligible inventions behind our new software product and secure trademark protection for its branding in the US and EU.
+I25,Legal,Build an anti-money-laundering compliance program for our new payments business.
+I26,Legal,"Handle the legal side of acquiring a smaller competitor, including due diligence and closing documents."
+I27,Legal,Update our employee handbook and employment policies to comply with new state wage-and-hour laws.
+I28,Legal,Respond to a regulator's investigation and produce the requested documents through e-discovery.
+I29,Legal,Set up the legal structure and filings for opening a new subsidiary in another state.
+I30,Legal,"Review the open-source components used in our product, identify relevant licence obligations and ensure our planned product distribution complies with them before release."
