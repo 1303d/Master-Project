@@ -13,6 +13,14 @@
   Reports: `reports/eval180/surprise_score_surprise_v9a_*__<gold>.md`. The surprise set is now used up: never rerun
   or tune on it.
 - Spend: $17.00 of the $25 stop (`data/eval/SPEND.md`).
+- **NightlyGreenhouse: removed (2026-11-18); candidate for a future weekly refresh.** Task
+  `SkillPipeline\NightlyGreenhouse` disabled; `scripts/nightly_greenhouse.cmd` exits at once. Its code
+  (`src/pipeline.py` Greenhouse path, `config/boards.yaml`, the .cmd) moves to `old/` in the restructure.
+- **Archive (2026-11-18):** tag `sprint4-v1-archive` (`fed9fd4`). Backup outside the repo, never committed or uploaded:
+  `C:\Users\dhanu\taxonomy_backup\` (project zip 729 MB + full Supabase CSV export, row counts verified).
+- **Sprint 3 rerun on batch3s done (2026-11-18):** 11,839 skills → 406 topics, noise 22%; library rule `library-3s`
+  (≥ 2 of 3 sectors, ≥ 3 postings each) → 254 cross-sector skills. Folder `data/processed/sprint3_batch3s_2026-11-18/`.
+  Restructure into `old/` and the Supabase drop/reload wait until the rerun (Sprint 4 too) is committed.
 
 **Next phase (3 sectors, for the JD builder):**
 1. Reference linking: link batch3s skills to ESCO / O\*NET (skill vs trait; see "Plan — reference linking" below and

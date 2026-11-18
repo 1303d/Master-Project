@@ -75,9 +75,13 @@ def bh(p):
     return out
 
 
-def entropy(sectors):
+def entropy(sectors, n_named=N_NAMED_SECTORS):
     p = sectors.value_counts(normalize=True).to_numpy()
-    return float(-(p * np.log(p)).sum() / np.log(N_NAMED_SECTORS))
+    return float(-(p * np.log(p)).sum() / np.log(n_named))
+
+
+# library-3s (2026-11-18, data/eval/LOG.md): >= 2 of the 3 sample sectors with >= 3 postings in each; nothing else
+RULE_3S, MIN_SECTORS_3S, MIN_POSTINGS_PER_SECTOR_3S = "library-3s", 2, 3
 
 
 def check(lib, links, groups, skills, n_family):
@@ -98,6 +102,7 @@ def main():
     ap.add_argument("--run", required=True, help="cluster run folder with assignments.csv")
     ap.add_argument("--out-dir", required=True)
     ap.add_argument("--types", help="skill_types.csv from skill_types.py (optional)")
+    ap.add_argument("--sectors", help="CSV posting_id, sector (3-sector sample): use rule library-3s instead of v2")
     args = ap.parse_args()
 
     out_dir = Path(args.out_dir)
@@ -109,25 +114,33 @@ def main():
     m = pd.read_csv(args.mentions, keep_default_na=False, usecols=["posting_id", "skill_key"])
     m["skill_key"] = m["skill_key"].map(alias)
     m = m.drop_duplicates()
-    m["sector"] = m["posting_id"].map(posting_sectors()).fillna("Unknown")
+    sectors = (pd.read_csv(args.sectors).set_index("posting_id")["sector"] if args.sectors else posting_sectors())
+    m["sector"] = m["posting_id"].map(sectors).fillna("Unknown")
     assign = pd.read_csv(Path(args.run) / "assignments.csv", keep_default_na=False).set_index("skill_key")["cluster"]
     m["group"] = m["skill_key"].map(assign)
     m["unit"] = m["posting_id"].map(posting_units()).fillna(m["posting_id"])
 
     # library rule
     named = m[~m["sector"].isin(["Mixed", "Unknown"])]
+    n_named = 3 if args.sectors else N_NAMED_SECTORS
     spread = named.groupby("skill_key")["sector"].agg(n_sectors="nunique",
                                                      top_share=lambda s: s.value_counts(normalize=True).iloc[0],
-                                                     entropy=entropy)
+                                                     entropy=lambda s: entropy(s, n_named))
     total = m.groupby("skill_key")["posting_id"].nunique().rename("n_postings")
     unknown = m[m["sector"] == "Unknown"].groupby("skill_key")["posting_id"].nunique().rename("n_unknown")
     templates = m.groupby("skill_key")["unit"].nunique().rename("n_templates")
     lib = spread.join(total, how="inner").join(templates).join(unknown).fillna({"n_unknown": 0})
-    lib = lib[(lib["n_postings"] >= MIN_POSTINGS) & (lib["n_sectors"] >= MIN_SECTORS)
-              & (lib["top_share"] <= MAX_SECTOR_SHARE)].copy()
+    if args.sectors:  # library-3s: sectors where the skill has >= 3 postings; keep skills with >= 2 such sectors
+        per = named.groupby(["skill_key", "sector"])["posting_id"].nunique()
+        strong_sec = (per >= MIN_POSTINGS_PER_SECTOR_3S).groupby("skill_key").sum().rename("n_sectors_3plus")
+        lib = lib.join(strong_sec)
+        lib = lib[lib["n_sectors_3plus"] >= MIN_SECTORS_3S].copy()
+    else:
+        lib = lib[(lib["n_postings"] >= MIN_POSTINGS) & (lib["n_sectors"] >= MIN_SECTORS)
+                  & (lib["top_share"] <= MAX_SECTOR_SHARE)].copy()
     lib["status"] = np.where(lib["n_postings"] >= CONFIRMED_POSTINGS, "confirmed", "candidate")
     lib["own_group"] = lib.index.map(assign)
-    lib["rule_version"] = RULE_VERSION
+    lib["rule_version"] = RULE_3S if args.sectors else RULE_VERSION
     lib = lib.sort_values("n_postings", ascending=False).round({"top_share": 4, "entropy": 4})
     lib["n_unknown"] = lib["n_unknown"].astype(int)
     if args.types:

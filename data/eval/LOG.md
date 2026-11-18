@@ -177,3 +177,18 @@ AI reviews choosing v9a. Caveat: no fully human review of v9 vs v9a; the surpris
 | date | prompt | model | postings | result | run folder |
 |---|---|---|---|---|---|
 | 2026-11-17 | v9a (FINAL, surprise) | claude-sonnet-5-5 | surprise_30 (masked) | 30/30 done, 0 failed, 598 items, $0.148; cumulative $17.00. F1 strict / lenient / alias: **PRIMARY gold_gpt 0.80 / 0.85 / 0.80** (AI/Data 0.82/0.87, IT 0.83/0.88, Legal 0.70/0.77); gold_claude 0.79 / 0.84 / 0.79 (Legal 0.78/0.82); gold_agreed_strict 0.77 / 0.79 / 0.77 (P 0.67, R 0.91; Legal 0.71/0.71). Alias mapping changed nothing. Scored once; reports `reports/eval180/surprise_score_surprise_v9a_*__<gold>.md` | data/eval/runs/surprise_v9a_claude-sonnet-5-5_2026-11-17 (msgbatch_01CEhSZMyCCJq3nmqMKALyPS) |
+
+## 2026-11-18: Sprint 3 rerun on batch3s + 3-sector library rule (fixed before running build_library)
+- Sprint 3 rerun (same settings as Sprint 3: bge-small-en-v1.5 @5c38ec7, HDBSCAN min size 10, min_samples 1, UMAP 10D,
+  seed 42; empty evidence-corrections file): 39,821 mentions → 12,053 keys → 11,839 canonical skills; 406 topics,
+  noise 22.0% of skills / 19.4% of mentions; stability subsample AMI 0.860, median topic Jaccard 0.530, 46% of
+  topics dissolve. Folder `data/processed/sprint3_batch3s_2026-11-18/` (gitignored).
+- **Library rule `library-3s` (replaces library-v2 for the 3-sector data):** a skill is **cross-sector** if it
+  appears in **≥ 2 of the 3 sectors (AI/Data, IT, Legal) with ≥ 3 postings in each** of those sectors. Sector =
+  the batch3s sample sector (`data/batch/batch3s_2000_ids.csv`). No other filter (the old ≥ 5 postings, ≥ 4/8
+  sectors and top-share ≤ 50% rules are not used). Status, entropy (now over 3 sectors), templates, transversal
+  groups and links stay as in library-v2.
+- Result (library-3s, `canonical/library_3s/`): **254 cross-sector skills** (57 in all 3 sectors, 197 in 2; 222
+  confirmed ≥ 10 postings; 45 were HDBSCAN noise); 57 transversal groups flagged; 1,270 links kept (669 strong);
+  1,995 postings with items (5 empty Legal postings).
+- 2026-11-18: NightlyGreenhouse removed from the pipeline (task disabled, run script exits); see docs/HANDOFF.md.
