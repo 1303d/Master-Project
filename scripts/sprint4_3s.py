@@ -43,6 +43,8 @@ RUN_ID = "sprint4_3s_naming"
 MAX_USD = 3.0
 LIB = None   # library_3s folder (default C / "library_3s"); set by apply_topic_review.py
 ONLY = None  # set of topic_ids to name (others come from CARRY); set by apply_topic_review.py
+LIMIT = None  # submit only the first LIMIT uncached requests (first chunk); set by scripts/tool_layer.py
+OUT_GUESS = 3000  # output tokens/request for the projection; tool_layer.py uses 1,500 (ledger-based, LOG.md)
 LAST_PROJ = 0.0  # projected cost of the last name() call (read by scripts/final_compare.py)
 CARRY = None  # DataFrame of carried-over names (topic_id, name, flag, reason, n_members, central_skills)
 SCHEMA = {"type": "object", "additionalProperties": False, "required": ["topics"], "properties": {"topics": {
@@ -130,7 +132,7 @@ def name(a):
     if todo:
         n_in = [client.messages.count_tokens(**{k: v for k, v in params(system, b).items() if k != "max_tokens"})
                 .input_tokens for _, b in todo]
-        out_guess = 3000  # thinking + ~10 x 60 tokens of JSON; generous
+        out_guess = OUT_GUESS  # default 3000: thinking + ~10 x 60 tokens of JSON; generous
         proj = sum(S.cost(MODEL, {"input_tokens": n, "cache_write_5m": 0, "cache_write_1h": 0, "cache_read": 0,
                                   "output_tokens": out_guess}, batch=True) for n in n_in)
         print(f"projected cost (Batch API, no cache hits, {out_guess} output tokens/request): ${proj:.4f}")
@@ -141,6 +143,7 @@ def name(a):
         if a.dry_run:
             return
         from anthropic.types.messages.batch_create_params import Request
+        todo = todo[:LIMIT] if LIMIT else todo
         b = client.messages.batches.create(requests=[Request(custom_id=c, params=params(system, x)) for c, x in todo])
         print(f"submitted {b.id}", flush=True)
         while client.messages.batches.retrieve(b.id).processing_status != "ended":

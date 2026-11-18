@@ -353,3 +353,59 @@ AI reviews choosing v9a. Caveat: no fully human review of v9 vs v9a; the surpris
   bar by 1.1 points; C-0.3 / C-0.5 are far worse on flags) → **final run = new base (ER)**, `FINAL_RUN.json` in the
   run folder. Last Sprint 3–4 iteration. Note: the new base is flagged more often than the old base (33.5% vs 30.2%)
   with fewer topics (343 vs 378); the old base is not a candidate under this rule.
+
+## 2026-11-18: Tool layer reorganisation (post-Sprint-4 presentation layer; fixed before running)
+- **Scope:** a presentation layer on top of the final run (new base after ER, `canonical_er/`, `sprint4_er/`). The
+  clustering run itself is unchanged. Script `scripts/tool_layer.py`; outputs `<run>/sprint4_er_tools/`,
+  `reports/sprint4_3s_er_tools/`.
+- **Tool vs concept:** per canonical skill, the extraction `type` of its mentions
+  (`typed_claude-sonnet-5-5_batch3s_v9a.csv`, joined by statement_id → raw key → ER canonical). Tool if tool
+  mentions > 50% (majority vote); tie or less → concept. All tools are reorganised (also those that HDBSCAN left as noise).
+- **Routes, in order:** (1) the tool has a `product_of` edge (`relations_draft/`, vendor name pattern; the LLM
+  product_of step has not run) → family node of the target platform; a platform skill that is a tool joins its own
+  family. (2) else an ESCO link (known_skill) → the ESCO skill group above the linked concept
+  (`broaderRelationsSkillPillar`, first broader that is a SkillGroup, walking up through skills). (3) else an O*NET
+  software link → the O*NET technology category (`Element Name`). **Deviation:** Lightcast has no category under the
+  names-only rule (its other columns are decision columns), so O*NET software categories stand in for "Lightcast
+  category". (4) else → "Other tools (<sector>)", sector = the sector with most of the skill's postings.
+- **Topics:** reorganised tools leave their clustered topics; a topic left with < 5 members is dissolved and its
+  remaining members go through the same routes (logged and counted). Concept topics otherwise stay as they are.
+- **Names:** changed concept topics (lost members) and all new family / category nodes are named with
+  claude-sonnet-5-5 (same prompt and payload as Sprint 4; unchanged topics keep their names); go if projected < $0.50.
+- **Hierarchy:** Ward with the same cut rule on the concept topics only; a **Tools branch** (route → family/category
+  node → tools) next to the concept hierarchy; Cross-sector branch kept as a flag (library-3s) on every skill.
+- **Report:** tools moved by route, topics before/after, flagged share before/after (concept topics only and overall),
+  10 example families with members.
+- **Dry run 1 (2026-11-18):** tools 2,885 of 10,954 skills (898 HDBSCAN noise); 248 topics lose tools, 47 dissolve (88
+  concept members routed too); routes: other tools 1,781 / O*NET 596 / vendor 344 / ESCO 252; 176 nodes. Naming
+  projection $0.69 (3,000 tokens/request) > $0.50 → **stopped**; Dhanush: fix the buckets first.
+- **Correction:** the Lightcast Library sheets DO have `lightcast_category` and `lightcast_subcategory` (descriptive,
+  not decision columns; decision columns stay `counts_under_our_rules`, `rule`, `lightcast_type`, `note` and are never
+  read). The "no category" deviation above was wrong.
+- **Rule change (Dhanush, 2026-11-18): Lightcast sub-category priority.** Tool routes become: (1) vendor family
+  (product_of: name pattern + LLM, below) → (2) **Lightcast sub-category** of the matched Lightcast name
+  (`canonical/skill_links_3ref.csv` lc match exact / normalised / meaning ≥ 0.85; the sub-category from the library
+  of the skill's main sector if the name is there, else the first library listing it) → (3) ESCO group → (4) O*NET
+  category → (5) Other tools (<sector>). Lightcast labels stay out of public outputs (reports show "Lightcast
+  sub-category" without the label; node names come from the LLM naming).
+- **LLM product_of step (approved plan, `scripts/product_of_llm.py`):** tool-type skills (extraction type majority
+  tool, or linked to O*NET software, or an acronym label) without a name-pattern product_of edge →
+  claude-sonnet-5-5 (Batch, effort medium, strict JSON, 25 skills/request, cached in `cache/anthropic/product_of/`,
+  prompt `prompts/product_of_v1.txt`): name + 2 most frequent distinct evidence → parent product / platform / vendor,
+  or `none` if unsure. Edge kept if the parent matches an existing skill (exact / normalised) → `product_of`
+  (evidence_source `llm`). **For the tool layer only**, a parent that is not a skill still forms a vendor family node
+  if ≥ 3 tools name it (e.g. Microsoft). Go rule: projected ≤ $1 at 1,500 output tokens/request; submit a first
+  chunk of 10 requests, measure, submit the rest only if actual + remaining × measured stays ≤ $1.
+- **Naming afterwards:** re-projected at 1,500 output tokens/request (ledger-based, as for ER); go if < $0.50; first
+  chunk of 20 requests, measured cost check.
+- **product_of dry run:** union definition = 3,760 tool-type skills, 3,434 without an edge → 138 requests, projected
+  $1.28 > $1 → not submitted. **Definition narrowed (before any spend) to the tool layer's own tool definition**
+  (extraction type majority tool, step 1 of the tool layer): these are the skills that land in the buckets.
+- **product_of result:** first chunk 10 requests $0.038 ($0.0038/request) → projected total $0.39 ≤ $1 → rest submitted
+  (msgbatch_016WTWGVe64GTNexAKav95wj, msgbatch_01DsehPo3S7bD7VdF3mSg8nK); total **$0.384**. 2,565 tools: parent named
+  1,303 (none 1,262), matched to a skill 1,019. Top parents: Microsoft 217, AWS 72, Cisco 53, Azure 48, IBM 46.
+  Output `relations_draft/product_of_llm.csv` (local).
+- **Tool layer dry run 2 (Lightcast sub-category priority applied):** routes vendor family 1,645 / Lightcast 441 /
+  O*NET 128 / ESCO 69 / other tools 690 (IT 374, AI/Data 240, Legal 76; 647 of them tools; was 1,781). Nodes 371
+  (vendor 210, Lightcast 62, O*NET 54, ESCO 42, other 3); node sizes: 1 → 91, 2 → 95, 3–4 → 77, ≥ 5 → 108. Naming
+  572 topics, projected $0.61 at 1,500 tokens/request ≥ $0.50 → **stopped, not named**.
