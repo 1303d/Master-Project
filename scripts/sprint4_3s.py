@@ -43,6 +43,7 @@ RUN_ID = "sprint4_3s_naming"
 MAX_USD = 3.0
 LIB = None   # library_3s folder (default C / "library_3s"); set by apply_topic_review.py
 ONLY = None  # set of topic_ids to name (others come from CARRY); set by apply_topic_review.py
+LAST_PROJ = 0.0  # projected cost of the last name() call (read by scripts/final_compare.py)
 CARRY = None  # DataFrame of carried-over names (topic_id, name, flag, reason, n_members, central_skills)
 SCHEMA = {"type": "object", "additionalProperties": False, "required": ["topics"], "properties": {"topics": {
     "type": "array", "items": {"type": "object", "additionalProperties": False,
@@ -124,6 +125,8 @@ def name(a):
     batches = [pl[i:i + BATCH] for i in range(0, len(pl), BATCH)]
     todo = [(f"b{i:03d}", b) for i, b in enumerate(batches) if not (CACHE / f"{key(system, b)}.json").exists()]
     print(f"{len(pl)} topics, {len(batches)} requests, {len(todo)} not cached")
+    global LAST_PROJ
+    LAST_PROJ = 0.0
     if todo:
         n_in = [client.messages.count_tokens(**{k: v for k, v in params(system, b).items() if k != "max_tokens"})
                 .input_tokens for _, b in todo]
@@ -131,6 +134,7 @@ def name(a):
         proj = sum(S.cost(MODEL, {"input_tokens": n, "cache_write_5m": 0, "cache_write_1h": 0, "cache_read": 0,
                                   "output_tokens": out_guess}, batch=True) for n in n_in)
         print(f"projected cost (Batch API, no cache hits, {out_guess} output tokens/request): ${proj:.4f}")
+        LAST_PROJ = proj
         S.check_budget(proj)
         if proj > MAX_USD:
             sys.exit(f"STOP: projected cost is over ${MAX_USD} (go rule).")

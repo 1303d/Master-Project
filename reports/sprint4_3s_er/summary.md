@@ -1,0 +1,136 @@
+# Sprint 4 on batch3s (3 sectors): 343 topics
+
+- Cut B chosen by the pre-set rule (L2 40-80, top 8-15): L2 80 / L3 25 / L4 8 groups (Ward on unit topic centroids). Other cuts: A (100, 30, 10), C (60, 20, 6), D (40, 12, 5) (outside the rule).
+- Stability (AMI vs full tree, 5 skill resamples): L2 0.72, L3 0.70, L4 0.67
+- Group sizes (topics): L2 median 4, max 14; L3 median 13, max 30; L4 median 46, max 56
+- Naming: claude-sonnet-5-5, prompt topic_naming_batch_v1.txt; flags {'ok': 228, 'mixed': 101, 'vague': 14}. Review: 115 topics (vague / mixed / not_a_skill).
+- Cross-sector branch: 257 library-3s skills (208 in topics, 49 HDBSCAN noise); 56 topics are transversal (> 50% of mentions from library skills).
+
+## Top-level groups (L4)
+
+- **L4_001** (43 topics, 884 skills): DoD Security Policies and STIGs; DoD 8570/8140 Directives; Red Hat and Redis Products; ML/Scripting Tool Names; SOC Reporting and Operations; Foreign Language Fluency; Spring and Snowflake Terms; SAS Software and Acronyms
+- **L4_002** (56 topics, 1324 skills): Citrix Virtualization Products; ETL Pipeline Development; Adobe and PDF Tools; Backup and Recovery Systems; Dashboard Creation and Design; Active Directory and Directory Services; File Servers and File Services; ServiceNow Platform Administration
+- **L4_003** (38 topics, 1141 skills): Firewall Management; Microsoft Power Platform Apps; Power BI and BI Tools; Data Privacy and Protection Compliance; SSL/TLS Certificate Management; Intrusion Detection and Prevention; User Access Management; Threat Analysis and Intelligence
+- **L4_004** (50 topics, 1462 skills): Fraud Detection and Investigation; Digital Forensics Investigation; Investigation Report Writing; Patent and Trademark Law; Electronic and Legal Filings; Briefing Preparation and Delivery; Case Development and Management; Dispute and Conflict Resolution
+- **L4_005** (14 topics, 365 skills): Database Replication and DR; Data Retention and Cleansing; Data Integrity Checks; Data Quality Management; Data Warehouse Design; Big Data Technologies; SQL Query Writing and Tuning; Database Installation and Maintenance
+- **L4_006** (38 topics, 845 skills): Data Visualization Tools; KPI Development and Reporting; GPU Programming and Infrastructure; Search and Document Indexing; Graph Analysis and Databases; MLOps and Azure ML; Compression and Data Transformation; NLP and Semantic Modeling
+- **L4_007** (53 topics, 1065 skills): Runbook and Playbook Writing; Disaster Recovery Planning; Knowledge Base Management; Fault Analysis and Reliability; LLM Development and Operations; Ticketing Systems Management; Maintenance Planning and Execution; Requirements Gathering and Analysis
+- **L4_008** (51 topics, 1256 skills): Policy Development and Group Policy; Microsoft Exchange Administration; Clinical Science and Outcomes Research; Corporate Governance and Secretarial; Reviews and Inspections; IT and Information Governance; Store-Named Tools and Systems; Title and Document Review
+
+## Topics to review
+
+- T0004 Runbook and Playbook Writing [mixed]: Most members are runbook and playbook authoring, but the tail includes unrelated tools and names (Rundeck, Bluebook, BlueSky, minute book maintenance).
+- T0015 Maintenance Planning and Execution [vague]: Members share only the word maintenance, covering system, application, user and preventative maintenance.
+- T0016 Policy Development and Group Policy [mixed]: Members combine policy drafting and documentation with Windows Group Policy configuration and unrelated standards such as FFIEC and WCAG.
+- T0018 Microsoft Power Platform Apps [mixed]: Members group Microsoft Power Apps and Power Automate with Informatica PowerCenter and PowerCurve, linked only by the word Power.
+- T0022 Microsoft Exchange Administration [mixed]: Mostly Exchange email server versions, but outliers like exchange listing requirements and 1031 exchange transactions are unrelated.
+- T0023 File Servers and File Services [mixed]: Groups file server systems with legal e-filing tools (File & Serve, FileVine) and unrelated products grouped by the word 'file'.
+- T0024 Clinical Science and Outcomes Research [mixed]: Combines clinical science, CMC and regulatory filings (IND, IMPD) with health economics and outcomes research.
+- T0028 Reviews and Inspections [vague]: Members share only the generic word review or inspection across code, performance, export control and facility contexts.
+- T0030 Triage Processes [mixed]: Alert, incident and defect triage sit alongside unrelated items like EMS, CPR/First Aid, Tibco EMS and GithubActions.
+- T0033 Endpoint and SharePoint Administration [mixed]: Endpoint management and security are grouped with SharePoint administration and look-alike names like Forcepoint and SailPoint, which are matched by spelling.
+- T0035 System Monitoring Tools [vague]: Members share only the broad word 'monitoring' across systems, environmental, data and physiologic monitoring.
+- T0040 Search and Document Indexing [mixed]: Core members cover search, indexing and retrieval, but edge members (homologation, multidimensional cubes, Cognitive Services) are unrelated.
+- T0042 IT and Information Governance [mixed]: Members span IT/information security governance, data governance and AI model governance, which are loosely related areas grouped by the word governance.
+- T0052 Store-Named Tools and Systems [mixed]: Members are grouped by the shared word 'store' or 'front' (feature store, Storefront, Workfront, retail systems), not by meaning.
+- T0060 Electrical and Energy Systems [mixed]: Electrical, mechanical and energy systems dominate, but members also include PLC, elasticity, PremierOne CAD/RMS and natural gas, which are unrelated.
+- T0065 Gateways and Email Services [mixed]: API and network gateways are grouped with email services and unrelated items like Bloomberg terminals.
+- T0066 MLOps and Azure ML [mixed]: Members are grouped by the 'ML' prefix, covering MLOps pipelines, Azure AI services, MLP and MLIR compiler tools.
+- T0067 Red Hat and Redis Products [mixed]: Members are grouped by the 'Red' spelling, mixing Red Hat, Redis, Redux, Redshift and redlining.
+- T0072 ML/Scripting Tool Names [mixed]: Grouped by similar spelling (ZenML, LookML, YAML, Zendesk, Zenoss, Kerberos) across unrelated tools.
+- T0073 Compression and Data Transformation [mixed]: Compression is central but members also include regularization, vectorization, cryosectioning and SuperSet, which are unrelated.
+- T0074 SOC Reporting and Operations [mixed]: Grouped by the shared 'SOC' string, mixing SOC 2 compliance audits with security operations center work and socat.
+- T0076 Foreign Language Fluency [mixed]: Mostly spoken languages and bilingual ability, but also NLP, M Language, music and spelling.
+- T0080 IP Addressing and Management [mixed]: Most members cover IP addressing and IP management tools, but 'IP docket preparation' and 'IP risk management' refer to intellectual property, and the shared 'IP' acronym drives the grouping.
+- T0085 Security Policies and Controls [vague]: With 160 members the cluster shares only a broad 'security' theme across policies, testing, engineering and operations.
+- T0091 Segmentation Techniques [mixed]: Members share the word segmentation but span image segmentation, network security segmentation and customer/audience segmentation.
+- T0109 Network Switch Configuration [mixed]: Mostly Cisco/Meraki network switch configuration, but edge items such as AV switching and transfer switches are unrelated.
+- T0111 Virtualization and Vue Tools [mixed]: Groups VMware/Hyper-V virtualization with Vue.js and v-lookup, linked mainly by the shared 'v' spelling.
+- T0112 Net-Named Products and .NET [mixed]: Unrelated products (NetApp, NetSuite, .NET, Nginx) are grouped by the shared 'Net' string.
+- T0114 Title and Document Review [mixed]: Mixes real-estate title and survey review with generic document and material review and Title IX.
+- T0117 Web-Prefixed Technologies and Tools [mixed]: Websphere, Webtrends, Sitescope and generic words are grouped by 'Web' or 'Site' naming rather than shared skill.
+- T0118 Service Desk and Helpdesk [mixed]: Mostly helpdesk topics, but service mesh, Cerner and service orientation are included by shared word.
+- T0122 General Scripting and Scripts [mixed]: Generic scripting terms are mixed with unrelated items like Cypher, Allscripts and PowerCLI.
+- T0123 Data Integrity Checks [mixed]: Data integrity and verification checks are grouped with unrelated items like General Ledger and E-Verify.
+- T0124 Microsoft Tools and Admin Consoles [mixed]: Generic Microsoft terms are mixed with Copilot, Linux admin and Google Admin Console, so the group is held together by a shared word.
+- T0129 Linux and Network Operating Systems [mixed]: Operating systems such as z/OS, Linux and NX-OS are grouped with unrelated items like Gradle, QoS and OEM.
+- T0131 Docker and Containerization [mixed]: Container technology members are mixed with legal 'docketing' and port/dock items grouped by similar spelling.
+- T0134 Spring and Snowflake Terms [mixed]: Members are grouped by seasonal-word similarity (Spring, Snow, Ice, Storm) across unrelated Java frameworks, Snowflake and Scala.
+- T0136 SAS Software and Acronyms [mixed]: SAS analytics software is grouped with unrelated security acronyms (SASE, SAST, SSE, Cato) by spelling.
+- T0143 Molecular Biology and Genomics [mixed]: Members mix genomics and lab techniques with cheminformatics tools and unrelated items like LLM improvement and H2O.
+- T0146 Technical Assessment and Reporting [mixed]: Members combine technical writing, feasibility assessments, literature review and advisory work, which are different activities.
+- T0147 Report Writing and Development [mixed]: Members mix writing narrative reports with building reports in BI tools like Crystal Reports and SSRS.
+- T0148 Data and Automated Reporting [vague]: Members share only the generic idea of reporting, spanning audit, ad hoc, automated and tool-specific reports.
+- T0149 Configuration Management and Control [vague]: Members share the word configuration across many unrelated contexts such as servers, tools and data.
+- T0150 Server Management and Serverless Architecture [mixed]: Members combine traditional server administration with serverless architecture and unrelated items like session management and Team Foundation Server.
+- T0153 Google and Big Tech Products [mixed]: Members are grouped by company brand names (Google products, Meta, Pinterest) rather than a shared skill.
+- T0154 Data and Tenant Migration Projects [mixed]: Members mix IT migrations (data, server, tenant) with real-estate tenant items like landlord/tenant default process, grouped by the word 'tenant'.
+- T0160 Cloud Platforms and Services [mixed]: Members are grouped by the word 'cloud' and cover unrelated products (Google Cloud, Cloudflare, Genesys Cloud, Cloud Foundry, Azure cost control).
+- T0166 Case Development and Management [mixed]: Grouped by the word 'case', covering legal case preparation as well as business and use cases.
+- T0172 Content and Media Analysis [mixed]: Members span content curation and delivery, social media analysis, media planning and sanitization, which are loosely related groups.
+- T0174 Analytical Skills [vague]: Members share only the generic word analytical and have no specific skill area.
+- T0184 Coding and Programming Languages [mixed]: Members are grouped by the shared word 'code' and include unrelated tools like CodeDeploy, VS Code, codecs and Veracode alongside general coding.
+- T0187 Similarly Spelled Tools and Frameworks [mixed]: Members are grouped by spelling similarity (Co-, Cob-) and mix unrelated items like COBOL, COSO, CUDA, NDAs and Cobalt Strike.
+- T0192 Healthcare and Medical Records Data [mixed]: Core members cover healthcare data and medical records, but the edge drifts into unrelated items like dietary supplements, personal care products and pharmacokinetics.
+- T0193 Fact Finding Investigation [mixed]: Fact-finding investigation members are grouped with FactSet and data warehouse fact/dimension terms that share only the word 'fact'.
+- T0195 Platform Architecture and Management [vague]: Members share only the word 'platform' across PaaS, SOAR, internal development platforms and a product name.
+- T0196 Serverless Functions and Kafka [mixed]: Cloud function services are mixed with Kubernetes, Kafka and SQL window functions, grouped partly by the word 'function'.
+- T0198 Apache Software Projects [mixed]: Members are grouped by the 'Apache' name but cover unrelated tools such as web servers, Flink, Parquet and Superset.
+- T0200 Mathematics and Numerical Computing [mixed]: Math skills and libraries (NumPy, SciPy, Matlab, linear algebra) are mixed with unrelated items such as structured products, CUBE, Rubik and derivative instruments.
+- T0203 Systems and Operations Management [vague]: Members share only a broad 'management/operations' theme and include loosely related items such as sustainability, production cutover and ecosystem development.
+- T0204 Query Languages and Messaging Acronyms [mixed]: Query languages (GraphQL, KQL, HiveQL), message queues (RabbitMQ, MQTT) and sequencing terms (RNASeq, ChIPseq) are grouped by spelling similarity rather than meaning.
+- T0208 Build Tooling and Design-Build [mixed]: Software build tooling and systems are grouped with construction Design-Build delivery, which are different fields sharing the word 'build'.
+- T0209 Architectural and Design Thinking [mixed]: Architectural design and reviews are mixed with graphic, visual and human-centered design and ML architecture.
+- T0212 Code Testing and Debugging [vague]: Members share the word 'code' but span debugging, generation, scanning, migration and even QR codes.
+- T0215 Acronym-Named Systems and Tools [mixed]: Members are unrelated tools and acronyms (ACLs, ACARS, ADLS, ACF2, Acumatica) grouped by their 'AC/AD' spelling.
+- T0217 Workflow and Process Analysis [vague]: Members share the broad word 'workflow/process' across automation, Agile, ITSM and business process topics.
+- T0218 Advertising and Product Labeling [mixed]: Combines advertising/marketing systems with regulatory product labeling, plus stray items like AD Users & Computers.
+- T0227 Net-Suffixed Product Names [mixed]: Members are grouped by the shared 'net' spelling across unrelated neural networks, file systems and network names.
+- T0228 Marketing Strategy and Measurement [mixed]: Members mix marketing measurement, pricing, trading and financial performance analysis.
+- T0229 CPT-Prefixed Acronyms [mixed]: Members are grouped by the CP- acronym spelling across medical coding, privacy law and other unrelated terms.
+- T0231 Roadmap and Capacity Planning [vague]: Members share only the word planning across roadmap, route, capacity, continuity, and sprint planning, which are different kinds of planning.
+- T0236 Interface and Application Design [mixed]: Members combine UI design, application development, and product-specific names like App Designer and Plant Applications.
+- T0238 Civil Litigation Defense [mixed]: The large cluster spans many litigation types, claims management, and general legal practice.
+- T0244 Data Analytics [vague]: Members share the broad word analytics across web, marketing, people and strategy contexts, with a stray curriculum development item.
+- T0246 HR Onboarding and Counseling [mixed]: Members mix recruitment, onboarding, counseling and meeting advocacy across unrelated HR and education settings.
+- T0252 Supervision, Facilitation and Mentoring [mixed]: Members combine supervision, meeting facilitation, mentoring and talent acquisition/data analysis, which are separate areas.
+- T0259 Competition and Consumer Law [mixed]: Competition and consumer protection law are mixed with unrelated items like incentives, benefit plan configuration and FAIR.
+- T0261 Communication Strategy and Planning [mixed]: Members mix communication strategy, technical/non-technical communication, and interpersonal traits like diplomacy and persuasion.
+- T0264 Miscellaneous Acronyms and Tools [mixed]: Unrelated acronyms and tools (xAPI, FastAPI, nmap, SCADA, Dell Boomi) grouped by spelling, not meaning.
+- T0267 Pipeline Building and Architecture [vague]: Members share the word pipeline across build, release, feature and ingestion pipelines without a single clear domain.
+- T0268 V-Prefixed Network Protocol Acronyms [mixed]: Acronyms like VTAM, L3VPN, VSAM, VTK and RNN are grouped by spelling, spanning networking, mainframe and ML.
+- T0270 Tech Names Ending in 3 [mixed]: Members are grouped by the spelling of a trailing digit 3 (D3, z3, CSS3, Boto3, LU6.2) and cover unrelated technologies.
+- T0276 Three-Letter X Tech Acronyms [mixed]: Members are grouped by shared X-ending spellings (FSX, ESX, dot1x, Zabbix, FHIR) and cover unrelated products.
+- T0277 X-Prefixed Software Names [mixed]: Members are grouped by an initial X (XEN, XSS, XDR, Xalan, GxP) and cover unrelated technologies.
+- T0282 Accounting and Financial Management [mixed]: Members span accounting, payables, payroll, treasury and budgeting plus unrelated software and product names like Aderant and Wealth Docs.
+- T0284 Federal Regulations and Codes [mixed]: Members mix general federal rules with specific transport, aviation, acquisition, patent and state bill citations from unrelated domains.
+- T0285 CFR and Industry Regulations [mixed]: Members are grouped by citation style (CFR parts) across FDA, nuclear, HUD and general regulations rather than one skill area.
+- T0292 Securities and Capital Markets Finance [mixed]: Members span securities finance, debt and equity offerings, retail and consumer finance, core banking and real estate lending, which are only loosely related.
+- T0300 Miscellaneous Software Tool Names [mixed]: Unrelated product names (OpenEye, ArcSight, Zoom, Canvas, optics, Waterfall) are grouped by similar spelling rather than a shared skill.
+- T0308 NIST Security Standards [mixed]: Members mostly name NIST frameworks but also include unrelated acronyms like NiFi, NICs and SNP grouped by spelling.
+- T0311 Legal Document Preparation [mixed]: Members share the words document and preparation but range from court filings to tax forms, config files and RMA issuing.
+- T0312 Proposal and RFP Drafting [mixed]: Proposal and RFP writing is joined by request for production, grant preparation and unrelated items like production ready code.
+- T0314 Regulatory Forms and Standards Codes [mixed]: Members are unrelated codes: Air Force instructions, immigration forms, tax and accounting rules, hardware models and standards, grouped by code-like form.
+- T0317 SLA and SS Acronyms [mixed]: Members are grouped by acronym spelling and mix SLAs, SSO, SSIS, SSAS, RSA and legal bodies like EEOC and ERISA.
+- T0319 Short Technical Acronyms [mixed]: Members are unrelated short acronyms and tool names such as SAML, DDL, JCL, WinDbg and HL7, grouped by form.
+- T0321 J-Prefixed Java Enterprise Tools [mixed]: Members are grouped by the leading letter J and mix Java EE, JWT, JFrog, JD Edwards and JES2, which are unrelated technologies.
+- T0323 Legal Document Drafting [mixed]: Members draft assorted legal documents (statements, petitions, amendments, tables of authorities) with no tight common subject, and the drafting task is generic.
+- T0324 R-Prefixed Acronyms and Systems [mixed]: Members are grouped by acronym spelling and span unrelated tools such as RDS, Colab, LIMS, Nagios and RHEL.
+- T0325 E-Prefixed Acronyms [mixed]: Acronyms like ECR, EMR, CM/ECF, Fargate and eCTD are grouped by spelling, not by a shared skill area.
+- T0326 Mixed Acronyms (EDR, MDR) [mixed]: Unrelated acronyms and tools (EDR, KMS, Kusto, Kanban, chi-square) are grouped by letter pattern.
+- T0327 SCCM and C-Acronyms [mixed]: SCCM and CUCM are mixed with unrelated acronyms such as CMMC, CJIS and CMMI and with S-Corps, grouped by spelling.
+- T0328 D-Prefixed and NAT Acronyms [mixed]: Members such as DMS, NPV, NAT/PAT, DMZ and DPIAs are grouped by acronym form across networking, finance and privacy.
+- T0329 C-Ending Acronyms [mixed]: Acronyms like PTC, IaC, DMARC, VPC and DICOM share endings but come from unrelated domains.
+- T0330 GRC and GCP Acronyms [mixed]: Grouped by similar spelling (GPC, GRC, GCP, gRPC); covers governance risk compliance, Google Cloud, good practices and unrelated items.
+- T0331 GPT and G-Acronym Tools [mixed]: Mixes GPT language models with unrelated G-acronyms like GDAL, BGP, GKE, GATK and LGPD.
+- T0332 IAM Identity Access Management [mixed]: Core members are IAM variants but others like IaaS, UIMA, IAST, APIM and IATF are unrelated acronyms grouped by spelling.
+- T0333 P-Protocol and ABAP Acronyms [mixed]: Acronyms grouped by spelling, mixing network protocols (FTP, PPTP), SAP ABAP and DLP.
+- T0334 Miscellaneous Tool Names [mixed]: Unrelated items such as SIP trunks, Puppet, Cuckoo sandbox, Harness and Mule share only short or ambiguous names.
+- T0335 Short Software Product Names [mixed]: Unrelated product names (Clio, Denodo, Teradata, FreeBSD, Visio) grouped by name shape, not by function.
+- T0336 D-Acronym Technical Terms [mixed]: Unrelated acronyms (DKIM, PKI, DSHEA, Form D, ksh) grouped by spelling.
+- T0337 M-Suffix Management Acronyms [mixed]: Acronyms ending in M (MDM, ALM, PIM, KVM, ISMS) cover different management and tech areas, grouped by spelling.
+- T0338 F5 and ASM Technologies [mixed]: F5 load balancer products are mixed with unrelated ASP, WASM, T5 and ASA terms.
+- T0339 Ambiguous Short Tool Names [mixed]: Unrelated items such as PL/SQL, vi, C, Pytest, Prefect and Fortinet share only short names.
+- T0340 Miscellaneous Software Tool Names [mixed]: Members are unrelated product and tool names (OllyDBG, Bokeh, Ariba, Saba, Dagster) grouped by short or ambiguous name form, not by a shared skill.
+- T0341 Ambiguous Tool and Framework Names [mixed]: Members mix ML libraries (PyTorch, Ray), data tools (Parquet, Pentaho Kettle), security and compliance terms (SIPRNet, SOX) and other items that share only short, common-word names.
+- T0342 Ambiguous Short Product Names [mixed]: Members are unrelated products and acronyms (Intune, Rapid7, Chef, Epic, Sisense, Erwin) grouped by short or common-word spelling rather than a shared skill.

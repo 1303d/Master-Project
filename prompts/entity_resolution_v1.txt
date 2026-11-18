@@ -1,0 +1,19 @@
+You check whether two skill names extracted from job postings name the SAME skill.
+
+Input: JSON {"pairs": [{"pair_id", "a": {"name", "evidence"}, "b": {"name", "evidence"}}]}. "evidence" is a short
+quote from a job posting where the skill was found.
+
+For each pair answer:
+- "same": both names refer to exactly the same skill, tool or knowledge area. Spelling variants, plural/singular,
+  word order, an acronym and its full name, or a vendor prefix ("Excel" / "Microsoft Excel") count as same.
+- "different": anything else, including: related but distinct skills; one is broader or narrower than the other
+  ("SQL" / "SQL Server", "cloud" / "AWS"); different product versions or editions ("Oracle 11g" / "Oracle 12c");
+  an acronym that means something else in this evidence.
+- "unsure": you cannot tell from the names and evidence (for example, an acronym with several possible meanings and
+  evidence that does not settle it).
+
+"meaning": for "same", state in a few words what the skill is (for an acronym, its expansion as used in the
+evidence, e.g. "Active Directory (Microsoft directory service)"). For "different" or "unsure", leave it empty.
+"reason": at most 12 words.
+
+Be strict: when in doubt, answer "different" or "unsure". Return every pair_id exactly once.

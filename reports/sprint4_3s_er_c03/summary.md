@@ -1,0 +1,205 @@
+# Sprint 4 on batch3s (3 sectors): 362 topics
+
+- Cut B chosen by the pre-set rule (L2 40-80, top 8-15): L2 80 / L3 25 / L4 8 groups (Ward on unit topic centroids). Other cuts: A (100, 30, 10), C (60, 20, 6), D (40, 12, 5) (outside the rule).
+- Stability (AMI vs full tree, 5 skill resamples): L2 0.84, L3 0.81, L4 0.69
+- Group sizes (topics): L2 median 3, max 15; L3 median 14, max 25; L4 median 44, max 72
+- Naming: claude-sonnet-5-5, prompt topic_naming_batch_v1.txt; flags {'ok': 178, 'mixed': 168, 'vague': 15, 'not_a_skill': 1}. Review: 184 topics (vague / mixed / not_a_skill).
+- Cross-sector branch: 257 library-3s skills (171 in topics, 86 HDBSCAN noise); 31 topics are transversal (> 50% of mentions from library skills).
+
+## Top-level groups (L4)
+
+- **L4_001** (53 topics, 1387 skills): Trademark and IP Portfolio Management; Legal Pleading and Probate Drafting; Patent Application Docketing; Patent Prosecution Procedures and Tools; Security Background Investigation Checks; Trademark and IP Prosecution; Litigation Defense Practice Areas; Estate Planning and Trust Administration
+- **L4_002** (16 topics, 459 skills): Securities and Investment Fund Law; Trademark and IP Protection; IP Licensing and Technology Transfer; Legal Counsel and Contract Agreements; Intellectual Property and Commercial Law; Policy and Compliance Guidelines Development; Regulatory Compliance and Healthcare Law; Securities Law and SEC Disclosure
+- **L4_003** (72 topics, 1500 skills): PeopleSoft Development and Finance Modules; Clinical Trial Data Management; DoD Security Clearance Administration; Molecular Biology Lab Techniques; Brand Enforcement and Infringement Monitoring; Third-Party and IT Risk Management; Genesys Cloud Contact Center Development; Project Tracking and Reporting
+- **L4_004** (47 topics, 954 skills): Genomic Sequencing Data Analysis; Mainframe COBOL Development Tools; IBM Mainframe z/OS Administration; Healthcare Informatics Systems; Graph Databases and Processing; Software Development and ServiceNow; Data Lakehouse and ETL Design; Software Test Design and Execution
+- **L4_005** (41 topics, 1037 skills): Compiler and Hardware Optimization; Database and Outcomes Research Analysis; Marketing Measurement and Social Listening; Geospatial and ML Modeling Tools; Computer Vision Deep Learning; Game AI Pathfinding; Low-Level Software Optimization; Video Compression and Computer Vision
+- **L4_006** (40 topics, 739 skills): IT Infrastructure Server Management; VMware Horizon Virtual Desktop Infrastructure; Microsoft Tenant and Network Administration; Enterprise Monitoring Tools Integration; Patch Management and Citrix Deployment; Device Imaging and Setup; IT Endpoint and Server Administration; Managed IT Security and Cisco Tools
+- **L4_007** (31 topics, 587 skills): Network Configuration and Administration; Network Cabling and Equipment Installation; Managed IT Services Tools; Cisco Network Deployment and Support; Cloud Network Security Configuration; Network Security Appliance Management; Network Traffic Analysis and Security; IT Operations Performance Monitoring
+- **L4_008** (62 topics, 1787 skills): Optical Transport Circuit Provisioning; Cisco Unified Communications Infrastructure; Cisco Contact Center Integration; Audio Signal Processing Engineering; CICS Mainframe Systems Programming; Palantir Foundry and Web Development; Wireless Hardware Test Lab; Penetration Testing and Offensive Security
+
+## Topics to review
+
+- T0003 Cisco Unified Communications Infrastructure [mixed]: Members mix Cisco voice and collaboration products (CUC, Jabber, MGCP, SCCP) with generic items like coordination, PoE and media resources.
+- T0007 Clinical Trial Data Management [mixed]: Members are mostly clinical data management (EDC, eCRF, Data Review Plan) but include unrelated items such as animal handling, ECG and Microsoft Project.
+- T0011 Palantir Foundry and Web Development [mixed]: Members mix Palantir Foundry tools, JavaScript libraries, generic programming, and unrelated items like team building and facilitation.
+- T0014 Reverse Engineering and Network Research [mixed]: Members combine reverse engineering tools, network emulation, embedded and real-time systems, and unrelated items like business development and proposal authoring.
+- T0019 Genesys Cloud Contact Center Development [mixed]: Members combine Genesys and contact-center IVR tools with generic coding and design practices like design patterns and code quality.
+- T0020 Healthcare Informatics Systems [mixed]: Members combine clinical systems (PACS, HL7, LIS, DICOM) with generic analytics, Windows infrastructure and electronics.
+- T0021 Databases and Web Protocols [mixed]: Members span NoSQL databases, HTTP protocols, packet tools, security testing and Linux administration with no single focus.
+- T0023 Electrical Maintenance and Diagnostics [mixed]: Electrical test equipment, PLC and maintenance strategies are mixed with unrelated items like OOP and release deployment.
+- T0025 Network Infrastructure as Code [mixed]: Members mix cloud networking (VNet, Transit Gateway), enterprise network hardware, IaC and unrelated items like WebRTC.
+- T0026 Project Tracking and Reporting [mixed]: Members combine project management, BI reporting, workflow tools and unrelated procurement regulations (FAR, DFAR, CLIN).
+- T0027 Application Servers and Requirements Tools [mixed]: Members join web servers (Tomcat, IIS), requirements tools (DOORS, MagicDraw) and generic lifecycle terms.
+- T0029 Legal Document Drafting and Case Tools [mixed]: Members blend litigation drafting tasks, legal software products and generic items like training coordination.
+- T0030 Cloud Security Posture and SSO [mixed]: Members combine cloud security tools (CSPM, SWG, Netskope), federation protocols (SAML, OpenID) and generic IaaS/system administration and API development.
+- T0031 Federal Accounting and Business Process Metrics [mixed]: Members span business process engineering, BI metrics, federal accounting systems (UFMS, Momentum) and forensic data analysis, which are unrelated groups.
+- T0033 Identity Federation and Access Governance [mixed]: Ping Identity and access governance members are mixed with unrelated items like feedback, delegating, WAF and ISO 27001.
+- T0034 CIAM Authentication Platform Design [mixed]: ForgeRock and CIAM authentication terms are mixed with coding standards, OSI model, Android, SDLC and runbooks.
+- T0037 FileNet and Enterprise Middleware Tools [mixed]: Members are grouped by specific products (FileNet, IBM MQ, WebSphere, Perforce, CA Workload Automation, ksh) rather than one skill area.
+- T0041 Salesforce Marketing Cloud Configuration [mixed]: Salesforce Marketing Cloud items sit alongside generic documentation, unit testing, peer reviews and unrelated platforms like Pega and AEM.
+- T0042 Telecom Network Testing and Validation [mixed]: Members cover call processing, 4G/5G core, push-to-talk, traffic monitoring and test analysis, plus PowerCLI scripting and generic communication.
+- T0044 Scenario Modeling and Planning [mixed]: Supply chain scenario and optimization modeling is grouped with unrelated accessibility and assistive technology items.
+- T0047 Security Policy Configuration and Documentation [mixed]: DLP policy tuning, Windows administration, security plan writing, software testing and general technical briefings are unrelated groups.
+- T0048 Software Development and ServiceNow [mixed]: A large set spans ServiceNow development, general software design, Scrum, project reporting and even 'education'.
+- T0049 Network Configuration and Administration [mixed]: Networking items like IP addressing, routing and wireless are grouped with Linux management, customer communication, AWS SSM and NVIDIA GPU.
+- T0051 Systems Administration and Security Operations [mixed]: Members mix log management, STIG compliance, Cisco/NetApp/vSphere products, and systems engineering requirements without a single focus.
+- T0054 IT Infrastructure Server Management [mixed]: Members span server OS versions, SAN/backup, VLAN and firewall management, continuity planning, and security awareness.
+- T0055 Database and Outcomes Research Analysis [mixed]: Members mix observational study design, health outcomes research, financial metrics, Gantt charts, earned value, and grant preparation.
+- T0058 Managed IT Services Tools [mixed]: Members combine CRM/ERP, network security monitoring, SAN/NAS, vCISO consulting, and financial documentation with no shared skill area.
+- T0061 Microsoft Tenant and Network Administration [mixed]: Members combine Microsoft tenant migration, network device configuration, identity and access control, and hardware installation, which are separate areas.
+- T0065 Cloud Network Security Configuration [mixed]: Members blend cloud networking services (VPC, Cloud DNS, Cloud Router), firewall rules, network documentation and malware/logging tools.
+- T0066 Network Security Appliance Management [mixed]: Members mix vendor tools (Fortinet, Aruba ClearPass, Cisco VPN) with generic items like customer focus, change control and problem determination.
+- T0070 Cloud Administration and Governance [mixed]: Members mix cloud IAM and governance, data sharing, BigQuery optimization, networking and BI tools without one clear skill area.
+- T0071 Solution Design and Development Lifecycle [mixed]: Members combine specification writing, code development, specific cloud products, estimation and testing with no single focus.
+- T0073 Regulatory Submissions and Compliance [mixed]: Regulatory affairs submissions are central, but the edge members spread to advertising, ESG, personal care products and general compliance.
+- T0075 Enterprise Monitoring Tools Integration [mixed]: Members include monitoring products (Zenoss, OpenView), protocols (WMI, WinRM, XML-RPC) and unrelated items like Lync and DataPower.
+- T0076 Azure Networking and VM Provisioning [mixed]: Members combine Azure and AWS VM and network security items, traffic managers, identity access and SOP documentation.
+- T0077 Azure Compute and Identity Management [mixed]: Members combine load testing, Azure compute and cost control, SSO and password management, and agile principles.
+- T0079 Network Traffic Analysis and Security [mixed]: Members mix network diagnostic tools, access control, directory services and generic cloud or virtual technologies.
+- T0082 Patch Management and Citrix Deployment [mixed]: Members mix patching and deployment, Citrix virtual desktop components, reporting and unrelated items like Agile Manifesto and DoD 8570.
+- T0083 Network and System Architecture Design [mixed]: Members combine system and network design, HCI, and DoD security directives like STIG and IAVA without one clear area.
+- T0084 Cloud Identity and Access Management [mixed]: Members center on identity and access management such as Okta and MFA but also include cloud service models (PaaS, IaaS, SaaS) and Google Workspace.
+- T0086 DoD Cybersecurity Compliance Programs [mixed]: Members are mostly acronyms for DoD compliance systems and standards (CMMC, SPRS, NISPOM, PIEE), grouped partly by acronym form.
+- T0087 Linux Systems and Security Tools [mixed]: Members are unrelated: Linux distributions, KVM, Nutanix, Rapid7, nmap, GitLab CI, drones and control configuration.
+- T0089 System Imaging and Security Compliance [mixed]: Members mix system imaging and restoration, RAID and group policy with STIG, ATO and security testing items.
+- T0092 Red Hat Linux Hardening and Compliance [mixed]: Red Hat and Unix administration and hardening are mixed with unrelated compliance documentation, PKI, and information governance items.
+- T0093 DoD Security Compliance and Containers [mixed]: DoD security standards (STIGs, RMF overlays, CVE) are mixed with containers, markdown and public speaking.
+- T0094 Network Devices and Support Tools [mixed]: Cisco networking, WLAN, phone systems, CCTV, point of sale and ITSM tools are unrelated areas grouped loosely as IT infrastructure.
+- T0095 Data Modeling and Fixed Income [mixed]: Conceptual, logical and physical data modeling is combined with fixed income and bonds topics, plus unrelated generic items.
+- T0096 Enterprise Storage and Backup Systems [mixed]: Storage and backup products (EMC, Commvault, Tegile) share a cluster with unrelated items such as DFARS, PII, LAMP and project leadership.
+- T0097 IT Infrastructure Administration and Installation [vague]: Members share only a general IT administration theme, covering routers, switches, firewalls, backups and server migration.
+- T0098 Prototyping and Data App Development [mixed]: Model preparation, proof of concept, WASM, Streamlit, Azure and healthcare claims terms are unrelated.
+- T0101 SAP Security and Compliance [mixed]: Members combine SAP products (BTP, Ariba, Fieldglass, HANA) with unrelated regulations, contract disputes and virtualization.
+- T0102 Java Web Application Development [mixed]: Java web stack items (Servlets, JSP, JPA, JUnit) are mixed with onsite/offshore coordination, product demos and database management.
+- T0103 SRE Observability and Monitoring [mixed]: Observability and SLO topics are combined with payments transaction processing and HPE NonStop items.
+- T0104 Resilience and Performance Testing [mixed]: Resilience testing and instrumentation are grouped with CDNs, FreeBSD, Presto/Trino and HTTP caching.
+- T0106 Azure AI Full-Stack Development [mixed]: Azure AI and database services are mixed with web frontend and Python frameworks plus Llama.
+- T0107 System Backup and Recovery Administration [mixed]: Backup and recovery are combined with Linux commands, Active Directory, firewall setup and content delivery.
+- T0109 IT Compliance Frameworks and Controls [mixed]: Members mix regulations and standards (LGPD, FINRA, IEC 62443) with documentation, testing and GRC tools.
+- T0111 Storage, Backup and Legacy Systems [mixed]: Members mix RAID/backup, network protocols (NTP, NIS, Ethernet), Solaris/Windows XP, and test setups with no single skill area.
+- T0113 IP Networking and Access Control [mixed]: Members cover network access control and IP protocols but also K8s, Nokia, cellular connectivity and a generic analytic skill.
+- T0115 Layer 2/3 Network Platforms [mixed]: Network protocols and vendor platforms (SONiC, Arista, Cisco) sit alongside contact-center products (UCCX, UCCE) and Nagios.
+- T0116 Application Support and Monitoring Tech [mixed]: Members are an unrelated mix of APM tools, Angular, J2EE, MQ, Oracle SQL, test cases and project management.
+- T0117 Quality and Food Safety Systems [mixed]: Food safety and quality standards are grouped with CAD tools, fiber optics and Sitetracker.
+- T0118 Project Planning and Justification [vague]: Members share only loose project, planning and audit themes, mixed with NPV, demand management and risk frameworks.
+- T0121 DevOps Tooling and API Platforms [mixed]: Members span package managers, API gateways, SonarQube, Salesforce Commerce Cloud, Spring, ELK and Extreme Programming with no single skill area.
+- T0122 Java Build and Application Servers [mixed]: Java app servers and build tools (Websphere, Maven) are mixed with version control branching, monitoring and cloud tools like Prometheus and Helm.
+- T0125 Compliance and Public Safety Duties [mixed]: Members mix nonprofit compliance, grant writing, emergency directives, vehicle inspections, first aid and performance reviews.
+- T0127 IT Endpoint and Server Administration [mixed]: Endpoint management, patching, backups and DR are mixed with soft skills such as speaking, active learning and policy drafting.
+- T0128 Managed IT Security and Cisco Tools [mixed]: Members combine ConnectWise PSA tools, Cisco products, malware remediation and Microsoft permission or email security items.
+- T0129 Authentication and Migration Planning [mixed]: Members are unrelated: migration planning, OAuth and mTLS, IoT, VueJS, user stories and servant leadership.
+- T0130 Network Security Auditing and Configuration [mixed]: Members mix infosec configuration audit and patching with firewalls, IP management, OCI and Entra ID, so no single narrow area covers them.
+- T0133 Communication and Interpersonal Soft Skills [not_a_skill]: Members are generic soft skills and traits such as communication, problem-solving, time management and leadership.
+- T0136 Multi-Cloud and DevOps Provisioning [mixed]: Members combine cloud platforms and DevOps pipelines with unrelated teaming and quality assessment skills.
+- T0138 Program and Vendor Management [vague]: Members share broad management words such as engagement, operations, program, vendor and strategy without one specific skill area.
+- T0139 Data Warehousing and ELT Pipelines [mixed]: Members cover warehouse modeling, SQL and AWS data tools but also unrelated items like HubSpot, xAPI, Pivot and teaching.
+- T0140 Container and Cloud Tooling [mixed]: Unrelated product names (Xray, ALB, Istio, ArgoCD, Falco, Lambda functions) are grouped by tool-name similarity rather than one skill.
+- T0141 Programming Languages and Frameworks [mixed]: Web frameworks, big data engines, languages, and process terms like Kanban and Git Flow are combined.
+- T0142 Nuclear Regulatory Licensing Leadership [mixed]: Nuclear licensing regulations are mixed with generic leadership and business traits like staffing, adaptability, and financial acumen.
+- T0145 Enterprise IT Infrastructure Administration [mixed]: Servers, storage, backup, printing, and desktop deployment tools are mixed with an interpersonal skill.
+- T0147 Cloud Architecture and Messaging Tools [mixed]: Messaging, service discovery, GitOps tooling, and backlog prioritization are unrelated areas.
+- T0149 Program and Project Planning Methodologies [vague]: Members share broad planning and management terms across healthcare, IT, and shift management.
+- T0151 IT Management and Strategy [vague]: Members share only a broad management and strategy theme covering vendors, products, finance, recruitment and governance.
+- T0152 Azure Data Platform Engineering [mixed]: Azure data tools such as ADF, Fabric and ADX are mixed with unrelated items like sprint planning, NgRx and data glossary.
+- T0153 Power Platform and Azure Apps [mixed]: Power Platform, Azure AI services, front-end UI, JWT and MQTT are loosely related technologies without one clear skill area.
+- T0155 People and Resource Management [vague]: Members mix people management, work allocation, performance feedback and BI or data management under a broad managing theme.
+- T0157 Ab Initio ETL Development [mixed]: Ab Initio ETL tools are grouped with generic items like time estimations, team leading and healthcare claims.
+- T0158 Escalation and SLA Management [mixed]: Escalation and SLA processes appear alongside unrelated items like motivation, strategic vision and workstation hardware.
+- T0159 Desktop Support Deployment Operations [mixed]: Client imaging and PC maintenance are mixed with staff scheduling, analytical expertise and customer service guidelines.
+- T0160 Enterprise Network Fabric Design [mixed]: Members mix data-center fabrics (EVPN, IP fabrics, Brocade VDX) with generic items like structured queries and authentication methods.
+- T0161 Secure Communications Network Systems [mixed]: Members span Cisco VOIP, video teleconferencing, DoD encryption devices, help desk and standard operating procedures with no single skill area.
+- T0163 Microsoft Copilot and Server Administration [mixed]: Members combine Copilot product variants with Windows server configuration, SMB and AI regulatory requirements.
+- T0165 Software-Defined and DoD Networking [mixed]: Members mix SDN, firewalls and DoD networks with unrelated items such as KPI catalogs, SAFe and data lineage diagrams.
+- T0168 Network Backup and Recovery Documentation [mixed]: Members combine disaster recovery and backup with VLAN configurations, security auditing, user guides and SOC.
+- T0170 Tracking Systems and Documentation [mixed]: Members mix tracking tools, shipment and safety tracking, training manuals, SOP development, PowerPoint and IDOC error resolution with no single skill area.
+- T0174 Complaint Investigation and Compliance Programs [mixed]: Members span complaint resolution, budget analysis, DEI, leadership development, inspections and Title IX without one clear skill area.
+- T0175 Transportation and Workplace Safety Regulations [mixed]: Core members are OSHA, FMCSA and DOT compliance, but edge members include Excel, pharmacy standards and train-the-trainer.
+- T0176 Microsoft and IT Administration Platforms [mixed]: Members are versioned Microsoft products, endpoint security tools, Mac OS, H.323 and web filters, grouped by loose IT-admin similarity.
+- T0177 Site Reliability Engineering Practices [mixed]: Core SRE and monitoring members sit with unrelated Java, Gradle, Spanner, Postman and healthcare terms.
+- T0180 SAN and Virtualization Infrastructure [mixed]: Members are a grab-bag of vendor products (Cisco UCS, NetScaler, Nimble, VMware, Veeam) across storage, networking and backup, with no single clear skill.
+- T0181 Network Connectivity and Security Technologies [mixed]: Members mix carriers, circuits, Wi-Fi, HITRUST, Zscaler, scripts and routing with no single coherent skill.
+- T0183 Monitoring, Alerting and Security Tooling [vague]: Members are generic monitoring and security terms (security, security practices, system tuning) without a precise shared skill.
+- T0185 Datacenter Backup and IT Tools [mixed]: Members combine datacenter management, backup/DR products, storage vendors, PSA tools and cybersecurity tools.
+- T0186 Legal Regulatory and Special Education [mixed]: Members span bankruptcy, lending law, regulatory filings and special education meetings, which are unrelated areas.
+- T0188 Server and Backup Administration [mixed]: Members blend server, virtualization, backup, web hosting, security and phone systems without one focus.
+- T0190 Server and Network Infrastructure Tools [mixed]: Members combine Cisco UCS and HP servers, networking basics like subnetting and TCP/IP, and security tools such as SentinelOne and Nessus.
+- T0191 Enterprise IT Systems Deployment [mixed]: Members mix deployment, legacy Microsoft products, backup tools, CAD/RMS systems and process optimization with no single skill area.
+- T0194 Secure Coding and Application Security [mixed]: Secure design, code review and pentesting form the core, but members also include medical standards, .NET and ADO.
+- T0196 Geospatial and ML Modeling Tools [mixed]: Members span geometric and probabilistic modeling, remote sensing libraries, tracking algorithms, ML experiment tools and content curation.
+- T0198 Fraud Prevention and Financial Contracts [mixed]: Fraud monitoring and investigations are grouped with Dodd-Frank, collateral and ISDA contract negotiation.
+- T0199 Cloud Infrastructure Automation [mixed]: Cloud automation, distributed storage, network traces, offensive security and peer review are loosely related items.
+- T0202 Network Implementation and Migration [mixed]: Network implementation, telephony and routing are combined with unrelated items like managing multiple projects.
+- T0203 Network Diagnostics and Planning [vague]: Members share a broad network theme covering analysis, maintenance, wireless surveys and firewalls, plus generic diagnostic skills.
+- T0204 AWS Infrastructure Operations Automation [mixed]: Members span AWS operations, patching, CI/CD and security documentation, which are several loosely related areas.
+- T0205 AWS Services and Dev Tools [mixed]: AWS services like RDS, Lambda and SQS are mixed with IntelliJ, GraphQL, PyUnit and Atlassian tools.
+- T0206 Endpoint Management and Finance Apps [mixed]: Microsoft endpoint tools are grouped with finance platforms such as Bloomberg and Factset and with collaboration software.
+- T0207 Desktop Support and AV Tools [mixed]: Members combine cabling, phone diagnosis, AV systems, help desk tools and white glove support, which are not one skill area.
+- T0209 Cloud Deployment and Automation [vague]: Members share a broad deployment and cloud theme that includes Kubernetes, CLI tools, C# programming and CI runners.
+- T0213 Network Performance and Infrastructure [mixed]: Members mix network monitoring, LAN/WAN and VLANs with cloud audits, colocation and disaster recovery.
+- T0214 IT Infrastructure Design and Deployment [mixed]: Members combine infrastructure design with storage systems, cyber range tools and unrelated product names like Kali and Gigamon.
+- T0216 Video Compression and Computer Vision [mixed]: Members mix video codecs and compression with medical imaging, computer vision and pub-sub architecture.
+- T0221 Robotic and Embedded Systems [mixed]: Robotics and embedded systems are mixed with game engines (Unity, Unreal) and 3D modeling software, so the members do not form one skill area.
+- T0222 Autonomous Navigation and Proposals [mixed]: Autonomous navigation and SLAM are grouped with proposal and white paper writing and data labeling, which are unrelated.
+- T0225 Corporate Legal Document Drafting [mixed]: Corporate and legal document drafting is mixed with unrelated risk, insurance and compliance items.
+- T0227 Threat Detection and Intelligence [vague]: A large cluster of broad security terms (threat, detection, frameworks, metrics) with no single narrow skill.
+- T0232 Legal Counsel and Contract Agreements [mixed]: Members combine IP, consumer protection, contract drafting and governance, which are separate legal areas.
+- T0233 Network Troubleshooting Customer Support [mixed]: Members mix wireless and VPN troubleshooting, customer service principles, and unrelated tools such as Epicor and SNOW.
+- T0235 Policy and Compliance Guidelines Development [mixed]: Members span corporate policy drafting, advertising and marketing regulation, and contract drafting, so the grouping is loose.
+- T0236 Regulatory Compliance and Healthcare Law [mixed]: Members combine consumer finance regulations (FCRA, ECOA, TILA), healthcare law and compliance oversight.
+- T0237 Ticketing and Incident Tracking [mixed]: Ticketing and escalation skills are mixed with unrelated items such as sales, point of sale, resourcefulness and inventory management.
+- T0242 Corporate and Securities Law [mixed]: Members span corporate law, oil and gas law, fintech, executive compensation and retirement plan tax codes, which are separate legal specialties.
+- T0245 Citrix and VDI Administration [mixed]: Citrix and VDI tools are mixed with unrelated items such as Venafi, Director and generic user migration.
+- T0247 Endpoint Device Deployment Administration [mixed]: Antivirus, mobile devices, backups, Windows workstations and diagram types are loosely grouped with no single clear skill area.
+- T0249 Employment Claims Defense Litigation [mixed]: Members mix discrimination and retaliation claims defense, depositions, collective bargaining, benefits and unfair competition across different areas.
+- T0250 ML and App Dev Tools [mixed]: Members combine ML libraries (LightGBM, XGBoost, WandB, ZenML), front-end frameworks (Vue, Material UI) and Google backend services (Firebase, Firestore).
+- T0251 Model Risk and Quantitative Modeling [mixed]: Model risk validation and credit modeling are mixed with actuarial and insurance pricing and generic statistical items like feature selection.
+- T0254 IT Telecom Troubleshooting and Device Support [mixed]: Members are unrelated: fault diagnosis, billing reconciliation, VOIP, encryption, device configuration and specific products.
+- T0257 Legal Dispute and Operations Management [mixed]: Dispute resolution, due diligence, legal operations, real estate lease analysis and benefits are loosely related legal items.
+- T0260 PC Hardware and Network Connectivity [mixed]: Members mix PC peripherals, POS systems, cabling, VPN, RingCentral, Bloomberg terminals and anti-spam with no single skill area.
+- T0262 IT Systems and ITIL Maintenance [mixed]: Members span operating systems, QA testing, ITIL, run books, EMR apps and onboarding processes with no common focus.
+- T0263 IT Admin and Process Documentation [mixed]: Members combine script and SOP drafting, directory administration, Proofpoint and A/V troubleshooting, which are unrelated.
+- T0271 Apple Devices and Desktop Support [mixed]: Members combine Apple products, PC brands, web browsers, Lotus Notes, Active Directory, and remote tools, which are unrelated groups.
+- T0275 Data Warehouse Requirements Engineering [vague]: Members loosely mix data requirements, warehouse ELT, quality, roadmap, and consultancy without one tight area.
+- T0276 Data Preparation and Privacy [mixed]: Members mix data reformatting, speech recognition, GPT models, file formats, masking, and design documentation.
+- T0278 Azure Data Platform Services [mixed]: Members mix Azure services, SAP Hana, data warehouse modelling, and CI/CD, spanning several tool areas.
+- T0282 Accounts Payable and Purchasing [mixed]: Members mix payables, payroll, purchase orders, bid evaluation, software tools (Itron, Yardi) and math calculations.
+- T0283 Excel Formulas and Spreadsheets [mixed]: Spreadsheet functions and VBA sit with unrelated items such as ROAS, Retail Math, punctuality and JDA suite.
+- T0286 Case Law and Abuse Law [mixed]: General legal ethics and case law are mixed with specific topics like child sexual abuse, elder abuse and victim compensation.
+- T0288 Data Queries and Reporting [mixed]: Members span SQL queries, data warehouse, reporting, software testing and design documents, which are several different areas.
+- T0289 Contract Review and Revision [mixed]: Core contract drafting and redlining is mixed with document control, sourcing, marketing material review and communication plans.
+- T0290 Legal Document Drafting and Filing [mixed]: Members span document editing and filing, immigration and corporate filings, redaction, email organization, and unrelated tools and topics like online privacy and landlord tenant law.
+- T0291 Litigation Procedure and Court Rules [mixed]: Core members cover court rules and litigation procedures, but the edge includes unrelated items such as GAAP, Title VI, Bloomberg Law and business research.
+- T0293 Community Outreach and Legal Education [mixed]: Community organizing and legal education are grouped with unrelated items such as geography, online research, digital studies and search engines.
+- T0295 ETL Tools and Database Concepts [mixed]: Members combine ETL tools (DataStage, ODI, Abinitio) with database concepts (DDL, OLAP, OLTP) and unrelated items such as Banking/Financial and KornShell.
+- T0297 Cloud Data Streaming and Platforms [mixed]: Members are a grab bag of cloud data and analytics products (Kinesis, Dataiku, Snowflake, Fivetran) plus unrelated items such as the Clojure language.
+- T0298 Advocacy and Disability Education Law [mixed]: Members cover advocacy types alongside special education statutes and cultural humility, which are distinct subjects.
+- T0300 Database Objects and Time Series [mixed]: Members combine SQL database objects (indexes, views, triggers), time series and curve fitting, and a stray healthcare item, so they form unrelated groups.
+- T0305 Data Storage and ETL Technologies [mixed]: Members mix database storage types, ETL concepts and specific AWS and other tools, spanning several distinct areas.
+- T0306 Appellate and Administrative Hearing Practice [mixed]: Members mix appellate practice, hearings, mediation and unrelated state statutes (CEQA, FEHA, PAGA) without one clear focus.
+- T0307 Analytics and Dashboard Tools [mixed]: Members are a grab bag of named BI, process data and lab software products (PI, Qlik, Minitab, LIMS, Benchling).
+- T0308 Report Design and Requirements Documentation [vague]: Members loosely relate to reporting and requirements but also include ERP data, a company name and trend monitoring.
+- T0315 Data Lakehouse Pipelines [mixed]: Members mix lakehouse platforms, data pipelines, data QA, ML services and DevOps without a single focus.
+- T0316 Report Creation and Presentation [mixed]: Members span report building, presentations, training materials, invoice reconciliation and industry terms.
+- T0317 Machine Learning Models and Methods [mixed]: Members cover many ML techniques, specific models and tools, with stray items like OpenEye and multi-modality.
+- T0319 Data Visualization Tools [mixed]: Core members are visualization tools and techniques, but the edge includes unrelated planning and systems items.
+- T0323 Data Streaming and Platforms [mixed]: Members combine streaming pipelines, columnar databases, scraping, Fast API and vendor names like BigQuery and Astronomer without one clear focus.
+- T0324 Market and Financial Analysis [mixed]: Members span competitive and marketing analysis, accounting concepts, presentation software and revenue reporting, which are different areas.
+- T0325 Business Process and Performance Analytics [vague]: Members share only a broad analysis and reporting theme across logistics, scorecards, claims and Six Sigma.
+- T0326 Scientific Computing and Visualization Tools [mixed]: Members mix plotting libraries, math foundations, computer science and unrelated items like microscopy.
+- T0327 Audit and Business Reporting [vague]: Members share a general reporting word across audits, CRM, compliance and queries without one clear skill.
+- T0328 Healthcare IT Systems and Coding [mixed]: Members combine EHR systems and medical codes with SQL Server tools and order processing.
+- T0331 Data Storytelling and Stakeholder Communication [mixed]: Members mix communicating insights and storytelling with unrelated items like FAIR methodology, GIS, consent platforms and MDLC.
+- T0334 Data Modeling and Metadata Management [mixed]: Members mix data housekeeping, metadata and common data models with unrelated tools such as Dynamics 365, Cognos and SAFe.
+- T0335 Oracle BI Reporting Tools [mixed]: Small set combining dashboard development, Oracle and BIRT tools, table design, decisiveness and unrelated products like Cúram and Rally.
+- T0337 Legal Discovery Document Review [mixed]: Discovery request drafting and summarizing are grouped with unrelated items like product lifecycle management, scientific advice requests and kCura.
+- T0341 Quantitative and Qualitative Research Methods [mixed]: Research method terms sit alongside unrelated financial industry and market segment terms such as consumer finance and brokerage industry.
+- T0343 BI and Enterprise Software Platforms [mixed]: Unrelated named tools (Alteryx, Guidewire, Celonis, Sapiens) are mixed with generic items like migration support and environment setup.
+- T0348 Algorithms and Data Processing [vague]: Members span data structures, algorithm design, data pipelines, fraud detection and software engineering, with no single focus.
+- T0349 Legal Billing and Deadline Administration [mixed]: Members combine billing, deadline tracking, document formatting, transcription and legal software tools.
+- T0350 Legal Document and Deadline Preparation [mixed]: Members combine legal filing preparation, calendaring, immigration forms and eDiscovery tools with unrelated items such as expense reports and product identification.
+- T0351 Formal Methods and ML Algorithms [mixed]: Members mix formal verification tools (TLA+, z3, cvc5) with training materials, agent workflows and machine learning topics.
+- T0352 LLM Tuning and Genomics [mixed]: LLM and transformer training and evaluation sit together with unrelated molecular genetics and genome editing members.
+- T0353 Scientific ML and Ecosystem Evangelism [mixed]: Physics-informed ML and NVIDIA tools are grouped with evangelism, partnerships and influencing decisions.
+- T0355 Legal Document Review and Billing [mixed]: Members span document redaction, case chronologies, citation style and time and billing tasks.
+- T0356 Litigation Support Software and Billing [mixed]: Members include case management tools (CaseMap, TimeMap), time and billing entry, research and cite checking.
+- T0359 Azure AI Services and Ethics [mixed]: Azure AI services and DevOps are grouped with ethical AI, bias mitigation and process documentation.

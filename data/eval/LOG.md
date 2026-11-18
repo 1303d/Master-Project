@@ -272,3 +272,84 @@ AI reviews choosing v9a. Caveat: no fully human review of v9 vs v9a; the surpris
   counting keep/rename verdicts as resolved: 112/440 = 25.5%. Cut B; hierarchy AMI L2 0.75 / L3 0.67 / L4 0.63.
   Cross-sector 254 skills; 59 transversal topics. Noise flags: 16 skills (`review_noise_flag`), none dropped.
   Finding: splitting in the same embedding space does not fix spelling-grouped topics (69% of the parts are still mixed).
+
+## 2026-11-18: Final Sprint 3–4 iteration (all rules fixed before running; last Sprint 3–4 iteration)
+- **Archive:** the 440-topic review run (`sprint4_ev_reviewed/`, `canonical_ev/clusters/reviewed/`,
+  `canonical_ev/library_3s_reviewed/`) moves to `<run>/archive/review_440/`; its report to
+  `reports/archive/sprint4_3s_ev_reviewed/`. Why: k-means splits left 77 of 112 parts mixed. Not used further.
+- **Entity resolution (ER), `scripts/entity_resolution.py`, on the 11,839 canonical skills of `canonical_ev/`:**
+  - Normalised form: lowercase; every character except a-z, 0-9, `+`, `#` → space; spaces collapsed; plural per
+    token (> 3 letters): `ies`→`y`, `ches/shes/xes/sses`→drop `es`, else drop a final `s` unless the token ends in
+    `ss/us/is`.
+  - Candidate pairs: same normalised form; OR rapidfuzz `ratio` ≥ 90 on the normalised forms; OR bge cosine ≥ 0.92
+    on the name + evidence vectors (`canonical_ev/embeddings`); OR acronym ↔ full name: a skill name or any mention
+    evidence contains `Full Name (ACR)`, the initials of the full name (ignoring and/of/for/the/&/in/to) equal ACR,
+    and both `acr` and `full name` are skills.
+  - Version guard: a pair whose digit sequences differ (e.g. oracle 11g vs oracle 12c; python vs python 3) is never
+    merged and never sent.
+  - Short / ambiguous acronyms: a name with ≤ 3 letters+digits, or in {ad, mdm, cas, san, epic}, or whose mention
+    evidence shows ≥ 2 different parenthesised expansions. Pairs with such a name are never auto-merged.
+  - Auto-merge: same normalised form (not short/ambiguous). All other candidates → claude-sonnet-5-5 (Batch API,
+    effort medium, strict JSON, 25 pairs/request, cached in `cache/anthropic/entity_resolution/`; key = model +
+    prompt sha + settings + payload): both names + one evidence each (the longest distinct evidence string among the
+    skill's mentions) → `same` / `different` / `unsure` + stated meaning. Merge only `same` (never related / broader /
+    narrower / different versions); for short/ambiguous acronyms also only if a meaning is stated.
+  - Groups = connected components of merge edges. A group with > 5 names, or with any pair inside at bge cosine
+    < 0.85, is **not merged** and is listed for review (`er_held_groups.csv`).
+  - Canonical name of a group = the member with the most mentions (ties → shorter, then alphabetical).
+    `canonical_skill_id` = `SK` + first 10 hex of sha1(canonical name).
+  - Outputs (local, gitignored): `<run>/canonical_er/entity_resolution.csv` (one row per raw skill key: raw_name →
+    alias canonical → canonical_name, canonical_skill_id, method, llm_verdict, stated_meaning), `er_held_groups.csv`,
+    `er_check_50.xlsx` (50 random merges, seed 42, correct / wrong). Raw statements are never overwritten.
+  - Go rule: projected LLM cost < $2.
+- **New base (`canonical_er/`, `sprint4_er/`):** unique skills rebuilt from `prepared_mentions.csv` through
+  aliases (R1–R4) + ER; embed text = 'name: most frequent evidence' (as canonical_ev); same bge-small @5c38ec7, UMAP
+  10D, HDBSCAN 10 / min_samples 1, seed 42; stability with `src/cluster_stability.py`; library-3s; ESCO/O*NET hints =
+  `canonical_ev/skill_links.csv` rows of the canonical names. Full naming with claude-sonnet-5-5 (same prompt and
+  payload, go if < $1); Ward cut rule unchanged; Cross-sector branch. The 2 reviewed renames (T0335, T0248 of
+  canonical_ev) are applied to the new topic whose members have the best Jaccard with the old topic, if ≥ 0.5.
+- **Comparison (on the resolved set), target set** = members of new-base topics flagged `mixed` whose skill key has ≤ 6
+  characters or whose display label is an acronym (≥ 2 capitals, no lowercase letters). "Non-mixed topic" = topic
+  flag ≠ mixed.
+  - **A (co-occurrence):** score(s, t) = postings of s that contain a member of t / postings of s. Move s to the
+    non-mixed t with the best score if shared ≥ 3 and score ≥ 0.3 (ties → more shared, lower topic id); else to the
+    bucket "Unsorted named tools (<sector>)", sector = the sector with most of the skill's postings.
+  - **B (definitions):** claude-sonnet-5-5 writes one sentence per target skill from its 2 most frequent distinct
+    evidence strings, or `unknown` (→ bucket). Embed 'name: definition' with bge-small; assign to the nearest
+    non-mixed topic centroid (new-base vectors) if cosine ≥ 0.5, else bucket. 25 skills/request, cached.
+  - **C (combined, all skills):** binary skill × posting matrix over the 2,000 postings → skill co-occurrence counts
+    (diagonal 0) → PPMI → TruncatedSVD 64 dims (seed 42) → L2-normalise. Combined vector = [√(1−w)·bge, √w·cooc],
+    L2-normalised (so cosine = (1−w)·bge cosine + w·cooc cosine); skills with no co-occurrence keep bge only.
+    w = 0.3 and 0.5. Same UMAP/HDBSCAN settings, stability, library-3s; Ward on that run's vectors.
+  - Buckets are topics with a fixed name and count as **flagged**. For A and B the subsample AMI and noise are the
+    new base's (same clustering). Every run: changed/new topics renamed with claude-sonnet-5-5 (others keep the
+    new-base names), Ward cut rule, Cross-sector branch, the 2 renames as above.
+  - Flagged share = topics flagged vague / mixed / not_a_skill (+ buckets) / topics. Hierarchy AMI = mean of L2/L3/L4.
+  - **Winner rule:** lowest flagged share among runs whose flagged share is ≥ 3 points below the new base AND whose
+    hierarchy AMI is ≥ new base − 0.02. If none qualifies, keep the new base. Go rule: B + all renaming < $3.
+- Supabase is not changed.
+- **ER cost change (Dhanush, 2026-11-18, after the dry run):** dry run = 4,210 candidate pairs (auto 299, version guard
+  99, LLM 3,812 = 153 requests); projection at 3,000 output tokens/request = $2.75 > $2 → stopped. New projection uses
+  the ledger (past Sonnet batches ≈ 720 output tokens/request; **1,500 used as the conservative figure**); go if < $2.
+  Submit a first chunk of 20 requests, measure the actual cost per request, and submit the rest only if
+  (actual first chunk + remaining requests × measured cost/request) stays < $2; otherwise stop.
+- **ER result:** first chunk 20 requests, actual $0.170 ($0.0085/request) → projected total $1.30 < $2 → rest
+  submitted (msgbatch_011DrhzrH6JJaqgMNK6GnHMw, msgbatch_013cRQ7eDEMkybsfUv18oPP1); ER total **$1.278**. LLM verdicts
+  on 3,812 pairs: same 1,046 / different 2,689 / unsure 77. **Skills 11,839 → 10,954** (885 merged away) in 727
+  merge groups (601 of 2, 100 of 3, 20 of 4, 6 of 5); **176 groups (486 names) held for review** (> 5 names or a pair
+  < 0.85 cosine; e.g. health care / healthcare). `er_check_50.xlsx` written for review.
+- **New base result (`canonical_er/`, `sprint4_er/`):** 10,954 skills → 343 topics, noise 23.9% of skills / 18.1% of
+  mentions, subsample AMI 0.845, median topic Jaccard 0.507; named 343/343 (msgbatch_01NZdBYF5RNYRsA8B8JcFfXj,
+  projected $0.65 < $1); flags ok 228, mixed 101, vague 14 → **flagged 115/343 = 33.5%**. Cut B; hierarchy AMI L2 0.72
+  / L3 0.70 / L4 0.67. Cross-sector 257 skills (208 in topics, 49 noise); 56 transversal topics. Renames: T0248 →
+  T0243 (Jaccard 0.80, applied); T0335 best match T0311 Jaccard 0.45 → not applied (rule ≥ 0.5).
+- **Comparison result (`reports/sprint34_final/comparison.md`):** target set 670 skills in 75 of 101 mixed topics.
+  A co-occurrence: 152 reassigned / 518 bucketed, flagged 97/342 = 28.4%, hierarchy AMI 0.72 / 0.68 / 0.61 (mean
+  0.670). B definitions: 547 reassigned / 123 bucketed (all 123 = unknown), flagged 108/342 = 31.6%, AMI mean 0.673.
+  C-0.3: 362 topics, noise 22.9%, flagged 184/362 = 50.8%, subsample AMI 0.870, AMI mean 0.780. C-0.5: 418 topics,
+  noise 18.9%, flagged 231/418 = 55.3%, subsample AMI 0.890, AMI mean 0.807. Step 4 spend $0.973 (projected $2.77 <
+  $3). New base: flagged 33.5%, AMI mean 0.697 → bar: flagged ≤ 30.5% and AMI mean ≥ 0.677.
+- **Rule applied: no run qualifies** (A meets the flagged bar but its AMI mean 0.670 < 0.677; B misses the flagged
+  bar by 1.1 points; C-0.3 / C-0.5 are far worse on flags) → **final run = new base (ER)**, `FINAL_RUN.json` in the
+  run folder. Last Sprint 3–4 iteration. Note: the new base is flagged more often than the old base (33.5% vs 30.2%)
+  with fewer topics (343 vs 378); the old base is not a candidate under this rule.

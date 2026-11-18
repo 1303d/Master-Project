@@ -1,0 +1,343 @@
+topic_id,L2,L3,L4,name,flag,reason,n_members,is_transversal,topic_jaccard,n_cross_sector_skills,review
+T0000,L2_009,L3_003,L4_002,Citrix Virtualization Products,ok,"All members are Citrix products such as XenApp, NetScaler and Virtual Apps.",11,False,0.22,0,False
+T0001,L2_080,L3_025,L4_008,ETL Development,ok,"Members are ETL pipelines, frameworks, tools and testing, plus SSIS.",51,False,0.937,2,False
+T0002,L2_010,L3_003,L4_002,Adobe and PDF Tools,ok,Members are Adobe products and PDF creation or editing software.,12,False,0.374,0,False
+T0003,L2_051,L3_013,L4_005,Database Replication and DR,ok,"Members cover data and database replication, high availability and disaster recovery setups and tools.",16,False,0.677,0,False
+T0004,L2_074,L3_024,L4_008,Runbook and Playbook Writing,mixed,"Most members are runbook and playbook authoring, but the tail includes unrelated tools and names (Rundeck, Bluebook, BlueSky, minute book maintenance).",26,False,0.898,0,True
+T0005,L2_012,L3_004,L4_002,Backup and Recovery,ok,"Members cover data and system backup, restore and recovery, and backup tools such as Rubrik, RMAN and Datto.",48,False,0.774,0,False
+T0006,L2_060,L3_017,L4_007,Disaster Recovery Planning,ok,"Members center on disaster recovery and business continuity planning and testing, with a few odd tail items.",16,False,0.51,0,False
+T0007,L2_057,L3_016,L4_006,Data Visualization Tools,ok,"Members are visualization techniques and libraries such as D3, Bokeh and custom visuals, with a few stray items like Helm Charts.",19,False,0.561,0,False
+T0008,L2_040,L3_010,L4_004,Fraud Detection and Investigation,ok,"Members share fraud detection, prevention and investigation.",11,False,0.482,0,False
+T0009,L2_074,L3_024,L4_008,Knowledge Base Management,ok,"Members share knowledge base article writing, maintenance and knowledge management or sharing.",16,False,0.853,0,False
+T0010,L2_040,L3_010,L4_004,Digital Forensics Investigation,ok,"Members all concern computer, cloud, host and network forensic analysis, with forensic accounting as a minor outlier.",13,False,0.814,0,False
+T0011,L2_001,L3_001,L4_001,Firewall Management,ok,"Members cover firewall configuration, policies and vendor firewalls (Palo Alto, Cisco, SonicWall).",59,False,0.921,0,False
+T0012,L2_058,L3_017,L4_007,Fault Analysis and Reliability,ok,"Members share fault diagnosis, error handling, resilience testing and reliability engineering.",22,False,0.782,0,False
+T0013,L2_018,L3_005,L4_003,LLM Development and Operations,ok,"Members all concern large language model tuning, serving, evaluation, applications and LLMOps.",12,False,0.462,0,False
+T0014,L2_073,L3_023,L4_008,Ticketing Systems Management,ok,"Members share ticketing software and ticket handling such as triage, escalation and documentation.",13,False,0.805,0,False
+T0015,L2_078,L3_025,L4_008,Maintenance Activities,vague,"Members share only the word maintenance, spanning system, application, preventative and user maintenance.",11,False,0.154,0,True
+T0016,L2_064,L3_019,L4_007,Policy Development and Management,mixed,"Members combine general policy drafting and guidelines with Windows Group Policy configuration, grouped by the shared word policy.",36,False,0.404,1,True
+T0017,L2_057,L3_016,L4_006,Dashboard Creation and Design,ok,"Members share building, customizing and publishing dashboards, with API and login page customization as minor outliers.",12,False,0.36,0,False
+T0018,L2_021,L3_005,L4_003,Microsoft Power Platform Apps,mixed,"Members group Microsoft Power Apps and Power Automate with Informatica PowerCenter and PowerCurve, linked only by the word Power.",11,False,0.663,1,True
+T0019,L2_021,L3_005,L4_003,Power BI and BI Tools,mixed,"The core is Power BI and BI tools, but outliers such as Bitbucket, IGA and HACCP are unrelated.",30,True,0.753,1,True
+T0020,L2_015,L3_004,L4_002,Active Directory and Directory Services,ok,Members are Active Directory and other directory service products and administration.,15,False,0.753,0,False
+T0021,L2_001,L3_001,L4_001,Data Privacy and Protection,ok,"Members all concern data privacy laws, policies, risk assessment and protection of confidential information.",64,False,0.899,3,False
+T0022,L2_015,L3_004,L4_002,Microsoft Exchange Administration,mixed,"Mostly Exchange email server versions, but outliers like exchange listing requirements and 1031 exchange transactions are unrelated.",13,False,0.62,0,True
+T0023,L2_013,L3_004,L4_002,File Servers and Filing Tools,mixed,"Members mix generic file servers and filesystems with legal case and e-filing products (FileVine, File & Serve) and mainframe tools.",9,False,0.117,0,True
+T0024,L2_063,L3_019,L4_007,Clinical and Health Outcomes Research,ok,"Members cover clinical science, health economics and outcomes research, and regulatory clinical submissions.",10,False,0.32,0,False
+T0025,L2_077,L3_024,L4_008,Requirements Gathering and Analysis,ok,"Members share eliciting, analyzing and documenting business and system requirements.",31,True,0.854,3,False
+T0026,L2_064,L3_019,L4_007,Corporate Governance and Secretarial,ok,"Members center on corporate secretary duties, board support and corporate governance, with minor outliers like delegation.",13,False,0.256,0,False
+T0027,L2_008,L3_003,L4_002,ServiceNow Platform Administration,ok,Members center on ServiceNow modules and administration plus similar ITSM platforms like FreshService and Ivanti.,13,True,0.368,1,False
+T0028,L2_062,L3_018,L4_007,Reviews and Inspections,vague,"Members share only the generic word review or inspection across code, performance, export control and facility contexts.",27,True,0.415,1,True
+T0029,L2_074,L3_024,L4_008,Business Entity Formation,ok,"Members share forming, organizing and dissolving business entities such as LLCs, with a few outliers like entity linking.",16,False,0.258,0,False
+T0030,L2_071,L3_023,L4_008,Incident and Alert Triage,mixed,"Triage members are core, but unrelated items like GithubActions, Tibco EMS and CPR/First Aid are also grouped in.",10,False,0.299,0,True
+T0031,L2_014,L3_004,L4_002,SAP Systems and Modules,ok,"Members are SAP products, modules and related migration and ABAP work.",32,False,0.871,1,False
+T0032,L2_071,L3_023,L4_008,Log Management and Analysis,ok,"Members share log monitoring, aggregation, tracing and analysis, with a few stray items like RAID logs.",29,False,0.961,0,False
+T0033,L2_015,L3_004,L4_002,Endpoint and SharePoint Administration,mixed,"Endpoint management and security are grouped with SharePoint administration and look-alike names like Forcepoint and SailPoint, which are matched by spelling.",29,False,0.627,1,True
+T0034,L2_071,L3_023,L4_008,Alert Management and Alerting,ok,"Members share the topic of creating, tuning and managing alerts and alerting systems.",15,False,0.647,1,False
+T0035,L2_071,L3_023,L4_008,System Monitoring Tools,ok,"Members share monitoring systems, tools, real-time and continuous monitoring, and alerting.",36,False,0.75,1,False
+T0036,L2_057,L3_016,L4_006,KPI Development and Reporting,ok,"Members are about defining, tracking and reporting KPIs.",12,False,0.185,1,False
+T0037,L2_023,L3_005,L4_003,SSL Certificate Management,ok,Members share SSL/TLS and digital certificate management and certificate authorities.,15,False,0.676,0,False
+T0038,L2_070,L3_022,L4_008,GPU Programming and Infrastructure,ok,"Most members concern GPU programming, NVIDIA CUDA and GPU cluster hardware, with a few stray items like Unreal and Global Accelerator.",15,False,0.382,0,False
+T0039,L2_017,L3_005,L4_003,SIEM Tools and Monitoring,ok,"Members are all SIEM platforms, use cases and log analysis.",10,False,0.179,0,False
+T0040,L2_057,L3_016,L4_006,Indexing and Information Retrieval,ok,"Members center on document indexing, search technologies, and retrieval including RAG, though a few edge items like topology and multidimensional cubes stray.",29,False,0.579,0,False
+T0041,L2_003,L3_001,L4_001,Intrusion Detection and Prevention,ok,Members are variants of intrusion detection/prevention systems and monitoring.,15,False,0.791,0,False
+T0042,L2_064,L3_019,L4_007,IT and Data Governance,ok,"Members share governance of IT, data, and information through policies, frameworks and standards.",22,True,0.443,1,False
+T0043,L2_001,L3_001,L4_001,User Access Management,ok,"Members concern managing user access, permissions, privileged access and access control.",46,False,0.68,1,False
+T0044,L2_003,L3_001,L4_001,Threat Analysis and Intelligence,ok,"Members share identifying, analyzing, modeling and detecting security threats.",43,False,0.931,0,False
+T0045,L2_002,L3_001,L4_001,Antivirus Administration and Troubleshooting,ok,"Members all concern deploying, updating and troubleshooting antivirus software and EDR.",14,False,0.664,0,False
+T0046,L2_001,L3_001,L4_001,Authentication and Single Sign-On,ok,"Members share authentication, SSO, password management and protocols like OAuth and OpenID.",40,False,0.776,0,False
+T0047,L2_001,L3_001,L4_001,Identity and Access Management,ok,"Members share identity management, IAM platforms, identity providers and federation.",27,False,0.865,1,False
+T0048,L2_002,L3_001,L4_001,Vulnerability Management and Scanning,ok,"Members share vulnerability scanning, assessment, patching and remediation.",32,False,0.841,0,False
+T0049,L2_002,L3_001,L4_001,Malware Analysis and Remediation,ok,"Members share malware analysis, reverse engineering, containment and removal.",12,False,0.305,0,False
+T0050,L2_040,L3_010,L4_004,Investigation Report Writing,ok,"Members center on preparing investigation reports and plans for government and workplace investigations, with a few standards at the edge.",13,True,0.47,1,False
+T0051,L2_003,L3_001,L4_001,Security Incident Investigation,ok,"Members share monitoring, triage, investigation and response to security incidents and events, with a few stray tools at the edge.",22,False,0.243,0,False
+T0052,L2_050,L3_012,L4_004,Store-Named Tools and Systems,mixed,"Members are grouped by the shared word 'store' or 'front' (feature store, Storefront, Workfront, retail systems), not by meaning.",11,False,0.187,0,True
+T0053,L2_072,L3_023,L4_008,Deadline Calendaring and Tracking,ok,"Members share deadline tracking and calendaring, especially for litigation and court deadlines.",15,False,0.574,0,False
+T0054,L2_072,L3_023,L4_008,Timekeeping and Time Management,ok,"Members share time tracking, timekeeping software and time management or estimation.",12,True,0.428,1,False
+T0055,L2_023,L3_005,L4_003,DoD Cybersecurity Compliance Standards,ok,"Members are DoD and federal security policies and frameworks such as STIG, DIACAP, FISMA, CMMC and eMASS.",42,False,0.633,0,False
+T0056,L2_020,L3_005,L4_003,DoD 8570/8140 Directives,ok,Members are specific DoD numbered manuals and instructions on cyber workforce and information assurance.,11,False,0.386,0,False
+T0057,L2_071,L3_023,L4_008,Escalation Management Procedures,ok,"Members all concern escalation processes, protocols and resolution.",11,False,0.352,1,False
+T0058,L2_058,L3_017,L4_007,Incident Management and Response,ok,"Members cover detecting, analyzing, tracking, reporting and resolving incidents in general.",42,False,0.636,1,False
+T0059,L2_058,L3_017,L4_007,Problem Analysis and Root Cause,ok,"Members are about problem identification, diagnosis, resolution and root cause analysis.",19,True,0.383,1,False
+T0060,L2_021,L3_005,L4_003,Electrical and Energy Systems,mixed,"Electrical, energy and mechanical systems are grouped with unrelated items like CAD/RMS dispatch systems and elastic jobs.",31,False,0.597,0,True
+T0061,L2_080,L3_025,L4_008,IT Infrastructure Design and Deployment,ok,"Members share infrastructure design, provisioning, infrastructure as code and management.",23,True,0.848,2,False
+T0062,L2_003,L3_001,L4_001,Security Assessments and Reporting,ok,"Members cover security risk and control assessments, penetration test reporting and related security reviews.",13,False,0.268,0,False
+T0063,L2_057,L3_016,L4_006,Graph Processing and Databases,ok,"Members share graph algorithms, graph analysis, graph databases and graph data models.",14,False,0.687,0,False
+T0064,L2_004,L3_002,L4_001,VPN Technologies,ok,"Members are VPN types, products and related protocols such as IPSec, SSL-VPN, MPLS VPN and AnyConnect.",27,False,0.881,0,False
+T0065,L2_015,L3_004,L4_002,Gateways and API Gateways,mixed,"Members are mostly gateway products such as API, transit and email gateways, but the edge has unrelated items like Bloomberg terminals and portal administration.",12,False,0.366,1,True
+T0066,L2_053,L3_014,L4_006,Azure ML and MLOps Platforms,ok,Members are Azure ML/AI Studio services and ML pipeline/operations infrastructure.,16,False,0.721,0,False
+T0067,L2_029,L3_007,L4_003,Red Hat Products,mixed,"Grouped by the shared 'Red' spelling: Red Hat, Redis, Redshift, redlining and Redseal are unrelated technologies.",14,False,0.589,0,True
+T0068,L2_010,L3_003,L4_002,Printer Installation and Support,ok,"Members all concern setting up, configuring and supporting printers and print servers.",12,False,0.39,0,False
+T0069,L2_004,L3_002,L4_001,DNS and Web Filtering,ok,Members cover DNS management and web or content traffic filtering.,12,False,0.318,0,False
+T0070,L2_004,L3_002,L4_001,Proxy Servers,ok,"Most members concern web, reverse and Envoy proxies, though 'proxy statement' and 'Form N-14' are stray financial items.",13,False,0.474,0,False
+T0071,L2_003,L3_001,L4_001,Cybersecurity Frameworks and Risk Assessment,ok,"Members share the cybersecurity area: principles, controls, risk assessment, strategy and NIST frameworks.",43,False,0.751,1,False
+T0072,L2_029,L3_007,L4_003,Miscellaneous Tools and Scripts,mixed,"Unrelated items (Zendesk, Kerberos, Korn Shell, ClearML, DML scripts) with no shared skill area.",8,False,0.036,0,True
+T0073,L2_056,L3_016,L4_006,Compression and Data Transformation,mixed,"Compression is central but members also include regularization, vectorization, cryosectioning and SuperSet, which are unrelated.",10,False,0.166,0,True
+T0074,L2_023,L3_005,L4_003,SOC Operations and Audits,mixed,"Grouped by the acronym SOC, which covers both security operations centers and SOC 2 compliance audits.",5,False,0.333,0,True
+T0075,L2_052,L3_013,L4_005,Data Retention and Loss Prevention,mixed,"Combines data cleaning/hygiene, retention, and data loss prevention, which are related but distinct topics.",15,True,0.214,1,True
+T0076,L2_028,L3_007,L4_003,Foreign Language Fluency,ok,"Members are human languages and bilingual ability, with a few stray items like 'M Language'.",15,True,0.625,2,False
+T0077,L2_057,L3_016,L4_006,NLP and Semantic Modeling,ok,"Members center on natural language processing, semantic analysis and knowledge representation, with some looser extras.",71,False,0.613,0,False
+T0078,L2_070,L3_022,L4_008,Scalable Distributed Systems Architecture,ok,"Members cover scalability, load balancing, parallelization, distributed systems and computer architecture.",47,True,0.65,2,False
+T0079,L2_004,L3_002,L4_001,TCP/IP Protocol Suite,ok,"Members are TCP/IP and related transport and internet protocols (UDP, IPv4/IPv6, DHCP, FTP, SMTP).",25,False,0.618,0,False
+T0080,L2_004,L3_002,L4_001,IP Address Management,mixed,"Most members cover IP addressing and management, but the group also holds unrelated items such as IP docket preparation, IP risk management and iptables, grouped by the shared word 'IP'.",15,False,0.703,0,True
+T0081,L2_075,L3_024,L4_008,Change Control Management,ok,"Members share change management, change control and request management processes.",17,True,0.549,1,False
+T0082,L2_001,L3_001,L4_001,Encryption and Cryptography,ok,"Most members cover encryption, cryptographic protocols and devices, with a few strays such as replication and container security.",40,False,0.625,1,False
+T0083,L2_054,L3_015,L4_006,"Audio, Video and Transcription",mixed,"Members span audio processing, speech recognition and transcription, and AV conferencing equipment, which are separate skill areas.",31,False,0.539,1,True
+T0084,L2_001,L3_001,L4_001,Network Security Measures,ok,"Members are all variants of network security design, policies and solutions.",12,False,0.452,0,False
+T0085,L2_003,L3_001,L4_001,Security Policies and Controls,vague,"Very large cluster tied together only by the broad word 'security', spanning policies, application security and consulting.",168,False,0.514,1,True
+T0086,L2_054,L3_015,L4_006,Video Encoding and Signal Processing,ok,"Members center on video codecs, signal processing and multimedia processing tools.",15,False,0.286,0,False
+T0087,L2_057,L3_016,L4_006,Recommender Systems and Personalization,ok,"Members share recommendation systems, user modeling and personalization.",13,False,0.184,0,False
+T0088,L2_056,L3_016,L4_006,Deep Learning Neural Networks,ok,"Members cover deep learning, neural network architectures (CNN, RNN, GAN, LSTM) and related frameworks.",38,False,0.671,0,False
+T0089,L2_056,L3_016,L4_006,Classification Algorithms,ok,Members share classification techniques and classifier algorithms such as decision trees and random forest.,12,False,0.377,0,False
+T0090,L2_054,L3_015,L4_006,Computer Vision and Image Analysis,ok,"Members cover computer vision, object detection and tracking, pattern recognition and OCR.",20,False,0.456,0,False
+T0091,L2_056,L3_016,L4_006,Segmentation Techniques,mixed,"Members share the word segmentation but span image segmentation, network security segmentation and customer/audience segmentation.",14,False,0.704,0,True
+T0092,L2_054,L3_015,L4_006,Golden Image Creation,ok,"Members concern building and managing standardized system, desktop and VDI images.",13,False,0.41,0,False
+T0093,L2_054,L3_015,L4_006,System Imaging Software,ok,"Members concern imaging and re-imaging of PCs and devices, with a few medical imaging terms such as DICOM.",16,False,0.507,0,False
+T0094,L2_056,L3_016,L4_006,Machine Learning Algorithms,ok,"Members cover core machine learning methods such as supervised, unsupervised, transfer and reinforcement learning.",23,True,0.396,1,False
+T0095,L2_053,L3_014,L4_006,Machine Learning Pipelines and MLOps,ok,"Members center on building, productionizing and operating machine learning pipelines, infrastructure and platforms.",24,False,0.541,0,False
+T0096,L2_073,L3_023,L4_008,Network Traffic Management,ok,"Members cover traffic shaping, analysis, engineering and traffic managers such as F5 LTM.",13,False,0.819,0,False
+T0097,L2_053,L3_014,L4_006,AI/ML Model Development and Deployment,ok,"Members share AI/ML modeling, fine-tuning and model deployment.",13,False,0.821,0,False
+T0098,L2_053,L3_014,L4_006,Generative AI Model Development,ok,"Members share AI and generative AI models, services, design and lifecycle, with a few stray strategy items.",43,False,0.812,0,False
+T0099,L2_005,L3_002,L4_001,Network Troubleshooting and Support,ok,"Members share troubleshooting and maintenance of LAN, wireless, VPN and other network connectivity issues.",14,False,0.421,0,False
+T0100,L2_006,L3_002,L4_001,Network Communication Protocols,ok,"Members are layer 2/3 and telecom or networking protocols such as H.323, SNA and STP.",27,False,0.483,0,False
+T0101,L2_006,L3_002,L4_001,Wireless Networking and 802.11,ok,"Members cover wireless networks, WLAN, 802.11 and access points, with some peripheral network items.",64,False,0.751,0,False
+T0102,L2_006,L3_002,L4_001,VoIP and Telephony Systems,ok,"Members share VoIP, PBX, phone systems and voice gateways.",43,False,0.722,0,False
+T0103,L2_006,L3_002,L4_001,Routing and Switching Protocols,ok,"Members are routing and switching protocols and Cisco platforms such as BGP and EIGRP, with a few call and case routing outliers.",32,False,0.601,0,False
+T0104,L2_005,L3_002,L4_001,Packet Capture and Analysis,ok,"Members share packet analysis, packet capture and network traffic analysis.",11,False,0.415,0,False
+T0105,L2_005,L3_002,L4_001,Network Assessment and Diagnostics,ok,"Members share network evaluation, diagnostics, testing and outage analysis.",13,False,0.321,0,False
+T0106,L2_005,L3_002,L4_001,Network Performance Monitoring,ok,"Members share network and server monitoring, performance analysis and tools like SNMP and Zabbix.",14,False,0.306,0,False
+T0107,L2_005,L3_002,L4_001,LAN/WAN Network Infrastructure,ok,"Members share LAN/WAN design, connectivity, topologies and network hardware installation.",42,False,0.42,0,False
+T0108,L2_005,L3_002,L4_001,Network Design and Architecture,ok,"Members center on designing, planning, implementing and managing computer networks.",50,False,0.61,0,False
+T0109,L2_006,L3_002,L4_001,Network Switch Configuration,ok,"Members concern configuring and deploying Cisco, Meraki and other network switches.",30,False,0.655,0,False
+T0110,L2_006,L3_002,L4_001,Cisco Networking Products,ok,Members are Cisco and related vendor networking products and platforms.,74,False,0.735,0,False
+T0111,L2_009,L3_003,L4_002,VMware and Hyper-V Virtualization,mixed,"Virtualization products are grouped with unrelated items like v-lookup and vCISO/vCIO consulting, linked by a shared 'v' prefix.",9,False,0.415,0,True
+T0112,L2_016,L3_004,L4_002,Net-Named Products and .NET,mixed,"Members are grouped by the shared 'Net' string across unrelated products: NetApp storage, NetScout monitoring, NetSuite ERP, and .NET development.",17,False,0.664,0,True
+T0113,L2_046,L3_012,L4_004,Intellectual Property Law,ok,"Members cover patent, trademark and copyright law, filing and docketing.",79,False,0.81,0,False
+T0114,L2_062,L3_018,L4_007,Title and Document Review,mixed,Mixes real-estate title and survey review with generic document and material review and Title IX.,27,False,0.489,0,True
+T0115,L2_066,L3_020,L4_007,Experimentation and A/B Testing,ok,"Most members are experiment design and A/B experimentation, with a few outliers.",13,False,0.312,0,False
+T0116,L2_080,L3_025,L4_008,DevOps Pipelines and Tooling,ok,"Members cover DevOps practices, CI/CD pipelines and tools such as Azure DevOps, Terraform and Jenkins.",30,True,0.472,3,False
+T0117,L2_016,L3_004,L4_002,Web-Prefixed Technologies and Tools,mixed,"Websphere, Webtrends, Sitescope and generic words are grouped by 'Web' or 'Site' naming rather than shared skill.",14,False,0.223,0,True
+T0118,L2_008,L3_003,L4_002,Service Desk Operations,mixed,Help desk and service desk members are mixed with unrelated items like service mesh and white glove service.,11,False,0.281,0,True
+T0119,L2_069,L3_021,L4_007,Inventory and Asset Tracking,ok,Members center on inventory management and IT asset tracking.,25,False,0.701,0,False
+T0120,L2_069,L3_021,L4_007,Supply Chain and Logistics,ok,"Members cover supply chain analysis, logistics, procurement and sourcing.",15,False,0.719,0,False
+T0121,L2_033,L3_008,L4_003,"Shell Scripting (Bash, PowerShell)",ok,"Members all refer to shell scripting in Unix, Linux, Bash, ksh and PowerShell.",15,True,0.309,3,False
+T0122,L2_033,L3_008,L4_003,General Scripting and Scripts,vague,"Members share only the generic word script/scripting across languages, plus unrelated items like Allscripts.",20,True,0.449,1,True
+T0123,L2_052,L3_013,L4_005,Data Integrity Checks,mixed,Data integrity and verification checks are grouped with unrelated items like General Ledger and E-Verify.,11,False,0.29,0,True
+T0124,L2_011,L3_003,L4_002,Microsoft Tools and Admin Consoles,mixed,"Generic Microsoft terms are mixed with Copilot, Linux admin and Google Admin Console, so the group is held together by a shared word.",18,False,0.475,0,True
+T0125,L2_011,L3_003,L4_002,Microsoft Office 365,ok,"Most members are Office 365 / Microsoft 365 variants, though a few stray items like Epic and Dynamics NAV appear.",45,True,0.82,3,False
+T0126,L2_038,L3_009,L4_004,Electronic Filing and Court Filings,ok,"Members cover e-filing systems, legal and regulatory filings, and court filing platforms like PACER and CM/ECF.",34,False,0.613,0,False
+T0127,L2_058,L3_017,L4_007,Software Testing and Test Design,ok,"Members center on test planning, automated testing, and QA testing activities.",112,False,0.701,3,False
+T0128,L2_052,L3_013,L4_005,Data Quality Validation,ok,"Members share data quality control, validation, and assurance practices.",26,False,0.667,0,False
+T0129,L2_011,L3_003,L4_002,Thin Clients and Security OS,mixed,"A few unrelated products (Thin OS, SELinux, Kali Linux, Sophos Central, z/OS USS) are grouped without a shared skill area.",8,False,0.342,0,True
+T0130,L2_009,L3_003,L4_002,VMware Virtualization Platforms,ok,"Most members are VMware products such as vSphere, ESXi, NSX and Horizon.",22,False,0.462,0,False
+T0131,L2_080,L3_025,L4_008,Containerization and Docker,mixed,Container and Docker skills are mixed with docketing (legal) and longshore/port terms matched by spelling.,27,False,0.728,1,True
+T0132,L2_011,L3_003,L4_002,Windows Operating Systems,ok,Members are Windows versions and general operating system administration.,25,False,0.854,1,False
+T0133,L2_011,L3_003,L4_002,Apple Mac and iOS Platforms,mixed,"Mostly Apple Mac OS/iOS members, but Blackberry, XR-IOS and BOOMi form unrelated groups.",33,False,0.808,0,True
+T0134,L2_029,L3_007,L4_003,Snowflake and Spring Frameworks,mixed,"Grouped by shared spelling (Snow/Spring/Ice/Glacier): Snowflake data tools, Spring Java framework, Seasonal Naive are unrelated.",11,True,0.315,1,True
+T0135,L2_008,L3_003,L4_002,Remote Access and Support Tools,ok,"Members share remote desktop, remote access and remote support tooling.",24,False,0.865,0,False
+T0136,L2_032,L3_008,L4_003,Base SAS Programming,ok,"All members are SAS components such as macro library, Graph and Access.",4,False,0.571,0,False
+T0137,L2_079,L3_025,L4_008,Salesforce Platform and Clouds,ok,"Members are Salesforce products, clouds and administration/development work.",12,True,0.345,1,False
+T0138,L2_062,L3_018,L4_007,Report Preparation,ok,Members are all types of report preparation and presentation.,13,True,0.421,1,False
+T0139,L2_012,L3_004,L4_002,Data Storage Systems Management,ok,"Members cover storage systems, SAN/NAS, cloud storage and storage management, with some odd edge items.",52,False,0.825,1,False
+T0140,L2_058,L3_017,L4_007,Troubleshooting and Repair,ok,Members all concern troubleshooting and diagnosing technical problems across systems.,12,True,0.533,1,False
+T0141,L2_061,L3_018,L4_007,Briefing Preparation and Delivery,ok,Members center on preparing and presenting briefings and executive summaries.,15,False,0.661,0,False
+T0142,L2_013,L3_004,L4_002,Windows Server Administration,ok,"Members are Windows Server versions and administration, with a few stray items like HP server.",23,False,0.909,0,False
+T0143,L2_066,L3_020,L4_007,Genomics and Molecular Biology,mixed,"Mainly genomics and lab biology, but oddities like LLM improvement and cheminformatics tools are included.",37,False,0.794,0,True
+T0144,L2_014,L3_004,L4_002,Microsoft Azure Cloud Services,ok,Members are Azure services and resource management tools.,38,True,0.564,3,False
+T0145,L2_009,L3_003,L4_002,Virtualization and Virtual Machines,ok,"Members share server, desktop and application virtualization and VM management.",24,False,0.684,1,False
+T0146,L2_077,L3_024,L4_008,Technical Assessment and Reporting,mixed,"Members combine technical writing, feasibility assessments, literature review and advisory work, which are different activities.",19,False,0.047,1,True
+T0147,L2_062,L3_018,L4_007,Report Writing and Development,ok,"Members share writing, building and producing reports.",25,False,0.5,3,False
+T0148,L2_062,L3_018,L4_007,Automated Data Reporting,mixed,"Members mix reporting models, tools (SSRS, Cognos), audit reporting and unrelated items like MVS and SOC1.",17,False,0.45,1,True
+T0149,L2_011,L3_003,L4_002,Configuration Management,ok,"Most members concern system configuration, configuration control and baselines, with a few stray items like tool selection and Control Tower.",27,False,0.815,0,False
+T0150,L2_013,L3_004,L4_002,Server Management and Serverless Architecture,mixed,Members combine traditional server administration with serverless architecture and unrelated items like session management and Team Foundation Server.,19,False,0.636,0,True
+T0151,L2_013,L3_004,L4_002,Server Operating Systems Administration,ok,"Members cover servers, client/server environments, server OSes such as Linux, RHEL and CentOS, and server software.",20,True,0.368,2,False
+T0152,L2_008,L3_003,L4_002,IT User Support,ok,"Members are technical, application and desktop support activities, with a few stray items such as motivation and F5.",17,False,0.354,1,False
+T0153,L2_016,L3_004,L4_002,Google Products and Tools,mixed,"Grouped by the shared word Google; members span office apps, cloud databases, security and Pinterest.",8,False,0.106,0,True
+T0154,L2_079,L3_025,L4_008,Data and Tenant Migration Projects,mixed,"Members mix IT migrations (data, server, tenant) with real-estate tenant items like landlord/tenant default process, grouped by the word 'tenant'.",15,True,0.473,1,True
+T0155,L2_078,L3_025,L4_008,Software and System Upgrades,ok,"Members share upgrading of software, operating systems, platforms and firmware.",17,False,0.7,1,False
+T0156,L2_078,L3_025,L4_008,Patch Management,ok,"Most members concern patching, patch deployment and updates, with a few stray items like weekly reporting and bug bounty programs.",30,False,0.865,0,False
+T0157,L2_078,L3_025,L4_008,Deployment Automation Pipelines,ok,"Members share software and service deployment, continuous deployment and deployment pipelines and tools.",37,False,0.787,0,False
+T0158,L2_078,L3_025,L4_008,Release Management and Strategies,ok,"Members share release management, release engineering and release strategies such as blue/green and canary.",12,False,0.578,0,False
+T0159,L2_079,L3_025,L4_008,Cloud Migration and Cloud-Native,ok,Members share migrating infrastructure and applications to the cloud and cloud-native approaches.,12,False,0.258,0,False
+T0160,L2_079,L3_025,L4_008,Google Cloud Platform Services,mixed,"Members are grouped by the word Cloud, covering GCP services, Cloudflare, Cloudera, Genesys Cloud and Azure items.",25,True,0.56,2,True
+T0161,L2_079,L3_025,L4_008,Cloud Infrastructure Architecture,ok,"Members share cloud infrastructure, architecture, design, orchestration and cost management, though a few outliers appear.",74,False,0.655,2,False
+T0162,L2_074,L3_024,L4_008,Metadata and Data Cataloging,ok,"Members share metadata management, data catalogs and documentation of metadata.",34,False,0.596,0,False
+T0163,L2_074,L3_024,L4_008,Document and Template Management,ok,"Members share document management systems, document control and template creation.",16,False,0.248,0,False
+T0164,L2_051,L3_013,L4_005,Data Warehouse Design,ok,"Members all concern data warehouse concepts, design, architecture and management.",23,False,0.946,0,False
+T0165,L2_077,L3_024,L4_008,Technical Documentation Writing,ok,"Members concern writing technical documents, specifications and user guides.",17,True,0.321,1,False
+T0166,L2_058,L3_017,L4_007,Case Management and Strategy,mixed,"Mostly legal case development and evaluation, but also includes business use cases and case-management software names such as CaseMap and ActionStep.",36,False,0.76,1,True
+T0167,L2_074,L3_024,L4_008,Standard Operating Procedures Documentation,ok,"Core members all concern drafting and developing SOPs, though a few outliers such as gRPC and SAS ODS are unrelated.",15,False,0.413,1,False
+T0168,L2_011,L3_003,L4_002,Hardware Installation and Configuration,ok,"Members share installing, configuring and supporting hardware and workstations, with a few stray product names.",69,False,0.634,0,False
+T0169,L2_011,L3_003,L4_002,Desktop Support and Virtual Desktops,ok,"Members concern desktop operating systems, desktop support and virtual desktop delivery.",11,False,0.404,0,False
+T0170,L2_077,L3_024,L4_008,Specification and Standards Development,mixed,"Members cover design specifications, standards development, CAD standards and signature development, which are loosely related.",11,False,0.149,0,True
+T0171,L2_074,L3_024,L4_008,IT and Process Documentation,ok,"Members share creating and maintaining system, process and design documentation.",30,True,0.487,1,False
+T0172,L2_057,L3_016,L4_006,Content and Media Analysis,mixed,"Members span content curation and delivery, social media analysis, media planning and sanitization, which are loosely related groups.",19,False,0.059,0,True
+T0173,L2_057,L3_016,L4_006,GIS and Geospatial Analysis,mixed,"Core members are GIS and spatial tools, but members also include map-reduce analytics, MAP enforcement and F-35 Mission Data.",20,False,0.843,0,True
+T0174,L2_065,L3_020,L4_007,Analytical Skills,vague,Members share only the generic word analytical and have no specific skill area.,23,True,0.606,3,True
+T0175,L2_065,L3_020,L4_007,Problem-Solving and Logical Reasoning,ok,"Members share problem solving, logical, critical and creative reasoning abilities, with a few stray items.",20,True,0.314,2,False
+T0176,L2_055,L3_016,L4_006,Cost and Impact Analysis,ok,"Members are cost, budget, financial and business impact analysis techniques.",18,False,0.361,0,False
+T0177,L2_045,L3_012,L4_004,Dispute and Conflict Resolution,ok,"Members cover dispute handling, conflict resolution and conflict-of-interest checks.",22,False,0.627,1,False
+T0178,L2_070,L3_022,L4_008,Metrics Design and Reporting,ok,"Members all concern defining, calculating, analyzing and reporting metrics.",14,False,0.476,0,False
+T0179,L2_075,L3_024,L4_008,Automation Tools and Scripting,ok,"Members share building and using automation, scripting and automation frameworks, with some stray product names.",26,True,0.66,3,False
+T0180,L2_070,L3_022,L4_008,Performance Management and Scorecards,ok,"Members center on performance management, evaluation, metrics, KPIs and scorecards.",17,False,0.451,1,False
+T0181,L2_070,L3_022,L4_008,Performance Monitoring and Benchmarking,ok,"Members center on application and system performance monitoring, analysis, tracing and benchmarking.",17,False,0.522,1,False
+T0182,L2_075,L3_024,L4_008,Source Code and Package Management,mixed,Version control and package management are mixed with unrelated 'program management' items grouped by the shared word.,24,False,0.293,1,True
+T0183,L2_034,L3_008,L4_003,Programming Paradigms and Compilers,ok,"Members cover programming paradigms, compiler design and CS fundamentals.",25,False,0.475,2,False
+T0184,L2_034,L3_008,L4_003,Programming and Coding Standards,mixed,"Generic programming terms are mixed with unrelated tools grouped by the 'Code' string (CodeDeploy, Veracode, PeopleCode).",16,True,0.57,1,True
+T0185,L2_070,L3_022,L4_008,Database Cluster Management,ok,"Members concern clusters, failover and Always On availability configuration and administration.",36,False,0.574,1,False
+T0186,L2_052,L3_013,L4_005,Big Data Technologies,ok,"All members are about big data platforms, processing and analysis.",13,False,0.587,0,False
+T0187,L2_029,L3_007,L4_003,Co-Prefixed Tool Names,mixed,"Unrelated tools and frameworks grouped by similar spelling (Co-, Flu-), not meaning.",10,False,0.17,0,True
+T0188,L2_075,L3_024,L4_008,Systems Development Life Cycle,ok,Members share systems engineering and software development lifecycle methodologies.,10,False,0.17,1,False
+T0189,L2_065,L3_020,L4_007,Research Design and Methods,ok,"Members share research methods, study design, and quantitative and qualitative research.",21,True,0.656,1,False
+T0190,L2_024,L3_006,L4_003,Immigration Law and Cases,ok,"Members share immigration law practice: asylum, removal defense, family and employment immigration, forms.",13,False,0.242,0,False
+T0191,L2_024,L3_006,L4_003,Visa Types and Applications,ok,"Members cover visa categories, eligibility and petitions such as L1, E2, H-1B.",17,False,0.573,0,False
+T0192,L2_063,L3_019,L4_007,Healthcare Data and Records,mixed,Healthcare data and medical records core is mixed with unrelated items like dietary supplements and personal care products.,39,False,0.748,0,True
+T0193,L2_067,L3_020,L4_007,Fact Finding Investigation,mixed,Fact-finding investigation members are grouped with FactSet and data warehouse fact/dimension terms that share only the word 'fact'.,10,False,0.344,0,True
+T0194,L2_055,L3_016,L4_006,Time Series Forecasting,ok,Members center on time series analysis and forecasting methods such as ARIMA and demand forecasting.,18,False,0.956,0,False
+T0195,L2_080,L3_025,L4_008,Platform Architecture and Services,mixed,"Members pair platform architecture terms with unrelated product names like Podio, Cúram, Ghost and J2EE.",16,False,0.207,1,True
+T0196,L2_014,L3_004,L4_002,Serverless Functions and Kubernetes,mixed,"Cloud function services are grouped with Kubernetes, Kafka and SQL window functions, which are linked mostly by the word function or operator.",18,True,0.318,1,True
+T0197,L2_014,L3_004,L4_002,AWS Cloud Services,ok,"Members are Amazon Web Services products and tooling such as EKS, EMR, S3 and Boto3.",39,True,0.63,5,False
+T0198,L2_013,L3_004,L4_002,Apache Software Projects,mixed,"Members are grouped by the shared Apache name though they cover web servers, data formats and stream processing.",9,False,0.58,0,True
+T0199,L2_014,L3_004,L4_002,Oracle Products and Database,ok,"Most members are Oracle database, cloud and enterprise applications, with a few stray items.",26,True,0.584,1,False
+T0200,L2_032,L3_008,L4_003,Mathematics and Financial Derivatives,mixed,Math topics like linear algebra and calculus are mixed with structured products and derivatives and math libraries.,14,False,0.346,0,True
+T0201,L2_032,L3_008,L4_003,Spreadsheet Formulas and Lookups,ok,"Members cover spreadsheet software and formulas such as VLOOKUP, SUMIFS and Excel functions.",12,False,0.409,1,False
+T0202,L2_070,L3_022,L4_008,Workload Prioritization and Management,ok,"Members share workload management, backlog and task prioritization, and caseload management.",11,True,0.417,1,False
+T0203,L2_075,L3_024,L4_008,Operations and Service Management,vague,Members share only the broad words management and operations across many different areas.,25,False,0.181,0,True
+T0204,L2_014,L3_004,L4_002,"Snowflake, GraphQL and Messaging",mixed,"Members are unrelated technologies grouped by spelling, such as SnowSQL, GraphQL, RabbitMQ and seq2seq.",11,False,0.598,0,True
+T0205,L2_014,L3_004,L4_002,NoSQL and Document Databases,mixed,"Centre is NoSQL/document databases (CosmosDB, CouchDB, MongoDB, DynamoDB), but the edge includes unrelated items such as Colab, IQVIA, Astronomer, Liquibase and JPA.",32,False,0.552,3,True
+T0206,L2_055,L3_016,L4_006,Econometric and Financial Modeling,ok,"Members share economic, econometric and financial forecasting model building.",26,False,0.517,0,False
+T0207,L2_060,L3_017,L4_007,Remediation Planning and Actions,ok,"Members share remediation (breach, audit findings, environmental), with a couple of outliers such as Refinitiv.",11,False,0.225,0,False
+T0208,L2_076,L3_024,L4_008,Build Tooling and Design-Build,mixed,"Combines software build tooling and automated builds with construction Design-Build delivery, which are unrelated senses of 'build'.",11,False,0.184,0,True
+T0209,L2_076,L3_024,L4_008,Architectural and Design Thinking,mixed,"Architectural design and reviews are mixed with graphic, visual and human-centered design and ML architecture.",21,False,0.661,1,True
+T0210,L2_080,L3_025,L4_008,REST API Development,ok,"Most members are REST and web service API design and development, with some web server and framework items at the edge.",63,False,0.55,4,False
+T0211,L2_014,L3_004,L4_002,SQL Server and Relational Databases,ok,"Members are SQL database products and SQL development, centred on SQL Server, MySQL and Oracle SQL.",85,True,0.729,9,False
+T0212,L2_034,L3_008,L4_003,Code Testing and Debugging,ok,"Members share writing, scanning, testing and debugging code.",22,True,0.734,2,False
+T0213,L2_074,L3_024,L4_008,Database Schema Design,ok,"Members concern schema definition, management and design, including XSD, DTD and schema registries.",13,False,0.056,0,False
+T0214,L2_048,L3_012,L4_004,Insurance Coverage Analysis,ok,"Members cover insurance policies, coverage interpretation, claims and pricing.",21,False,0.806,0,False
+T0215,L2_021,L3_005,L4_003,Acronym-Named Systems and Products,mixed,"Only four unrelated items (ACD systems, ACI management, Acumatica, ADLS Gen2), grouped by the shared 'AC/AD' spelling rather than meaning.",4,False,0.115,0,True
+T0216,L2_051,L3_013,L4_005,SQL Query Writing and Tuning,ok,"Members focus on writing, analyzing and optimizing queries and execution plans.",40,False,0.878,2,False
+T0217,L2_075,L3_024,L4_008,Workflow Design and Automation,ok,"Members share workflow and business process analysis, design, orchestration and optimization.",37,False,0.661,0,False
+T0218,L2_069,L3_021,L4_007,Advertising and Product Labeling,mixed,"Combines advertising/marketing systems with regulatory product labeling, plus stray items like AD Users & Computers.",23,False,0.451,0,True
+T0219,L2_051,L3_013,L4_005,Database Installation and Maintenance,ok,"Members cover installing, configuring, patching, upgrading and migrating databases.",20,False,0.637,0,False
+T0220,L2_075,L3_024,L4_008,Project Management,ok,"Members share managing, planning, scheduling and coordinating projects.",25,True,0.708,1,False
+T0221,L2_075,L3_024,L4_008,Agile Methodologies and Practices,ok,"Members are Agile, SAFe, Scrum and related delivery frameworks.",23,True,0.865,3,False
+T0222,L2_056,L3_016,L4_006,Optimization Techniques,mixed,"Shares the word optimization but spans algorithmic, ML, code-level, cost and conversion-rate optimization.",35,False,0.793,3,True
+T0223,L2_055,L3_016,L4_006,Statistical Analysis and Modeling,ok,"Members cover statistical methods such as regression, inference and Bayesian statistics.",102,False,0.577,1,False
+T0224,L2_055,L3_016,L4_006,Trend Analysis and Forecasting,ok,Members are about identifying and analyzing market and data trends.,10,False,0.624,1,False
+T0225,L2_076,L3_024,L4_008,Software and System Architecture,ok,"Members concern architecture design for software, systems, solutions and information.",13,False,0.404,0,False
+T0226,L2_056,L3_016,L4_006,Dimensional Data Modeling,ok,"Most members are dimensional modeling for data warehouses, with a few geometric or reduction outliers.",13,False,0.576,0,False
+T0227,L2_016,L3_004,L4_002,Named Network Systems,mixed,Members are unrelated product and network names grouped by the shared 'net' string.,5,False,0.499,0,True
+T0228,L2_069,L3_021,L4_007,Marketing Strategy and Measurement,ok,"Members center on marketing strategy, attribution, measurement and pricing.",40,False,0.546,0,False
+T0229,L2_035,L3_008,L4_003,Medical CPT Coding,ok,Both members are CPT/ICD medical billing code sets.,2,False,0.23,0,False
+T0230,L2_068,L3_021,L4_007,Technology Implementation Strategy,ok,Members center on strategy development and technology implementation planning.,16,True,0.303,2,False
+T0231,L2_075,L3_024,L4_008,Roadmap and Capacity Planning,vague,"Members share only the word planning across roadmap, route, capacity, continuity, and sprint planning, which are different kinds of planning.",26,True,0.624,2,True
+T0232,L2_069,L3_021,L4_007,Product Lifecycle Management,ok,"Members cover product lifecycle, roadmap, strategy and backlog management.",16,False,0.423,0,False
+T0233,L2_068,L3_021,L4_007,Client Relationship Management,ok,"Members cover building and maintaining client relationships, communication, and engagement.",33,False,0.68,2,False
+T0234,L2_069,L3_021,L4_007,Customer Service and Communication,ok,"Members all concern customer-focused service, support, and communication.",13,True,0.623,1,False
+T0235,L2_075,L3_024,L4_008,Software Engineering Best Practices,ok,Members cover software engineering and SRE principles and best practices.,11,False,0.317,0,False
+T0236,L2_080,L3_025,L4_008,Interface and Application Design,mixed,"Members combine UI design, application development, and product-specific names like App Designer and Plant Applications.",17,False,0.368,1,True
+T0237,L2_066,L3_020,L4_007,Legal Discovery Drafting,ok,"Most members are discovery requests and responses in litigation, with a few stray terms.",41,False,0.877,0,False
+T0238,L2_044,L3_011,L4_004,Civil Litigation Defense,mixed,"The large cluster spans many litigation types, claims management, and general legal practice.",120,False,0.77,0,True
+T0239,L2_048,L3_012,L4_004,Claims Processing and Investigation,ok,"Members concern handling, investigating, and analyzing claims.",14,False,0.391,0,False
+T0240,L2_068,L3_021,L4_007,Stakeholder Engagement and Influencing,ok,"Members center on engaging, managing and influencing stakeholders and building partnerships.",13,True,0.089,2,False
+T0241,L2_053,L3_014,L4_006,Model Evaluation and Validation,vague,"Members share the broad word 'model' across validation, calibration, development and simulation.",22,False,0.503,0,True
+T0242,L2_053,L3_014,L4_006,Model Deployment and Lifecycle,ok,"Members cover deploying, serving, versioning and registering ML models in production.",11,False,0.329,0,False
+T0243,L2_048,L3_012,L4_004,Insurance Contracts and Underwriting,ok,"Members share underwriting and title insurance review, negotiation and claims work.",13,False,0.201,0,False
+T0244,L2_055,L3_016,L4_006,Data Analytics,vague,"Members share the broad word analytics across web, business, strategic and data analytics.",53,False,0.599,1,True
+T0245,L2_068,L3_021,L4_007,Training Material Development,ok,Most members concern creating and developing training materials and programs.,33,True,0.723,1,False
+T0246,L2_068,L3_021,L4_007,HR Counseling and Onboarding,mixed,"Members mix HR policy, onboarding, recruitment, and various counseling and outreach topics that are unrelated to each other.",28,False,0.381,0,True
+T0247,L2_051,L3_013,L4_005,Database Architecture and Optimization,ok,"Members share database architecture design, development and optimization.",11,False,0.136,0,False
+T0248,L2_051,L3_013,L4_005,Relational Database Design,ok,Members share relational and dimensional database concepts and design.,45,False,0.48,2,False
+T0249,L2_046,L3_012,L4_004,Licensing and License Agreements,ok,"Members share license management, drafting and negotiation of licensing agreements.",28,False,0.846,0,False
+T0250,L2_038,L3_009,L4_004,Regulatory Filings Preparation,ok,Members are about preparing SEC and other regulatory filings.,13,False,0.069,0,False
+T0251,L2_045,L3_012,L4_004,Arbitration and Mediation Support,ok,"Members cover supporting arbitration, mediation, and trial proceedings.",14,False,0.662,0,False
+T0252,L2_068,L3_021,L4_007,"Supervision, Facilitation and Mentoring",mixed,"Members combine supervision, meeting facilitation, mentoring and talent acquisition/data analysis, which are separate areas.",20,True,0.234,5,True
+T0253,L2_068,L3_021,L4_007,Team Collaboration and Management,mixed,"Core members are teamwork and team leadership, but the edge includes unrelated items like TeamCity, red teaming, Kanban, and self-healing grouped by the word team.",67,True,0.55,13,True
+T0254,L2_036,L3_009,L4_004,Motion Practice Drafting,ok,"Nearly all members concern drafting, filing and handling legal motions, with only a couple of outliers.",20,False,0.763,0,False
+T0255,L2_052,L3_013,L4_005,Data Extraction and Transformation,ok,"Members share ETL, data extraction, manipulation, and transformation work.",77,False,0.506,1,False
+T0256,L2_044,L3_011,L4_004,Trusts and Estates Law,ok,"Members cover trust, estate planning, probate administration and related document drafting.",38,False,0.899,0,False
+T0257,L2_038,L3_009,L4_004,Subpoena Preparation and Response,ok,"Members all concern reviewing, drafting and responding to subpoenas.",12,False,0.548,0,False
+T0258,L2_052,L3_013,L4_005,Master Data Management,ok,Members center on master data and data and records management practices.,14,False,0.444,1,False
+T0259,L2_042,L3_011,L4_004,Competition and Consumer Law,mixed,Competition and consumer protection law is joined with unrelated items such as tax incentives and benefit plan configuration.,11,False,0.203,0,True
+T0260,L2_065,L3_020,L4_007,Presenting Data Results,ok,"Members all concern communicating analysis findings, reports and data insights to audiences.",11,False,0.222,0,False
+T0261,L2_065,L3_020,L4_007,Communication Strategy and Planning,mixed,"Members mix communication strategy, technical/non-technical communication, and interpersonal traits like diplomacy and persuasion.",10,True,0.11,2,True
+T0262,L2_065,L3_020,L4_007,Verbal and Written Communication,ok,"Members share oral, written, and interpersonal communication abilities.",56,True,0.612,8,False
+T0263,L2_052,L3_013,L4_005,Data Lake and Platform Building,ok,"Members cover building and managing data lakes, lakehouses, marts, cubes and data platforms.",41,False,0.456,1,False
+T0264,L2_030,L3_007,L4_003,API and Integration Tools,mixed,"Only two members, FastAPI and Dell Boomi, which are unrelated tools grouped by little shared meaning.",2,False,0.232,0,True
+T0265,L2_049,L3_012,L4_004,Mergers and Acquisitions Transactions,ok,"Most members are M&A and corporate or commercial transaction work, though a few edge items (OEM, B2B) stray.",26,False,0.487,0,False
+T0266,L2_052,L3_013,L4_005,Streaming Data Pipelines,ok,Members all concern building and managing data pipelines and stream processing.,37,False,0.583,1,False
+T0267,L2_080,L3_025,L4_008,Pipeline Building and Architecture,vague,"Members share the word pipeline across build, release, feature and ingestion pipelines without a single clear domain.",18,False,0.696,0,True
+T0269,L2_042,L3_011,L4_004,Real Estate and Property Law,ok,"Members all concern real property, housing, landlord-tenant and real estate contract law.",21,False,0.792,0,False
+T0271,L2_049,L3_012,L4_004,Billing and Invoice Auditing,ok,"Members share billing preparation, reconciliation, invoicing and billing audits.",29,False,0.691,0,False
+T0272,L2_064,L3_019,L4_007,Audit Planning and Execution,ok,"Members all concern conducting, managing and reporting on audits such as IT, internal and QMS audits.",20,False,0.651,1,False
+T0273,L2_050,L3_012,L4_004,Purchase Order Processing,ok,Members center on creating and processing purchase orders and order entry.,12,False,0.084,0,False
+T0274,L2_039,L3_010,L4_004,Legal Evidence Analysis,ok,"Members share collecting, evaluating and applying rules of evidence.",10,False,0.18,0,False
+T0275,L2_039,L3_010,L4_004,Courtroom Advocacy and Hearings,ok,"Members share trial advocacy, court appearances and hearings.",10,False,0.066,0,False
+T0276,L2_029,L3_007,L4_003,Misspelled IT Tools,mixed,"Unrelated tools, misspellings and a compliance framework (Nutanix, Zscaler, Alteryx typos, FedRAMP) with no common skill area.",7,False,0.568,0,True
+T0277,L2_011,L3_003,L4_002,X-Prefixed Software Products,mixed,Unrelated products grouped only by the shared leading X in their names.,4,False,0.371,0,True
+T0278,L2_064,L3_019,L4_007,Regulatory Analysis and Compliance,ok,"Members share regulatory analysis, exams, audits, documentation and strategy.",31,False,0.599,0,False
+T0279,L2_064,L3_019,L4_007,Compliance Program Development,ok,"Members cover designing, implementing and managing compliance programs and processes.",64,False,0.777,1,False
+T0280,L2_036,L3_009,L4_004,Deposition Preparation and Handling,ok,"All members concern preparing, taking, defending and summarizing depositions.",15,False,0.639,0,False
+T0281,L2_063,L3_019,L4_007,Healthcare Regulatory Requirements,ok,"Members center on healthcare, pharma and medical device laws and regulations such as FDA, Medicare and 21 CFR 820, with a few stray tools (EMR, HL7, Komodo).",40,False,0.598,1,False
+T0282,L2_049,L3_012,L4_004,Accounting and Financial Management,mixed,"Members span accounting, payables, payroll, treasury and budgeting plus unrelated software and product names like Aderant and Wealth Docs.",28,False,0.401,0,True
+T0283,L2_049,L3_012,L4_004,Expense and Revenue Reporting,mixed,"Expense report handling, revenue metrics (ARR, ROAS, ASC 606) and accounting software are loosely related finance items rather than one skill.",12,False,0.304,0,True
+T0284,L2_041,L3_011,L4_004,Federal Regulations Compliance,ok,"Members are US federal regulation sets (CFR, FMCSR, FAA, FAR) that share a federal regulatory framing.",10,False,0.409,0,False
+T0285,L2_041,L3_011,L4_004,Nuclear and Federal Regulations,mixed,"Members are a small set of unrelated regulation names (NRC, HUD, FDA 21 CFR part 11, ex-US) grouped by the word regulations.",7,False,0.154,0,True
+T0286,L2_042,L3_011,L4_004,Banking and AML Regulations,ok,"Members mostly cover financial compliance law such as the Bank Secrecy Act, AML, sanctions, OFAC and export controls, with a few outliers (ERISA, WCAB, SOC1/2).",32,False,0.535,0,False
+T0287,L2_059,L3_017,L4_007,Risk Assessment and Reporting,ok,"Members all concern performing, evaluating and documenting risk assessments.",16,True,0.446,1,False
+T0288,L2_059,L3_017,L4_007,Enterprise Risk Management Frameworks,ok,"Members share risk management practice and frameworks (ERM, model, operational, third-party, NIST RMF).",22,True,0.609,1,False
+T0289,L2_043,L3_011,L4_004,Discrimination and Harassment Claims,ok,"Members all concern workplace discrimination, harassment and retaliation claims, law and compliance.",15,False,0.517,0,False
+T0290,L2_069,L3_021,L4_007,Vendor Management and Risk,ok,"Members all concern vendor selection, evaluation, contracts, oversight and risk.",15,False,0.583,1,False
+T0291,L2_039,L3_010,L4_004,Witness Examination and Cross-Examination,ok,"Members concern examining and cross-examining witnesses and related hearing or oath procedures, though a few like test witnessing and Intertest are off-topic.",10,False,0.405,0,False
+T0292,L2_049,L3_012,L4_004,Securities and Capital Financing,mixed,"Members span debt and equity financing, funds, prime brokerage, project finance and venture capital, which are several different finance areas.",80,False,0.377,0,True
+T0293,L2_042,L3_011,L4_004,Securities Law and SEC Regulations,ok,"Members share securities regulation: SEC and FINRA rules and the 1933, 1934 and 1940 Acts.",44,False,0.53,0,False
+T0294,L2_039,L3_010,L4_004,Trial Preparation and Representation,ok,"Members share trial work in litigation (preparation, strategy, presentation, examinations), with a few outlier tools.",28,False,0.589,0,False
+T0295,L2_039,L3_010,L4_004,Trial and Witness Preparation,ok,"Members are about preparing witnesses, trial binders, exhibits and hearing materials, with only a stray outlier like FFPE.",21,False,0.548,0,False
+T0296,L2_045,L3_012,L4_004,Contract Lifecycle Management Systems,ok,"Members share contract management, databases, software and administration.",14,False,0.53,0,False
+T0297,L2_043,L3_011,L4_004,Disability and Accessibility Law,ok,"Members center on disability, accessibility and special education law and practice, though web accessibility and benefits add some spread.",10,False,0.234,0,False
+T0298,L2_045,L3_012,L4_004,Commercial Agreement Drafting,ok,"Members center on drafting, reviewing and negotiating contracts and agreements, though the long tail drifts to settlements and other items.",269,False,0.329,1,False
+T0299,L2_047,L3_012,L4_004,Lease Drafting,ok,Members all concern drafting and reviewing leases of various types.,12,False,0.522,0,False
+T0300,L2_029,L3_007,L4_003,Software Product Names,mixed,Members are unrelated software and tool brand names grouped by shared name fragments like Open or View rather than a common skill.,39,False,0.372,1,True
+T0301,L2_044,L3_011,L4_004,Court Rules and Procedure,ok,"Members cover state and federal court rules, filing procedures and legal procedure, with some statute-specific items.",95,False,0.571,0,False
+T0302,L2_061,L3_018,L4_007,Board Minutes and Resolutions Preparation,ok,"Members are about preparing meeting minutes, board materials and corporate resolutions.",10,False,0.203,0,False
+T0303,L2_042,L3_011,L4_004,Environmental and Public Interest Law,ok,"Members are environmental, natural resource, water and civil rights statutes and areas of law.",15,False,0.324,0,False
+T0304,L2_042,L3_011,L4_004,Employment and Labor Law,ok,"Members share employment, labor and workers' compensation law, including specific statutes and state laws.",31,False,0.492,0,False
+T0305,L2_044,L3_011,L4_004,Legal Analysis and Research,ok,"Members focus on legal analysis, research, interpretation and writing, with minor outliers.",52,False,0.543,0,False
+T0306,L2_044,L3_011,L4_004,Legal Risk and Outside Counsel Management,ok,"Members cover legal risk management, advising and monitoring or managing outside counsel.",20,False,0.314,1,False
+T0307,L2_062,L3_018,L4_007,Disclosure Document Drafting,ok,"Members cover drafting and preparing disclosure statements, schedules and public or ESG disclosures.",12,False,0.389,0,False
+T0308,L2_020,L3_005,L4_003,NIST Security Standards,ok,All members refer to NIST SP 800 series cybersecurity standards and controls.,5,False,0.585,0,False
+T0309,L2_050,L3_012,L4_004,Closing Preparation and Coordination,ok,"Members cover preparing closing documents and coordinating loan, escrow and real estate closings.",14,False,0.641,0,False
+T0310,L2_037,L3_009,L4_004,Estate and Real Estate Document Preparation,ok,"Members are preparation of estate, probate, closing, mortgage and foreclosure legal documents such as wills and deeds.",15,False,0.101,0,False
+T0311,L2_037,L3_009,L4_004,Legal Document Preparation,mixed,"Members share the words document and preparation but range from court filings to tax forms, config files and RMA issuing.",64,False,0.405,0,True
+T0312,L2_036,L3_009,L4_004,Proposal and RFP Drafting,mixed,"Proposal and RFP writing is joined by request for production, grant preparation and unrelated items like production ready code.",16,False,0.343,0,True
+T0313,L2_036,L3_009,L4_004,Business Document Drafting,mixed,"Members span drafting of reports, RFPs, SOWs, SLAs and engineering documents, a broad set of document types with varied domains.",31,False,0.281,0,True
+T0314,L2_025,L3_006,L4_003,I-9 Reverification,ok,Single member that names one specific employment eligibility verification task.,1,False,0.584,0,False
+T0315,L2_037,L3_009,L4_004,Legal Brief Drafting,ok,"Members are about drafting, formatting and revising legal briefs and related litigation documents, with minor outliers.",12,False,0.037,0,False
+T0316,L2_023,L3_005,L4_003,CI/CD Pipelines,ok,"Most members are CI/CD pipeline and tooling phrases, though a few strays (CICS, ISCSI) are grouped by spelling.",34,True,0.872,3,False
+T0317,L2_023,L3_005,L4_003,"SSO, SLA and Federation",mixed,"Members mix SSO federation, SLA management, SSIS and unrelated items like Executive Orders, grouped by acronym similarity.",16,False,0.531,0,True
+T0318,L2_037,L3_009,L4_004,Pleadings and Motion Practice,ok,"Members cover preparing and reviewing pleadings, motions, discovery responses, summons and complaints in litigation.",42,False,0.307,0,False
+T0320,L2_029,L3_007,L4_003,Web Programming Languages and Frameworks,ok,"Members are programming languages, web markup and related frameworks and build tools like JavaScript, Python, Ruby on Rails and Maven.",42,True,0.523,10,False
+T0321,L2_031,L3_007,L4_003,"Java Testing, JWT, JD Edwards",mixed,"Three unrelated items (jmockit, JWT token, JD Edwards) grouped by the shared 'j' prefix.",3,False,0.196,0,True
+T0322,L2_037,L3_009,L4_004,Legal Letter Drafting,ok,"Members are drafting and review of legal letters and notices such as demand, engagement and cease and desist letters.",23,False,0.245,0,False
+T0323,L2_037,L3_009,L4_004,Legal Document Drafting,mixed,"Members draft assorted legal documents (statements, petitions, amendments, tables of authorities) with no tight common subject, and the drafting task is generic.",10,False,0.098,0,True
+T0324,L2_029,L3_007,L4_003,Assorted R-Named Products,mixed,"Unrelated items (a network device, ad metric, CTRM software, test equipment brand) share only an initial letter.",4,False,0.392,0,True
+T0325,L2_021,L3_005,L4_003,"EMR, ECF and ECS Systems",mixed,"Members are unrelated systems (EMR, court filing, Dell storage, AWS Fargate) grouped by similar acronyms.",5,False,0.292,0,True
+T0326,L2_027,L3_007,L4_003,Chi-Square and Kustomize,mixed,A statistical test and a Kubernetes configuration tool are unrelated.,2,False,0.253,0,True
+T0327,L2_023,L3_005,L4_003,SCCM Deployment and Packaging,mixed,"SCCM deployment and application packaging are related, but CCC Macros and S-Corps are unrelated items grouped by spelling.",5,False,0.462,0,True
+T0328,L2_026,L3_006,L4_003,NAT Translation,ok,"Single member about network address translation, a clear networking skill.",1,False,0.17,0,False
+T0329,L2_022,L3_005,L4_003,APC and Polycom Hardware,mixed,"Two unrelated hardware products (UPS management card, conferencing equipment) with no shared skill area.",2,False,0.527,0,True
+T0330,L2_022,L3_005,L4_003,GRC Tools and GCP,mixed,"Members pair governance, risk and compliance tooling with Google Cloud inspections, which are unrelated areas grouped by acronym-like spelling.",5,False,0.304,0,True
+T0331,L2_029,L3_007,L4_003,Miscellaneous AI Agent Tools,mixed,"AutoGPT and AgentGPT are AI agents, while PCT Scope and GE Proficy are unrelated industrial software products.",4,False,0.445,0,True
+T0332,L2_017,L3_005,L4_003,IAM Administration and Policies,mixed,"IAM members share identity access management, but IPAM technology and UM/UIM insurance coverage are unrelated and grouped only by acronym spelling.",5,False,0.667,0,True
+T0333,L2_018,L3_005,L4_003,ABAP CDS and Clarity PPM,mixed,SAP ABAP CDS Views and Clarity PPM project portfolio management are unrelated tools.,2,False,0.451,0,True
+T0334,L2_029,L3_007,L4_003,Security Analysis and Telephony Tools,mixed,"Members span SIP trunks (telephony), reverse engineering tools, malware sandbox and Harness CI/CD, with no shared skill area.",4,False,0.17,0,True
+T0335,L2_029,L3_007,L4_003,Data Governance and IT Tools,mixed,"Members are a grab bag of unrelated products (Collibra, Teradata, Grafana, FreeBSD, Thycotic) spanning data governance, databases, monitoring, OS and privileged access.",13,False,0.265,0,True
+T0337,L2_019,L3_005,L4_003,APM Tools,vague,"Single member 'APM tools' is ambiguous, could be application performance monitoring or asset performance management.",1,False,0.605,0,True
+T0338,L2_007,L3_002,L4_001,F5 BIG-IP Application Delivery,ok,Both members refer to F5 BIG-IP application delivery controllers.,2,False,0.199,0,False
+T0339,L2_029,L3_007,L4_003,Assorted Named Software Tools,mixed,"PyTesseract (OCR library), Fortinet (network security vendor) and Prefect (workflow orchestration) are unrelated.",3,False,0.143,0,True
+T0340,L2_029,L3_007,L4_003,Miscellaneous Named Software Products,mixed,"Members are unrelated products spanning debugging, network analyzers, data orchestration, forecasting, e-signature and court records.",9,False,0.144,0,True
+T0341,L2_029,L3_007,L4_003,Data and DevOps Tool Names,mixed,"Members are unrelated product names (Jupyter, Spinnaker, PyTorch, SaltStack, MagicDraw, SIPRNet, Fiddler, Parquet, Pentaho Kettle) spanning ML, deployment, modeling, networking, and data formats, grouped only as tool names.",9,False,0.204,0,True
+T0342,L2_027,L3_007,L4_003,Sisense Analytics Platform,mixed,"Only two members: Sisense is a BI tool while 'Options' is a generic word, so they share no clear skill area.",2,False,0.131,0,True
+T9001,L2_029,L3_007,L4_003,Unsorted named tools (AI/Data),bucket,co-occurrence / definition reassignment found no topic,41,False,,0,False
+T9002,L2_029,L3_007,L4_003,Unsorted named tools (IT),bucket,co-occurrence / definition reassignment found no topic,71,False,,0,False
+T9003,L2_029,L3_007,L4_003,Unsorted named tools (Legal),bucket,co-occurrence / definition reassignment found no topic,11,False,,0,False
