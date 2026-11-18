@@ -1,6 +1,6 @@
 """The loader finds new-format cache entries through the key manifest, and old ones through the legacy key.
 
-    py -m pytest tests/test_cache_manifest.py -q
+    py -m pytest old/tests/test_cache_manifest.py -q
 """
 import hashlib
 import json
@@ -9,7 +9,9 @@ from pathlib import Path
 
 import pandas as pd
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+ROOT = Path(__file__).resolve().parents[2]  # archived under old/tests (2026-11-18)
+sys.path.insert(0, str(ROOT / "src"))
+sys.path.insert(0, str(ROOT / "old" / "src"))
 import extract_skills as ex  # noqa: E402
 import load_supabase as ls  # noqa: E402
 

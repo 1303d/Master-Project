@@ -3895,3 +3895,13 @@ recorded_at,run_id,model,posting_id,batch,input_tokens,cache_write_5m,cache_writ
 2026-11-18T21:38:29+00:00,bucket_check_v1,claude-sonnet-5-5,q0009,True,1926,0,0,538,995,0.006928
 2026-11-18T21:38:29+00:00,bucket_check_v1,claude-sonnet-5-5,q0015,True,1868,0,0,538,1001,0.006900
 2026-11-18T21:38:29+00:00,bucket_check_v1,claude-sonnet-5-5,q0008,True,1818,0,0,538,999,0.006840
+2026-11-18T23:55:19+00:00,skill_rerank_v1_dev,claude-sonnet-5-5,I23,True,3037,0,0,0,511,0.005592
+2026-11-18T23:55:19+00:00,skill_rerank_v1_dev,claude-sonnet-5-5,I01,True,3033,0,0,0,238,0.004223
+2026-11-18T23:55:19+00:00,skill_rerank_v1_dev,claude-sonnet-5-5,I03,True,3116,0,0,0,454,0.005386
+2026-11-18T23:55:19+00:00,skill_rerank_v1_dev,claude-sonnet-5-5,I04,True,2918,0,0,0,252,0.004178
+2026-11-18T23:55:19+00:00,skill_rerank_v1_dev,claude-sonnet-5-5,I02,True,2961,0,0,0,301,0.004466
+2026-11-18T23:55:19+00:00,skill_rerank_v1_dev,claude-sonnet-5-5,I11,True,2963,0,0,0,386,0.004893
+2026-11-18T23:55:19+00:00,skill_rerank_v1_dev,claude-sonnet-5-5,I12,True,2887,0,0,0,411,0.004942
+2026-11-18T23:55:19+00:00,skill_rerank_v1_dev,claude-sonnet-5-5,I22,True,3192,0,0,0,398,0.005182
+2026-11-18T23:55:19+00:00,skill_rerank_v1_dev,claude-sonnet-5-5,I21,True,3036,0,0,0,409,0.005081
+2026-11-18T23:55:19+00:00,skill_rerank_v1_dev,claude-sonnet-5-5,I13,True,3228,0,0,0,494,0.005698

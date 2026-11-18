@@ -570,3 +570,6 @@ AI reviews choosing v9a. Caveat: no fully human review of v9 vs v9a; the surpris
   yet), and test v2 (template `data/gold/initiatives_test_v2_15.csv` stays empty).
 - This week: finish the skills side so Priyanka can start Docker / deployment: restructure into `old/`, final data
   model, Supabase reload (drop needs confirmation), JD-builder views, plan to move the repo out of Google Drive.
+- **Fusion + re-rank (dev):** skill nDCG@10 0.442 / Recall 0.377 (msgbatch_01XfWjkyvBdPaWeiSKGijFaF, ~$0.1). The
+  pre-registered rule would pick **direct-only (0.490)**; the choice is **not applied** (direct path paused until after
+  Friday). Caveat stands: 10 GPT-labelled dev initiatives only.

@@ -1,6 +1,6 @@
 """merge_runs.py: an empty or identical second run changes nothing; repeats are dropped with evaluate.py's norm().
 
-    py -m pytest tests/test_merge_runs.py -q
+    py -m pytest old/tests/test_merge_runs.py -q
 """
 import sys
 from pathlib import Path
@@ -8,8 +8,9 @@ from pathlib import Path
 import pandas as pd
 import pytest
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "scripts"))
+ROOT = Path(__file__).resolve().parents[2]  # archived under old/tests (2026-11-18)
+sys.path.insert(0, str(ROOT / "src"))
+sys.path.insert(0, str(ROOT / "old" / "scripts"))
 import merge_runs as mr  # noqa: E402
 
 COLS = ["statement_id", "posting_id", "skill", "evidence", "evidence_in_text", "provider", "model", "prompt_version"]

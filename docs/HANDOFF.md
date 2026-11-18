@@ -1,6 +1,12 @@
 # HANDOFF — Section B Skill Taxonomy
 
 ## ▶ RESUME HERE (2026-11-18, late) — Sprint 3–4 CLOSED; next = skill relationships (decisions open)
+**Restructure done (2026-11-18):** the top level holds only the current pipeline (README.md table); Sprint 1–4 v1
+code, prompts, reports, the old UI (`app/`), old SQL and old docs are in `old/` with the same structure (git mv, history
+kept). Tests: `python -m pytest -q tests old/tests` → 51 passed, 1 skipped (the old-gold-split reproduction test is
+archived and skipped by rule). `data/` was not moved (kept code reads `data/gold/...` paths). Direct initiative path,
+test v2 and the Section A assessment are **paused until after Friday's meeting**.
+
 **Sprint 3–4 is closed.** Final layout: `data/processed/sprint3_batch3s_2026-11-18/sprint4_er_final/`
 (`topic_names.csv`, `hierarchy.csv`, `skill_membership.csv` with columns `tree` Concept/Tools and `cross_sector`).
 Report: `reports/sprint4_3s_er_final/tools_v2_report.md`; earlier steps `reports/sprint4_3s_er_tools/tools_report.md`,

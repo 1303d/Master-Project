@@ -12,7 +12,7 @@ make:  for each run, picks N random topics with >= 6 clustered members. Each ite
        (cosine below the median of all candidates). Items of both runs are shuffled together, so the rater does not
        know which method made a topic (blind). Writes reports/intrusion/items.json (what the UI shows, no answers)
        and key.json (method, topic, intruder). Refuses to overwrite: answers would stop matching their items.
-score: reads answers.csv (written by the UI, app/static/intrusion.html) and prints the share of intruders found per
+score: reads answers.csv (written by the UI, old/app/static/intrusion.html, archived) and prints the share of intruders found per
        run, with a 95% Wilson interval. Chance = 1/6. Higher = more coherent topics (Chang et al. 2009).
 """
 import argparse

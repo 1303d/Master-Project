@@ -7,10 +7,10 @@
 Input: data/processed/sprint3_batch3s_2026-11-18/canonical/ (embeddings, clusters/hdbscan_10_umap10_ms1, skill_links.csv
 = ESCO/O*NET only, library_3s/library.csv, stability_topics_*.csv). Lightcast is never shown or written here.
 Naming: prompt prompts/topic_naming_batch_v1.txt (unchanged from Sprint 4 v1), 10 topics per request; payload as in
-src/name_topics.py: 10 central skills (cosine to the topic centroid), up to 10 further members centre -> edge, up to 5
+old/src/name_topics.py: 10 central skills (cosine to the topic centroid), up to 10 further members centre -> edge, up to 5
 ESCO hints, central skills of the 3 nearest topics. claude-sonnet-5-5, effort medium, strict JSON schema, Batch API.
 Cache: cache/anthropic/topic_naming_3s/<sha256(model|prompt sha|settings|payload)>.json; spend -> spend ledger.
-Hierarchy: Ward on unit topic centroids (as src/build_hierarchy.py); candidate cuts A-D (L2/L3/L4 group counts as in
+Hierarchy: Ward on unit topic centroids (as old/src/build_hierarchy.py); candidate cuts A-D (L2/L3/L4 group counts as in
 Sprint 4 v1); the cut is chosen by the pre-set rule: L2 in 40..80 and top level (L4) in 8..15.
 Cross-sector branch: the library-3s skills (>= 2 of 3 sectors, >= 3 postings each) get branch = "Cross-sector".
 Review flags: naming flag vague / mixed / not_a_skill.

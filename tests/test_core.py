@@ -14,6 +14,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
+sys.path.append(str(ROOT / "old" / "src"))  # archived modules (e.g. db) tested here, 2026-11-18
 
 from evaluate import match, norm  # noqa: E402
 from extract_skills import validate_output  # noqa: E402
@@ -92,13 +93,3 @@ def test_text_hash_ignores_case_and_spacing():
     assert db.text_hash("Data Analyst") != db.text_hash("Data Scientist")
 
 
-# ---------- official evaluation ----------
-def test_reproduce_official_test_score():
-    if not (ROOT / "data" / "processed" / "statements_qwen_qwen3.8-27b_v3.csv").exists():
-        pytest.skip("extraction output not on this machine (data/processed is shared via Drive)")
-    out = subprocess.run([sys.executable, str(ROOT / "src" / "evaluate.py"), "--model", "qwen/qwen3.8-27b",
-                          "--tag", "v3", "--split", "test"], capture_output=True, text=True, check=True).stdout
-    row = next(line for line in out.splitlines() if line.startswith("| **All**"))
-    cells = [c.strip() for c in row.strip("|").split("|")]
-    assert cells[1:4] == ["50", "649", "657"]          # postings, gold skills, predicted (gold after 2026-10-21 review)
-    assert (cells[6], cells[9]) == ("0.66", "0.74")    # strict F1, lenient F1

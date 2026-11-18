@@ -1,5 +1,6 @@
 # CLAUDE.md — Skill Taxonomy (Section B)
 
+> **Layout (2026-11-18):** top level = current pipeline (see README.md); Sprint 1–4 v1 code, prompts and reports are in `old/` (same structure).
 > **Detailed working state, history and next steps live in [docs/HANDOFF.md](docs/HANDOFF.md).**
 > Read it first when resuming. The user's personal reply-style rules are in `~/.claude/CLAUDE.md`.
 > **Missing context?** If something from earlier work is unclear and not in HANDOFF.md, search the original
@@ -24,7 +25,7 @@ Newer parts (pipeline, Supabase, UI, tests) are listed in README.md "Live pipeli
 | `src/clean_postings.py` | Normalises text, **tags** (does not drop) duplicates/short/missing → `data/interim/postings_clean.parquet` |
 | `src/make_gold_sample.py` | Picks 100 usable postings stratified by sector → `data/gold/gold_labels.csv`. Refuses to overwrite an existing file |
 | `src/gold_tool.py` | Labelling helper: `show N`, `save N ...`, `status`. Masks emails/phones on display |
-| `src/check_gold.py` | Cross-checks gold labels against posting text ("NOT IN TEXT") and lists dropped suggestions ("DROPPED") |
+| `old/src/check_gold.py` (archived) | Cross-checks gold labels against posting text ("NOT IN TEXT") and lists dropped suggestions ("DROPPED") |
 | `data/raw/linkedin/` | Raw Kaggle files (postings.csv 517 MB + jobs/, companies/, mappings/). Never edit |
 | `data/interim/` | Cleaned, tagged postings |
 | `data/gold/` | Gold set (`gold_labels.csv`), `LABELING_RULES.md`, `gold_example.xlsx` (3 worked examples) |
@@ -45,7 +46,7 @@ py src/make_gold_sample.py      # only if data/gold/gold_labels.csv does not exi
 py src/gold_tool.py status
 py src/gold_tool.py show 8
 py src/gold_tool.py save 8 --by Dhanush --suggested "a; b" --gold "a; c" [--notes "..."] [--sector "Legal"]
-py src/check_gold.py
+py old/src/check_gold.py   (archived Sprint 1-2 tool)
 ```
 Git repo (push to `main` only when asked). Python 3.11 at `C:\Users\dhanu\AppData\Local\Programs\Python\Python311`
 — use that full path: since 2026-10-20 `py` resolves to a venv without pandas.
@@ -108,7 +109,7 @@ Git repo (push to `main` only when asked). Python 3.11 at `C:\Users\dhanu\AppDat
   `sprint-5/*.xlsx` (gitignored; selected sub-categories, hand-copied). Since 2026-11-18 (Dhanush) `src/link_reference.py
   --lightcast` reads their `skill_name` column only, as a third reference; never their decision columns, and
   Lightcast names stay out of public outputs. ESCO v1.2 + O\*NET 31.0 remain the reference for skill vs trait.
-- Two contact maskers: `make_gold_postings.py` (US phones only, gold set) and `gold_tool.hide_contacts`
+- Two contact maskers: `old/src/make_gold_postings.py` (US phones only, gold set) and `gold_tool.hide_contacts`
   (broader, also masks some dates; used for the sample and Greenhouse). Do not change either: caches key on text.
 - Two project folders exist: this one and an older `C:\Master's Project` (space) with an ETL for a
   **2026-only** corpus and a note that free Lightcast access is nonprofit-only/capped. See HANDOFF.
