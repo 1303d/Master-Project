@@ -40,6 +40,10 @@ FLAGS = ["ok", "vague", "mixed", "not_a_skill"]
 CUTS = {"A": (100, 30, 10), "B": (80, 25, 8), "C": (60, 20, 6), "D": (40, 12, 5)}
 RULE = dict(l2=(40, 80), top=(8, 15))
 RUN_ID = "sprint4_3s_naming"
+MAX_USD = 3.0
+LIB = None   # library_3s folder (default C / "library_3s"); set by apply_topic_review.py
+ONLY = None  # set of topic_ids to name (others come from CARRY); set by apply_topic_review.py
+CARRY = None  # DataFrame of carried-over names (topic_id, name, flag, reason, n_members, central_skills)
 SCHEMA = {"type": "object", "additionalProperties": False, "required": ["topics"], "properties": {"topics": {
     "type": "array", "items": {"type": "object", "additionalProperties": False,
                                "required": ["topic_id", "name", "flag", "reason"],
@@ -115,6 +119,8 @@ def name(a):
     client = anthropic.Anthropic()
     system = PROMPT.read_text(encoding="utf-8")
     pl = payloads()
+    if ONLY is not None:
+        pl = [p for p in pl if p["topic_id"] in ONLY]
     batches = [pl[i:i + BATCH] for i in range(0, len(pl), BATCH)]
     todo = [(f"b{i:03d}", b) for i, b in enumerate(batches) if not (CACHE / f"{key(system, b)}.json").exists()]
     print(f"{len(pl)} topics, {len(batches)} requests, {len(todo)} not cached")
@@ -161,7 +167,10 @@ def name(a):
         rows += [{**x, "n_members": p["n_members"], "central_skills": "; ".join(p["central_skills"])}
                  for x, p in zip(ans, b)]
     OUT.mkdir(parents=True, exist_ok=True)
-    pd.DataFrame(rows).to_csv(OUT / "topic_names.csv", index=False)
+    names = pd.DataFrame(rows)
+    if CARRY is not None:
+        names = pd.concat([CARRY, names], ignore_index=True).sort_values("topic_id")
+    names.to_csv(OUT / "topic_names.csv", index=False)
     print(f"{len(rows)} topics named, {missing} missing -> {OUT / 'topic_names.csv'}")
 
 
@@ -196,9 +205,11 @@ def hierarchy(a):
             stab[lv].append(ami(h[lv], fcluster(Zs, n, "maxclust")))
     names = pd.read_csv(OUT / "topic_names.csv", keep_default_na=False)
     h = h.merge(names[["topic_id", "name", "flag", "reason", "n_members"]], on="topic_id", how="left")
-    lib = set(pd.read_csv(C / "library_3s/library.csv", keep_default_na=False).skill_key)
-    groups = pd.read_csv(C / "library_3s/groups.csv").set_index("group")
-    jac = pd.read_csv(C / "stability_topics_hdbscan_10_ms1.csv").set_index("cluster").jaccard
+    lib_dir = LIB or C / "library_3s"
+    lib = set(pd.read_csv(lib_dir / "library.csv", keep_default_na=False).skill_key)
+    groups = pd.read_csv(lib_dir / "groups.csv").set_index("group")
+    st = C / "stability_topics_hdbscan_10_ms1.csv"
+    jac = pd.read_csv(st).set_index("cluster").jaccard if st.exists() else pd.Series(dtype=float)
     h["is_transversal"] = h.cluster.map(groups.is_transversal)
     h["topic_jaccard"] = h.cluster.map(jac).round(3)
     sk = asg[["skill_key", "display_label", "mention_count", "cluster"]].merge(h[["cluster", "topic_id", "L2", "L3", "L4"]])

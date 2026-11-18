@@ -252,3 +252,23 @@ AI reviews choosing v9a. Caveat: no fully human review of v9 vs v9a; the surpris
 - **Rule applied: flagged 35.4% is not ≤ 27.2% → REJECT. Kept run = name + evidence (`canonical_ev/`, `sprint4_ev/`).**
   Last embedding iteration; the kept run goes to review: `review_flagged_topics_ev.xlsx` (114 flagged topics: mixed
   106, vague 8; local, gitignored; verdict keep / split / merge-into / rename).
+
+## 2026-11-18: LLM reviews of the kept run (name + evidence), logged before applying
+- **Unmatched skills (AI-assisted review, not human):** `review_unmatched_sample_FINAL.xlsx`, column `final`. GPT and
+  Claude reviewed independently; 96% agreement on definite rows; disagreements → unsure. **Random-100 result: 79 real
+  / 11 noise / 10 unsure = the noise estimate for unmatched skills** (~11%, up to 21% if every unsure is noise). All
+  283 rows: 253 real / 16 noise / 14 unsure. **No skill is dropped (rule E);** the 16 "noise" skills are only recorded
+  in a flag column (`review_noise_flag`).
+- **Flagged topics (LLM review, not human):** `review_flagged_topics_FINAL.xlsx`, columns `final_verdict` + `new_name`.
+  GPT marked 113/114 as split (blanket); final verdicts are Claude's: 81 split, 31 keep, 2 rename, 0 merge.
+- **How verdicts are applied (`scripts/apply_topic_review.py`, fixed before running):** keep → unchanged; rename →
+  `new_name`; split → k-means on the topic's member vectors (canonical_ev embeddings, seed 42, n_init 10), k ∈ {2, 3,
+  4} with the best cosine silhouette among k whose every part has ≥ 5 skills (none → topic kept, noted). Only the
+  split parts are renamed (claude-sonnet-5-5, same prompt and payload, go if < $1); other topics keep their names.
+  Hierarchy: same Ward cut rule and Cross-sector branch; transversal flags recomputed (build_library, library-3s).
+- Result (`sprint4_ev_reviewed/`, `reports/sprint4_3s_ev_reviewed/`): split 50 of 81 split-verdict topics into 112 parts;
+  31 could not be split (no k with all parts ≥ 5) and stay as they were. Topics 378 → 440. Renamed the 112 parts
+  ($0.071; cumulative $17.81): ok 31, mixed 77, vague 4. Model flags overall 145/440 = 33.0% (before 114/378 = 30.2%);
+  counting keep/rename verdicts as resolved: 112/440 = 25.5%. Cut B; hierarchy AMI L2 0.75 / L3 0.67 / L4 0.63.
+  Cross-sector 254 skills; 59 transversal topics. Noise flags: 16 skills (`review_noise_flag`), none dropped.
+  Finding: splitting in the same embedding space does not fix spelling-grouped topics (69% of the parts are still mixed).

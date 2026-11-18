@@ -1,0 +1,82 @@
+topic_id,n_members,k,silhouette,status
+T0349,62,4,0.1491,split
+T0376,56,3,0.0635,split
+T0196,44,2,0.2821,split
+T0021,40,3,0.2343,split
+T0074,38,2,0.2811,split
+T0035,36,2,0.2686,split
+T0348,36,3,0.1599,split
+T0372,35,4,0.1549,split
+T0364,32,2,0.1813,split
+T0075,28,3,0.2923,split
+T0098,27,2,0.3103,split
+T0176,27,2,0.2748,split
+T0246,27,2,0.1819,split
+T0051,26,2,0.2918,split
+T0369,25,3,0.2177,split
+T0377,25,2,0.1575,split
+T0327,24,3,0.2307,split
+T0354,24,2,0.1247,split
+T0363,24,2,0.1835,split
+T0236,23,3,0.3314,split
+T0300,23,2,0.2071,split
+T0346,23,3,0.2443,split
+T0351,23,2,0.2152,split
+T0359,22,2,0.0629,split
+T0211,21,2,0.2072,split
+T0028,20,2,0.4256,split
+T0368,20,2,0.0854,split
+T0210,19,2,0.2398,split
+T0365,19,2,0.1612,split
+T0366,19,2,0.2396,split
+T0013,18,2,0.4227,split
+T0126,18,2,0.268,split
+T0356,18,2,0.1447,split
+T0083,17,0,,not split: no k with all parts >= 5
+T0154,17,0,,not split: no k with all parts >= 5
+T0227,17,2,0.236,split
+T0357,17,2,0.3377,split
+T0072,16,2,0.1415,split
+T0230,16,2,0.2331,split
+T0361,16,2,0.2163,split
+T0017,15,2,0.111,split
+T0065,15,2,0.3705,split
+T0166,15,0,,not split: no k with all parts >= 5
+T0178,15,2,0.2869,split
+T0183,15,0,,not split: no k with all parts >= 5
+T0220,15,2,0.2304,split
+T0352,15,0,,not split: no k with all parts >= 5
+T0015,14,0,,not split: no k with all parts >= 5
+T0091,14,2,0.1775,split
+T0306,14,0,,not split: no k with all parts >= 5
+T0345,14,0,,not split: no k with all parts >= 5
+T0353,14,0,,not split: no k with all parts >= 5
+T0360,14,0,,not split: no k with all parts >= 5
+T0079,13,2,0.1702,split
+T0143,13,0,,not split: no k with all parts >= 5
+T0232,13,2,0.1586,split
+T0355,13,2,0.2203,split
+T0014,12,0,,not split: no k with all parts >= 5
+T0082,12,0,,not split: no k with all parts >= 5
+T0146,12,2,0.4512,split
+T0164,12,0,,not split: no k with all parts >= 5
+T0180,12,0,,not split: no k with all parts >= 5
+T0208,12,2,0.3351,split
+T0370,12,0,,not split: no k with all parts >= 5
+T0191,11,0,,not split: no k with all parts >= 5
+T0367,11,0,,not split: no k with all parts >= 5
+T0371,11,0,,not split: no k with all parts >= 5
+T0375,11,0,,not split: no k with all parts >= 5
+T0027,10,0,,not split: no k with all parts >= 5
+T0076,10,2,0.1825,split
+T0080,10,0,,not split: no k with all parts >= 5
+T0136,10,0,,not split: no k with all parts >= 5
+T0185,10,0,,not split: no k with all parts >= 5
+T0265,10,0,,not split: no k with all parts >= 5
+T0317,10,0,,not split: no k with all parts >= 5
+T0326,10,0,,not split: no k with all parts >= 5
+T0344,10,0,,not split: no k with all parts >= 5
+T0350,10,0,,not split: no k with all parts >= 5
+T0358,10,0,,not split: no k with all parts >= 5
+T0362,10,0,,not split: no k with all parts >= 5
+T0188,26,2,0.248,split
