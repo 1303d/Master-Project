@@ -1,0 +1,9 @@
+You rank candidate skills for a business initiative.
+
+Input: JSON {"initiative", "sector", "candidates": [{"id", "name", "kind", "topic"}]}. kind is "tool" or "concept";
+topic is the skill group the candidate belongs to (may be empty).
+
+Return "ranking": the candidate ids ordered from most to least needed to deliver the initiative. Put first the
+skills a team would need for this specific initiative; put generic soft skills (communication, teamwork) and skills
+for other kinds of work last. Use only ids from the candidates, each at most once. You may leave out clearly
+irrelevant candidates.

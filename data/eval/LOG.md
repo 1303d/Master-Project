@@ -538,3 +538,35 @@ AI reviews choosing v9a. Caveat: no fully human review of v9 vs v9a; the surpris
   topic, unreachable). Implication for the next design: add a direct initiative → topic / skill similarity path next
   to the task hop, and let noise skills be retrieved directly. Any such change must be chosen on dev; this test set is
   now used.
+
+## 2026-11-18: Test v1 closed; direct path (dev only); test v2 prepared — rules fixed before running
+- **Test v1 is used.** Task-mediated path: task nDCG@10 **0.254**, skill nDCG@10 **0.051** (20 LLM-labelled initiatives).
+  Reported as the **baseline**; no further scoring on v1 (I05–I10, I14–I20, I24–I30).
+- **Alias rule change (Dhanush):** the automatic acronym / norm / no-space equivalence pairs are dropped; only the
+  reviewed sheet "Alias groups" (10 pairs) counts. Applies to all scoring from now on.
+- **Direct path (`scripts/direct_path.py`, dev only, no test scoring):**
+  - a. Direct skills: bge cosine between the initiative (query prefix) and all 10,954 skill vectors (name + evidence;
+    includes noise skills); score = cos + β · log1p(mentions in the initiative's sector) / log1p(max), β ∈ {0, 0.05,
+    0.1, 0.2}; top 50.
+  - b. Direct topics: cosine to the 481 topic / tool-node centroids; top T ∈ {3, 5, 8} topics, each expanded to its 5
+    members with the most mentions in the sector; ranked topic by topic.
+  - c. Fusion: reciprocal rank fusion, score = Σ w_l / (60 + rank_l), lists = task path skills (top 50, tuned v1 weights),
+    a, b; w_task, w_ds, w_dt ∈ {0, 0.5, 1} (not all 0). Methods: **task-only** (w_ds = w_dt = 0), **direct-only**
+    (w_task = 0), **fusion** (w_task > 0 and w_ds or w_dt > 0); each method's best config on dev.
+  - d. **fusion + re-rank:** claude-sonnet-5-5 (Batch, effort medium, strict JSON, cached `cache/anthropic/skill_rerank/`,
+    prompt `prompts/skill_rerank_v1.txt`) re-orders the top 50 candidates of the best fusion config, one request per
+    initiative; ids not returned keep their fused order after the re-ranked ones. Go if projected < $0.50.
+  - **Choice rule (pre-registered): highest dev skill nDCG@10; tie → the simpler method (task-only < direct-only <
+    fusion < fusion + re-rank).** Caveat: many settings tuned on 10 GPT-labelled dev initiatives → overfitting risk;
+    an LLM re-ranker may share the LLM labellers' bias.
+- **Test v2 (prepared, not scored):** `data/gold/initiatives_test_v2_15.csv`, I31–I45, 5 per sector, split `test_v2`;
+  texts and labels from Dhanush. Scored once with the chosen method.
+- **Dev comparison so far (`reports/initiatives/direct_dev_compare.md`):** task-only skill nDCG@10 0.221 / Recall 0.237;
+  **direct-only 0.490 / 0.390** (β 0.2 = grid edge, direct skills only); fusion 0.389 / 0.349. Fusion + re-rank:
+  submitted (10 requests, projected $0.11 < $0.50); result to be logged.
+
+## 2026-11-18: PAUSE (Dhanush) — finish the skills side this week
+- **Paused until after Friday's meeting:** the Section A assessment, the direct initiative path (no choice applied
+  yet), and test v2 (template `data/gold/initiatives_test_v2_15.csv` stays empty).
+- This week: finish the skills side so Priyanka can start Docker / deployment: restructure into `old/`, final data
+  model, Supabase reload (drop needs confirmation), JD-builder views, plan to move the repo out of Google Drive.

@@ -121,7 +121,7 @@ def evaluate(ix, g, groups):
 def setup():
     dev, test = (pd.read_csv(f, keep_default_na=False, dtype=str) for f in (DEV, TEST))
     gold_ids = {i for g in (dev, test) for s in g.expected_skills for i in items(s)}
-    groups, cand = equivalence(gold_ids)
+    groups, cand = equivalence(gold_ids, strict=True)  # 2026-11-18: alias sheet only (automatic pairs dropped)
     REP.mkdir(parents=True, exist_ok=True)
     cand.to_csv(REP / "alias_candidates.csv", index=False)
     print(f"equivalence: {len(cand)} pairs ({cand.source.value_counts().to_dict()}) -> {REP / 'alias_candidates.csv'}")
