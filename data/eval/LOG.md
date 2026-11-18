@@ -453,3 +453,22 @@ AI reviews choosing v9a. Caveat: no fully human review of v9 vs v9a; the surpris
 - **Sprint 3–4 CLOSED (2026-11-18).** Final layout = `sprint4_er_final/`: concept hierarchy (296 topics, Ward cut B)
   + Tools branch (185 nodes: vendor families with 17 sub-families, Lightcast / ESCO / O*NET categories, Other tools per
   sector) + Cross-sector flag (231 skills).
+
+## 2026-11-18: Task side (fallback A) + noise display — decisions (Dhanush), logged before building
+- **Role → O*NET mapping approved** (`docs/task_skill_map_plan.md`; file `config/role_onet_map.csv`). **contracts is
+  merged into the Legal compliance role group** for the task map (compliance → 13-1041.00 Compliance Officers).
+- **Limitation (documented):** O*NET has no DevOps/SRE or ML-engineer occupation. Nearest occupations used:
+  cloud / devops / SRE → 15-1241.00 Computer Network Architects + 15-1252.00 Software Developers; ML / AI engineer →
+  15-2051.00 Data Scientists + 15-1221.00 Computer and Information Research Scientists.
+- **Tasks table (drop-in format)** `<run>/tasks/tasks.csv`: task_id (`onet:<Task ID>`), task_text, source (`onet`),
+  role_or_occupation (SOC code + title), sector, role_groups, task_type (Core / Supplemental), soc. One row per O*NET
+  task and sector. Section A's tasks later use the same columns (source = `section_a`). Built by `scripts/task_side.py`.
+- **Noise display approved:** each concept-noise skill (in no node of `sprint4_er_final/`) gets `display_topic_id` =
+  the nearest concept-topic centroid (name + evidence bge) if cosine ≥ that topic's 10th-percentile member-to-centroid
+  cosine, else Unassigned; always `low_confidence = true`, with assign_cos and margin. Display only: never used in
+  metrics, hierarchy, flagged share or the task join. File `sprint4_er_final/noise_display.csv`.
+- **Fallback B on hold** until fallback A is scored on the 10 dev initiatives.
+- **Result:** `tasks.csv` 352 O*NET tasks (300 Core), 19 occupations; IT 178 / AI/Data 110 / Legal 64.
+  `noise_display.csv`: 1,714 noise skills → 911 assigned (low confidence), 803 Unassigned; median margin 0.012.
+  Gold template `data/gold/initiatives_30.csv` (I01–I30; dev 10 = AI/Data 4, IT 3, Legal 3; labels empty) +
+  `data/gold/INITIATIVES_LABELING.md` + lookups `data/gold/lookups/` (tasks, skills incl. noise, topics). Cost $0.

@@ -1,0 +1,23 @@
+sector,role_group,task_role_group,soc,note
+AI/Data,ML / AI engineer,ML / AI engineer,15-2051.00,nearest occupation (no ML-engineer occupation in O*NET)
+AI/Data,ML / AI engineer,ML / AI engineer,15-1221.00,nearest occupation (no ML-engineer occupation in O*NET)
+AI/Data,data analyst,data analyst,15-2051.01,
+AI/Data,data analyst,data analyst,15-2041.00,
+AI/Data,data engineer,data engineer,15-1243.00,
+AI/Data,data engineer,data engineer,15-1243.01,
+AI/Data,data scientist,data scientist,15-2051.00,
+IT,IT management / DBA,IT management / DBA,11-3021.00,
+IT,IT management / DBA,IT management / DBA,15-1242.00,
+IT,cloud / devops / SRE,cloud / devops / SRE,15-1241.00,nearest occupation (no DevOps/SRE occupation in O*NET)
+IT,cloud / devops / SRE,cloud / devops / SRE,15-1252.00,nearest occupation (no DevOps/SRE occupation in O*NET)
+IT,security,security,15-1212.00,
+IT,security,security,15-1299.05,
+IT,support / help desk,support / help desk,15-1232.00,
+IT,support / help desk,support / help desk,15-1231.00,
+IT,systems / network admin,systems / network admin,15-1244.00,
+IT,systems / network admin,systems / network admin,15-1241.00,
+Legal,attorney / counsel,attorney / counsel,23-1011.00,
+Legal,compliance,compliance,13-1041.00,
+Legal,contracts,compliance,13-1041.00,merged into compliance for the task map (10 postings)
+Legal,paralegal / legal assistant,paralegal / legal assistant,23-2011.00,
+Legal,paralegal / legal assistant,paralegal / legal assistant,43-6012.00,

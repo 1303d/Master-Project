@@ -1,0 +1,482 @@
+topic_id,topic_name,tree,n_skills
+T0001,ETL Pipeline Development,Concept,40
+T0003,Database Replication and DR,Concept,12
+T0004,Runbook and Playbook Writing,Concept,24
+T0005,Backup and Recovery,Concept,35
+T0006,Disaster Recovery Planning,Concept,14
+T0007,Data Visualization,Concept,9
+T0008,Fraud Detection and Investigation,Concept,11
+T0009,Knowledge Base Management,Concept,16
+T0010,Digital Forensics Investigation,Concept,13
+T0011,Firewall Management and Configuration,Concept,27
+T0012,Fault Analysis and Reliability,Concept,21
+T0013,LLM Operations and Tuning,Concept,10
+T0014,Support Ticket Management,Concept,8
+T0015,Maintenance Planning and Execution,Concept,10
+T0016,Policy Drafting and Management,Concept,34
+T0017,Dashboard Design and Creation,Concept,11
+T0019,Power BI and BI Solutions,Concept,10
+T0021,Data Privacy and Protection,Concept,50
+T0022,Exchange Administration and Transactions,Concept,6
+T0024,Clinical Science and Outcomes Research,Concept,12
+T0025,Requirements Gathering and Analysis,Concept,31
+T0026,Corporate Governance and Secretarial,Concept,14
+T0028,Reviews and Inspections,Concept,27
+T0029,Business Entity Formation,Concept,16
+T0030,Triage,Concept,10
+T0031,SAP Data and Migration,Concept,5
+T0032,Log Management and Analysis,Concept,24
+T0033,Endpoint Security Management,Concept,12
+T0034,Alerting and Alert Management,Concept,13
+T0035,System Monitoring Tools,Concept,26
+T0036,KPI Development and Reporting,Concept,10
+T0037,SSL/TLS Certificate Management,Concept,14
+T0038,GPU Programming and Acceleration,Concept,5
+T0039,SIEM Monitoring and Integration,Concept,8
+T0040,Indexing and Information Retrieval,Concept,28
+T0041,Intrusion Detection and Monitoring,Concept,7
+T0042,IT and Information Governance,Concept,24
+T0043,User Access Management,Concept,43
+T0044,Threat Analysis and Detection,Concept,35
+T0045,Antivirus Troubleshooting and Administration,Concept,13
+T0046,Authentication and Authorization Management,Concept,29
+T0047,Identity and Access Management,Concept,15
+T0048,Vulnerability Management and Remediation,Concept,24
+T0049,Malware Analysis and Remediation,Concept,11
+T0050,Investigations and Investigation Reporting,Concept,11
+T0051,Security Incident Investigation,Concept,18
+T0052,Data Stores and Feature Flags,Concept,6
+T0053,Deadline Calendaring and Tracking,Concept,15
+T0054,Time Management and Tracking,Concept,9
+T0055,DoD Security Directives and STIGs,Concept,24
+T0056,DoD 8570/8140 Directives,Concept,11
+T0057,Escalation Management Procedures,Concept,11
+T0058,Incident Response and Management,Concept,37
+T0059,Problem Analysis and Root Cause,Concept,17
+T0060,Electrical and Energy Systems,Concept,31
+T0061,IT Infrastructure Design and Deployment,Concept,21
+T0062,Security Assessments and Reporting,Concept,13
+T0063,Graph Analysis and Databases,Concept,11
+T0064,VPN Technologies and Connectivity,Concept,12
+T0066,MLOps Pipelines and Infrastructure,Concept,10
+T0068,Printer Setup and Support,Concept,10
+T0069,Web and DNS Content Filtering,Concept,7
+T0070,Proxy Server Management,Concept,8
+T0071,Cybersecurity Principles and Risk Management,Concept,38
+T0073,Data and Model Compression,Concept,9
+T0074,SOC Reports and Operations,Concept,9
+T0075,Data Retention and Cleansing,Concept,14
+T0076,Foreign Language Fluency,Concept,21
+T0077,Natural Language Processing and Semantics,Concept,56
+T0078,Scalable Distributed Systems Architecture,Concept,34
+T0079,TCP/IP Protocol Suite,Concept,12
+T0080,IP Addressing and Management,Concept,19
+T0081,Change Control Management,Concept,16
+T0082,Encryption and Secure Communications,Concept,29
+T0083,Audio and Speech Processing,Concept,27
+T0084,Network Security Solutions,Concept,10
+T0085,Security Policies and Architecture,Concept,155
+T0086,Video and Signal Processing,Concept,12
+T0087,Recommender Systems and Personalization,Concept,13
+T0088,Deep Learning Neural Networks,Concept,21
+T0089,Classification Algorithms,Concept,12
+T0090,Computer Vision and Image Analysis,Concept,18
+T0091,Segmentation Techniques,Concept,13
+T0092,System Image Creation,Concept,12
+T0093,Device Imaging and Deployment,Concept,12
+T0094,Machine Learning Algorithms,Concept,23
+T0095,Machine Learning Infrastructure and Pipelines,Concept,13
+T0096,Traffic Analysis and Engineering,Concept,9
+T0097,AI/ML Model Development and Deployment,Concept,13
+T0098,AI Model Development,Concept,39
+T0099,Network Troubleshooting and Support,Concept,14
+T0100,Layer 2/3 Network Protocols,Concept,16
+T0101,Wireless Networks and 802.x,Concept,52
+T0102,VoIP and Telephony Systems,Concept,33
+T0103,Routing and Switching Protocols,Concept,22
+T0104,Packet and Traffic Analysis,Concept,9
+T0105,Network Assessment and Diagnostics,Concept,12
+T0106,Network Performance Monitoring,Concept,9
+T0107,LAN/WAN Networking,Concept,30
+T0108,Network Design and Architecture,Concept,47
+T0109,Network Switch Configuration,Concept,11
+T0113,Intellectual Property Law,Concept,73
+T0114,Title and Document Review,Concept,27
+T0115,Experimentation and A/B Testing,Concept,13
+T0116,DevOps Pipelines and Terraform,Concept,12
+T0118,Service Desk Operations,Concept,12
+T0119,Inventory and Asset Tracking,Concept,24
+T0120,Supply Chain and Logistics,Concept,14
+T0121,Shell Scripting,Concept,11
+T0122,General Scripting and Custom Scripts,Concept,17
+T0123,Data Integrity Checks,Concept,10
+T0125,Office 365 Administration and Migration,Concept,6
+T0126,Electronic and Legal Filings,Concept,25
+T0127,Software and Quality Testing,Concept,105
+T0128,Data Quality Management,Concept,25
+T0131,Containerization and Docketing,Concept,20
+T0132,Operating System Administration,Concept,6
+T0135,Remote Access Support,Concept,12
+T0138,Report Preparation,Concept,13
+T0139,Data Storage Management,Concept,30
+T0140,Troubleshooting and Repair,Concept,12
+T0141,Briefing Preparation and Delivery,Concept,15
+T0143,Molecular Biology and Genomics,Concept,35
+T0145,Virtualization Platforms and VMs,Concept,15
+T0146,Technical Assessment and Reporting,Concept,19
+T0147,Report Writing and Development,Concept,22
+T0148,Automated and Ad Hoc Reporting,Concept,13
+T0149,Configuration Management and Control,Concept,24
+T0150,Server Management and Serverless Architecture,Concept,15
+T0151,Client/Server Environments and Administration,Concept,10
+T0152,Technical and User Support,Concept,16
+T0154,IT Migration Projects,Concept,14
+T0155,Software and System Upgrades,Concept,17
+T0156,Patch Management and Patching,Concept,27
+T0157,Deployment Automation and Pipelines,Concept,31
+T0158,Release Management and Strategies,Concept,12
+T0159,Cloud Migration and Cloud-Native,Concept,11
+T0161,Cloud Infrastructure and Architecture,Concept,60
+T0162,Metadata and Data Cataloging,Concept,23
+T0163,Document Templates and Control,Concept,11
+T0164,Data Warehouse Design,Concept,18
+T0165,Technical Documentation Writing,Concept,16
+T0166,Case Strategy and Evaluation,Concept,30
+T0167,Standard Operating Procedure Writing,Concept,12
+T0168,Hardware Installation and Configuration,Concept,62
+T0170,Specification and Standards Development,Concept,11
+T0171,Process and System Documentation,Concept,30
+T0172,Content and Media Analysis,Concept,17
+T0173,Geospatial Analysis,Concept,12
+T0174,Analytical Skills,Concept,23
+T0175,Problem Solving and Reasoning,Concept,17
+T0176,Impact and Cost Analysis,Concept,18
+T0177,Dispute and Conflict Resolution,Concept,21
+T0178,Metrics Design and Reporting,Concept,13
+T0179,Task and Process Automation,Concept,19
+T0180,Performance Measurement and Management,Concept,16
+T0181,Performance Monitoring and Benchmarking,Concept,15
+T0182,Source Code and Package Management,Concept,21
+T0183,Programming Paradigms and Compilers,Concept,19
+T0184,General Programming and Coding,Concept,12
+T0185,Cluster Management and Administration,Concept,22
+T0186,Big Data Technologies,Concept,9
+T0188,Systems Development Life Cycle,Concept,10
+T0189,Research Design and Methods,Concept,21
+T0190,Immigration Law Practice,Concept,11
+T0191,Visa Types and Petitions,Concept,16
+T0192,Healthcare Data and Records,Concept,40
+T0193,Fact-Finding Investigations,Concept,8
+T0194,Time Series Forecasting,Concept,17
+T0195,Platform Architecture and Management,Concept,9
+T0196,SQL and Function Constructs,Concept,6
+T0200,Mathematics and Derivatives,Concept,13
+T0202,Workload Prioritization and Management,Concept,11
+T0203,Operations and Service Management,Concept,24
+T0206,Econometric and Financial Modeling,Concept,24
+T0207,Remediation Planning and Actions,Concept,10
+T0208,Build Tooling and Design-Build,Concept,11
+T0209,Architectural and Design Thinking,Concept,22
+T0210,REST API Development,Concept,45
+T0211,SQL Programming and Database Administration,Concept,25
+T0212,Code Testing and Debugging,Concept,20
+T0213,Database Schema Design,Concept,8
+T0214,Insurance Coverage Analysis,Concept,20
+T0216,SQL Query Optimization,Concept,36
+T0217,Workflow and Process Analysis,Concept,35
+T0218,Advertising and Product Labeling,Concept,20
+T0219,Database Installation and Maintenance,Concept,19
+T0220,Project Management Methodologies,Concept,21
+T0221,Agile and Scrum Practices,Concept,20
+T0222,Optimization and Algorithm Design,Concept,32
+T0223,Statistical Modeling and Regression,Concept,87
+T0224,Trend Analysis and Forecasting,Concept,10
+T0225,Software and System Architecture,Concept,13
+T0226,Dimensional Data Modeling,Concept,13
+T0228,Marketing Measurement and Strategy,Concept,40
+T0229,Regulatory and Coding Acronyms,Concept,10
+T0230,Technology Implementation Strategy,Concept,16
+T0231,Roadmap and Capacity Planning,Concept,25
+T0232,Product Lifecycle Management,Concept,15
+T0233,Client Relationship Management,Concept,33
+T0234,Customer Service and Communication,Concept,13
+T0235,Software Engineering Best Practices,Concept,11
+T0236,User Interface Design,Concept,14
+T0237,Legal Discovery Drafting,Concept,36
+T0238,Litigation Defense and Management,Concept,117
+T0239,Claims Processing and Investigation,Concept,14
+T0240,Stakeholder Engagement and Influencing,Concept,13
+T0241,Model Validation and Evaluation,Concept,21
+T0242,Model Deployment and Lifecycle,Concept,11
+T0243,Insurance Contracts and Underwriting,Concept,13
+T0244,Data Analytics,Concept,45
+T0245,Training Material Development,Concept,31
+T0246,HR Onboarding and Counseling,Concept,31
+T0247,Database Architecture and Optimization,Concept,11
+T0248,Relational Database Design,Concept,42
+T0249,Licensing and License Agreements,Concept,28
+T0250,Regulatory Filings Preparation,Concept,11
+T0251,Arbitration and Mediation Support,Concept,13
+T0252,"Supervision, Facilitation and Mentoring",Concept,20
+T0253,Team Collaboration and Management,Concept,54
+T0254,Motion Practice Drafting,Concept,24
+T0255,Data Extraction and Transformation,Concept,72
+T0256,Trust and Estate Planning,Concept,36
+T0257,Subpoena Preparation and Response,Concept,12
+T0258,Master Data Management,Concept,15
+T0259,Competition and Consumer Law,Concept,12
+T0260,Presenting Data Results,Concept,13
+T0261,Communication Strategy and Planning,Concept,10
+T0262,Verbal and Written Communication,Concept,52
+T0263,Data Lake Architecture,Concept,22
+T0264,Assorted Technical Acronyms,Concept,9
+T0265,"Mergers, Acquisitions and Transactions",Concept,23
+T0266,Streaming Data Pipelines,Concept,29
+T0267,Pipeline Development and Architecture,Concept,16
+T0268,Network Protocol Acronyms,Concept,13
+T0269,Real Estate and Property Law,Concept,21
+T0271,Billing and Invoice Review,Concept,28
+T0272,Audit Planning and Execution,Concept,20
+T0273,Purchase Order and Order Processing,Concept,14
+T0274,Legal Evidence Analysis,Concept,10
+T0275,Courtroom Advocacy and Hearings,Concept,10
+T0276,Telecom and Compliance Acronyms,Concept,16
+T0278,Regulatory Analysis and Compliance,Concept,30
+T0279,Compliance Program Development,Concept,59
+T0280,Deposition Preparation and Handling,Concept,15
+T0281,Healthcare and FDA Regulations,Concept,23
+T0282,Accounting and Financial Management,Concept,24
+T0283,Expense and Revenue Reporting,Concept,9
+T0284,Federal Regulations and Codes,Concept,14
+T0285,CFR and Industry Regulations,Concept,10
+T0286,Banking and Anti-Money Laundering Laws,Concept,22
+T0287,Risk Assessment and Reporting,Concept,16
+T0288,Enterprise Risk Management Frameworks,Concept,17
+T0289,Discrimination and Harassment Claims,Concept,14
+T0290,Vendor Management and Risk,Concept,15
+T0291,Witness Examination,Concept,9
+T0292,Securities and Corporate Finance,Concept,82
+T0293,Securities Regulation and Law,Concept,35
+T0294,Trial Preparation and Representation,Concept,21
+T0295,Trial and Witness Preparation Documents,Concept,20
+T0296,Contract Lifecycle Management,Concept,12
+T0297,Disability and Accessibility Law,Concept,10
+T0298,Commercial Agreement Drafting,Concept,263
+T0299,Lease Drafting,Concept,12
+T0301,Court Rules and Procedure,Concept,90
+T0302,Board Minutes and Resolutions Preparation,Concept,10
+T0303,Environmental and Public Interest Law,Concept,15
+T0304,Labor and Employment Law,Concept,29
+T0305,Legal Analysis and Research,Concept,38
+T0306,Legal Risk and Outside Counsel Management,Concept,20
+T0307,Disclosure Document Drafting,Concept,12
+T0308,NIST Security Standards,Concept,17
+T0309,Closing Preparation and Coordination,Concept,13
+T0310,Estate and Real Estate Document Preparation,Concept,15
+T0311,Document Preparation,Concept,63
+T0312,Proposal and Request Drafting,Concept,15
+T0313,Technical Document Drafting,Concept,29
+T0314,Regulatory Forms and Standards Codes,Concept,22
+T0315,Legal Brief Drafting,Concept,11
+T0316,CI/CD Pipelines,Concept,21
+T0317,SLAs and Compliance Acronyms,Concept,37
+T0318,Pleadings and Motion Practice,Concept,42
+T0319,Miscellaneous Acronyms,Concept,24
+T0322,Legal Letter Drafting,Concept,23
+T0323,Legal Document Drafting,Concept,10
+T0324,"Acronym Cluster: ROAS, RCA, PaaS",Concept,29
+T0326,Regulatory Standards and Statistics Acronyms,Concept,13
+T0327,Compliance Frameworks and SCCM,Concept,16
+T0328,NAT and Data Privacy Acronyms,Concept,20
+T0329,Technical and Compliance Acronyms,Concept,18
+T0330,GRC and GCP Acronyms,Concept,8
+T0331,BGP and G-Acronyms,Concept,9
+T0332,Identity and Access Management,Concept,12
+T0333,Protocol and Process Acronyms,Concept,19
+T0336,"DKIM, PKI and Other Acronyms",Concept,11
+T0337,Security and ML Acronyms,Concept,31
+T20000,Atlassian,Tools,7
+T20001,IBM,Tools,45
+T20002,Red Hat,Tools,12
+T20003,Ab Initio,Tools,7
+T20004,Adobe,Tools,13
+T20005,Alteryx,Tools,3
+T20006,Apache,Tools,46
+T20007,Apache Hadoop,Tools,3
+T20008,Apache Spark,Tools,8
+T20009,Apple,Tools,23
+T20010,Argo,Tools,3
+T20011,Arista,Tools,4
+T20012,Aruba,Tools,4
+T20013,AVEVA,Tools,3
+T20014,AWS,Tools,132
+T20015,Azure,Tools,131
+T20016,Blackberry,Tools,4
+T20017,Bloomberg,Tools,3
+T20018,BMC,Tools,7
+T20019,Broadcom,Tools,9
+T20020,Brocade,Tools,3
+T20021,Charles River,Tools,3
+T20022,Cisco,Tools,125
+T20023,Citrix,Tools,16
+T20024,Cloudera,Tools,3
+T20025,ConnectWise,Tools,4
+T20026,Copado,Tools,4
+T20027,Databricks,Tools,9
+T20028,Dell,Tools,7
+T20029,Dell EMC,Tools,3
+T20030,Docker,Tools,7
+T20031,Elastic,Tools,6
+T20032,Epic,Tools,3
+T20033,F5,Tools,11
+T20034,Fortinet,Tools,6
+T20035,Fujitsu,Tools,3
+T20036,Genesys,Tools,5
+T20037,GitHub,Tools,3
+T20038,Gitlab,Tools,5
+T20039,Google,Tools,21
+T20040,Google Cloud Platform,Tools,36
+T20041,Google Workspace,Tools,11
+T20042,HashiCorp,Tools,7
+T20043,HP,Tools,9
+T20044,HPE,Tools,4
+T20045,IBM MQ,Tools,4
+T20046,IBM z/OS,Tools,3
+T20047,iManage,Tools,4
+T20048,Informatica,Tools,9
+T20049,Java,Tools,7
+T20050,Juniper,Tools,8
+T20051,Kubernetes,Tools,8
+T20052,LexisNexis,Tools,7
+T20053,Linux,Tools,8
+T20054,LLVM,Tools,3
+T20055,McAfee,Tools,3
+T20056,Meraki,Tools,6
+T20057,Meta,Tools,3
+T20058,Microsoft,Tools,208
+T20059,Microsoft 365,Tools,4
+T20060,Microsoft Dynamics,Tools,4
+T20061,Excel,Tools,4
+T20062,Microsoft Exchange,Tools,5
+T20063,Microsoft Office,Tools,8
+T20064,Microsoft SQL Server,Tools,9
+T20065,Neo4j,Tools,3
+T20066,NetApp,Tools,6
+T20067,NetScout,Tools,3
+T20068,Nokia,Tools,3
+T20069,Nuance,Tools,3
+T20070,NVIDIA,Tools,11
+T20071,Okta,Tools,3
+T20072,OpenAI,Tools,4
+T20073,OpenText,Tools,4
+T20074,Oracle,Tools,59
+T20075,Oracle Hyperion,Tools,4
+T20076,PACER,Tools,4
+T20077,Palantir Foundry,Tools,4
+T20078,Palo Alto Networks,Tools,12
+T20079,Pentaho,Tools,5
+T20080,Peoplesoft,Tools,7
+T20081,Ping Identity,Tools,9
+T20082,Plotly,Tools,4
+T20083,Posit,Tools,3
+T20084,PostgreSQL,Tools,3
+T20085,Power BI,Tools,7
+T20086,Power Query,Tools,4
+T20087,Pure Storage,Tools,3
+T20088,Python,Tools,5
+T20089,Qlik,Tools,4
+T20090,R,Tools,4
+T20091,Redis,Tools,3
+T20092,SAGE,Tools,3
+T20093,SailPoint,Tools,3
+T20094,Salesforce,Tools,22
+T20095,SAP,Tools,44
+T20096,SAS,Tools,9
+T20097,ServiceNow,Tools,8
+T20098,SharePoint,Tools,4
+T20099,Snowflake,Tools,8
+T20100,SolarWinds,Tools,6
+T20101,SonicWALL,Tools,3
+T20102,Splunk,Tools,3
+T20103,Spring,Tools,6
+T20104,SQL Server,Tools,14
+T20105,Tableau,Tools,5
+T20106,Tenable,Tools,5
+T20107,Thomson Reuters,Tools,4
+T20108,USPTO,Tools,3
+T20109,Veeam,Tools,5
+T20110,Veritas,Tools,3
+T20111,Vertica,Tools,3
+T20112,VMware,Tools,36
+T20113,VMware Tanzu,Tools,3
+T20114,Windows,Tools,3
+T20115,Zscaler,Tools,4
+T20116,ML Platforms and Data Tools,Tools,10
+T20117,Backup and Replication Software,Tools,3
+T20118,Desktop and Mobile Platforms,Tools,11
+T20119,Business Intelligence Tools,Tools,9
+T20120,Cloud Solutions and OpenStack,Tools,5
+T20121,Enterprise SaaS and Integration Tools,Tools,6
+T20122,Computer Hardware and Peripherals,Tools,6
+T20123,Windows Server and CLI,Tools,3
+T20124,Security Scanning and Filtering Tools,Tools,32
+T20125,BI and Dashboarding Tools,Tools,9
+T20126,Data Platform and Pipeline Tools,Tools,10
+T20127,Data Science Libraries and Tools,Tools,12
+T20128,File and Network Storage Systems,Tools,7
+T20129,Data Visualization Tools,Tools,10
+T20130,Database Monitoring and Lineage Tools,Tools,6
+T20131,SQL and NoSQL Databases,Tools,21
+T20132,Deep Learning Frameworks,Tools,10
+T20133,Distributed and Cluster Computing,Tools,6
+T20134,Enterprise Catalog and ERP Systems,Tools,5
+T20135,ETL and Data Integration Tools,Tools,6
+T20136,Network Management and Diagnostic Tools,Tools,12
+T20137,DevOps Build and Automation Tools,Tools,21
+T20138,IT Management Systems,Tools,9
+T20139,Identity and Access Management,Tools,8
+T20140,Large Language Models and NLP,Tools,10
+T20141,Legal Technology and Document Systems,Tools,18
+T20142,Gradient Boosting ML Libraries,Tools,4
+T20143,Mainframe and IDS Terms,Tools,4
+T20144,Numerical Computing and Optimization,Tools,3
+T20145,Deployment and Office Tools,Tools,7
+T20146,Messaging Middleware Technologies,Tools,5
+T20147,NLP Libraries and Embedders,Tools,4
+T20148,Network Protocols and Services,Tools,9
+T20149,Firewalls and Network Security Tools,Tools,31
+T20150,Network Switches and Access Points,Tools,5
+T20151,Network Analysis and Monitoring Tools,Tools,13
+T20152,Unix/Linux Operating Systems,Tools,12
+T20153,Programming Languages (Niche),Tools,9
+T20154,SQL and GraphQL Query Languages,Tools,6
+T20155,Legal Case Management Software,Tools,9
+T20156,Scripting and Programming Languages,Tools,13
+T20157,Server and Web Hosting Services,Tools,9
+T20158,Statistical Software Packages,Tools,3
+T20159,Systems Monitoring and Administration,Tools,20
+T20160,Remote Desktop Support Tools,Tools,12
+T20161,Telephony and Voice Network Systems,Tools,8
+T20162,Version Control Systems,Tools,8
+T20163,Video Teleconferencing Systems,Tools,4
+T20164,Virtualization Platforms and Tools,Tools,5
+T20165,Acronym Software and Methods,Tools,3
+T20166,Data Warehouse and Web Tools,Tools,11
+T20167,RF and Communications Test Equipment,Tools,4
+T20168,Programming Languages and Web Tools,Tools,8
+T20169,Scientific and Engineering Software Tools,Tools,13
+T20170,Scheduling and Calendaring Systems,Tools,3
+T20171,Reverse Engineering Tools,Tools,3
+T20172,Relational Database Platforms and SQL,Tools,3
+T20173,Ticketing and Management Software Systems,Tools,15
+T20174,Programming Languages and ML Frameworks,Tools,5
+T20175,Document Management and Submission Tools,Tools,5
+T20176,Enterprise Business Software Platforms,Tools,4
+T20177,Specialized Scientific and Imaging Software,Tools,3
+T20178,EMR and Client Management Systems,Tools,7
+T20179,Shell Scripting and Unix Tools,Tools,5
+T20180,Contract and Project Management Software,Tools,7
+T20181,Web Frameworks and REST APIs,Tools,13
+T20182,Other tools (AI/Data),Tools,220
+T20183,Other tools (IT),Tools,262
+T20184,Other tools (Legal),Tools,72
