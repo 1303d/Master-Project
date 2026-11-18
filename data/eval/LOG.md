@@ -490,3 +490,14 @@ AI reviews choosing v9a. Caveat: no fully human review of v9 vs v9a; the surpris
   or changed from it; I14's labeller (Priyanka) should label without seeing that output. No gold initiative was run.
   Finding (not acted on): generic hub topics/skills (Microsoft, communication, collaboration) rank high for most
   queries via the role prior and posting counts → to be handled when weights are set on the 10 dev initiatives.
+- **Labelling change (Dhanush, 2026-11-18):** the team will not label; **Dhanush labels all 30 initiatives alone →
+  single labeller, no inter-annotator agreement (limitation for the report).** The 3 per-person packs are merged into
+  `data/gold/labelling/Dhanush_all/` (local): `initiatives_dev_10.csv`, `initiatives_test_20.csv`, lookups,
+  INITIATIVES_LABELING.md. The I14 contamination note above now applies to Dhanush (label I14 without the test output).
+- **Role-specificity feature (untuned, provisional weights):** topic level in `task_map.py`: role_spec(t, k) =
+  log((role_prior + 0.01) / (overall_prior + 0.01)), overall_prior = share of all 2,000 postings with a member of k;
+  added to the task→topic score with `w_spec`. Skill level in `query_initiative.py`: lift = P(skill | role groups) /
+  P(skill | all postings); skills ranked by role_postings × lift^`w_spec_skill`. Weights are provisional, set on the
+  dev initiatives only once labelled.
+  Smoke test (non-gold vendor-contract initiative): generic skills (communication, collaboration) leave the top 15;
+  but contract skills also drop in favour of litigation skills — to be checked on dev labels, not tuned now.

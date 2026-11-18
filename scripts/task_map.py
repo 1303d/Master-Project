@@ -6,7 +6,9 @@ For every task (tasks.csv, drop-in format) and every topic / tool node of the fi
   sim         cosine(bge-small task statement, topic centroid of name + evidence vectors)
   role_prior  share of the task's role-group postings that contain a member of the topic (our 2,000 postings)
   onet_prior  share of the topic's mentions whose skill links to an O*NET software example listed for the task's SOC
-  score       w_sim * sim + w_role * role_prior + w_onet * onet_prior (weights: config/task_map_weights.json,
+  role_spec   log((role_prior + 0.01) / (overall_prior + 0.01)); overall_prior = share of all postings with a member
+              (role specificity: > 0 when the topic is more typical of the task's roles than of postings overall)
+  score       w_sim * sim + w_role * role_prior + w_onet * onet_prior + w_spec * role_spec (weights: config/task_map_weights.json,
               PROVISIONAL until the 10 dev initiatives are labelled; never tuned on test)
 Outputs (local): <run>/tasks/task_vectors.npy (+ task_index.csv), <run>/tasks/task_topic_map.csv (top 10 topics per
 task with all components and evidence), <run>/tasks/role_skill_counts.csv (postings per skill and role group).
@@ -93,7 +95,11 @@ def main():
         share = (fin.assign(h=hit * fin.mention_count).groupby("cluster").h.sum() / fin.groupby("cluster").mention_count.sum())
         onet_prior[(t.soc == soc).to_numpy()] = share.reindex(ids).fillna(0).to_numpy()
 
-    score = w["w_sim"] * sim + w["w_role"] * role_prior + w["w_onet"] * onet_prior
+    overall = men.drop_duplicates(["posting_id", "topic"]).groupby("topic").size() / len(post)
+    overall_prior = overall.reindex(ids).fillna(0).to_numpy()[None, :]
+    role_spec = np.log((role_prior + 0.01) / (overall_prior + 0.01))
+    score = (w["w_sim"] * sim + w["w_role"] * role_prior + w["w_onet"] * onet_prior
+             + w.get("w_spec", 0.0) * role_spec)
     rows = []
     top_members = fin.sort_values("mention_count", ascending=False).groupby("cluster").skill_key.agg(lambda s: "; ".join(s.head(5)))
     for i in range(len(t)):
@@ -102,6 +108,7 @@ def main():
                          "topic_name": names.name.get(tid[j], ""), "node": names.node.get(tid[j], ""),
                          "score": round(float(score[i, j]), 4), "sim": round(float(sim[i, j]), 4),
                          "role_prior": round(float(role_prior[i, j]), 4), "onet_prior": round(float(onet_prior[i, j]), 4),
+                         "role_spec": round(float(role_spec[i, j]), 4),
                          "evidence_top_skills": top_members[ids[j]]})
     out = pd.DataFrame(rows)
     out.to_csv(TASKS / "task_topic_map.csv", index=False)

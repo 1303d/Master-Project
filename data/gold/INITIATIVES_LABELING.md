@@ -4,8 +4,9 @@ The gold set checks the end goal of the project: **given a business initiative, 
 It has 30 initiatives: 10 per sector (AI/Data, IT, Legal).
 
 ## Who does what
-1. **Dhanush** writes the 30 initiatives (`initiative_text`).
-2. **The team** labels the expected tasks and skills.
+1. The 30 initiative texts are final (drafted by Claude, 4 reworded by GPT, reviewed by Dhanush).
+2. **Dhanush labels all 30 alone** (single labeller; a limitation for the report). Files:
+   `data/gold/labelling/Dhanush_all/initiatives_dev_10.csv` first, then `initiatives_test_20.csv`.
 3. Labels may start from an LLM suggestion, but a person must check every item. Write `LLM-suggested, human-corrected`
    in `notes` when you do this. The report must say how the labels were made.
 
