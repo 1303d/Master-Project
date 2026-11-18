@@ -1,6 +1,44 @@
 # HANDOFF — Section B Skill Taxonomy
 
-## ▶ RESUME HERE (2026-11-17) — Sprint 5: extraction phase COMPLETE; next = reference linking
+## ▶ RESUME HERE (2026-11-18) — Sprint 3–4 FINAL: new base after entity resolution; next = skill relationships
+**Final Sprint 3–4 run = the new base after entity resolution (ER).** Pointer: `data/processed/sprint3_batch3s_2026-11-18/FINAL_RUN.json`.
+Rules and numbers: `data/eval/LOG.md` ("Final Sprint 3–4 iteration"); table: `reports/sprint34_final/comparison.md`.
+- **ER** (`scripts/entity_resolution.py`): 11,839 → **10,954 skills** (885 merged; exact-normalised auto-merge + claude-sonnet-5-5
+  "same" verdicts; version guard; short/ambiguous acronyms only with a stated meaning; groups > 5 names or any pair < 0.85
+  cosine held). **176 groups (486 names) held for review**: `canonical_er/er_held_groups.csv`; 50-merge check sheet
+  `canonical_er/er_check_50.xlsx` (not yet reviewed). Map: `canonical_er/entity_resolution.csv` (raw key → canonical,
+  stable `canonical_skill_id` = SK + sha1[:10]). Cost $1.28.
+- **New base** (`canonical_er/`, `sprint4_er/`, `reports/sprint4_3s_er/`): name + evidence bge-small, UMAP 10D, HDBSCAN
+  10/1, seed 42 → 343 topics; Ward cut B; Cross-sector 257 skills. 1 of 2 reviewed renames applied (T0248; T0335 had no
+  match ≥ 0.5 Jaccard).
+- **Why the new base:** the pre-set winner rule (flagged ≥ 3 points below the new base AND hierarchy AMI ≥ new base − 0.02)
+  picked no comparison run. A was closest (flagged 28.4%) but its hierarchy AMI 0.670 < 0.677; B missed the flagged bar.
+
+| run | topics | noise | flagged | subsample AMI | hierarchy AMI L2/L3/L4 (mean) | cost |
+|---|---|---|---|---|---|---|
+| old base (name + evidence) | 378 | 24.7% | 30.2% | 0.856 | 0.73 / 0.69 / 0.64 (0.687) | $0.25 |
+| **new base (ER) = FINAL** | 343 | 23.8% | 33.5% | 0.845 | 0.72 / 0.70 / 0.67 (0.697) | $1.50 |
+| A co-occurrence reassignment | 342 | 23.8% | 28.4% | 0.845 | 0.72 / 0.68 / 0.61 (0.670) | $0.07 |
+| B LLM definitions | 342 | 23.8% | 31.6% | 0.845 | 0.71 / 0.67 / 0.64 (0.673) | $0.35 |
+| C-0.3 bge + co-occurrence | 362 | 22.9% | 50.8% | 0.870 | 0.84 / 0.81 / 0.69 (0.780) | $0.25 |
+| C-0.5 bge + co-occurrence | 418 | 18.9% | 55.3% | 0.890 | 0.84 / 0.81 / 0.77 (0.807) | $0.30 |
+
+- Caveat: the final base is flagged more often than the old base (33.5% vs 30.2%) with fewer topics; the old base was not
+  a candidate under the rule. A bucketed 518 of 670 target skills and made some wrong moves (looker → Teamwork).
+- **Method C insight:** co-occurrence clusters are the most *stable* (subsample AMI up to 0.89, hierarchy up to 0.81) but
+  *type-mixed* (tools + duties + domains that appear in the same postings). **Use them as "skill bundles" for
+  suggestions (skills that go together in a job), not as the taxonomy.** Outputs kept: `canonical_er_c03/`, `canonical_er_c05/`.
+- Archived: the 440-topic review run → `<run>/archive/review_440/`, `reports/archive/sprint4_3s_ev_reviewed/`
+  (k-means splits left 77 of 112 parts mixed).
+- Lightcast is now read as a third reference (names only, private output; see CLAUDE.md) — the "no script reads them"
+  line below is outdated.
+- Spend: ~$20.29 of the $25 stop. Supabase unchanged (drop/reload still needs confirmation).
+
+**Next:** skill relationships (same_as / product_of / related_to / is_a) — plan in `docs/skill_relations_plan.md`;
+data model in `docs/data_model.md`. Still open: review `er_check_50.xlsx` + held groups; `old/` restructure; Supabase reload;
+move the repo out of Drive.
+
+## ⏸ (frozen 2026-11-18) — Sprint 5: extraction phase COMPLETE; next = reference linking
 **Extraction phase done.** Full run log: `data/eval/LOG.md`; batch how-to: `docs/HANDOFF_lochan.md`.
 - **Locked:** prompt v9a (`prompts/skill_extraction_v9a.txt`) + `claude-sonnet-5-5` (Batch API, effort medium,
   cached system prompt). Rules: `data/gold/LABELING_RULES_v5.1.md`.
