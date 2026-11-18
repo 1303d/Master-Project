@@ -2,6 +2,8 @@
 
     py src/link_reference.py                       # all statements_*.csv + gold, writes skill_links.csv
     py src/link_reference.py --write-gold-v2       # also writes data/gold/gold_labels_v2.csv
+    py src/link_reference.py --skills RUN/canonical/unique_skills.csv --out RUN/canonical/skill_links.csv
+                                                   # one run's skills only (e.g. the batch3s rerun)
 
 Reference lists (from src/download_reference.py):
   trait  = O*NET Work Styles + ESCO's transversal "attitudes and values" items (labels and alt labels)
@@ -94,7 +96,20 @@ def main():
     ap.add_argument("--threshold", type=float, default=0.85, help="min cosine similarity for a meaning match")
     ap.add_argument("--trait-threshold", type=float, default=0.88, help="min similarity for a trait match")
     ap.add_argument("--write-gold-v2", action="store_true", help="gold v1 minus items linked as traits")
+    ap.add_argument("--skills", type=Path, help="unique_skills.csv (skill_key, mention_count) of one run, e.g. the "
+                    "batch3s rerun's canonical/unique_skills.csv; links only these skills (needs --out)")
+    ap.add_argument("--out", type=Path, help="output CSV for --skills (never overwritten)")
     args = ap.parse_args()
+    if args.skills:  # one run's canonical skills: no gold, no statements glob, own output file
+        if not args.out or args.out.exists():
+            raise SystemExit("--skills needs a new --out file (refusing to overwrite)")
+        u = pd.read_csv(args.skills, keep_default_na=False)
+        links = link(u.skill_key.tolist(), reference(), args.threshold, args.trait_threshold)
+        links["n_statements"] = links.skill.map(u.set_index("skill_key").mention_count)
+        args.out.parent.mkdir(parents=True, exist_ok=True)
+        links.sort_values("n_statements", ascending=False).to_csv(args.out, index=False)
+        print(f"{len(links)} skills -> {args.out} (threshold {args.threshold}, traits {args.trait_threshold})")
+        return
 
     runs = {p.stem.removeprefix("statements_"): pd.read_csv(p) for p in sorted(PROCESSED.glob("statements_*.csv"))}
     gold = pd.read_csv(GOLD, encoding="utf-8-sig")

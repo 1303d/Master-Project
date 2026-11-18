@@ -192,3 +192,7 @@ AI reviews choosing v9a. Caveat: no fully human review of v9 vs v9a; the surpris
   confirmed ≥ 10 postings; 45 were HDBSCAN noise); 57 transversal groups flagged; 1,270 links kept (669 strong);
   1,995 postings with items (5 empty Legal postings).
 - 2026-11-18: NightlyGreenhouse removed from the pipeline (task disabled, run script exits); see docs/HANDOFF.md.
+- 2026-11-18: reference linking of the 11,839 rerun skills (`src/link_reference.py --skills/--out`, ESCO v1.2 + O*NET
+  31.0, thresholds 0.85 / trait 0.88, unchanged): known_skill 41.2% of skills / 65.9% of mentions (626 exact, 4,249
+  meaning; ESCO 3,464, O*NET 1,411), trait 0.1% (14 skills), new_candidate 58.7% / 34.1%. Per sector (skills /
+  mentions known): AI/Data 48% / 72%, IT 42% / 62%, Legal 41% / 63%. Lightcast not read.

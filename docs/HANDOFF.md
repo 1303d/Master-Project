@@ -23,9 +23,10 @@
   Restructure into `old/` and the Supabase drop/reload wait until the rerun (Sprint 4 too) is committed.
 
 **Next phase (3 sectors, for the JD builder):**
-1. Reference linking: link batch3s skills to ESCO / O\*NET (skill vs trait; see "Plan — reference linking" below and
-   the old linker: copies in `lochan/src/link_reference.py` and `exports/for_claude_desktop_2026-10-29/`, none in `src/`;
-   check which is current). Lightcast files stay manual-only: no script reads them.
+1. ✅ Reference linking (2026-11-18): `src/link_reference.py` (the current copy; `lochan/src/` and `exports/` hold
+   byte-identical copies) with new `--skills/--out` → `data/processed/sprint3_batch3s_2026-11-18/canonical/skill_links.csv`.
+   ESCO v1.2 + O\*NET 31.0, thresholds 0.85 / traits 0.88 as before: known_skill 41% of skills (66% of mentions),
+   trait 0.1%, new_candidate 59%. Lightcast files stay manual-only: no script reads them.
 2. Alias table: grow `config/skill_aliases_manual.csv` from batch3s (merge spelling and name variants).
 3. 3-sector skill groups: group the linked, aliased skills per sector (AI/Data, IT, Legal) as input for the JD builder.
 
