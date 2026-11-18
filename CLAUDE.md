@@ -105,8 +105,9 @@ Git repo (push to `main` only when asked). Python 3.11 at `C:\Users\dhanu\AppDat
 - Teammate's gold drafts (v1/v2) contain 9 duplicate posting_ids, ~10 wrong sectors, and ~44/50 of
   her "final" labels are unchanged Claude drafts.
 - No Lightcast API access. Hand-copied Lightcast reference libraries (AI/Data, IT, Legal; 2026-11) are in
-  `sprint-5/*.xlsx` (gitignored) for Dhanush's manual labelling only — no script reads them (rules v5, rule E).
-  ESCO v1.2 + O\*NET 31.0 remain the reference for skill vs trait.
+  `sprint-5/*.xlsx` (gitignored; selected sub-categories, hand-copied). Since 2026-11-18 (Dhanush) `src/link_reference.py
+  --lightcast` reads their `skill_name` column only, as a third reference; never their decision columns, and
+  Lightcast names stay out of public outputs. ESCO v1.2 + O\*NET 31.0 remain the reference for skill vs trait.
 - Two contact maskers: `make_gold_postings.py` (US phones only, gold set) and `gold_tool.hide_contacts`
   (broader, also masks some dates; used for the sample and Greenhouse). Do not change either: caches key on text.
 - Two project folders exist: this one and an older `C:\Master's Project` (space) with an ETL for a

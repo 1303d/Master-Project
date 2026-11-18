@@ -65,6 +65,50 @@ def reference():
     return ref.sort_values("kind", ascending=False, kind="stable").drop_duplicates(["key", "kind"])
 
 
+LIGHTCAST = sorted((ROOT / "sprint-5").glob("lightcast_reference_library_*.xlsx"))  # gitignored, hand-copied
+
+
+def lightcast_reference():
+    """Lightcast names only (selected sub-categories, hand-copied): sheet Library, column skill_name. The libraries'
+    decision columns (counts_under_our_rules, rule, lightcast_type, note) are never read, so they cannot accept or
+    reject a skill. One row per normalised name; library = file stem suffix (AI_Data / IT / Legal)."""
+    rows = []
+    for f in LIGHTCAST:
+        d = pd.read_excel(f, sheet_name="Library", usecols=["sector", "skill_name"]).dropna(subset=["skill_name"])
+        d = d[d.sector.astype(str).str.upper() != "EXAMPLE"]
+        lib = f.stem.removeprefix("lightcast_reference_library_")
+        rows += [(str(n).strip(), "skill", "Lightcast", str(n).strip(), lib) for n in d.skill_name if str(n).strip()]
+    ref = pd.DataFrame(rows, columns=["name", "kind", "source", "ref_label", "ref_id"])
+    ref["key"] = ref.name.map(norm)
+    return ref.drop_duplicates("key")
+
+
+def link_lightcast(skills, threshold):
+    """Lightcast match per skill: exact (lowercase equal), normalised (evaluate.norm equal), else meaning
+    (bge-small cosine >= threshold, same bar as ESCO). Returns skill, lc_match, lc_score, lc_library, lc_ref_label."""
+    ref = lightcast_reference()
+    low = {n.lower(): r for n, r in zip(ref.name, ref.itertuples())}
+    nk = {r.key: r for r in ref.itertuples()}
+    out, todo = [], []
+    for s in skills:
+        r = low.get(s.strip().lower())
+        if r is not None:
+            out.append((s, "exact", 1.0, r.ref_id, r.ref_label))
+        elif (r := nk.get(norm(s))) is not None:
+            out.append((s, "normalised", 1.0, r.ref_id, r.ref_label))
+        else:
+            todo.append(s)
+    if todo:
+        from sentence_transformers import SentenceTransformer, util
+        model = SentenceTransformer(EMBED_MODEL)
+        emb_ref = model.encode(ref.name.tolist(), batch_size=512, normalize_embeddings=True, convert_to_tensor=True)
+        emb = model.encode(todo, batch_size=512, normalize_embeddings=True, convert_to_tensor=True)
+        for s, hit in zip(todo, util.semantic_search(emb, emb_ref, top_k=1)):
+            e, score = ref.iloc[hit[0]["corpus_id"]], round(float(hit[0]["score"]), 3)
+            out.append((s, "meaning" if score >= threshold else "none", score, e.ref_id, e.ref_label))
+    return pd.DataFrame(out, columns=["skill", "lc_match", "lc_score", "lc_library", "lc_ref_label"]), len(ref)
+
+
 def link(skills, ref, threshold, trait_threshold):
     exact = {r.key: r for r in ref.drop_duplicates("key").itertuples()}  # keys are word tuples
     out, todo = [], []
@@ -99,6 +143,8 @@ def main():
     ap.add_argument("--skills", type=Path, help="unique_skills.csv (skill_key, mention_count) of one run, e.g. the "
                     "batch3s rerun's canonical/unique_skills.csv; links only these skills (needs --out)")
     ap.add_argument("--out", type=Path, help="output CSV for --skills (never overwritten)")
+    ap.add_argument("--lightcast", action="store_true", help="with --skills: also match the 3 Lightcast libraries "
+                    "(names only; output is private: keep it out of git and public reports)")
     args = ap.parse_args()
     if args.skills:  # one run's canonical skills: no gold, no statements glob, own output file
         if not args.out or args.out.exists():
@@ -106,6 +152,16 @@ def main():
         u = pd.read_csv(args.skills, keep_default_na=False)
         links = link(u.skill_key.tolist(), reference(), args.threshold, args.trait_threshold)
         links["n_statements"] = links.skill.map(u.set_index("skill_key").mention_count)
+        links["link_source"] = links.source.str.split().str[0].str.lower().str.replace("o*net", "onet", regex=False)
+        links.loc[links.verdict != "known_skill", "link_source"] = ""
+        if args.lightcast:
+            lc, n_ref = link_lightcast(links.skill.tolist(), args.threshold)
+            links = links.merge(lc, on="skill", how="left")
+            # combined: ESCO/O*NET verdict first (a trait stays a trait); Lightcast fills only new_candidate items
+            fill = (links.verdict == "new_candidate") & (links.lc_match != "none")
+            links.loc[fill, "link_source"] = "lightcast"
+            links["verdict_3ref"] = links.verdict.where(~fill, "known_skill")
+            print(f"Lightcast: {n_ref} unique names from {len(LIGHTCAST)} libraries")
         args.out.parent.mkdir(parents=True, exist_ok=True)
         links.sort_values("n_statements", ascending=False).to_csv(args.out, index=False)
         print(f"{len(links)} skills -> {args.out} (threshold {args.threshold}, traits {args.trait_threshold})")

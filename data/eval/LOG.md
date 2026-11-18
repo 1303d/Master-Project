@@ -196,3 +196,24 @@ AI reviews choosing v9a. Caveat: no fully human review of v9 vs v9a; the surpris
   31.0, thresholds 0.85 / trait 0.88, unchanged): known_skill 41.2% of skills / 65.9% of mentions (626 exact, 4,249
   meaning; ESCO 3,464, O*NET 1,411), trait 0.1% (14 skills), new_candidate 58.7% / 34.1%. Per sector (skills /
   mentions known): AI/Data 48% / 72%, IT 42% / 62%, Legal 41% / 63%. Lightcast not read.
+- 2026-11-18: **Lightcast added as a third reference (rule change by Dhanush; replaces "Lightcast files are never
+  read").** Libraries: `sprint-5/lightcast_reference_library_{AI_Data,IT,Legal}.xlsx` = **selected sub-categories,
+  hand-copied** (8,286 unique names). Only `skill_name` is read (sheet Library); the decision columns
+  (counts_under_our_rules, rule, lightcast_type, note) are never read and never accept or reject a skill. Matching:
+  exact → normalised → bge-small cosine ≥ 0.85 (same bar as ESCO). Combined verdict: ESCO/O*NET first (a trait stays a
+  trait); Lightcast fills only new_candidate items. Output (private, gitignored): `canonical/skill_links_3ref.csv`
+  (link_source esco / onet / lightcast, match type). Lightcast names stay out of public outputs.
+  Known share, unique / mentions: ESCO 29% / 46%, O*NET 12% / 20%, ESCO+O*NET 41% / 66%, Lightcast 40% / 54%,
+  **combined 59% / 80%** (AI/Data 67% / 86%, IT 62% / 79%, Legal 51% / 72%). Lightcast covers **2,136 of the 6,953**
+  previously unmatched skills (383 exact, 78 normalised, 1,675 meaning); 4,817 remain unmatched.
+- 2026-11-18: `review_unmatched_sample.xlsx` (local, gitignored, in the rerun folder): 283 still-unmatched skills =
+  100 random (seed 42) + 188 in ≥ 5 postings (5 overlap); sector, postings, 2 evidence phrases, verdict dropdown
+  (real skill / noise / unsure).
+- 2026-11-18: Sprint 4 on the 406 topics: naming with claude-sonnet-5-5 (prompt topic_naming_batch_v1 unchanged,
+  10 topics/request, Batch API, effort medium), projected $0.77 (go rule < $3). Hierarchy: Ward on topic centroids,
+  cut chosen by the pre-set rule (L2 40–80, top 8–15) among the Sprint 4 v1 candidate cuts A–D.
+- Result (Sprint 4 on batch3s): 406/406 topics named (msgbatch_012SooR8XPoJteU4cof4jiQg, $0.263; cumulative $17.26).
+  Flags: ok 255, mixed 125, vague 24, not_a_skill 2 → 151 topics to review. Cut **B** (L2 80 / L3 25 / L4 8) is the
+  only candidate cut inside the pre-set rule. Stability AMI L2 0.74 / L3 0.66 / L4 0.63. Cross-sector branch: 254
+  skills (209 in topics, 45 HDBSCAN noise); 57 transversal topics. Outputs: `<run>/sprint4/` (gitignored),
+  `reports/sprint4_3s/` (summary.md, topics_hierarchy.csv; no posting text, no Lightcast).
