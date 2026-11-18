@@ -1,6 +1,26 @@
 # HANDOFF — Section B Skill Taxonomy
 
-## ▶ RESUME HERE (2026-11-15) — Sprint 5: 3-sector eval set (180 postings), prompt v8 vs v9
+## ▶ RESUME HERE (2026-11-17) — Sprint 5: extraction phase COMPLETE; next = reference linking
+**Extraction phase done.** Full run log: `data/eval/LOG.md`; batch how-to: `docs/HANDOFF_lochan.md`.
+- **Locked:** prompt v9a (`prompts/skill_extraction_v9a.txt`) + `claude-sonnet-5-5` (Batch API, effort medium,
+  cached system prompt). Rules: `data/gold/LABELING_RULES_v5.1.md`.
+- **Production batch done:** batch3s, 2,000 postings (IT 667 / Legal 667 / AI/Data 666), 0 failed, 39,821 items,
+  $9.42. Outputs: `data/batch/runs/batch3s_v9a_claude-sonnet-5-5_2026-11-17/` (gitignored; IDs in
+  `data/batch/batch3s_2000_ids.csv`).
+- **Surprise set (final check, run once 2026-11-17):** F1 strict **0.80** / lenient 0.85 vs `gold_gpt` (PRIMARY);
+  Legal is weakest (0.70 / 0.77). **Gold is LLM-labelled, not human** (GPT + Claude under rules v5.1; logged as a
+  DEVIATION; labeller agreement strict 0.77, Legal 0.64). Sensitivity: gold_claude 0.79, gold_agreed_strict 0.77.
+  Reports: `reports/eval180/surprise_score_surprise_v9a_*__<gold>.md`. The surprise set is now used up: never rerun
+  or tune on it.
+- Spend: $17.00 of the $25 stop (`data/eval/SPEND.md`).
+
+**Next phase (3 sectors, for the JD builder):**
+1. Reference linking: link batch3s skills to ESCO / O\*NET (skill vs trait; see "Plan — reference linking" below and
+   `link_reference.py`). Lightcast files stay manual-only: no script reads them.
+2. Alias table: grow `config/skill_aliases_manual.csv` from batch3s (merge spelling and name variants).
+3. 3-sector skill groups: group the linked, aliased skills per sector (AI/Data, IT, Legal) as input for the JD builder.
+
+## ⏸ (frozen 2026-11-15) — Sprint 5: 3-sector eval set (180 postings), prompt v8 vs v9
 **The brief wins over everything below:** `docs/CLAUDE_CODE_BRIEF_eval180.md` (+ `data/gold/LABELING_RULES_v5.md`,
 `prompts/skill_extraction_v9.txt`, `scripts/sample_gold_3sectors.py`). Scope = 3 sectors: AI/Data, IT, Legal.
 **Change of plan 2026-11-15 (later): production model = Claude** (Haiku 5.5 / Sonnet 5.5 / Opus 5.5, decided in
@@ -340,6 +360,8 @@ Pipeline extractor = free provider; Groq Qwen 27B + v3 matches Haiku on test (.6
    Explainer: `learn/taxonomy-of-work-project.html`.
 5. ⬜ Sprint 3: embed `current_statements` skills (bge-small) → cluster (≥ 2 methods, sweep, stability) → topics tables.
 6. ⬜ Report: test scores, bias check, rule E, model comparison, ceiling (human agreement on more postings).
+7. ✅ Sprint 5 extraction (2026-11-17): v9a + Sonnet 5.5, batch3s 2,000 done, surprise F1 strict 0.80 (LLM gold).
+8. ⬜ Sprint 5 next: reference linking → alias table → 3-sector skill groups for the JD builder (see RESUME HERE).
 
 ### Plan — reference linking (skill vs trait verdict), Sprint 3
 Problem: the LLM decides "skill or trait?" from its own judgement; no shared rule to land on.
