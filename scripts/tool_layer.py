@@ -25,9 +25,10 @@ OUT, REP = RUN / "sprint4_er_tools", ROOT / "reports/sprint4_3s_er_tools"
 TYPED = ROOT / "data/batch/runs/batch3s_v9a_claude-sonnet-5-5_2026-11-17/typed_claude-sonnet-5-5_batch3s_v9a.csv"
 SECTORS = ROOT / "data/batch/batch3s_2000_ids.csv"
 SECTOR_ORDER = ["AI/Data", "IT", "Legal"]
-MIN_TOPIC, FAMILY0, MAX_USD, FIRST_CHUNK = 5, 20000, 0.50, 20
+MIN_TOPIC, MIN_NODE, FAMILY0, MAX_USD, FIRST_CHUNK = 5, 3, 20000, 0.50, 20
 ROUTES = ["vendor family", "Lightcast sub-category", "ESCO group", "O*NET category", "other tools"]
-FLAGGED = {"vague", "mixed", "not_a_skill"}
+FLAGGED = {"vague", "mixed", "not_a_skill", "bucket"}  # buckets count as flagged (LOG.md)
+STATS = {}
 
 
 def mentions():
@@ -104,14 +105,19 @@ def vendor_map(skills, keys):
         llm = llm[(llm.matched_skill != "") | llm.fam.map(n_by).ge(3) | llm.fam.isin(ks)]
         for k, v in zip(llm.skill_key, llm.fam):
             fam.setdefault(k, v)
+        spell = llm.groupby("fam").parent.agg(lambda x: x.mode().iloc[0]).to_dict()
+    else:
+        spell = {}
     platforms = set(fam.values())
-    return {k: (fam.get(k) or (k if k in platforms else None)) for k in skills}
+    lab = pd.read_csv(CER / "unique_skills.csv", keep_default_na=False).set_index("skill_key").display_label
+    labels = {v: (lab[v] if v in lab.index else spell.get(v, v)) for v in platforms}
+    return {k: (fam.get(k) or (k if k in platforms else None)) for k in skills}, labels
 
 
 def routes(skills, sec):
-    """skills: canonical keys to route -> DataFrame skill_key, route, family (LOG.md order)."""
+    """skills: canonical keys -> [(skill_key, [(route, family), ...])] in LOG.md order, and vendor labels."""
     keys = pd.read_csv(CER / "unique_skills.csv", keep_default_na=False).skill_key.tolist()
-    vend = vendor_map(skills, keys)
+    vend, vlabels = vendor_map(skills, keys)
     lc = pd.read_csv(RUN / "canonical/skill_links_3ref.csv", keep_default_na=False).set_index("skill")
     lc = lc[lc.lc_match != "none"]
     subcat = lightcast_subcats()
@@ -122,26 +128,48 @@ def routes(skills, sec):
     sw = pd.read_csv(ROOT / "data/reference/onet/Software Skills.txt", sep="	", dtype=str)
     onet_cat = sw.groupby("Workplace Example")["Element Name"].agg(lambda s: s.mode().iloc[0])
     out = []
-    for k in skills:
-        r = None
+    for k in skills:  # every available route in LOG.md order; the last one is always the sector bucket
+        c = []
         if vend.get(k):
-            r = ("vendor family", vend[k])
-        if r is None and k in lc.index:
+            c.append(("vendor family", vend[k]))
+        if k in lc.index:
             name = lc.lc_ref_label[k].strip().lower()
             order = [sec[k]] + [l for l in libs if l != sec[k]]
             sc = next((subcat[(l, name)] for l in order if (l, name) in subcat), None)
             if sc:
-                r = ("Lightcast sub-category", sc)
-        if r is None and k in links.index:
+                c.append(("Lightcast sub-category", sc))
+        if k in links.index:
             l = links.loc[k]
             if l.source.startswith("ESCO") and group(l.ref_id):
-                r = ("ESCO group", group(l.ref_id))
+                c.append(("ESCO group", group(l.ref_id)))
             elif l.source == "O*NET software" and l.ref_label in onet_cat.index:
-                r = ("O*NET category", onet_cat[l.ref_label])
+                c.append(("O*NET category", onet_cat[l.ref_label]))
             elif l.source == "O*NET software category":
-                r = ("O*NET category", l.ref_label)
-        out.append((k, *(r or ("other tools", f"Other tools ({sec[k]})"))))
-    return pd.DataFrame(out, columns=["skill_key", "route", "family"])
+                c.append(("O*NET category", l.ref_label))
+        c.append(("other tools", f"Other tools ({sec[k]})"))
+        out.append((k, c))
+    return out, vlabels
+
+
+def resolve(cands):
+    """first route per skill; nodes (not buckets) with < MIN_NODE members push their members to the next route."""
+    from collections import Counter
+    pos = {k: 0 for k, _ in cands}
+    cd = dict(cands)
+    first = Counter(c[0] for _, c in cands)
+    while True:
+        cur = {k: cd[k][pos[k]] for k in pos}
+        size = Counter(cur.values())
+        small = {f for f, n in size.items() if n < MIN_NODE and f[0] != "other tools"}
+        if not small:
+            break
+        for k, f in cur.items():
+            if f in small:
+                pos[k] += 1
+                while cd[k][pos[k]][0] == "vendor family":  # merge into a reference route or the bucket only
+                    pos[k] += 1
+    r = pd.DataFrame([(k, *cur[k], cd[k][0][0]) for k in pos], columns=["skill_key", "route", "family", "first_route"])
+    return r, len(first), r.groupby(["route", "family"]).ngroups
 
 
 def build(dry):
@@ -156,7 +184,10 @@ def build(dry):
     lost = asg[(asg.cluster >= 0) & asg.is_tool].groupby("cluster").size()
     dissolved = set(lost.index) - set(left[left >= MIN_TOPIC].index)
     move = asg.is_tool | asg.cluster.isin(dissolved)
-    r = routes(asg.skill_key[move].tolist(), sec)
+    cands, vlabels = routes(asg.skill_key[move].tolist(), sec)
+    r, n_before, n_after = resolve(cands)
+    print(f"tool nodes before merge {n_before}, after {n_after}")
+    STATS.update(nodes_before=n_before, nodes_after=n_after)
     fam = {f: FAMILY0 + n for n, f in enumerate(sorted(set(zip(r.route, r.family)), key=lambda x: (ROUTES.index(x[0]), x[1])))}
     r["cluster"] = [fam[(a, b)] for a, b in zip(r.route, r.family)]
     r["from_topic"] = r.skill_key.map(asg.set_index("skill_key").cluster).map(lambda t: S4.tid(t) if t >= 0 else "noise")
@@ -176,9 +207,16 @@ def build(dry):
         subprocess.run([sys.executable, str(ROOT / "src/build_library.py"), "--mentions", str(RUN / "prepared_mentions.csv"),
                         "--aliases", str(CER / "aliases.csv"), "--run", str(TOOLS_CL), "--out-dir", str(LIB),
                         "--sectors", str(SECTORS)], check=True)
-    # naming: changed concept topics + all family nodes; others keep their names
-    only = {S4.tid(t) for t in changed} | {S4.tid(c) for c in fam.values()}
+    # naming: changed concept topics + reference-category nodes (LLM); vendor nodes = vendor name; buckets fixed
+    size = r.groupby("cluster").size()
+    fixed = [{"topic_id": S4.tid(c), "name": vlabels.get(f, f) if a == "vendor family" else f,
+              "flag": "vendor" if a == "vendor family" else "bucket",
+              "reason": "named by the vendor (no LLM)" if a == "vendor family" else "no vendor or reference category",
+              "n_members": int(size[c]), "central_skills": ""}
+             for (a, f), c in fam.items() if a in ("vendor family", "other tools")]
+    only = {S4.tid(t) for t in changed} | {S4.tid(c) for (a, _), c in fam.items() if a not in ("vendor family", "other tools")}
     keep = names[names.topic_id.isin({S4.tid(t) for t in new.cluster.unique() if 0 <= t < FAMILY0}) & ~names.topic_id.isin(only)]
+    keep = pd.concat([keep, pd.DataFrame(fixed)], ignore_index=True)
     S4.C, S4.CL, S4.LIB, S4.OUT, S4.REP = CER, TOOLS_CL, LIB, OUT, REP
     S4.RUN_ID, S4.MAX_USD, S4.ONLY, S4.CARRY = "sprint4_3s_naming_er_tools", MAX_USD, only, keep.copy()
     S4.OUT_GUESS = 1500  # ledger-based projection (LOG.md)
@@ -238,6 +276,12 @@ def report(asg, names, r, fam, changed, dissolved, tn, sk):
     md += ["", "- Still in 'Other tools (<sector>)': " + ", ".join(
         f"{n.removeprefix('Other tools (').rstrip(')')} {c}" for n, c in r[r.route == "other tools"].family.value_counts().sort_index().items())
         + f" (total {int((r.route == 'other tools').sum())}; of which tools {int(r[r.route == 'other tools'].is_tool.sum())})"]
+    led = pd.read_csv(ROOT / "data/eval/spend_ledger.csv")
+    cost = {k: float(led[led.run_id == k].usd.sum()) for k in ("product_of_v1", "sprint4_3s_naming_er_tools")}
+    md += [f"- Tool nodes: {STATS['nodes_before']} before the < {MIN_NODE} merge, {STATS['nodes_after']} after "
+           f"(vendor families named by the vendor; reference categories LLM-named).",
+           f"- Cost: product_of ${cost['product_of_v1']:.3f} + naming ${cost['sprint4_3s_naming_er_tools']:.3f} = "
+           f"${sum(cost.values()):.3f}."]
     md += ["", "| | before | after |", "|---|---|---|",
            f"| topics | {len(names)} | {len(concept_after)} concept topics + {len(fam_after)} tool nodes = {len(tn)} |",
            f"| flagged, concept topics only | {pct(fb)} (same topics, base names) | {pct(concept_after.flag.isin(FLAGGED))} |",
@@ -248,7 +292,7 @@ def report(asg, names, r, fam, changed, dissolved, tn, sk):
     sizes = sk[sk.tree == "Tools"].groupby("topic_id").size()
     ex = fam_after.assign(n=fam_after.topic_id.map(sizes), route=fam_after.topic_id.map(
         r.drop_duplicates("cluster").set_index(r.drop_duplicates("cluster").cluster.map(S4.tid)).route))
-    pick = pd.concat([ex[ex.route == "vendor family"].nlargest(5, "n"), ex[ex.route != "vendor family"].nlargest(5, "n")])
+    pick = pd.concat([ex[ex.route == "vendor family"].nlargest(5, "n"), ex[~ex.route.isin(["vendor family", "other tools"])].nlargest(5, "n")])
     lab = sk.set_index("skill_key").display_label
     for f in pick.itertuples():
         m = sk[sk.topic_id == f.topic_id].sort_values("mention_count", ascending=False).skill_key

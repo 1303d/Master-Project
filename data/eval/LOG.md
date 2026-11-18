@@ -409,3 +409,19 @@ AI reviews choosing v9a. Caveat: no fully human review of v9 vs v9a; the surpris
   O*NET 128 / ESCO 69 / other tools 690 (IT 374, AI/Data 240, Legal 76; 647 of them tools; was 1,781). Nodes 371
   (vendor 210, Lightcast 62, O*NET 54, ESCO 42, other 3); node sizes: 1 → 91, 2 → 95, 3–4 → 77, ≥ 5 → 108. Naming
   572 topics, projected $0.61 at 1,500 tokens/request ≥ $0.50 → **stopped, not named**.
+- **Rule (Dhanush, 2026-11-18, before applying): small tool nodes merge.** A tool node (vendor family or reference
+  category) with < 3 members is merged away: its members move to their next available route (Lightcast sub-category
+  → ESCO group → O*NET category), else to "Other tools (<sector>)"; repeated until every non-bucket node has ≥ 3
+  members. **Vendor family nodes are named by the vendor itself** (display label of the vendor skill, else the most
+  frequent LLM parent spelling; no LLM, flag `vendor`). Only changed concept topics and reference-category nodes are
+  LLM-named (claude-sonnet-5-5, 1,500 tokens/request projection, go if < $0.50, first chunk of 20, measured check).
+  "Other tools (<sector>)" keep fixed names and count as flagged (flag `bucket`, as in the comparison).
+- **Tool layer result (`sprint4_er_tools/`, `reports/sprint4_3s_er_tools/tools_report.md`):** tool nodes 371 → **185**
+  after the < 3 merge (vendor 116, Lightcast 49, O*NET 13, ESCO 4, buckets 3). Moved skills: vendor 1,487 / Lightcast
+  468 / O*NET 86 / ESCO 26 / Other tools 906 (**AI/Data 313, IT 488, Legal 105**). Naming: first chunk 20 requests
+  $0.127 → projected $0.17 < $0.50 → rest (msgbatch_011FpWcwm3BibFPHoyHSmCXJ, msgbatch_01NxX2AkbCDYYsdAR3iMQaCY);
+  naming $0.168; with product_of total **$0.552**. Topics 343 → 296 concept topics + 185 tool nodes = 481. Flagged:
+  concept topics only 84/296 = 28.4% (base names) → **82/296 = 27.7%**; overall 115/343 = 33.5% → **117/481 = 24.3%**
+  (vendor nodes unflagged, buckets flagged). Concept hierarchy cut B, AMI L2 0.73 / L3 0.70 / L4 0.64. Cross-sector
+  flag 231 skills (93 in Tools). Caveats: Azure is both a member of Microsoft (LLM parent) and its own family; some
+  "tools" by extraction type are documents/actions (NDAs, redlining, email in Other tools (Legal)).

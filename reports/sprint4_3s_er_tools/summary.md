@@ -1,0 +1,103 @@
+# Sprint 4 on batch3s (3 sectors): 296 topics
+
+- Cut B chosen by the pre-set rule (L2 40-80, top 8-15): L2 80 / L3 25 / L4 8 groups (Ward on unit topic centroids). Other cuts: A (100, 30, 10), C (60, 20, 6), D (40, 12, 5) (outside the rule).
+- Stability (AMI vs full tree, 5 skill resamples): L2 0.73, L3 0.70, L4 0.64
+- Group sizes (topics): L2 median 3, max 8; L3 median 11, max 25; L4 median 31, max 77
+- Naming: claude-sonnet-5-5, prompt topic_naming_batch_v1.txt; flags {'ok': 214, 'mixed': 65, 'vague': 17}. Review: 82 topics (vague / mixed / not_a_skill).
+- Cross-sector branch: 257 library-3s skills (138 in topics, 119 HDBSCAN noise); 45 topics are transversal (> 50% of mentions from library skills).
+
+## Top-level groups (L4)
+
+- **L4_001** (40 topics, 923 skills): Fraud Detection and Investigation; Digital Forensics Investigation; Investigations and Investigation Reporting; Electronic and Legal Filings; Briefing Preparation and Delivery; Dispute and Conflict Resolution; Fact-Finding Investigations; Litigation Defense and Management
+- **L4_002** (28 topics, 690 skills): Policy Drafting and Management; Clinical Science and Outcomes Research; Corporate Governance and Secretarial; Reviews and Inspections; IT and Information Governance; Title and Document Review; Report Preparation; Technical Assessment and Reporting
+- **L4_003** (30 topics, 860 skills): Exchange Administration and Transactions; Business Entity Formation; Intellectual Property Law; Inventory and Asset Tracking; Supply Chain and Logistics; Office 365 Administration and Migration; IT Migration Projects; Impact and Cost Analysis
+- **L4_004** (17 topics, 378 skills): Database Replication and DR; Data Retention and Cleansing; Data Integrity Checks; Data Quality Management; Data Warehouse Design; Cluster Management and Administration; Big Data Technologies; SQL Programming and Database Administration
+- **L4_005** (47 topics, 908 skills): Data Visualization; Knowledge Base Management; Dashboard Design and Creation; Power BI and BI Solutions; KPI Development and Reporting; GPU Programming and Acceleration; Indexing and Information Retrieval; Electrical and Energy Systems
+- **L4_006** (32 topics, 781 skills): Firewall Management and Configuration; Data Privacy and Protection; Intrusion Detection and Monitoring; User Access Management; Threat Analysis and Detection; Antivirus Troubleshooting and Administration; Authentication and Authorization Management; Identity and Access Management
+- **L4_007** (25 topics, 281 skills): LLM Operations and Tuning; SSL/TLS Certificate Management; DoD Security Directives and STIGs; DoD 8570/8140 Directives; SOC Reports and Operations; Regulatory and Coding Acronyms; Assorted Technical Acronyms; Network Protocol Acronyms
+- **L4_008** (77 topics, 1446 skills): ETL Pipeline Development; Runbook and Playbook Writing; Backup and Recovery; Disaster Recovery Planning; Fault Analysis and Reliability; Support Ticket Management; Maintenance Planning and Execution; Requirements Gathering and Analysis
+
+## Topics to review
+
+- T0012 Fault Analysis and Reliability [mixed]: Members mix reliability engineering, fault diagnosis and error handling with unrelated items like Errors & Omissions and No-Fault.
+- T0015 Maintenance Planning and Execution [vague]: Members share only the word maintenance, covering system, application, user and preventative maintenance.
+- T0016 Policy Drafting and Management [mixed]: Organizational policy writing is mixed with IT group policy/Policy as Code and unrelated standards like FFIEC and WCAG.
+- T0019 Power BI and BI Solutions [mixed]: BI platform and Power BI members are grouped with an unrelated food safety item (HACCP).
+- T0022 Exchange Administration and Transactions [mixed]: Microsoft Exchange email administration is grouped with stock exchange listing and 1031 real estate exchanges by the shared word.
+- T0024 Clinical Science and Outcomes Research [mixed]: Combines clinical science, CMC and regulatory filings (IND, IMPD) with health economics and outcomes research.
+- T0028 Reviews and Inspections [vague]: Members share only the generic idea of reviews and inspections across code, quality, export control and facilities.
+- T0030 Triage [mixed]: IT, security and defect triage is grouped with medical emergency skills like EMS and CPR.
+- T0031 SAP Data and Migration [mixed]: SAP-related items vary from data and HANA modelling to migration and odd labels like SAPA and SAP Volumes, grouped by the SAP name.
+- T0033 Endpoint Security Management [mixed]: Endpoint management and protection are grouped with SharePoint administration and workflows, which are unrelated.
+- T0052 Data Stores and Feature Flags [mixed]: Members are unrelated: data store types, feature flags, and retail math.
+- T0060 Electrical and Energy Systems [mixed]: Members span electrical wiring, mechanical systems, renewable energy markets, and PLCs, which are related but cover several distinct areas.
+- T0070 Proxy Server Management [mixed]: Most members are web and reverse proxy technologies, but 'proxy statement' and 'Form N-14' refer to unrelated securities filings.
+- T0073 Data and Model Compression [mixed]: Compression, regularization, vectorization, loop transformation and cryosectioning are unrelated technical items grouped by loose similarity.
+- T0074 SOC Reports and Operations [mixed]: Grouped by the shared acronym SOC, which covers SOC 1/2 audit compliance and security operations center work.
+- T0076 Foreign Language Fluency [mixed]: Mostly spoken languages and bilingual ability, but also NLP, music and spelling, which are unrelated.
+- T0080 IP Addressing and Management [mixed]: Mostly IP addressing (IPv4/IPv6), but also intellectual property items such as IP docket preparation and IP risk management, grouped by the acronym IP.
+- T0083 Audio and Speech Processing [mixed]: Members mix speech recognition and audio ML with transcription/stenography and conferencing hardware, which are related by sound but are different skill areas.
+- T0085 Security Policies and Architecture [vague]: Members share only the broad word security, spanning policy, physical, bank, DevOps, and platform security.
+- T0086 Video and Signal Processing [mixed]: Members combine video codecs, filtering and beamforming, and speculative decoding, which are loosely related technical areas.
+- T0091 Segmentation Techniques [mixed]: Grouped by the shared word segmentation, mixing image, network, and customer segmentation.
+- T0096 Traffic Analysis and Engineering [mixed]: Members mix network traffic shaping and engineering with road traffic flow and ads traffic control.
+- T0108 Network Design and Architecture [vague]: Members share the broad word network, spanning design, operations, management, and documentation.
+- T0114 Title and Document Review [mixed]: Mixes real-estate title and survey review with generic document and material review and Title IX.
+- T0118 Service Desk Operations [mixed]: Help desk and service desk members are grouped with unrelated terms like service mesh, service orientation and white glove service, which share only the word service.
+- T0122 General Scripting and Custom Scripts [vague]: Members share only the generic idea of scripting across many languages and contexts.
+- T0131 Containerization and Docketing [mixed]: Members combine IT containers with legal docketing and maritime port terms, linked only by the words container and dock.
+- T0143 Molecular Biology and Genomics [mixed]: Mostly life-science lab topics, but outliers like LLM improvement, CDC and general chemistry are mixed in.
+- T0146 Technical Assessment and Reporting [mixed]: Members combine technical writing, feasibility assessments, literature review and advisory work, which are different activities.
+- T0154 IT Migration Projects [mixed]: Mostly data, server and tenant migrations, but landlord/tenant default process and tenant file review are unrelated legal items.
+- T0161 Cloud Infrastructure and Architecture [vague]: A large cluster tied together by the broad word cloud, spanning architecture, security, strategy and optimization.
+- T0162 Metadata and Data Cataloging [mixed]: Metadata management and data cataloging are mixed with archiving, collections, service catalogs and MLA.
+- T0166 Case Strategy and Evaluation [mixed]: Grouped by the word 'case', mixing legal case work with business case analysis and case file management.
+- T0172 Content and Media Analysis [mixed]: Grouped by the words 'media' and 'content', mixing social media analysis, media planning, content delivery and media sanitization.
+- T0173 Geospatial Analysis [mixed]: Geospatial terms are combined with unrelated items grouped by the word 'map', such as map-reduce and MAP enforcement.
+- T0174 Analytical Skills [vague]: Members share only the generic word analytical and have no specific skill area.
+- T0182 Source Code and Package Management [mixed]: Version control and package management are mixed with unrelated program management and compliance package items grouped by the shared word.
+- T0184 General Programming and Coding [vague]: Members share only the broad words coding and programming, with odd items such as codecs.
+- T0192 Healthcare Data and Records [mixed]: Members span healthcare data and records analysis plus unrelated items such as HIPAA, trauma-informed care and dietary supplements.
+- T0196 SQL and Function Constructs [mixed]: Members are unrelated items: SQL window functions and set operators, function calling, and Kafka data ingestion.
+- T0200 Mathematics and Derivatives [mixed]: Members mix general math topics (algebra, calculus) with financial derivatives and structured products.
+- T0203 Operations and Service Management [vague]: Members share only the broad word management or operations across IT, resources, sustainability and cutover.
+- T0208 Build Tooling and Design-Build [mixed]: Members combine software build tooling with construction design-build delivery, grouped by the word build.
+- T0209 Architectural and Design Thinking [mixed]: Architectural design and reviews are mixed with graphic, visual and human-centered design and ML architecture.
+- T0212 Code Testing and Debugging [vague]: Members share the word 'code' but span debugging, generation, scanning, migration and even QR codes.
+- T0216 SQL Query Optimization [mixed]: Mostly SQL query tuning and writing, but also includes search queries and query understanding, which are unrelated.
+- T0217 Workflow and Process Analysis [vague]: Members share the broad word 'workflow/process' across automation, Agile, ITSM and business process topics.
+- T0218 Advertising and Product Labeling [mixed]: Combines advertising/marketing with regulatory product labeling, which are distinct areas grouped by the word labeling/advertising.
+- T0222 Optimization and Algorithm Design [vague]: Members share the broad word optimization across unrelated contexts like ML, ads, eCommerce and algorithms.
+- T0228 Marketing Measurement and Strategy [vague]: Members span marketing strategy, attribution, pricing and competitive analysis under the broad word marketing.
+- T0229 Regulatory and Coding Acronyms [mixed]: Members share the CPT/CPR spelling but cover medical coding, privacy laws (CCPA/CPRA), order entry (CPOE) and civil procedure (CPLR).
+- T0231 Roadmap and Capacity Planning [vague]: Members share only the word planning across roadmap, continuity, route, sprint and travel planning.
+- T0244 Data Analytics [vague]: Members share the broad word analytics, with strays like curriculum development and customer journey mapping.
+- T0246 HR Onboarding and Counseling [mixed]: Members mix recruitment, onboarding, counseling and meeting advocacy across unrelated HR and education settings.
+- T0252 Supervision, Facilitation and Mentoring [mixed]: Members combine supervision, meeting facilitation, mentoring and talent acquisition/data analysis, which are separate areas.
+- T0253 Team Collaboration and Management [mixed]: Members blend teamwork, people management, personal organization and secretarial skills, which are separate skill areas.
+- T0259 Competition and Consumer Law [mixed]: Competition and consumer protection law are mixed with unrelated items like incentives, benefit plan configuration and FAIR.
+- T0261 Communication Strategy and Planning [mixed]: Members mix communication strategy, technical/non-technical communication, and interpersonal traits like diplomacy and persuasion.
+- T0264 Assorted Technical Acronyms [mixed]: Unrelated acronyms (xAPI, OLAP, PII, SCRA) are grouped by form, not meaning.
+- T0267 Pipeline Development and Architecture [vague]: Members share only the word 'pipeline', spanning data, build and release, and feature pipelines.
+- T0268 Network Protocol Acronyms [mixed]: VPN and networking acronyms are mixed with unrelated ones like RNN and VT1.5, so the group is formed by spelling.
+- T0276 Telecom and Compliance Acronyms [mixed]: Unrelated acronyms (FXS, FXO, FedRAMP, dot1x, FHIR) are grouped by spelling, not meaning.
+- T0284 Federal Regulations and Codes [mixed]: Members mix general federal rules with specific transport, aviation, acquisition, patent and state bill citations from unrelated domains.
+- T0285 CFR and Industry Regulations [mixed]: Members are grouped by citation style (CFR parts) across FDA, nuclear, HUD and general regulations rather than one skill area.
+- T0298 Commercial Agreement Drafting [mixed]: A large cluster of agreement drafting and negotiation with stray members like IT procurement and commercial auto.
+- T0311 Document Preparation [vague]: Members share only the generic phrase document preparation across legal, regulatory and technical documents.
+- T0312 Proposal and Request Drafting [mixed]: Business proposal and RFP writing is combined with legal requests for production and admissions and unrelated items such as production ready code.
+- T0314 Regulatory Forms and Standards Codes [mixed]: Members are grouped by code-like identifiers such as AFI manuals, I-9 and I-485 forms, FIPS and ASC 606, which span unrelated domains.
+- T0317 SLAs and Compliance Acronyms [mixed]: Service level terms (SLA, SLO, SLI) are mixed with unrelated acronyms such as SSO, GLBA and ERISA.
+- T0319 Miscellaneous Acronyms [mixed]: A handful of unrelated acronyms (SAML, HL7, PIPL, MLAG, GL) are grouped by form, not meaning.
+- T0323 Legal Document Drafting [mixed]: Members draft assorted legal documents (statements, petitions, amendments, tables of authorities) with no tight common subject, and the drafting task is generic.
+- T0324 Acronym Cluster: ROAS, RCA, PaaS [mixed]: Unrelated acronyms (ROAS, RCAs, PaaS, NAESBs, ROPAs, HLDs) are grouped by similar spelling, not by meaning.
+- T0326 Regulatory Standards and Statistics Acronyms [mixed]: Medical device regulation, a statistical test and Kanban are unrelated and share no skill area.
+- T0327 Compliance Frameworks and SCCM [mixed]: SCCM deployment, CMMC/CMMI/CJIS compliance, application packaging and S-Corps are unrelated, grouped by C-letter acronyms.
+- T0328 NAT and Data Privacy Acronyms [mixed]: Network address translation, NPV and LTV finance metrics, and DPIAs privacy assessments are unrelated, grouped by acronym form.
+- T0329 Technical and Compliance Acronyms [mixed]: IaC, DMARC, RBAC, OFAC, DICOM and I2C span unrelated domains and are grouped by short-acronym spelling.
+- T0330 GRC and GCP Acronyms [mixed]: gRPC, GRC, GFSI and GCP inspections are different fields grouped by shared G-leading acronym spelling.
+- T0331 BGP and G-Acronyms [mixed]: BGP and MPBGP are networking, but GPIB, LGPD, GRE and GLM are unrelated, so the group is spelling-based.
+- T0332 Identity and Access Management [mixed]: IAM items are coherent, but IaaS, IAVA and UM/UIM insurance coverage are unrelated and grouped by letters.
+- T0333 Protocol and Process Acronyms [mixed]: Network protocols (FTP, PPTP, ARP), OLTP, DSP and FFPE lab terms are unrelated, grouped by -P/-TP acronym endings.
+- T0336 DKIM, PKI and Other Acronyms [mixed]: Email authentication, PKI, SEC Form D, DTD and DSHEA supplement law are unrelated, grouped by D-acronyms.
+- T0337 Security and ML Acronyms [mixed]: Members are unrelated acronyms (GAM, MiTM, LSTMs, FISMA, EIGRP, ISMS) from security, ML and networking, grouped by spelling.
