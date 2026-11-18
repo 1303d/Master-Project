@@ -1,6 +1,33 @@
 # HANDOFF — Section B Skill Taxonomy
 
-## ▶ RESUME HERE (2026-11-18) — Sprint 3–4 FINAL: new base after entity resolution; next = skill relationships
+## ▶ RESUME HERE (2026-11-18, late) — Sprint 3–4 CLOSED; next = skill relationships (decisions open)
+**Sprint 3–4 is closed.** Final layout: `data/processed/sprint3_batch3s_2026-11-18/sprint4_er_final/`
+(`topic_names.csv`, `hierarchy.csv`, `skill_membership.csv` with columns `tree` Concept/Tools and `cross_sector`).
+Report: `reports/sprint4_3s_er_final/tools_v2_report.md`; earlier steps `reports/sprint4_3s_er_tools/tools_report.md`,
+`reports/sprint34_final/comparison.md`. Every rule: `data/eval/LOG.md`.
+
+```
+Skills (10,954 after entity resolution; stable canonical_skill_id)
+├── Concept hierarchy: 296 topics → Ward cut B (L2 80 / L3 25 / L4 8), AMI 0.76 / 0.75 / 0.65
+├── Tools branch: 185 nodes (2,885 tools = extraction type 'tool' in > 50% of mentions)
+│   ├── Vendor families (named by the vendor; 17 sub-families, e.g. Microsoft → Azure, Excel, Power BI)
+│   ├── Reference categories: Lightcast sub-category → ESCO group → O*NET category (LLM-named; Lightcast labels private)
+│   └── Other tools (IT 262 / AI/Data 220 / Legal 72)
+└── Cross-sector flag: 231 skills (library-3s: ≥ 2 of 3 sectors, ≥ 3 postings each)
+```
+- Key numbers: flagged share concept topics 27.7% (82/296), overall 24.3% (117/481; buckets flagged, vendor nodes not).
+  Clustering = the new base after ER (343 topics, flagged 33.5%; old base 378 / 30.2%) — the tool layer is a
+  presentation layer on top of it, the clustering run is unchanged.
+- Tool layer steps: LLM product_of ($0.38; 1,303 of 2,565 tools got a parent) → nodes < 3 merged (371 → 185) →
+  nested families + bucket check ($0.125; 352 non-products moved to concept topics, 554 stay in Other tools).
+- Known weak spots: the bucket check moved all 352 "no" skills (bge cosine ≥ 0.5 is too low a bar; some moves wrong,
+  e.g. CASB → Molecular Biology); receiving topics were not renamed; some extraction "tools" are documents/actions.
+- Spend ~$20.97 of $25. Supabase unchanged.
+- **Next:** skill relationships — open decisions in `docs/skill_relations_plan.md` (ESCO broader → is_a?, related_to hub
+  filter); LLM product_of is now done (`relations_draft/product_of_llm.csv`). Reviews pending: `canonical_er/er_check_50.xlsx`,
+  176 held ER groups, `relations_draft/relations_sample_50.xlsx`. Later: `old/` restructure, Supabase reload, repo out of Drive.
+
+## ⏸ (frozen 2026-11-18) — Sprint 3–4 FINAL: new base after entity resolution; next = skill relationships
 **Final Sprint 3–4 run = the new base after entity resolution (ER).** Pointer: `data/processed/sprint3_batch3s_2026-11-18/FINAL_RUN.json`.
 Rules and numbers: `data/eval/LOG.md` ("Final Sprint 3–4 iteration"); table: `reports/sprint34_final/comparison.md`.
 - **ER** (`scripts/entity_resolution.py`): 11,839 → **10,954 skills** (885 merged; exact-normalised auto-merge + claude-sonnet-5-5

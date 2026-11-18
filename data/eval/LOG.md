@@ -425,3 +425,31 @@ AI reviews choosing v9a. Caveat: no fully human review of v9 vs v9a; the surpris
   (vendor nodes unflagged, buckets flagged). Concept hierarchy cut B, AMI L2 0.73 / L3 0.70 / L4 0.64. Cross-sector
   flag 231 skills (93 in Tools). Caveats: Azure is both a member of Microsoft (LLM parent) and its own family; some
   "tools" by extraction type are documents/actions (NDAs, redlining, email in Other tools (Legal)).
+
+## 2026-11-18: Tool layer v2 — nested families + bucket cleanup (fixed before running; `scripts/tool_layer_v2.py`)
+- **Nested families:** a vendor family F whose platform skill F has a product_of edge (name pattern, else LLM
+  product_of matched / vendor key, as in `tool_layer.vendor_map`) to another vendor family P becomes a **sub-family
+  of P** (max 2 levels: if P is itself a sub-family, F stays top-level). The skill named like the platform (e.g.
+  "azure") joins its own sub-family, not the parent.
+- **Bucket cleanup:** every skill in the 3 "Other tools (<sector>)" buckets → claude-sonnet-5-5 (Batch, effort
+  medium, strict JSON, cached `cache/anthropic/bucket_check/`, prompt `prompts/named_product_v1.txt`; **50 skills per
+  request** because each answer is one word) with the name + its most frequent evidence: "named software / platform /
+  product: yes / no". **yes** → stays in Other tools. **no** → the nearest concept-topic centroid (name + evidence
+  bge vectors, `canonical_er/embeddings`) if cosine ≥ 0.5, else an "Other skills (<sector>)" bucket (concept side,
+  L4 "Unsorted skills", flag bucket). Go if projected < $0.20 (1,500 output tokens/request).
+- Concept topics that gain members keep their names (no renaming in this step). Hierarchy: Ward + cut rule on the
+  concept topics; Tools branch (vendor families with sub-families, reference categories, Other tools); Cross-sector
+  flag. Flagged share: concept topics only (buckets excluded) and overall (all nodes; buckets flagged, vendor not).
+  Outputs `<run>/sprint4_er_final/`, `reports/sprint4_3s_er_final/`.
+- **v2 result (`sprint4_er_final/`, `reports/sprint4_3s_er_final/tools_v2_report.md`):** 17 sub-families (Microsoft →
+  Azure, SQL Server, Power BI, Excel, Exchange, Power Query, Microsoft 365, Dynamics, Office, SharePoint; IBM → IBM
+  MQ; Apache → Spark; Cisco → Meraki; Google → Google Workspace; HPE → Aruba; Oracle → Peoplesoft; Salesforce →
+  Tableau); 17 platform skills moved into their own family; none skipped. Bucket check 906 skills
+  (msgbatch_01XHZjX8DAo8QRC39pUekeLs, projected $0.19 < $0.20, actual **$0.125**): yes 554, no 352 → **all 352 to
+  concept topics** (every one had cosine ≥ 0.5; Other skills buckets empty). Other tools now IT 262 / AI/Data 220 /
+  Legal 72 (554). Flagged unchanged (no renaming in this step): concept 82/296 = 27.7%, overall 117/481 = 24.3%.
+  Concept hierarchy cut B, AMI L2 0.76 / L3 0.75 / L4 0.65. Caveat: many "no" skills went into mixed acronym topics
+  and some moves are wrong (CASB → Molecular Biology and Genomics); the 0.5 cosine bar is too low for bge.
+- **Sprint 3–4 CLOSED (2026-11-18).** Final layout = `sprint4_er_final/`: concept hierarchy (296 topics, Ward cut B)
+  + Tools branch (185 nodes: vendor families with 17 sub-families, Lightcast / ESCO / O*NET categories, Other tools per
+  sector) + Cross-sector flag (231 skills).
