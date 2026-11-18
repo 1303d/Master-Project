@@ -9,7 +9,8 @@ Same request for every prompt/model (only prompt or model changes):
   output_config = strict JSON schema (typed: skill / knowledge / tool, as the v8 dev runs) + effort (default medium),
   max_tokens 16000, thinking = model default (adaptive). temperature: not settable on these models (SDK 1.16 has no
   temperature parameter; the API rejects it on the 5.5 models), so it is recorded as "not settable".
-Guards: refuses eval180 surprise postings and old-gold test postings. Never reads the Lightcast files.
+Guards: refuses eval180 surprise postings (except with --allow-surprise, the one final run) and old-gold test
+  postings. Never reads the Lightcast files.
 Disk cache: cache/anthropic/<key>.json, key = model + prompt + call settings + text (extract_skills.cache_key);
   postings already cached are not resubmitted. Each response's usage goes to the spend ledger (spend_tracker.py).
 Outputs: data/eval/runs/<prompt>_<model>_<start date>/ in the extract_skills format (statements, typed,
@@ -30,6 +31,7 @@ import spend_tracker as S  # noqa: E402
 
 E = ROOT / "data" / "eval"
 DEV = E / "dev_150.csv"
+SURPRISE = E / "surprise_30.csv"
 BATCH_RUNS = ROOT / "data" / "batch" / "runs"
 PROMPTS = {"v8": ROOT / "prompts" / "skill_extraction_v8.txt", "v9": ROOT / "prompts" / "skill_extraction_v9.txt",
            "v9a": ROOT / "prompts" / "skill_extraction_v9a.txt"}
@@ -49,6 +51,8 @@ def setup(a):
         settings["repeat"] = a.repeat
     prompt_sha = hashlib.sha256(system.encode()).hexdigest()
     label = f"{a.prompt}_repeat{a.repeat}" if a.repeat else a.prompt
+    if a.allow_surprise:
+        label = f"surprise_{label}"
     runs = E / "runs"
     if a.tag:  # production batch: own folder tree (data/batch/runs/<tag>_<prompt>_<model>_<date>)
         label, runs = f"{a.tag}_{label}", BATCH_RUNS
@@ -58,6 +62,13 @@ def setup(a):
 
 
 def load_posts(a):
+    if a.allow_surprise:  # final run only: the 30 surprise postings, masked as in the labelling workbooks
+        from gold_tool import hide_contacts
+        posts = pd.read_csv(SURPRISE, encoding="utf-8-sig")
+        if set(posts.posting_id) != set(X.surprise_ids()) or posts.posting_id.isin(X.test_ids()).any():
+            sys.exit("surprise_30.csv != the frozen surprise IDs: refusing.")
+        posts["description"] = posts.description.map(hide_contacts)
+        return posts
     f = a.postings or DEV
     posts = pd.read_csv(f, encoding="utf-8-sig")
     bad = posts.posting_id.isin(X.surprise_ids()) | posts.posting_id.isin(X.test_ids())
@@ -139,7 +150,7 @@ def submit(a, client):
     batches_f.write_text(json.dumps(batches, indent=1))
     (run_dir / "run.json").write_text(json.dumps(
         {"prompt": PROMPTS[a.prompt].name, "prompt_sha256": prompt_sha, "model": a.model, "provider": "anthropic",
-         "api": "Message Batches", "temperature": "not settable", "settings": settings, "postings_file": str((a.postings or DEV).name),
+         "api": "Message Batches", "temperature": "not settable", "settings": settings, "postings_file": (SURPRISE if a.allow_surprise else a.postings or DEV).name,
          "contacts_masked": True, "types_scored": TYPES}, indent=1))
     print(f"submitted batch {b.id} ({len(todo)} requests) -> {batches_f}")
 
@@ -232,7 +243,11 @@ def main():
     ap.add_argument("--dry-run", action="store_true", help="print the projected cost, do not submit")
     ap.add_argument("--repeat", type=int, default=0, help="noise check: rerun the same requests as repeat N")
     ap.add_argument("--continue-over-budget", action="store_true", help="only after Dhanush says continue")
+    ap.add_argument("--allow-surprise", action="store_true",
+                    help="final run only (Dhanush said 'final run'): the 30 surprise postings, run folder surprise_<prompt>_*")
     a = ap.parse_args()
+    if a.allow_surprise and (a.postings or a.tag or a.first or a.sample or a.repeat or a.chunk):
+        ap.error("--allow-surprise runs the 30 surprise postings as they are: no --postings/--tag/--first/--sample/--repeat/--chunk")
     from env_file import load as load_env
     load_env()
     import anthropic

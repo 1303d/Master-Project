@@ -1,0 +1,445 @@
+# Surprise set: final score of `surprise_v9a_claude-sonnet-5-5_2026-11-17` (gold `gold_gpt`)
+
+- Gold: 30 postings labelled by LLMs under rules v5.1 (no human gold; column `gold_gpt`), 573 skills, from surprise_gold_GPT_and_CLAUDE.csv.
+- Predictions: `data\eval\runs\surprise_v9a_claude-sonnet-5-5_2026-11-17` (claude-sonnet-5-5, prompt skill_extraction_v9a).
+- strict+alias: names mapped with `skill_aliases_manual.csv`, then strict matching.
+
+## Overall (micro-averaged)
+
+| Group | Postings | Gold | Predicted | P strict | R strict | F1 strict | P lenient | R lenient | F1 lenient | P alias | R alias | F1 alias |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| **All** | 30 | 573 | 598 | 0.78 | 0.81 | 0.80 | 0.83 | 0.87 | 0.85 | 0.78 | 0.81 | 0.80 |
+
+## By sector
+
+| Group | Postings | Gold | Predicted | P strict | R strict | F1 strict | P lenient | R lenient | F1 lenient | P alias | R alias | F1 alias |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| AI/Data | 10 | 241 | 247 | 0.81 | 0.83 | 0.82 | 0.86 | 0.88 | 0.87 | 0.81 | 0.83 | 0.82 |
+| IT | 10 | 200 | 212 | 0.81 | 0.86 | 0.83 | 0.85 | 0.91 | 0.88 | 0.81 | 0.86 | 0.83 |
+| Legal | 10 | 132 | 139 | 0.68 | 0.72 | 0.70 | 0.76 | 0.80 | 0.77 | 0.68 | 0.72 | 0.70 |
+
+## Missed (strict, 107)
+
+- AI/Data li_3887716629: data science
+- AI/Data li_3887716629: data engineering
+- AI/Data li_3887716629: data modeling
+- AI/Data li_3887716629: data analysis
+- AI/Data li_3887716629: statistical machine learning techniques
+- AI/Data li_3887716629: scalable ML platforms
+- AI/Data li_3898166023: Agile development
+- AI/Data li_3898166023: build/release pipeline
+- AI/Data li_3904422371: ELT
+- AI/Data li_3904422371: data modeling
+- AI/Data li_3904422371: CI/CD
+- AI/Data li_3904422371: data conversion planning
+- AI/Data li_3904949748: Python libraries
+- AI/Data li_3904949748: ad-hoc analysis
+- IT li_3887709861: hardware configuration
+- IT li_3887709861: Microsoft Windows
+- IT li_3902760111: whitebox adversarial testing
+- IT li_3902760111: Risk Management Framework
+- IT li_3902760111: cybersecurity
+- IT li_3902760111: vulnerability assessment
+- IT li_3904391894: collaboration
+- Legal li_3891004074: organizational skills
+- Legal li_3895486961: depositions
+- Legal li_3895486961: settlement memorandum drafting
+- Legal li_3902760273: procurement forecasting
+- Legal li_3902760273: contract approaches
+- Legal li_3902760273: scope advisory
+- Legal li_3902760273: technical evaluation
+- Legal li_3902760273: cost analysis
+- Legal li_3902760273: contracting writing systems
+- AI/Data li_3902861372: machine learning
+- AI/Data li_3902861372: model training
+- AI/Data li_3902861372: model deployment
+- AI/Data li_3902861372: model monitoring
+- AI/Data li_3902861372: data lake
+- AI/Data li_3902861372: databases
+- AI/Data li_3906224972: Big Data technologies
+- AI/Data li_3906224972: software development
+- AI/Data li_3906224972: data analytic pipelines
+- AI/Data li_3906224972: visual analytics
+- AI/Data li_3906224972: graph databases
+- AI/Data li_3906224972: ETL
+- IT li_3894567032: software testing
+- IT li_3904966985: security vulnerability assessment
+- IT li_3904966985: information security audits
+- IT li_3904966985: security operations metrics
+- IT li_3904966985: information security strategy
+- IT li_3904966985: information security policies
+- IT li_3905374020: WAN troubleshooting
+- IT li_3905374020: WAN circuit testing
+- IT li_3905374020: underlay
+- IT li_3905374020: overlay
+- IT li_3905374020: Cisco network hardware
+- IT li_3905374020: Cisco network software
+- IT li_3905374020: automation technologies
+- Legal li_3898169437: BSA/AML
+- Legal li_3898169437: counter-financing of terrorism
+- Legal li_3898169437: BSA review
+- Legal li_3898169437: operating procedures
+- Legal li_3898169437: compliance audits
+- Legal li_3898169437: AML reviews
+- Legal li_3898169437: employee training
+- Legal li_3901936848: procurement
+- Legal li_3901936848: formal advertising
+- Legal li_3901936848: solicitation documents
+- Legal li_3901936848: proposal evaluation
+- Legal li_3901936848: contract clauses
+- Legal li_3901936848: contracting activities
+- Legal li_3902738269: health insurance issues
+- Legal li_3905847788: title documents
+- Legal li_3905847788: client care
+- Legal li_3905847788: organizational skills
+- AI/Data li_3894617510: autonomous algorithms
+- AI/Data li_3894617510: control
+- AI/Data li_3894617510: AI/ML algorithm design
+- AI/Data li_3894617510: autonomous software development
+- AI/Data li_3894617510: hardware software integration
+- AI/Data li_3894617510: field testing
+- AI/Data li_3894617510: publish-subscribe architectures
+- AI/Data li_3894617510: containerized architectures
+- AI/Data li_3894617510: optimization
+- AI/Data li_3894617510: AWS
+- AI/Data li_3904716772: machine learning
+- AI/Data li_3904716772: deep learning
+- AI/Data li_3904716772: feature generation
+- AI/Data li_3906078751: streaming processing
+- AI/Data li_3906078751: batch processing
+- AI/Data li_3906078751: data architecture
+- IT li_3903450152: systems architecture
+- IT li_3903450152: systems development
+- IT li_3903450152: Linux system administration
+- IT li_3903450152: virtualization
+- IT li_3904398740: HP-UX installation
+- IT li_3904398740: HP-UX patching
+- IT li_3904398740: HP-UX upgrading
+- IT li_3904398740: HP-UX administration
+- Legal li_3884819793: regulatory compliance audits
+- Legal li_3884819793: pipeline regulatory compliance
+- Legal li_3884819793: regulatory training
+- Legal li_3884819793: regulatory interpretation
+- Legal li_3901674501: legal research
+- Legal li_3905286627: payer contracting
+- Legal li_3905286627: provider relations
+- Legal li_3905286627: data integrity
+- Legal li_3905286627: organizational skills
+- Legal li_3905286627: conflict resolution
+- Legal li_3905286627: Microsoft Office
+
+## Extra (strict, 132)
+
+- AI/Data li_3887716629: machine learning
+- AI/Data li_3887716629: interviewing
+- AI/Data li_3898166023: PowerBI Pro
+- AI/Data li_3898166023: Azure Cloud
+- AI/Data li_3898166023: requirements gathering
+- AI/Data li_3898166023: Agile
+- AI/Data li_3898166023: technical leadership
+- AI/Data li_3898166023: knowledge sharing
+- AI/Data li_3904422371: ELT process
+- AI/Data li_3904422371: data models
+- AI/Data li_3904422371: CI/CD pipelines
+- AI/Data li_3904422371: conversion planning
+- AI/Data li_3904422371: critical thinking
+- AI/Data li_3904422371: decision making
+- AI/Data li_3904949748: report development
+- IT li_3887709861: escalation
+- IT li_3887709861: MS Windows
+- IT li_3887709861: software configuration
+- IT li_3887709861: troubleshooting
+- IT li_3887709861: relationship building
+- IT li_3902760111: Whitebox adversarial approach
+- IT li_3902760111: technical documentation
+- IT li_3902760111: NIST 800-053
+- Legal li_3891004074: organization
+- Legal li_3895486961: taking depositions
+- Legal li_3895486961: defending depositions
+- Legal li_3895486961: settlement memo drafting
+- Legal li_3902760273: acquisition forecasting
+- Legal li_3902760273: acquisition planning
+- Legal li_3902760273: RFI drafting
+- Legal li_3902760273: technical evaluation writing
+- Legal li_3902760273: quality assurance
+- Legal li_3902760273: solicitations
+- Legal li_3902760273: contract modifications
+- Legal li_3902760273: Determination and Findings drafting
+- Legal li_3902760273: Market Research Report drafting
+- Legal li_3902760273: Sole Source Justification drafting
+- Legal li_3902760273: procurement policy drafting
+- AI/Data li_3895542866: online analytics
+- AI/Data li_3902861372: machine learning models
+- AI/Data li_3902861372: code reviews
+- AI/Data li_3902861372: collaboration
+- AI/Data li_3902861372: project planning
+- AI/Data li_3906224972: Big Data
+- AI/Data li_3906224972: Bi/Visual analytics
+- AI/Data li_3906224972: machine learning
+- AI/Data li_3906224972: written communication
+- AI/Data li_3906224972: verbal communication
+- AI/Data li_3906224972: technical documentation
+- AI/Data li_3906224972: test plan development
+- AI/Data li_3906224972: object oriented techniques
+- AI/Data li_3906224972: procedural techniques
+- AI/Data li_3906224972: data pipelines
+- AI/Data li_3906224972: troubleshooting
+- AI/Data li_3906224972: prioritization
+- IT li_3894567032: testing
+- IT li_3904966985: cloud-native security services
+- IT li_3904966985: vulnerability mitigation
+- IT li_3904966985: information security auditing
+- IT li_3904966985: security audits
+- IT li_3904966985: information security policy development
+- IT li_3904966985: collaboration
+- IT li_3905374020: circuit troubleshooting
+- IT li_3905374020: circuit test and turn up
+- IT li_3905374020: underlay management
+- IT li_3905374020: overlay management
+- IT li_3905374020: Cisco
+- IT li_3905374020: automation
+- IT li_3905374020: collaboration
+- IT li_3905374020: time management
+- Legal li_3898169437: subpoena request handling
+- Legal li_3898169437: BSA/AML review
+- Legal li_3898169437: standardized operating procedures
+- Legal li_3898169437: banking compliance regulations
+- Legal li_3898169437: 311 oversight
+- Legal li_3898169437: investigations
+- Legal li_3898169437: look-back efforts
+- Legal li_3898169437: counter-financing of terrorism laws
+- Legal li_3898169437: audits
+- Legal li_3898169437: training
+- Legal li_3901936848: contracting activities coordination
+- Legal li_3902738269: organization
+- Legal li_3905847788: customer service
+- Legal li_3905847788: HOA letter review
+- Legal li_3905847788: payoff statement review
+- Legal li_3905847788: closing scheduling
+- Legal li_3905847788: organization
+- AI/Data li_3894617510: modern control
+- AI/Data li_3894617510: classical control
+- AI/Data li_3894617510: proposal writing
+- AI/Data li_3894617510: leadership
+- AI/Data li_3894617510: technical presentation
+- AI/Data li_3894617510: maritime systems development
+- AI/Data li_3894617510: optimization techniques
+- AI/Data li_3894617510: Amazon Web Services
+- AI/Data li_3894617510: game development
+- AI/Data li_3904716772: macro code refactoring
+- AI/Data li_3904716772: machine learning algorithms
+- AI/Data li_3904716772: deep learning algorithms
+- AI/Data li_3904716772: computational skills
+- AI/Data li_3906078751: streaming systems
+- AI/Data li_3906078751: batch processing systems
+- AI/Data li_3906078751: code review
+- IT li_3890891579: GCP managed services
+- IT li_3890891579: containerization
+- IT li_3890891579: solution architecture
+- IT li_3890891579: technical leadership
+- IT li_3903450152: Platform as a Service
+- IT li_3903450152: system architecture design
+- IT li_3903450152: coaching
+- IT li_3903450152: Linux system administrator
+- IT li_3903450152: operational support
+- IT li_3903807200: documentation
+- IT li_3904398740: presales
+- IT li_3904398740: service solutions design
+- IT li_3904398740: patching
+- IT li_3904398740: Unix
+- IT li_3904398740: interpersonal communication
+- IT li_3904398740: documentation
+- IT li_3904398740: server implementation
+- Legal li_3884819793: compliance audit preparation
+- Legal li_3884819793: report writing
+- Legal li_3884819793: training
+- Legal li_3884819793: relationship building
+- Legal li_3884819793: risk evaluation
+- Legal li_3901674501: writing
+- Legal li_3901674501: researching
+- Legal li_3901674501: communication
+- Legal li_3901674501: litigation process
+- Legal li_3905286627: organization
+- Legal li_3905286627: Microsoft Office Suite
+- Legal li_3905286627: escalation handling
+
+## Missed (lenient, 75)
+
+- AI/Data li_3887716629: data science
+- AI/Data li_3887716629: data engineering
+- AI/Data li_3887716629: data modeling
+- AI/Data li_3887716629: data analysis
+- AI/Data li_3887716629: scalable ML platforms
+- AI/Data li_3898166023: build/release pipeline
+- AI/Data li_3904422371: data modeling
+- AI/Data li_3904949748: Python libraries
+- AI/Data li_3904949748: ad-hoc analysis
+- IT li_3887709861: hardware configuration
+- IT li_3887709861: Microsoft Windows
+- IT li_3902760111: whitebox adversarial testing
+- IT li_3902760111: Risk Management Framework
+- IT li_3902760111: cybersecurity
+- IT li_3902760111: vulnerability assessment
+- IT li_3904391894: collaboration
+- Legal li_3891004074: organizational skills
+- Legal li_3895486961: settlement memorandum drafting
+- Legal li_3902760273: procurement forecasting
+- Legal li_3902760273: contract approaches
+- Legal li_3902760273: scope advisory
+- Legal li_3902760273: cost analysis
+- Legal li_3902760273: contracting writing systems
+- AI/Data li_3902861372: model training
+- AI/Data li_3902861372: model deployment
+- AI/Data li_3902861372: model monitoring
+- AI/Data li_3902861372: data lake
+- AI/Data li_3902861372: databases
+- AI/Data li_3906224972: software development
+- AI/Data li_3906224972: visual analytics
+- AI/Data li_3906224972: graph databases
+- AI/Data li_3906224972: ETL
+- IT li_3904966985: security vulnerability assessment
+- IT li_3904966985: security operations metrics
+- IT li_3904966985: information security strategy
+- IT li_3905374020: WAN troubleshooting
+- IT li_3905374020: WAN circuit testing
+- IT li_3905374020: Cisco network software
+- Legal li_3898169437: BSA review
+- Legal li_3898169437: AML reviews
+- Legal li_3901936848: procurement
+- Legal li_3901936848: formal advertising
+- Legal li_3901936848: solicitation documents
+- Legal li_3901936848: proposal evaluation
+- Legal li_3901936848: contract clauses
+- Legal li_3902738269: health insurance issues
+- Legal li_3905847788: title documents
+- Legal li_3905847788: client care
+- Legal li_3905847788: organizational skills
+- AI/Data li_3894617510: autonomous algorithms
+- AI/Data li_3894617510: AI/ML algorithm design
+- AI/Data li_3894617510: autonomous software development
+- AI/Data li_3894617510: hardware software integration
+- AI/Data li_3894617510: field testing
+- AI/Data li_3894617510: publish-subscribe architectures
+- AI/Data li_3894617510: containerized architectures
+- AI/Data li_3894617510: AWS
+- AI/Data li_3904716772: feature generation
+- AI/Data li_3906078751: streaming processing
+- AI/Data li_3906078751: data architecture
+- IT li_3903450152: systems development
+- IT li_3903450152: Linux system administration
+- IT li_3903450152: virtualization
+- IT li_3904398740: HP-UX installation
+- IT li_3904398740: HP-UX upgrading
+- IT li_3904398740: HP-UX administration
+- Legal li_3884819793: regulatory compliance audits
+- Legal li_3884819793: pipeline regulatory compliance
+- Legal li_3884819793: regulatory interpretation
+- Legal li_3901674501: legal research
+- Legal li_3905286627: payer contracting
+- Legal li_3905286627: provider relations
+- Legal li_3905286627: data integrity
+- Legal li_3905286627: organizational skills
+- Legal li_3905286627: conflict resolution
+
+## Extra (lenient, 100)
+
+- AI/Data li_3887716629: interviewing
+- AI/Data li_3898166023: PowerBI Pro
+- AI/Data li_3898166023: Azure Cloud
+- AI/Data li_3898166023: requirements gathering
+- AI/Data li_3898166023: technical leadership
+- AI/Data li_3898166023: knowledge sharing
+- AI/Data li_3904422371: data models
+- AI/Data li_3904422371: critical thinking
+- AI/Data li_3904422371: decision making
+- AI/Data li_3904949748: report development
+- IT li_3887709861: escalation
+- IT li_3887709861: MS Windows
+- IT li_3887709861: software configuration
+- IT li_3887709861: troubleshooting
+- IT li_3887709861: relationship building
+- IT li_3902760111: Whitebox adversarial approach
+- IT li_3902760111: technical documentation
+- IT li_3902760111: NIST 800-053
+- Legal li_3891004074: organization
+- Legal li_3895486961: defending depositions
+- Legal li_3895486961: settlement memo drafting
+- Legal li_3902760273: acquisition forecasting
+- Legal li_3902760273: acquisition planning
+- Legal li_3902760273: RFI drafting
+- Legal li_3902760273: quality assurance
+- Legal li_3902760273: solicitations
+- Legal li_3902760273: contract modifications
+- Legal li_3902760273: Determination and Findings drafting
+- Legal li_3902760273: Market Research Report drafting
+- Legal li_3902760273: Sole Source Justification drafting
+- Legal li_3902760273: procurement policy drafting
+- AI/Data li_3895542866: online analytics
+- AI/Data li_3902861372: code reviews
+- AI/Data li_3902861372: collaboration
+- AI/Data li_3902861372: project planning
+- AI/Data li_3906224972: Bi/Visual analytics
+- AI/Data li_3906224972: machine learning
+- AI/Data li_3906224972: written communication
+- AI/Data li_3906224972: verbal communication
+- AI/Data li_3906224972: technical documentation
+- AI/Data li_3906224972: test plan development
+- AI/Data li_3906224972: object oriented techniques
+- AI/Data li_3906224972: procedural techniques
+- AI/Data li_3906224972: troubleshooting
+- AI/Data li_3906224972: prioritization
+- IT li_3904966985: cloud-native security services
+- IT li_3904966985: vulnerability mitigation
+- IT li_3904966985: information security auditing
+- IT li_3904966985: collaboration
+- IT li_3905374020: circuit troubleshooting
+- IT li_3905374020: circuit test and turn up
+- IT li_3905374020: collaboration
+- IT li_3905374020: time management
+- Legal li_3898169437: subpoena request handling
+- Legal li_3898169437: banking compliance regulations
+- Legal li_3898169437: 311 oversight
+- Legal li_3898169437: investigations
+- Legal li_3898169437: look-back efforts
+- Legal li_3902738269: organization
+- Legal li_3905847788: customer service
+- Legal li_3905847788: HOA letter review
+- Legal li_3905847788: payoff statement review
+- Legal li_3905847788: closing scheduling
+- Legal li_3905847788: organization
+- AI/Data li_3894617510: classical control
+- AI/Data li_3894617510: proposal writing
+- AI/Data li_3894617510: leadership
+- AI/Data li_3894617510: technical presentation
+- AI/Data li_3894617510: maritime systems development
+- AI/Data li_3894617510: Amazon Web Services
+- AI/Data li_3894617510: game development
+- AI/Data li_3904716772: macro code refactoring
+- AI/Data li_3904716772: computational skills
+- AI/Data li_3906078751: streaming systems
+- AI/Data li_3906078751: code review
+- IT li_3890891579: GCP managed services
+- IT li_3890891579: containerization
+- IT li_3890891579: solution architecture
+- IT li_3890891579: technical leadership
+- IT li_3903450152: Platform as a Service
+- IT li_3903450152: coaching
+- IT li_3903450152: Linux system administrator
+- IT li_3903450152: operational support
+- IT li_3903807200: documentation
+- IT li_3904398740: presales
+- IT li_3904398740: service solutions design
+- IT li_3904398740: Unix
+- IT li_3904398740: interpersonal communication
+- IT li_3904398740: documentation
+- IT li_3904398740: server implementation
+- Legal li_3884819793: compliance audit preparation
+- Legal li_3884819793: report writing
+- Legal li_3884819793: relationship building
+- Legal li_3884819793: risk evaluation
+- Legal li_3901674501: writing
+- Legal li_3901674501: researching
+- Legal li_3901674501: litigation process
+- Legal li_3901674501: written communication
+- Legal li_3905286627: organization
+- Legal li_3905286627: escalation handling

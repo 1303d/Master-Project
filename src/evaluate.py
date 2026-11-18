@@ -153,8 +153,12 @@ def surprise_main(args):
     from extract_skills import surprise_ids
     if not args.allow_surprise:
         raise SystemExit("surprise scoring needs --allow-surprise (only after Dhanush says 'final run').")
-    books = [pd.read_excel(b, sheet_name="Label", header=1) for b in (args.surprise_gold or SURPRISE_BOOKS)]
-    gold = pd.concat(books, ignore_index=True)[["posting_id", "sector", "gold_skills"]]
+    src = args.surprise_gold or SURPRISE_BOOKS
+    col = args.gold_col
+    books = [pd.read_csv(b, encoding="utf-8-sig") if b.suffix == ".csv" else pd.read_excel(b, sheet_name="Label", header=1)
+             for b in src]
+    gold = pd.concat(books, ignore_index=True)[["posting_id", "sector", col]].rename(columns={col: "gold_skills"})
+    llm = any(b.suffix == ".csv" for b in src)
     want = set(surprise_ids())
     if gold.posting_id.duplicated().any() or set(gold.posting_id) != want:
         raise SystemExit(f"labelled postings != the {len(want)} surprise postings (missing "
@@ -165,6 +169,7 @@ def surprise_main(args):
                          f"{gold.posting_id[blank].tolist()}")
     gold["gold_skills"] = gold.gold_skills.astype(str).str.strip().replace("-", "")
     run = Path(args.run)
+    name = run.name if col == "gold_skills" else f"{run.name}__{col}"  # one report per gold column
     pred = pd.read_csv(next(run.glob("statements_*.csv")))
     done = pd.read_csv(next(run.glob("extraction_postings_*.csv")))
     done = set(done.loc[done.status == "done", "posting_id"])
@@ -183,7 +188,7 @@ def surprise_main(args):
             errs += [(mode, "missed", r.posting_id, r.sector, x) for x in fn]
             errs += [(mode, "extra", r.posting_id, r.sector, x) for x in fp]
     errs = pd.DataFrame(errs, columns=["mode", "error", "posting_id", "sector", "skill"])
-    errs.to_csv(ROOT / "data" / "eval" / f"surprise_errors_{run.name}.csv", index=False)
+    errs.to_csv(ROOT / "data" / "eval" / f"surprise_errors_{name}.csv", index=False)
 
     def line(d, label):
         cells = []
@@ -193,9 +198,11 @@ def surprise_main(args):
 
     head = ("| Group | Postings | Gold | Predicted | P strict | R strict | F1 strict | P lenient | R lenient | F1 lenient "
             "| P alias | R alias | F1 alias |\n|" + "---|" * 13)
-    out = [f"# Surprise set: final score of `{run.name}`", "",
-           f"- Gold: {len(gold)} postings labelled by hand (no AI tools), {int(df.gold.sum())} skills, from "
-           f"{', '.join(b.name for b in (args.surprise_gold or SURPRISE_BOOKS))}.",
+    how = (f"labelled by LLMs under rules v5.1 (no human gold; column `{col}`)" if llm
+           else "labelled by hand (no AI tools)")
+    out = [f"# Surprise set: final score of `{run.name}` (gold `{col}`)", "",
+           f"- Gold: {len(gold)} postings {how}, {int(df.gold.sum())} skills, from "
+           f"{', '.join(b.name for b in src)}.",
            f"- Predictions: `{run}` ({pred.model.iloc[0] if len(pred) else '?'}, prompt "
            f"{pred.prompt_version.iloc[0] if len(pred) else '?'}).",
            f"- strict+alias: names mapped with `{Path(args.aliases or ALIASES).name}`, then strict matching.",
@@ -206,10 +213,10 @@ def surprise_main(args):
             e = errs[(errs["mode"] == mode) & (errs.error == kind)]
             out += ["", f"## {kind.capitalize()} ({mode}, {len(e)})", ""]
             out += [f"- {r.sector} {r.posting_id}: {r.skill}" for r in e.itertuples()]
-    rep = ROOT / "reports" / "eval180" / f"surprise_score_{run.name}.md"
+    rep = ROOT / "reports" / "eval180" / f"surprise_score_{name}.md"
     rep.write_text("\n".join(out) + "\n", encoding="utf-8")
     print("\n".join(out[:16]))
-    print(f"\nReport -> {rep.relative_to(ROOT)}; error lists -> data/eval/surprise_errors_{run.name}.csv")
+    print(f"\nReport -> {rep.relative_to(ROOT)}; error lists -> data/eval/surprise_errors_{name}.csv")
 
 
 def main():
@@ -217,7 +224,8 @@ def main():
     ap.add_argument("--allow-surprise", action="store_true",
                     help="score the eval180 surprise set (final run only): needs --run; gold = the 3 labelling workbooks")
     ap.add_argument("--run", default=None, help="run folder from claude_batch_eval.py (surprise mode)")
-    ap.add_argument("--surprise-gold", type=Path, nargs="+", default=None, help="labelling workbooks (default: the 3)")
+    ap.add_argument("--surprise-gold", type=Path, nargs="+", default=None, help="labelling workbooks or one CSV (default: the 3 workbooks)")
+    ap.add_argument("--gold-col", default="gold_skills", help="gold column in --surprise-gold (e.g. gold_gpt)")
     ap.add_argument("--model", default=None, help="model id used in extract_skills.py")
     ap.add_argument("--tag", default="", help="same --tag as extract_skills.py")
     ap.add_argument("--split", choices=["all", "dev", "test"], default="dev",

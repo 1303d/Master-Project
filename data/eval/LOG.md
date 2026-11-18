@@ -162,3 +162,18 @@ AI reviews choosing v9a. Caveat: no fully human review of v9 vs v9a; the surpris
   (`data/eval/surprise_assignment.csv`, local). Row 1 note: "Label by hand from the posting text only. No AI tools, no
   model output." Surprise hash checked unchanged before building. `src/evaluate.py --allow-surprise --run` built and
   tested on dev postings with made-up labels (the surprise set was not scored).
+
+## 2026-11-17: surprise set, final run (DEVIATION: LLM gold, no human gold)
+- **DEVIATION.** The surprise labels are not human. Gold file: `data/eval/review/surprise_gold_GPT_and_CLAUDE.csv`
+  (local, gitignored), columns `gold_gpt`, `gold_claude`, `gold_agreed_strict`. No human gold: two LLM labellers
+  under rules v5.1. This replaces the plan "humans label only, no AI tools" (workbook note above).
+- Inter-labeller agreement (GPT vs Claude, as reported by Dhanush): strict 0.77, lenient 0.84; Legal 0.64 / 0.76.
+- Scoring (fixed before the run): **PRIMARY = `gold_gpt`** (a different model family from the extractor).
+  Sensitivity: `gold_claude` and `gold_agreed_strict`. Metrics: strict, lenient, strict+alias F1, overall and per
+  sector, with miss/extra lists. One run only, then stop; nothing is tuned on the result.
+- Run: prompt v9a + claude-sonnet-5-5 (the locked setup, same settings as batch3s), 30 surprise postings, text masked
+  with gold_tool.hide_contacts (the text the labellers saw). `scripts/claude_batch_eval.py --allow-surprise` (new).
+
+| date | prompt | model | postings | result | run folder |
+|---|---|---|---|---|---|
+| 2026-11-17 | v9a (FINAL, surprise) | claude-sonnet-5-5 | surprise_30 (masked) | 30/30 done, 0 failed, 598 items, $0.148; cumulative $17.00. F1 strict / lenient / alias: **PRIMARY gold_gpt 0.80 / 0.85 / 0.80** (AI/Data 0.82/0.87, IT 0.83/0.88, Legal 0.70/0.77); gold_claude 0.79 / 0.84 / 0.79 (Legal 0.78/0.82); gold_agreed_strict 0.77 / 0.79 / 0.77 (P 0.67, R 0.91; Legal 0.71/0.71). Alias mapping changed nothing. Scored once; reports `reports/eval180/surprise_score_surprise_v9a_*__<gold>.md` | data/eval/runs/surprise_v9a_claude-sonnet-5-5_2026-11-17 (msgbatch_01CEhSZMyCCJq3nmqMKALyPS) |
