@@ -16,7 +16,8 @@
 
 **Next phase (3 sectors, for the JD builder):**
 1. Reference linking: link batch3s skills to ESCO / O\*NET (skill vs trait; see "Plan — reference linking" below and
-   `link_reference.py`). Lightcast files stay manual-only: no script reads them.
+   the old linker: copies in `lochan/src/link_reference.py` and `exports/for_claude_desktop_2026-10-29/`, none in `src/`;
+   check which is current). Lightcast files stay manual-only: no script reads them.
 2. Alias table: grow `config/skill_aliases_manual.csv` from batch3s (merge spelling and name variants).
 3. 3-sector skill groups: group the linked, aliased skills per sector (AI/Data, IT, Legal) as input for the JD builder.
 
