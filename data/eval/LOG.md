@@ -234,3 +234,21 @@ AI reviews choosing v9a. Caveat: no fully human review of v9 vs v9a; the surpris
   Note: for 6,162 skills the most frequent evidence equals the name ("python: python").
 - **Rule applied: flagged 30.2% < 37.2% and AMI 0.856 ≥ 0.840 → KEEP the name + evidence run.** The bare-name run
   stays on disk for comparison.
+
+## 2026-11-18: Embedding fix 2 (rule fixed before running)
+- Embedding fix 2: for skills whose most frequent evidence equals the skill name, embed 'name: surrounding sentence of
+  that evidence' (from the posting text); others keep 'name: evidence'. Keep the new run only if flagged share drops
+  below 30.2% by at least 3 points and subsample AMI does not fall by more than 0.02. Same settings and cut rule. This
+  is the last embedding iteration; after it, the kept run goes to review.
+- Thresholds against the kept name + evidence run: flagged share ≤ 27.2% and subsample AMI ≥ 0.836.
+- Details: "equals" = lowercase/trimmed evidence == skill_key (6,162 skills). Sentence = the sentence of the posting
+  description (masked text in data/batch/batch3s_2000.csv) that contains the first occurrence of that evidence, in
+  the first posting (file order) where it occurs; split on . ! ? ; and line breaks, trimmed, max 40 words around the
+  evidence; if not found, keep 'name: evidence'. Same bge-small model, HDBSCAN/UMAP, naming prompt, Ward cut rule.
+- Result (name + sentence, `canonical_sent/`, `sprint4_sent/`): 6,081 of 6,162 name-equal skills got a sentence (81
+  fallback). 342 topics, noise 29.2% / 24.4%, subsample AMI 0.844, median topic Jaccard 0.444 (61% dissolve);
+  renamed 342/342 ($0.233; cumulative $17.74); flags ok 221, mixed 107, vague 12, not_a_skill 2 → **flagged 121/342 =
+  35.4%**. Cut B; hierarchy AMI L2 0.77 / L3 0.75 / L4 0.65.
+- **Rule applied: flagged 35.4% is not ≤ 27.2% → REJECT. Kept run = name + evidence (`canonical_ev/`, `sprint4_ev/`).**
+  Last embedding iteration; the kept run goes to review: `review_flagged_topics_ev.xlsx` (114 flagged topics: mixed
+  106, vague 8; local, gitignored; verdict keep / split / merge-into / rename).
