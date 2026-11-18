@@ -39,8 +39,9 @@ def validate_config(config):
         raise ValueError(f"model config: missing {missing}")
     if not config["revision"] or config["revision"] in ("main", "latest"):
         raise ValueError("model config: revision must be a pinned commit hash")
-    if config["input_template"] != "{skill_key}" or config["input_column"] != "skill_key":
-        raise ValueError("model config: expected input_column skill_key and template '{skill_key}' (no prefix)")
+    # embed_text (2026-11-18 embedding fix): 'skill name: most frequent evidence phrase', a column of the skills CSV
+    if config["input_column"] not in ("skill_key", "embed_text") or config["input_template"] != "{%s}" % config["input_column"]:
+        raise ValueError("model config: expected input_column skill_key or embed_text, template '{<column>}' (no prefix)")
     if config["normalize_embeddings"] is not True:
         raise ValueError("model config: normalize_embeddings must be true")
 
@@ -114,7 +115,10 @@ def main():
                          keep_default_na=False)
     validate_skills(skills)
     index = build_index(skills)
-    texts = [config["input_template"].format(skill_key=k) for k in index["skill_key"]]
+    col = config["input_column"]
+    if col != "skill_key" and (col not in skills.columns or (skills[col].str.strip() == "").any()):
+        raise ValueError(f"skills: column {col} missing or empty")
+    texts = [config["input_template"].format(**{col: v}) for v in skills[col].reset_index(drop=True)]
 
     vectors = embed(texts, config, args.batch_size)
     validate_vectors(vectors, len(index), config["dimensions"])

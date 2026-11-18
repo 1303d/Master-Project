@@ -217,3 +217,20 @@ AI reviews choosing v9a. Caveat: no fully human review of v9 vs v9a; the surpris
   only candidate cut inside the pre-set rule. Stability AMI L2 0.74 / L3 0.66 / L4 0.63. Cross-sector branch: 254
   skills (209 in topics, 45 HDBSCAN noise); 57 transversal topics. Outputs: `<run>/sprint4/` (gitignored),
   `reports/sprint4_3s/` (summary.md, topics_hierarchy.csv; no posting text, no Lightcast).
+
+## 2026-11-18: Sprint 3–4 embedding fix (rule fixed before rerunning)
+- Sprint 3–4 embedding fix: embed 'skill name: most frequent evidence phrase' instead of the bare name (no LLM). Keep
+  the new run only if flagged-topic share (now 37%) drops and subsample AMI does not fall by more than 0.02. Same
+  HDBSCAN/UMAP/Ward settings and cut rule.
+- Baseline (bare name, run of 2026-11-18): 406 topics, flagged 151/406 = 37.2% (mixed 125, vague 24, not_a_skill 2),
+  subsample AMI 0.860 → the new run must have flagged share < 37.2% and subsample AMI ≥ 0.840.
+- Details: same canonical skills (11,839), same model bge-small-en-v1.5 @5c38ec7, L2-normalised; evidence phrase =
+  the most frequent evidence string among the skill's mentions (canonical key, all alias members; ties → first in
+  file order). Renaming: claude-sonnet-5-5, same prompt and payload (payload shows skill names only), go if < $1.
+- Result (name + evidence, `canonical_ev/`, `sprint4_ev/`): 378 topics, noise 24.7% of skills / 18.9% of mentions,
+  subsample AMI 0.856, median topic Jaccard 0.523; renamed 378/378 (msgbatch_01Tgu9HtkY48WZ4kgpdHqNv9, $0.249;
+  cumulative $17.51); flags ok 264, mixed 106, vague 8, not_a_skill 0 → **flagged 114/378 = 30.2%**. Cut B again
+  (only cut in the rule); hierarchy AMI L2 0.73 / L3 0.69 / L4 0.64; Cross-sector 254 skills (203 in topics, 51 noise).
+  Note: for 6,162 skills the most frequent evidence equals the name ("python: python").
+- **Rule applied: flagged 30.2% < 37.2% and AMI 0.856 ≥ 0.840 → KEEP the name + evidence run.** The bare-name run
+  stays on disk for comparison.

@@ -126,8 +126,8 @@ def name(a):
                                   "output_tokens": out_guess}, batch=True) for n in n_in)
         print(f"projected cost (Batch API, no cache hits, {out_guess} output tokens/request): ${proj:.4f}")
         S.check_budget(proj)
-        if proj > 3.0:
-            sys.exit("STOP: projected cost is over $3 (go rule).")
+        if proj > MAX_USD:
+            sys.exit(f"STOP: projected cost is over ${MAX_USD} (go rule).")
         if a.dry_run:
             return
         from anthropic.types.messages.batch_create_params import Request
@@ -238,7 +238,16 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("action", choices=["name", "hierarchy"])
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--canon", default="canonical",
+                    help="canonical folder of the run (canonical_ev = 'name: evidence' embedding fix); outputs get the suffix")
+    ap.add_argument("--max-usd", type=float, default=3.0, help="go rule: stop if the projected cost is above this")
     a = ap.parse_args()
+    global C, CL, OUT, REP, RUN_ID, MAX_USD
+    MAX_USD = a.max_usd
+    if a.canon != "canonical":
+        sfx = a.canon.removeprefix("canonical")
+        C, OUT, REP, RUN_ID = RUN / a.canon, RUN / f"sprint4{sfx}", ROOT / f"reports/sprint4_3s{sfx}", RUN_ID + sfx
+        CL = C / "clusters/hdbscan_10_umap10_ms1"
     name(a) if a.action == "name" else hierarchy(a)
 
 

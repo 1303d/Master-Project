@@ -13,6 +13,9 @@
   Reports: `reports/eval180/surprise_score_surprise_v9a_*__<gold>.md`. The surprise set is now used up: never rerun
   or tune on it.
 - Spend: $17.00 of the $25 stop (`data/eval/SPEND.md`).
+- **TODO: move the repo out of the Google Drive folder later.** Drive put 204 `desktop.ini` files inside `.git`
+  (bad refs/objects in `git fsck`); deleted 2026-11-18, fsck clean, `main` pushed to `github.com/1303d/Master-Project`.
+  They can come back while C:\master is a Drive sync root.
 - **NightlyGreenhouse: removed (2026-11-18); candidate for a future weekly refresh.** Task
   `SkillPipeline\NightlyGreenhouse` disabled; `scripts/nightly_greenhouse.cmd` exits at once. Its code
   (`src/pipeline.py` Greenhouse path, `config/boards.yaml`, the .cmd) moves to `old/` in the restructure.
