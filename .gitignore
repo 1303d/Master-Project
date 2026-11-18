@@ -61,3 +61,7 @@ data/eval/*
 # Sprint 5 production batch: posting text local only; ID list in git
 data/batch/*
 !data/batch/batch3s_2000_ids.csv
+
+# intrusion test answer keys stay local until scored
+reports/intrusion_final/key.json
+reports/intrusion_final/key.csv

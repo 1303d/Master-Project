@@ -2,6 +2,10 @@
 
     py src/intrusion_test.py make  --runs DIR_A DIR_B --emb-dir EMB [--topics 20] [--seed 42]
     py src/intrusion_test.py score
+    py src/intrusion_test.py make --runs RUN --emb-dir EMB --topics 30 --out DIR --xlsx intrusion_test_30.xlsx
+
+--out (default reports/intrusion) and --xlsx (2026-11-18): one run is allowed; the xlsx is a human review sheet
+(item, 6 shuffled skills, "which one doesn't belong?" = 1-6); the key stays in key.json + key.csv in --out.
 
 make:  for each run, picks N random topics with >= 6 clustered members. Each item shows the topic's 5 most-mentioned
        skills plus 1 intruder: a top-3 skill of another topic of the same run, far from this topic's centroid
@@ -28,6 +32,8 @@ TOP, MIN_SIZE = 5, 6
 
 
 def make(args):
+    global OUT
+    OUT = Path(args.out) if args.out else OUT
     if (OUT / "items.json").exists():
         sys.exit(f"{OUT / 'items.json'} exists; move it away first (answers are tied to these items)")
     vectors = np.load(Path(args.emb_dir) / "vectors.npy")
@@ -60,7 +66,24 @@ def make(args):
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "items.json").write_text(json.dumps(items, indent=1), encoding="utf-8")
     (OUT / "key.json").write_text(json.dumps({"seed": args.seed, "runs": args.runs, "items": key}, indent=1), encoding="utf-8")
+    if args.xlsx:
+        write_xlsx(items, OUT / args.xlsx)
+        pd.DataFrame([{"item": i, **k} for i, k in key.items()]).to_csv(OUT / "key.csv", index=False)
     print(f"{len(items)} items -> {OUT / 'items.json'} (key in key.json; do not open it before answering)")
+
+
+def write_xlsx(items, path):
+    from openpyxl.worksheet.datavalidation import DataValidation
+    rows = [{"item": it["item"], **{f"skill_{j}": s for j, s in enumerate(it["skills"], 1)},
+             "which one doesn't belong? (1-6)": ""} for it in items]
+    with pd.ExcelWriter(path, engine="openpyxl") as w:
+        pd.DataFrame(rows).to_excel(w, index=False, sheet_name="test")
+        ws = w.sheets["test"]
+        dv = DataValidation(type="list", formula1='"1,2,3,4,5,6"', allow_blank=True)
+        ws.add_data_validation(dv)
+        dv.add(f"H2:H{len(rows) + 1}")
+        for col, wd in zip("ABCDEFGH", (6, 30, 30, 30, 30, 30, 30, 30)):
+            ws.column_dimensions[col].width = wd
 
 
 def wilson(k, n, z=1.96):
@@ -101,7 +124,9 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     m = sub.add_parser("make")
-    m.add_argument("--runs", nargs=2, required=True, help="two cluster run folders (assignments.csv)")
+    m.add_argument("--runs", nargs="+", required=True, help="one or two cluster run folders (assignments.csv)")
+    m.add_argument("--out", help="output folder (default reports/intrusion)")
+    m.add_argument("--xlsx", help="also write a human review sheet with this file name in --out")
     m.add_argument("--emb-dir", required=True, help="the embeddings both runs were clustered on")
     m.add_argument("--topics", type=int, default=20, help="topics per run")
     m.add_argument("--seed", type=int, default=42)

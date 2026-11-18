@@ -1,0 +1,332 @@
+[
+ {
+  "skills": [
+   "economics",
+   "econometrics",
+   "behavioral economics",
+   "category propensity",
+   "financial modeling",
+   "meeting minutes preparation"
+  ],
+  "item": 1
+ },
+ {
+  "skills": [
+   "dod information systems",
+   "stigs",
+   "diacap",
+   "lease drafting",
+   "ic security directives",
+   "security technical implementation guides"
+  ],
+  "item": 2
+ },
+ {
+  "skills": [
+   "filing",
+   "email",
+   "e filing",
+   "database software installation",
+   "electronic filing",
+   "notary services"
+  ],
+  "item": 3
+ },
+ {
+  "skills": [
+   "coordination",
+   "supervision",
+   "reporting",
+   "coaching",
+   "mentoring",
+   "mentorship"
+  ],
+  "item": 4
+ },
+ {
+  "skills": [
+   "securities law",
+   "feature flags",
+   "key value stores",
+   "feature store",
+   "spreadsheets",
+   "document stores"
+  ],
+  "item": 5
+ },
+ {
+  "skills": [
+   "case strategy",
+   "case management",
+   "case file management",
+   "case evaluation",
+   "case strategy development",
+   "gcn"
+  ],
+  "item": 6
+ },
+ {
+  "skills": [
+   "replication",
+   "encryption",
+   "cryptographic primitives",
+   "21 cfr 820",
+   "cryptography",
+   "data encryption"
+  ],
+  "item": 7
+ },
+ {
+  "skills": [
+   "application maintenance",
+   "entity maintenance",
+   "system maintenance",
+   "maintenance",
+   "persuasion",
+   "preventative maintenance"
+  ],
+  "item": 8
+ },
+ {
+  "skills": [
+   "bi tools",
+   "dashboard development",
+   "bi solutions",
+   "bi concepts",
+   "power bi administration",
+   "imaging"
+  ],
+  "item": 9
+ },
+ {
+  "skills": [
+   "ticket escalations",
+   "crm ticketing systems",
+   "support ticket management",
+   "arbitrations",
+   "ticket documentation",
+   "ticket management"
+  ],
+  "item": 10
+ },
+ {
+  "skills": [
+   "mlops pipelines",
+   "ml pipeline",
+   "mlops",
+   "mlp",
+   "antivirus software",
+   "ml ops"
+  ],
+  "item": 11
+ },
+ {
+  "skills": [
+   "mergers and acquisitions",
+   "commercial transactions",
+   "acquisitions",
+   "mergers & acquisitions",
+   "hardware",
+   "m&a"
+  ],
+  "item": 12
+ },
+ {
+  "skills": [
+   "hardware configuration",
+   "defect triage",
+   "hardware maintenance",
+   "hardware installation",
+   "installation",
+   "hardware"
+  ],
+  "item": 13
+ },
+ {
+  "skills": [
+   "briefing memoranda preparation",
+   "security briefings",
+   "area security officer briefing",
+   "briefing",
+   "briefing senior leaders",
+   "regularization"
+  ],
+  "item": 14
+ },
+ {
+  "skills": [
+   "optimization",
+   "regulatory filings preparation",
+   "regulatory filings",
+   "sec filings",
+   "securities filings",
+   "corporate filings"
+  ],
+  "item": 15
+ },
+ {
+  "skills": [
+   "dashboard design",
+   "automated dashboards",
+   "printer configuration",
+   "dashboard customization",
+   "monitoring dashboards",
+   "api"
+  ],
+  "item": 16
+ },
+ {
+  "skills": [
+   "data quality assurance",
+   "brief writing",
+   "data audits",
+   "data validation",
+   "data quality audits",
+   "data quality"
+  ],
+  "item": 17
+ },
+ {
+  "skills": [
+   "technical communication",
+   "image management",
+   "desktop image creation",
+   "image compilation",
+   "golden images",
+   "golden image automation"
+  ],
+  "item": 18
+ },
+ {
+  "skills": [
+   "server configuration",
+   "system configuration",
+   "configuration as code",
+   "configuration",
+   "trial exhibit preparation",
+   "configuration management"
+  ],
+  "item": 19
+ },
+ {
+  "skills": [
+   "linux scripting",
+   "strategy development",
+   "strategy",
+   "strategic thinking",
+   "business implementation proposals",
+   "strategic planning"
+  ],
+  "item": 20
+ },
+ {
+  "skills": [
+   "unit testing",
+   "a/b testing",
+   "ipsec",
+   "testing",
+   "quality assurance",
+   "integration testing"
+  ],
+  "item": 21
+ },
+ {
+  "skills": [
+   "image processing",
+   "object detection",
+   "object tracking",
+   "computer vision",
+   "antivirus software",
+   "pattern recognition"
+  ],
+  "item": 22
+ },
+ {
+  "skills": [
+   "pleading preparation",
+   "pleading drafting",
+   "pleadings",
+   "motion arguing",
+   "vpn set up",
+   "appeal drafting"
+  ],
+  "item": 23
+ },
+ {
+  "skills": [
+   "contract management",
+   "contract administration",
+   "contract database management",
+   "standard operating procedures",
+   "contract automation",
+   "collateral management"
+  ],
+  "item": 24
+ },
+ {
+  "skills": [
+   "automated builds",
+   "build tooling",
+   "build policy creation",
+   "witness preparation",
+   "build instructions drafting",
+   "build"
+  ],
+  "item": 25
+ },
+ {
+  "skills": [
+   "data experiments",
+   "experiment design",
+   "patience",
+   "experimentation",
+   "a/b experiments",
+   "legal counsel"
+  ],
+  "item": 26
+ },
+ {
+  "skills": [
+   "database backups",
+   "backup strategies",
+   "kanban",
+   "backup and recovery",
+   "system backups",
+   "backups"
+  ],
+  "item": 27
+ },
+ {
+  "skills": [
+   "pc operating systems",
+   "operating system administration",
+   "eigrp",
+   "operating system concepts",
+   "operating systems",
+   "os installation"
+  ],
+  "item": 28
+ },
+ {
+  "skills": [
+   "identity management",
+   "iac",
+   "ofac",
+   "dicom",
+   "edc",
+   "nac"
+  ],
+  "item": 29
+ },
+ {
+  "skills": [
+   "electronics",
+   "attenuator",
+   "trial experience",
+   "elasticity",
+   "electrical engineering",
+   "electrical systems"
+  ],
+  "item": 30
+ }
+]
