@@ -1,8 +1,8 @@
 {
-  "status": "PROVISIONAL - not tuned. Set on the 10 dev initiatives only once they are labelled; never on test.",
+  "status": "tuned on dev (10 GPT-labelled dev initiatives, grid of 144, 2026-11-18); never tuned on test",
   "w_sim": 1.0,
-  "w_role": 0.3,
-  "w_onet": 0.1,
+  "w_role": 0.15,
+  "w_onet": 0.0,
   "w_spec": 0.1,
-  "w_spec_skill": 1.0
+  "w_spec_skill": 2.0
 }

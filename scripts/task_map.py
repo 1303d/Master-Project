@@ -43,14 +43,14 @@ def postings_by_role():
     return men.merge(ids[["posting_id", "sector", "task_role"]], on="posting_id"), ids
 
 
-def main():
-    sys.stdout.reconfigure(encoding="utf-8")
-    w = json.loads(WEIGHTS.read_text(encoding="utf-8"))
+def components(write=True):
+    """all score components as task x topic matrices (no weights); write=True also saves the task vectors etc."""
     t = pd.read_csv(TASKS / "tasks.csv", keep_default_na=False)
     m = model()
     tv = m.encode(t.task_text.tolist(), normalize_embeddings=True, convert_to_numpy=True).astype(np.float32)
-    np.save(TASKS / "task_vectors.npy", tv)
-    t[["task_id", "sector"]].to_csv(TASKS / "task_index.csv", index=False)
+    if write:
+        np.save(TASKS / "task_vectors.npy", tv)
+        t[["task_id", "sector"]].to_csv(TASKS / "task_index.csv", index=False)
 
     # topic / node centroids (concept topics and tool nodes) from the final assignments
     fin = pd.read_csv(CER / "clusters/final/assignments.csv", keep_default_na=False)
@@ -79,8 +79,9 @@ def main():
             if r in pt.index.get_level_values(0):
                 for c, n in pt[r].items():
                     role_prior[i, col[int(c)]] += n / tot
-    men.groupby(["er", "task_role"]).posting_id.nunique().rename("postings").reset_index().to_csv(
-        TASKS / "role_skill_counts.csv", index=False)
+    if write:
+        men.groupby(["er", "task_role"]).posting_id.nunique().rename("postings").reset_index().to_csv(
+            TASKS / "role_skill_counts.csv", index=False)
 
     # O*NET prior: share of the topic's mentions whose skill links to an O*NET software example of the task's SOC
     links = pd.read_csv(CER / "skill_links.csv", keep_default_na=False)
@@ -98,10 +99,18 @@ def main():
     overall = men.drop_duplicates(["posting_id", "topic"]).groupby("topic").size() / len(post)
     overall_prior = overall.reindex(ids).fillna(0).to_numpy()[None, :]
     role_spec = np.log((role_prior + 0.01) / (overall_prior + 0.01))
+    top_members = fin.sort_values("mention_count", ascending=False).groupby("cluster").skill_key.agg(lambda s: "; ".join(s.head(5)))
+    return dict(t=t, ids=ids, tid=tid, names=names, top_members=top_members, sim=sim, role_prior=role_prior,
+                onet_prior=onet_prior, role_spec=role_spec)
+
+
+def table(c, w):
+    """top TOP_K topics per task for weights w -> the task_topic_map DataFrame."""
+    t, ids, tid, names, top_members = c["t"], c["ids"], c["tid"], c["names"], c["top_members"]
+    sim, role_prior, onet_prior, role_spec = c["sim"], c["role_prior"], c["onet_prior"], c["role_spec"]
     score = (w["w_sim"] * sim + w["w_role"] * role_prior + w["w_onet"] * onet_prior
              + w.get("w_spec", 0.0) * role_spec)
     rows = []
-    top_members = fin.sort_values("mention_count", ascending=False).groupby("cluster").skill_key.agg(lambda s: "; ".join(s.head(5)))
     for i in range(len(t)):
         for j in np.argsort(-score[i])[:TOP_K]:
             rows.append({"task_id": t.task_id[i], "sector": t.sector[i], "topic_id": tid[j],
@@ -110,7 +119,15 @@ def main():
                          "role_prior": round(float(role_prior[i, j]), 4), "onet_prior": round(float(onet_prior[i, j]), 4),
                          "role_spec": round(float(role_spec[i, j]), 4),
                          "evidence_top_skills": top_members[ids[j]]})
-    out = pd.DataFrame(rows)
+    return pd.DataFrame(rows)
+
+
+def main():
+    sys.stdout.reconfigure(encoding="utf-8")
+    w = json.loads(WEIGHTS.read_text(encoding="utf-8"))
+    c = components()
+    t, ids = c["t"], c["ids"]
+    out = table(c, w)
     out.to_csv(TASKS / "task_topic_map.csv", index=False)
     print(f"{len(t)} tasks x {len(ids)} topics/nodes -> top {TOP_K} each ({len(out)} rows); weights {w}")
     print(f"mean sim of the top topic {out.groupby('task_id').sim.max().mean():.3f}; "

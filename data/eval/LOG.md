@@ -501,3 +501,40 @@ AI reviews choosing v9a. Caveat: no fully human review of v9 vs v9a; the surpris
   dev initiatives only once labelled.
   Smoke test (non-gold vendor-contract initiative): generic skills (communication, collaboration) leave the top 15;
   but contract skills also drop in favour of litigation skills — to be checked on dev labels, not tuned now.
+
+## 2026-11-18: Initiative gold (LLM labels) + scorer + weight tuning (rules fixed before scoring)
+- **Test gold (20):** `initiatives_test_20_FINAL_comparison.xlsx`, sheet "Final gold" → `data/gold/initiatives_test_20_final.csv`.
+  Provenance: Claude draft (316 items) → GPT review (32 edits = **10% edit rate**) → Claude adjudication (30 accepted,
+  2 kept at grade 2). **LLM labels, not human.** GPT saw the draft (not blind), so only the edit rate is reported,
+  **not an agreement score.** 110 task items + 189 skill items; grades 2: 130, 1: 169; no topic ids.
+- **Dev gold (10):** GPT draft labels `initiatives_dev_10_AI_DRAFT.csv` (from Downloads; labeller "GPT-6 (AI draft; not
+  human gold)", notes "UNVERIFIED") → `data/gold/initiatives_dev_10_gpt.csv`. **LLM labels, unverified, single model.**
+  70 task items + 75 skill items. Used only to choose weights.
+- **Scorer (`scripts/score_initiatives.py`):** per initiative, ranked tasks (top 10) and ranked skills (top 10) vs
+  gold; gain = grade (2 / 1); each gold item counts once; **nDCG@10** (ideal = gold grades sorted) and **Recall@10**
+  (gold items found / gold items). A returned skill hits a gold skill if it is the same canonical_skill_id or in the
+  same **equivalence group**: (a) sheet "Alias groups" (10 pairs, used as given); (b) added: other unmerged duplicates
+  of a gold skill in the lookup with the same normalised name (`entity_resolution.norm`), the same name without
+  spaces, or an acronym ↔ initials match (≥ 2 content words) — listed for review in `reports/initiatives/alias_candidates.csv`.
+- **Tuning (dev only):** grid w_sim = 1; w_role ∈ {0, 0.15, 0.3, 0.6}; w_onet ∈ {0, 0.1, 0.3}; w_spec ∈ {0, 0.1, 0.3};
+  w_spec_skill ∈ {0, 0.5, 1, 2} (144 configs). Task ranking does not depend on these weights (task retrieval = cosine
+  only). Objective: mean skill nDCG@10 over the 10 dev initiatives; ties → mean skill Recall@10 → fewer non-zero
+  weights. The chosen weights are logged, then the **test set is scored once** (the scorer refuses a second test run).
+- **Dev tuning result (`reports/initiatives/dev_tuning.csv`):** chosen **w_sim 1.0, w_role 0.15, w_onet 0, w_spec 0.1,
+  w_spec_skill 2.0** → dev skill nDCG@10 0.221 / Recall@10 0.238; task nDCG@10 0.309 / Recall@10 0.282 (tasks do not
+  depend on the weights). Best without role specificity (w_spec = w_spec_skill = 0): skill nDCG 0.174. w_spec_skill = 2
+  is the edge of the grid (not extended: no more dev tuning). Written to `config/task_map_weights.json`.
+- **Equivalence check (before the test run):** 72 pairs (alias sheet 10, acronym 48, no-space 7, norm 7). The acronym
+  rule adds false pairs (automated reporting ↔ ar, privacy compliance ↔ pc, lan ↔ license agreement negotiation, it
+  asset management ↔ iam). The logged rule stays the **primary** score; the single test run also reports a **strict
+  sensitivity score = alias sheet only** (no automatic pairs). Pairs listed for review in `alias_candidates.csv`.
+- **TEST RESULT (scored once, `reports/initiatives/test_score.md`, `test_per_initiative.csv`):** overall task nDCG@10
+  **0.254** / Recall@10 **0.299**; skill nDCG@10 **0.051** / Recall@10 **0.057** (strict = identical). Per sector, task
+  nDCG / skill nDCG: AI/Data 0.210 / 0.103, IT 0.310 / 0.057, Legal 0.235 / **0.000**. Gold = LLM labels; dev weights
+  on unverified GPT labels.
+- **Diagnosis (after scoring; nothing re-tuned):** skills reach the answer only through the O*NET tasks, which are
+  generic, so the topics are off-target (MLOps → ETL / warehouse topics; patent protection → compliance / pleadings
+  topics). Only **31 of 189** test gold skills lie inside the 8 returned topics; 29 gold skills are HDBSCAN noise (in no
+  topic, unreachable). Implication for the next design: add a direct initiative → topic / skill similarity path next
+  to the task hop, and let noise skills be retrieved directly. Any such change must be chosen on dev; this test set is
+  now used.
