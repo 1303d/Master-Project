@@ -21,12 +21,28 @@ team needs (run outputs that are gitignored), copied there on purpose, not synce
 | `data/gold/labelling/`, `reports/intrusion_final/key.*` | small | copy (gitignored on purpose) |
 | secrets | — | already outside: `%USERPROFILE%\secrets\taxonomy.env`; nothing to move |
 
+### Untracked local folders (not in git; checked 2026-11-18)
+These exist only in `C:\master`. A fresh clone does not have them, so decide per folder. Never commit them.
+| folder | size | what it is | how |
+|---|---|---|---|
+| `taxonomy-skill-project/` | 207 MB | teammate's older Greenhouse pilot + dashboard | copy (reference only) |
+| `lochan/` | 21 MB | Lochan's working copy (own CLAUDE.md, app, cache) | copy (reference only) |
+| `Lochan-sprint4/` | 14 MB | Lochan's ESCO v1.2.1 CSVs (skills, hierarchy, broader relations) | copy; needed for ESCO purity per level |
+| `exports/` | 9 MB | old run exports and zips (may contain posting text) | copy; keep private, never share |
+| `sprint-5/` | < 1 MB | Lightcast libraries (private) | copy (listed above) |
+| `dashboard_kaggle/` | 0.4 MB | old dashboard data for the teammate tool | copy (reference only) |
+| `logs/` | 0.1 MB | run logs (batch3s, eval180, naming) | copy |
+| `app/` | < 0.1 MB | leftover `static/` + `__pycache__` after the UI moved to `old/app/` | do not copy; check it is not newer than `old/app/static` first |
+| `site/`, `learn/` | 0 | empty (only `desktop.ini`) | do not copy |
+| `Sprint4_Skill taxanomy ppt.pdf` | 2 MB | Sprint 4 slide deck | copy, or move to `docs/sprints/sprint-4/` if the team agrees to publish it |
+
 ## Steps
 1. Check the old folder is clean: `git status` (commit or stash everything), `git push`, `git fsck` = clean.
 2. `git clone https://github.com/1303d/Master-Project.git C:\dev\master`.
 3. Copy the gitignored folders above with
    `robocopy C:\master\data C:\dev\master\data /E /XF desktop.ini /XD .git` (and the same for `cache`, `sprint-5`,
-   `data/gold/labelling`, `reports/intrusion_final`). Never copy `.git` or `desktop.ini`.
+   `data/gold/labelling`, `reports/intrusion_final`, and the untracked folders marked "copy" above).
+   Never copy `.git` or `desktop.ini`.
 4. Fix the 2 hard-coded paths: `cd /d C:\master` in `scripts/eval180_runs.cmd` and `scripts/mistral_batch.cmd`
    (→ `cd /d %~dp0..`), plus the comment lines. Update the `C:\master` mentions in `CLAUDE.md`, `docs/HANDOFF.md`
    and `src/env_file.py` (comment only). Python code uses paths relative to the repo, so it needs no change.

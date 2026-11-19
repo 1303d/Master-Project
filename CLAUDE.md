@@ -31,7 +31,7 @@ Newer parts (pipeline, Supabase, UI, tests) are listed in README.md "Live pipeli
 | `data/gold/` | Gold set (`gold_labels.csv`), `LABELING_RULES.md`, `gold_example.xlsx` (3 worked examples) |
 | `data/gold/reference/` | Teammate's drafts (`teammate_gold_draft.xlsx` = v1, `golden-set-priyanka.txt` = her 50 labels). Reference only |
 | `docs/` | `HANDOFF.md`, data model, guides; `docs/sprints/sprint-1..4, rebase` = per-sprint README + reports (Sprint 2 plan there is outdated: USAJOBS) |
-| `old/learn/` | Sprint 1–4 interactive study pages (HTML); new study pages go in `learn/` |
+| `old/learn/` | Interactive study pages for the user (HTML). **New study pages also go here** (overrides the `learn/` default in `~/.claude/CLAUDE.md`); never recreate a top-level `learn/` |
 | `cache/` | API/LLM response cache per provider (gitignored); keys = model + prompt + text — never change the formula |
 | `reports/` | Quality reports, token logs, final Sprint 2 report |
 | `data/processed/` | LLM outputs (`statements_*.csv`, `skill_links.csv`), gitignored, shared via Drive |
@@ -86,7 +86,7 @@ Git repo (push to `main` only when asked). Python 3.11 at `C:\Users\dhanu\AppDat
 
 ## Conventions / user preferences
 - User is a beginner coder, AI/ML grad student; writes casually (sometimes Tanglish). Short replies,
-  simple English (see `~/.claude/CLAUDE.md`). Long explanations → interactive HTML in `learn/`.
+  simple English (see `~/.claude/CLAUDE.md`). Long explanations → interactive HTML in `old/learn/` (not a top-level `learn/`).
 - Before code changes: state what/why in 2–3 bullets; after: say how to verify. Verify by running.
 - Follow `karpathy-guidelines` skill on coding tasks (user memory). Minimal, surgical changes.
 - **Secrets file (one setting):** `%USERPROFILE%\secrets\taxonomy.env` (outside C:\master, which is a Google Drive
