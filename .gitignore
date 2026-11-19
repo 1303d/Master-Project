@@ -75,3 +75,7 @@ data/gold/gold_example.xlsx
 old/reports/noise_review/noise_review_*.xlsx
 old/reports/noise_review/Priyanka_reviewed.xlsx
 old/reports/noise_review/reviewed_lochan.xlsx
+
+# Cleanup 2026-11-18: no zip bundles in git; the gold audit sheet lives only in data/gold/audit/
+*.zip
+data/gold/gold_audit_dev_v3_proposed.xlsx
