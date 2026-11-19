@@ -68,3 +68,10 @@ reports/intrusion_final/key.csv
 
 # per-labeller initiative packs (local only)
 data/gold/labelling/
+
+# Local-only: files with raw posting text (removed from git and history 2026-11-18). Never commit.
+data/gold/reference/teammate_gold_draft.xlsx
+data/gold/gold_example.xlsx
+old/reports/noise_review/noise_review_*.xlsx
+old/reports/noise_review/Priyanka_reviewed.xlsx
+old/reports/noise_review/reviewed_lochan.xlsx

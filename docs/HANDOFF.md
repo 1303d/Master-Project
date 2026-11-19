@@ -1,6 +1,12 @@
 # HANDOFF — Section B Skill Taxonomy
 
 ## ▶ RESUME HERE (2026-11-18, late) — Sprint 3–4 CLOSED; next = skill relationships (decisions open)
+**Privacy cleanup (2026-11-18):** 8 files with raw posting text are now **local-only** (untracked, in `.gitignore`,
+and removed from all git history with filter-repo): `data/gold/gold_example.xlsx`,
+`data/gold/reference/teammate_gold_draft.xlsx` (had 15 e-mails), and the 6 `old/reports/noise_review/` review sheets
+(noise_review_*, Priyanka_reviewed, reviewed_lochan). Copies: `%USERPROFILE%\taxonomy_backup\posting_text_files\`;
+pre-rewrite mirror: `%USERPROFILE%\taxonomy_backup\repo_mirror_before_rewrite.git` (never upload). Teammates must
+re-clone. Mentions of these files below are history.
 **Restructure done (2026-11-18):** the top level holds only the current pipeline (README.md table); Sprint 1–4 v1
 code, prompts, reports, the old UI (`app/`), old SQL and old docs are in `old/` with the same structure (git mv, history
 kept). Tests: `python -m pytest -q tests old/tests` → 51 passed, 1 skipped (the old-gold-split reproduction test is

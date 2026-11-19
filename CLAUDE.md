@@ -28,8 +28,8 @@ Newer parts (pipeline, Supabase, UI, tests) are listed in README.md "Live pipeli
 | `old/src/check_gold.py` (archived) | Cross-checks gold labels against posting text ("NOT IN TEXT") and lists dropped suggestions ("DROPPED") |
 | `data/raw/linkedin/` | Raw Kaggle files (postings.csv 517 MB + jobs/, companies/, mappings/). Never edit |
 | `data/interim/` | Cleaned, tagged postings |
-| `data/gold/` | Gold set (`gold_labels.csv`), `LABELING_RULES.md`, `gold_example.xlsx` (3 worked examples) |
-| `data/gold/reference/` | Teammate's drafts (`teammate_gold_draft.xlsx` = v1, `golden-set-priyanka.txt` = her 50 labels). Reference only |
+| `data/gold/` | Gold set (`gold_labels.csv`), `LABELING_RULES.md`, `gold_example.xlsx` (3 worked examples; **local-only**: has posting text, not in git) |
+| `data/gold/reference/` | Teammate's drafts (`teammate_gold_draft.xlsx` = v1, **local-only**: posting text + e-mails, not in git; `golden-set-priyanka.txt` = her 50 labels). Reference only |
 | `docs/` | `HANDOFF.md`, data model, guides; `docs/sprints/sprint-1..4, rebase` = per-sprint README + reports (Sprint 2 plan there is outdated: USAJOBS) |
 | `old/learn/` | Interactive study pages for the user (HTML). **New study pages also go here** (overrides the `learn/` default in `~/.claude/CLAUDE.md`); never recreate a top-level `learn/` |
 | `cache/` | API/LLM response cache per provider (gitignored); keys = model + prompt + text — never change the formula |
@@ -114,6 +114,9 @@ Git repo (push to `main` only when asked). Python 3.11 at `C:\Users\dhanu\AppDat
 - Two project folders exist: this one and an older `C:\Master's Project` (space) with an ETL for a
   **2026-only** corpus and a note that free Lightcast access is nonprofit-only/capped. See HANDOFF.
 - Raw postings contain recruiter emails/phones (personal data) — mask before sharing.
+- **Local-only files (posting text; removed from git AND history 2026-11-18):** `data/gold/gold_example.xlsx`,
+  `data/gold/reference/teammate_gold_draft.xlsx`, the 6 `old/reports/noise_review/` review sheets (noise_review_*,
+  Priyanka_reviewed, reviewed_lochan). Ignored in `.gitignore`; never commit them. Copies: `%USERPROFILE%	axonomy_backupposting_text_files`.
 
 <!-- claude-reflect: learned rules (saved from the band; edit freely) -->
 ## Learned rules
