@@ -28,7 +28,7 @@ flowchart LR
 
 The gold set was split **50 dev** (used to tune prompts) / **50 test** (held out from all tuning; scored after
 prompt v3 was frozen, for Qwen and Haiku, on gold v1 and the provisional v2 — details in
-[`reports/sprint2_final_report.md`](reports/sprint2_final_report.md) §4). All models use prompt
+[`sprint2_final_report.md`](../docs/sprints/sprint-2/sprint2_final_report.md) §4). All models use prompt
 `prompts/skill_extraction_v3.txt`.
 
 | Model | Dev strict F1 | Dev lenient F1 | Test strict / lenient F1 | Note |
@@ -74,7 +74,7 @@ Qwen automatically. Every row keeps its model name.
 
 `py -m pytest tests -q` (16 tests: scoring, output validation, cleaning, reproduces the test score) ·
 `py src/verify_db.py` (Supabase vs source files) · `py src/make_gold_postings.py` (rebuilds the gold posting
-text exactly). Final Sprint 2 report: [`reports/sprint2_final_report.md`](reports/sprint2_final_report.md).
+text exactly). Final Sprint 2 report: [`sprint2_final_report.md`](../docs/sprints/sprint-2/sprint2_final_report.md).
 
 ## Sprint 2 results (first run, gold v1, all 100 postings)
 
@@ -89,7 +89,7 @@ LLM skill extraction scored against 100 hand-labelled postings (1,317 gold skill
 - 100% of evidence phrases occur verbatim in the posting. Tokens: 91,554 in / 41,902 out, $0.
 - Gemini (`gemini-3.8-flash`) was also tried; Google returned 503 "high demand" errors (7/100 done).
 - Full report (by sector, error samples, tokens): `reports/sprint2_extraction_quality_qwen_qwen3.8-27b.md`.
-- Slides: `docs/sprint2_slides_content.pdf`.
+- Slides: `docs/sprints/sprint-2/sprint2_slides_content.pdf`.
 
 ## Sprint 2 flow (LLM skill extraction)
 
@@ -126,7 +126,7 @@ flowchart LR
 | Evaluate | `src/evaluate.py` | Precision / recall / F1, strict and lenient, by sector |
 | Report | `reports/sprint2_extraction_quality_qwen_qwen3.8-27b.md` | Scores, errors, token usage |
 | Report | `reports/token_usage.csv` | Tokens per run |
-| Report | `docs/sprint2_slides_content.pdf` | Presentation content |
+| Report | `docs/sprints/sprint-2/sprint2_slides_content.pdf` | Presentation content |
 
 
 **Data (Google Drive):** <ADD DRIVE LINK HERE>. Put each file in the folder shown above.

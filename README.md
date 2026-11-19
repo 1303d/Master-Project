@@ -1,48 +1,126 @@
-# Skill Taxonomy (Section B)
+# Taxonomy of Work — Skill Intelligence
 
-Taxonomy of Work capstone (Northeastern × Workhuman). Section B builds the **skill** taxonomy from job postings:
-extract → resolve → cluster → name → hierarchy → link to references; Section A builds the task taxonomy.
-End goal (brief): *given a business initiative, return the tasks and skills it needs, with supporting postings.*
+**An evidence-grounded skill taxonomy and job-description recommendation system, built from real job postings.**
 
-**Status (2026-11-18):** Sprint 3–4 closed. Final layout = concept hierarchy + Tools branch + Cross-sector flag on
-10,954 entity-resolved skills from 2,000 postings (AI/Data, IT, Legal). Working state and next steps:
-[docs/HANDOFF.md](docs/HANDOFF.md). Every rule and number: [data/eval/LOG.md](data/eval/LOG.md).
-Sprint 1–4 v1 code, prompts and reports are archived in [old/](old/) (same structure; not maintained).
+It helps HR teams decide which skills a role really needs, shows how often employers ask for each one, and backs every suggestion with evidence from real postings. People stay in control: the system suggests, explains and warns, and a person makes the call.
 
-## Setup (Windows)
-1. Python 3.11: `C:\Users\dhanu\AppData\Local\Programs\Python\Python311\python.exe` (`py` may point to a venv
-   without pandas). `python -m pip install -r requirements.txt`.
-2. Keys: copy `.env.example` to `%USERPROFILE%\secrets\taxonomy.env` (outside the repo; path in `src/env_file.py`,
-   override with `TAXONOMY_ENV_FILE`). Never commit it. Paid calls go through the Batch API and are cached in `cache/`;
-   spend is logged in `data/eval/spend_ledger.csv` ($25 stop).
-3. Data: `python src/download_data.py`, `python src/clean_postings.py`, `python src/download_reference.py`.
-   Run outputs live in `data/processed/` (gitignored, shared via Drive).
+> Graduate capstone, IE 7945 Taxonomy of Work, Northeastern University · Section B (skill taxonomy)
 
-## Pipeline (in order)
-| step | code | output |
+---
+
+## What it does
+
+| | Product | What the user gets |
 |---|---|---|
-| Extraction eval (180 postings, prompt v8 → v9 → v9a) | `scripts/run_eval180.py`, `scripts/claude_batch_eval.py`, `scripts/score_review.py`, `src/evaluate.py` | `reports/eval180/` |
-| Production extraction (batch3s, 2,000 postings; v9a + claude-sonnet-5-5) | `scripts/make_batch3s.py`, `scripts/run_batch3s.py`, `scripts/batch_status.py` | `data/batch/runs/…` |
-| Skill prep + aliases (R1–R4) | `src/prepare_skills.py`, `src/normalize_aliases.py` | `<run>/canonical*/` |
-| Entity resolution (11,839 → 10,954) | `scripts/entity_resolution.py` | `<run>/canonical_er/` |
-| Embed + cluster + stability (bge-small, UMAP, HDBSCAN) | `src/embed_skills.py`, `src/cluster_skills.py`, `src/cluster_stability.py` | `canonical_er/clusters/` |
-| Cross-sector library (library-3s) | `src/build_library.py` | `canonical_er/library_3s*/` |
-| Reference linking (ESCO, O\*NET, Lightcast names) | `src/link_reference.py` | `skill_links*.csv` |
-| Naming + Ward hierarchy | `scripts/sprint4_3s.py` | `<run>/sprint4_er*/`, `reports/sprint4_3s*/` |
-| Comparison of rebuilds (A / B / C) | `scripts/final_compare.py` | `reports/sprint34_final/` |
-| Tool layer (vendor families, reference categories) | `scripts/tool_layer.py`, `scripts/tool_layer_v2.py`, `scripts/product_of_llm.py` | `<run>/sprint4_er_final/` (**final layout**) |
-| Skill relations (plan + dry run) | `scripts/skill_relations.py` | `<run>/relations_draft/` |
-| Task side (O\*NET) + noise display | `scripts/task_side.py` | `<run>/tasks/`, `noise_display.csv` |
-| Initiative → tasks → skills | `scripts/task_map.py`, `scripts/query_initiative.py`, `scripts/score_initiatives.py`, `scripts/direct_path.py` | `reports/initiatives/` |
-| Intrusion test (human check) | `src/intrusion_test.py` | `reports/intrusion_final/` |
+| **B2B** | **HR job-description builder** | Pick a role and sector → see the skills employers ask for, with the share of postings ("64% of 120 postings"), real evidence quotes, "often asked together" suggestions and vendor tool families. Build the JD from a skill cart; nothing is added without approval. |
+| **B2C** | **Skill exploration newsletter** *(MVP)* | A weekly issue with a skill of the week, skill showdowns, myths vs. posting evidence and anonymous polls. No accounts and no personal data. |
 
-`<run>` = `data/processed/sprint3_batch3s_2026-11-18/` (pointer: `FINAL_RUN.json`). Data model:
-[docs/data_model.md](docs/data_model.md).
+---
 
-## Tests
-`python -m pytest -q tests old/tests` (old/tests = archived Sprint 1–4 checks; the old-gold-split test is skipped by rule).
+## How it works
 
-## Rules that always apply
-Raw statements are never overwritten; stable `canonical_skill_id`; never use the old gold test split or the
-surprise set for tuning; log rules in LOG.md before running; Lightcast names stay out of public outputs; posting
-text and contact details stay local.
+```mermaid
+flowchart LR
+    A[2,000 job postings<br/>AI/Data · IT · Legal] --> B[LLM skill extraction<br/>prompt v9a · Claude Sonnet 5.5]
+    B --> C[Entity resolution<br/>duplicate names merged]
+    C --> D[Embeddings + clustering<br/>bge-small · UMAP · HDBSCAN]
+    D --> E[Taxonomy<br/>concept hierarchy + vendor tool families]
+    C --> F[Skill graph<br/>same_as · product_of · related_to · is_a]
+    C --> G[Reference links<br/>ESCO · O*NET · Lightcast]
+    E --> H[(Supabase / Postgres)]
+    F --> H
+    G --> H
+    H --> I[JD builder · newsletter]
+```
+
+1. **Extract:** every posting becomes a list of skills, each typed as skill, knowledge or tool, with an exact evidence quote.
+2. **Resolve:** duplicate names ("O365", "Microsoft 365") become one skill, with guards against wrong merges.
+3. **Organise:** concept skills are clustered into topics and a multi-level hierarchy. Named tools are grouped by vendor (Microsoft → Azure → Azure AD).
+4. **Connect:** a skill graph links products to vendors and skills that are asked for together, with strict thresholds.
+5. **Serve:** results go to Postgres views that the dashboard reads.
+
+---
+
+## Key results
+
+| | |
+|---|---|
+| Postings processed | **2,000** (3 sectors) |
+| Skill mentions extracted | **39,821** |
+| Unique skills (after entity resolution) | **10,954** |
+| Extraction quality, held-out set | **0.80 strict F1 / 0.85 lenient** (30 postings never used in development) |
+| Taxonomy | concept hierarchy + **116 vendor families**, 481 nodes in total |
+| Reference coverage (ESCO + O\*NET + Lightcast) | **59% of skills, 80% of mentions** |
+| Cost of the full 2,000-posting run | **≈ $9.42** |
+
+Every model, prompt and threshold was chosen by a rule written down **before** the comparison was run. The decision log is in [`data/eval/LOG.md`](data/eval/LOG.md).
+
+---
+
+## Quick start
+
+```bash
+git clone https://github.com/1303d/Master-Project.git
+cd Master-Project
+pip install -r requirements.txt
+# Keys: copy .env.example to %USERPROFILE%\secrets\taxonomy.env (outside the repo).
+# The path is set in src/env_file.py. Never put keys inside the repo.
+python scripts/load_supabase_v2.py --dry-run   # rebuilds and checks all tables locally
+```
+
+Raw postings and run outputs are not in git (see [Data and licences](#data-and-licences)). Docker setup is in progress.
+See [`docs/for_priyanka.md`](docs/for_priyanka.md) for database access and the dashboard views.
+
+---
+
+## Project journey
+
+| Sprint | Focus | Highlights |
+|---|---|---|
+| [1](docs/sprints/sprint-1/) | Data and contract | Corpus, schema, reference tables (O\*NET, ESCO) |
+| [2](docs/sprints/sprint-2/) | Extraction | Prompt design, gold set, caching and cost tracking |
+| [3](docs/sprints/sprint-3/) | Representation and clustering | Embeddings, HDBSCAN, stability analysis |
+| [4](docs/sprints/sprint-4/) | Labelling and hierarchy | Topic naming, hierarchy, evaluation against references |
+| [Rebase](docs/sprints/rebase/) | 3-sector rebuild | v9a + Sonnet, 2,000 postings, entity resolution, tool layer, skill graph |
+
+Each sprint is also a [GitHub Release](https://github.com/1303d/Master-Project/releases), so you can browse the repo exactly as it was at the end of that sprint.
+
+---
+
+## Repository layout
+
+```
+src/        pipeline code (extraction, linking, clustering, taxonomy)
+scripts/    runnable steps and batch drivers
+prompts/    extraction prompt (v9a) and helper prompts
+config/     settings, weights, role → O*NET map
+sql/        Postgres schema and dashboard views
+docs/       data model, guides, sprint reports (docs/sprints/)
+data/       gold sets and evaluation (raw postings are not in git)
+reports/    evaluation and taxonomy reports
+tests/      unit tests
+old/        Sprint 1–4 v1 code, reports and study pages, kept for history
+```
+
+---
+
+## Transparency: methods and AI use
+
+- **Models:** extraction and naming use Claude Sonnet 5.5 through the professor's approved API key. Every call is cached and its cost logged.
+- **Labels:** the held-out extraction set and the initiative gold set were labelled by LLMs (GPT and Claude), not by humans. On the held-out extraction set, agreement between the two labellers was 0.77 strict / 0.84 lenient F1. Reviews that were AI-assisted are marked as such in the log.
+- **Limitations:** data is historical (postings from 2024), samples per role are small, Legal is the weakest sector, and about a quarter of topics are flagged as mixed. The first initiative → skills test showed that generic O\*NET tasks aren't enough (skill nDCG@10 = 0.05); integrating task-team data is the next step.
+
+---
+
+## Data and licences
+
+- **Postings:** [Kaggle LinkedIn Job Postings 2023–24](https://www.kaggle.com/datasets/arshkon/linkedin-job-postings). Raw text is never committed; evidence quotes are masked for contacts and company names.
+- **O\*NET 31.0:** CC BY 4.0 · **ESCO v1.2:** European Commission.
+- **Lightcast:** used internally for coverage checks only; no Lightcast labels are published.
+
+---
+
+## Team
+
+Section B (skills): **Dhanush Manoharan** · **Priyanka** · **Lochan**
+Built with Claude Code.

@@ -14,7 +14,7 @@ taxonomy** (Section A builds the task taxonomy). Framework: extract atomic skill
 postings → embed → cluster → label → hierarchy → (Sprint 5) map to Section A's tasks.
 Reference standards for Section B: **ESCO** and **Lightcast Open Skills**.
 Current phase: **Sprint 4 — Hierarchy, naming, ESCO evaluation** (Sprint 3 done and demoed; Sprint 2 report
-`reports/sprint2_final_report.md`). Prototype demo Friday 2026-10-23, 3 pm. End goal (brief): given a business
+`docs/sprints/sprint-2/sprint2_final_report.md`). Prototype demo Friday 2026-10-23, 3 pm. End goal (brief): given a business
 initiative, return ranked tasks and skills with supporting postings.
 
 ## Folder structure (this folder: `C:\master`; git repo, remote `origin` on GitHub, branch `main`)
@@ -30,8 +30,8 @@ Newer parts (pipeline, Supabase, UI, tests) are listed in README.md "Live pipeli
 | `data/interim/` | Cleaned, tagged postings |
 | `data/gold/` | Gold set (`gold_labels.csv`), `LABELING_RULES.md`, `gold_example.xlsx` (3 worked examples) |
 | `data/gold/reference/` | Teammate's drafts (`teammate_gold_draft.xlsx` = v1, `golden-set-priyanka.txt` = her 50 labels). Reference only |
-| `docs/` | `sprint2-plan.html/pdf` (shared plan — written for the older USAJOBS idea, now outdated), `HANDOFF.md` |
-| `learn/` | Interactive study pages for the user (HTML) |
+| `docs/` | `HANDOFF.md`, data model, guides; `docs/sprints/sprint-1..4, rebase` = per-sprint README + reports (Sprint 2 plan there is outdated: USAJOBS) |
+| `old/learn/` | Sprint 1–4 interactive study pages (HTML); new study pages go in `learn/` |
 | `cache/` | API/LLM response cache per provider (gitignored); keys = model + prompt + text — never change the formula |
 | `reports/` | Quality reports, token logs, final Sprint 2 report |
 | `data/processed/` | LLM outputs (`statements_*.csv`, `skill_links.csv`), gitignored, shared via Drive |
