@@ -573,3 +573,11 @@ AI reviews choosing v9a. Caveat: no fully human review of v9 vs v9a; the surpris
 - **Fusion + re-rank (dev):** skill nDCG@10 0.442 / Recall 0.377 (msgbatch_01XfWjkyvBdPaWeiSKGijFaF, ~$0.1). The
   pre-registered rule would pick **direct-only (0.490)**; the choice is **not applied** (direct path paused until after
   Friday). Caveat stands: 10 GPT-labelled dev initiatives only.
+- **Supabase inventory before the drop (2026-11-18, read-only):** schema `public` has 20 tables + 3 views, all OLD
+  (Sprint 3–4 v1 / Greenhouse pipeline): cluster_runs 1, library_links 980, pipeline_events 487, pipeline_runs 50,
+  postings 2,652, review_decisions 279, run_clusters 374, skill_aliases 11,449, skill_embeddings 11,093, skill_library
+  196, skill_links 12,710, skill_member_review 3,859, skill_relations 33,279, skill_statements 35,561, skill_topics
+  11,093, taxonomy_library_links 908, taxonomy_topic_hierarchy 437, taxonomy_topic_membership 10,968, taxonomy_topics
+  374, topics 374; views active_skill_topics, current_statements, statements. Live counts = the backup export
+  (`C:\Users\dhanu\taxonomy_backup\supabase_export_2026-11-18\row_counts.csv`, all match). **Drop waits for Dhanush's
+  confirmation.** Supabase system schemas (auth, storage, realtime, vault, extensions) are not touched.
