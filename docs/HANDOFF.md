@@ -7,6 +7,10 @@ kept). Tests: `python -m pytest -q tests old/tests` → 51 passed, 1 skipped (th
 archived and skipped by rule). `data/` was not moved (kept code reads `data/gold/...` paths). Direct initiative path,
 test v2 and the Section A assessment are **paused until after Friday's meeting**.
 
+**Supabase reloaded (2026-11-18):** old v1 tables/views moved (not dropped) to schema `archive_v1`; schema v2 in
+`public` (9 tables, RLS on, no policies) + 5 JD-builder views — see `docs/for_priyanka.md` (Priyanka: Docker /
+deployment). Repo move out of Drive planned in `docs/move_out_of_drive_plan.md` (not done).
+
 **Sprint 3–4 is closed.** Final layout: `data/processed/sprint3_batch3s_2026-11-18/sprint4_er_final/`
 (`topic_names.csv`, `hierarchy.csv`, `skill_membership.csv` with columns `tree` Concept/Tools and `cross_sector`).
 Report: `reports/sprint4_3s_er_final/tools_v2_report.md`; earlier steps `reports/sprint4_3s_er_tools/tools_report.md`,

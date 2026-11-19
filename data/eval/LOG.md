@@ -581,3 +581,19 @@ AI reviews choosing v9a. Caveat: no fully human review of v9 vs v9a; the surpris
   374, topics 374; views active_skill_topics, current_statements, statements. Live counts = the backup export
   (`C:\Users\dhanu\taxonomy_backup\supabase_export_2026-11-18\row_counts.csv`, all match). **Drop waits for Dhanush's
   confirmation.** Supabase system schemas (auth, storage, realtime, vault, extensions) are not touched.
+- **Supabase decision (Dhanush, 2026-11-18): do NOT drop.** All 20 old tables and 3 old views move from `public` to a
+  new schema **`archive_v1`** (`ALTER TABLE/VIEW … SET SCHEMA`; indexes, constraints, owned sequences move with them;
+  views keep pointing at the moved tables). Row counts in archive_v1 are verified against the backup. Then the new
+  schema (docs/data_model.md, `sql/schema_v2.sql`) is created in `public` and 9 tables are loaded by
+  `scripts/load_supabase_v2.py`. New tables get row-level security enabled (no policies: no anon API access); views
+  are `security_invoker`. Evidence is stored with contacts masked (`gold_tool.hide_contacts`) and the posting's
+  company name replaced by "[company]"; no descriptions, company names or Lightcast labels enter the database.
+- **Result:** 20 tables + 3 views moved to `archive_v1`; all 23 row counts match the backup; `public` was empty.
+  Schema v2 created (`sql/schema_v2.sql`, RLS on, no policies) and loaded (`scripts/load_supabase_v2.py`; built = loaded):
+  postings 2,000; skills 10,954; skill_statements 39,821 (35 evidence quotes had the company name replaced; no
+  e-mails / phones found); entity_resolution 12,053; reference_links 10,954 (ESCO / O*NET only); topics 481;
+  topic_membership 10,151 (9,240 + 911 low-confidence); hierarchy 481; skill_relations 25,021 (status draft:
+  related_to 13,868, is_a 8,790, product_of 1,478 incl. 1,019 LLM, same_as 885). JD-builder views (`sql/views_v2.sql`,
+  security_invoker): v_title_to_role 1,270; v_role_skill_frequency 15,352; v_skill_evidence 39,821;
+  v_related_suggestions 7,416 (≤ 5 per skill and sector); v_vendor_families 1,487. Guide: `docs/for_priyanka.md`.
+  Plan to leave Google Drive: `docs/move_out_of_drive_plan.md` (not executed).
