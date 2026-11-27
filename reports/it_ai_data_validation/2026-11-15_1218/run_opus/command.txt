@@ -1,0 +1,2 @@
+extract_skills.main() with argv:
+--provider anthropic --model claude-opus-5-5 --typed --types skill,knowledge,tool --prompt /Users/lochan/Documents/AI-Powered-Job-Finder-master-s-Project-/ review_inputs/skill_extraction_v8.txt --postings /Users/lochan/Documents/AI-Powered-Job-Finder-master-s-Project-/reports/it_ai_data_validation/2026-11-15_1218/inputs/postings_for_runner.csv --tag itai_audit --delay 1

@@ -1,0 +1,3 @@
+sprint,requests,successful_requests,failed_requests,input_tokens,output_tokens,cache_creation_tokens,cache_read_tokens,estimated_cost_usd,share_of_total,avg_cost_per_request_usd
+Sprint 2,2100,2100,0,4977448,2657978,0,0,1.826735,0.5415,0.00086987
+Sprint 4,563,563,0,1372845,681642,0,0,1.546859,0.4585,0.00274753

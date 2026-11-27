@@ -1,0 +1,3 @@
+model,requests,successful_requests,failed_requests,input_tokens,output_tokens,cache_creation_tokens,cache_read_tokens,estimated_cost_usd,share_of_total,avg_cost_per_request_usd
+claude-haiku-5-5,2450,2450,0,5983330,3300515,0,0,2.248618,0.6665,0.00091780
+claude-sonnet-5-5,213,213,0,366963,39105,0,0,1.124976,0.3335,0.00528158

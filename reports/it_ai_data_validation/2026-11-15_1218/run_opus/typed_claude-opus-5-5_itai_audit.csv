@@ -1,0 +1,361 @@
+statement_id,posting_id,skill,evidence,evidence_in_text,provider,model,prompt_version,type
+li_3901945232:skill:1,li_3901945232,Python,Python or Node.js Developer,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+li_3901945232:skill:2,li_3901945232,Node.js,Python or Node.js Developer,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+li_3901945232:skill:3,li_3901945232,AWS,working with AWS services and APIs,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+li_3901945232:skill:4,li_3901945232,AWS APIs,integrate with AWS APIs,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+li_3901945232:skill:5,li_3901945232,S3,"such as S3, DynamoDB, Lambda",True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+li_3901945232:skill:6,li_3901945232,DynamoDB,"such as S3, DynamoDB, Lambda",True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+li_3901945232:skill:7,li_3901945232,Lambda,"such as S3, DynamoDB, Lambda",True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+li_3901945232:skill:8,li_3901945232,API integration,AWS API integration,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+li_3901945232:skill:9,li_3901945232,documentation,Write clear and concise documentation,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+li_3901945232:skill:10,li_3901945232,RESTful API design,RESTful API design principles,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+li_3901945232:skill:11,li_3901945232,AWS IAM,AWS IAM and OAuth,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+li_3901945232:skill:12,li_3901945232,OAuth,AWS IAM and OAuth,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+li_3901945232:skill:13,li_3901945232,serverless architecture,serverless architecture,True,anthropic,claude-opus-5-5,skill_extraction_v8,knowledge
+li_3901945232:skill:14,li_3901945232,microservices development,microservices development patterns,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+li_3901945232:skill:15,li_3901945232,problem-solving,Excellent problem-solving skills,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+li_3901945232:skill:16,li_3901945232,API Gateway,Experience with API Gateway,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+li_3901945232:skill:17,li_3901945232,AWS SDKs,AWS SDKs,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+li_3901945232:skill:18,li_3901945232,API testing,testing frameworks for API testing,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+li_3901945232:skill:19,li_3901945232,Postman,such as Postman or Swagger,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+li_3901945232:skill:20,li_3901945232,Swagger,such as Postman or Swagger,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+li_3901945232:skill:21,li_3901945232,CI/CD pipelines,CI/CD pipelines,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+li_3901945232:skill:22,li_3901945232,DevOps,DevOps practices,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+li_3901945232:skill:23,li_3901945232,collaboration,Collaborate with cross-functional teams,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+li_3901945232:skill:24,li_3901945232,requirements gathering,gather requirements,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+li_3906221602:skill:1,li_3906221602,IT audit,Lead and conduct IT audit projects,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+li_3906221602:skill:2,li_3906221602,risk-based audit planning,development of the risk-based annual internal audit plan,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+li_3906221602:skill:3,li_3906221602,regulatory compliance,regulatory compliance,True,anthropic,claude-opus-5-5,skill_extraction_v8,knowledge
+li_3906221602:skill:4,li_3906221602,information security,information security,True,anthropic,claude-opus-5-5,skill_extraction_v8,knowledge
+li_3906221602:skill:5,li_3906221602,audit scope development,Develop audit scope and detailed testing approach,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+li_3906221602:skill:6,li_3906221602,audit reports,submit audit reports and work papers,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+li_3906221602:skill:7,li_3906221602,mentoring,Lead and mentor team during multi-person audits,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+li_3906221602:skill:8,li_3906221602,audit procedures,Perform audit procedures,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+li_3906221602:skill:9,li_3906221602,interviews,Conduct interviews,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+li_3906221602:skill:10,li_3906221602,oral presentations,written reports and oral presentations,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+li_3906221602:skill:11,li_3906221602,written reports,via written reports,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+li_3906221602:skill:12,li_3906221602,third-party risk assessment,Assess the impact and potential risk of third-party IT vendors,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+li_3906221602:skill:13,li_3906221602,data flows,understand complex data flows,True,anthropic,claude-opus-5-5,skill_extraction_v8,knowledge
+li_3906221602:skill:14,li_3906221602,controls and governance,consider controls and governance impacts,True,anthropic,claude-opus-5-5,skill_extraction_v8,knowledge
+li_3906221602:skill:15,li_3906221602,IT consulting,IT consulting,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+li_3906221602:skill:16,li_3906221602,IT general controls,IT general controls,True,anthropic,claude-opus-5-5,skill_extraction_v8,knowledge
+li_3906221602:skill:17,li_3906221602,Bank Secrecy Act,Bank Secrecy Act,True,anthropic,claude-opus-5-5,skill_extraction_v8,knowledge
+li_3906221602:skill:18,li_3906221602,Privacy Act,complies with Privacy Act directives,True,anthropic,claude-opus-5-5,skill_extraction_v8,knowledge
+li_3886826327:skill:1,li_3886826327,Java,Java,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+li_3886826327:skill:2,li_3886826327,Python,Python,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+li_3886826327:skill:3,li_3886826327,JavaScript,JavaScript,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+li_3886826327:skill:4,li_3886826327,Ruby,Ruby,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+li_3886826327:skill:5,li_3886826327,Selenium,Selenium,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+li_3886826327:skill:6,li_3886826327,Appium,Appium,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+li_3886826327:skill:7,li_3886826327,Cypress,Cypress,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+li_3886826327:skill:8,li_3886826327,Postman,Postman,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+li_3886826327:skill:9,li_3886826327,SoapUI,SOAPUI,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+li_3886826327:skill:10,li_3886826327,CI/CD pipelines,CI/CD pipelines,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+li_3886826327:skill:11,li_3886826327,test strategies,design and implementation of test strategies,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+li_3886826327:skill:12,li_3886826327,automated test frameworks,Develop and maintain automated test frameworks,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+li_3886826327:skill:13,li_3886826327,functional testing,including functional,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+li_3886826327:skill:14,li_3886826327,regression testing,regression,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+li_3886826327:skill:15,li_3886826327,performance testing,performance,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+li_3886826327:skill:16,li_3886826327,security testing,security testing,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+li_3886826327:skill:17,li_3886826327,mobile application testing,testing of web and mobile applications,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+li_3886826327:skill:18,li_3886826327,web application testing,testing of web and mobile applications,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+li_3886826327:skill:19,li_3886826327,code reviews,Participate in code reviews,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+li_3886826327:skill:20,li_3886826327,mentoring,Mentor and guide junior QA engineers,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+li_3886826327:skill:21,li_3886826327,software testing principles,software testing principles,True,anthropic,claude-opus-5-5,skill_extraction_v8,knowledge
+li_3886826327:skill:22,li_3886826327,API testing,API testing tools,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+li_3886826327:skill:23,li_3886826327,problem-solving,problem-solving skills,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+li_3886826327:skill:24,li_3886826327,communication,communicate effectively,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+li_3886826327:skill:25,li_3886826327,collaboration,collaborate with cross-functional teams,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+li_3886826327:skill:26,li_3886826327,software quality assurance,software quality assurance,True,anthropic,claude-opus-5-5,skill_extraction_v8,knowledge
+li_3886826327:skill:27,li_3886826327,automated testing,experience in automated testing preferred,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+li_3899523375:skill:1,li_3899523375,API development,Design and develop APIs,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+li_3899523375:skill:2,li_3899523375,unit testing,Conduct unit testing,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+li_3899523375:skill:3,li_3899523375,post-production support,Provide post-production support,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+li_3899523375:skill:4,li_3899523375,Mule Anypoint Studio,developing flows using Mule Anypoint Studio,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+li_3899523375:skill:5,li_3899523375,RAML,"contract languages (RAML, OAS)",True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+li_3899523375:skill:6,li_3899523375,OAS,"contract languages (RAML, OAS)",True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+li_3899523375:skill:7,li_3899523375,DataWeave,Proficiency in DataWeave,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+li_3899523375:skill:8,li_3899523375,MuleSoft,Familiarity with different MuleSoft offerings,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+li_3899523375:skill:9,li_3899523375,design patterns,design patterns used with MuleSoft integrations,True,anthropic,claude-opus-5-5,skill_extraction_v8,knowledge
+li_3899523375:skill:10,li_3899523375,MuleSoft Anypoint Connectors,3rd Party MuleSoft Anypoint Connectors,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+li_3899523375:skill:11,li_3899523375,MuleSoft CloudHub,Experience with MuleSoft CloudHub,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+li_3899523375:skill:12,li_3899523375,SaaS integration,integrate with Cloud/SaaS applications,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+li_3899523375:skill:13,li_3899523375,legacy application integration,legacy applications,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+li_3899523375:skill:14,li_3899523375,SDK,SDK of packaged applications,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+li_3899523375:skill:15,li_3899523375,CI/CD,CI/CD practices with MuleSoft,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+li_3899523375:skill:16,li_3899523375,troubleshooting,Excellent troubleshooting skills,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+li_3899523375:skill:17,li_3899523375,problem solving,analyze and resolve difficult problems quickly,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+li_3899523375:skill:18,li_3899523375,development best practices,development best practices in MuleSoft,True,anthropic,claude-opus-5-5,skill_extraction_v8,knowledge
+li_3899523375:skill:19,li_3899523375,security best practices,security best practices,True,anthropic,claude-opus-5-5,skill_extraction_v8,knowledge
+li_3899523375:skill:20,li_3899523375,servers,servers,True,anthropic,claude-opus-5-5,skill_extraction_v8,knowledge
+li_3899523375:skill:21,li_3899523375,clusters,clusters,True,anthropic,claude-opus-5-5,skill_extraction_v8,knowledge
+li_3899523375:skill:22,li_3899523375,load balancers,load balancers,True,anthropic,claude-opus-5-5,skill_extraction_v8,knowledge
+li_3899523375:skill:23,li_3899523375,firewall rules,firewall rules,True,anthropic,claude-opus-5-5,skill_extraction_v8,knowledge
+li_3899523375:skill:24,li_3899523375,SSL,SSL,True,anthropic,claude-opus-5-5,skill_extraction_v8,knowledge
+li_3899523375:skill:25,li_3899523375,VPC,VPC,True,anthropic,claude-opus-5-5,skill_extraction_v8,knowledge
+li_3899523375:skill:26,li_3899523375,VPN,VPN,True,anthropic,claude-opus-5-5,skill_extraction_v8,knowledge
+li_3899523375:skill:27,li_3899523375,certificates,and certificates,True,anthropic,claude-opus-5-5,skill_extraction_v8,knowledge
+li_3899523375:skill:28,li_3899523375,AWS,MuleSoft and AWS services,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+li_3899523375:skill:29,li_3899523375,AWS SQS,AWS SQS,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+li_3899523375:skill:30,li_3899523375,Amazon MQ,Amazon MQ,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+li_3899523375:skill:31,li_3899523375,SNS,SNS,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+li_3902868050:skill:1,li_3902868050,Active Directory,managing and troubleshooting Active Directory,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+li_3902868050:skill:2,li_3902868050,Group Policy management,including Group Policy management,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+li_3902868050:skill:3,li_3902868050,Windows server,Windows server operating systems,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+li_3902868050:skill:4,li_3902868050,DNS,DNS,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+li_3902868050:skill:5,li_3902868050,DHCP,DHCP,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+li_3902868050:skill:6,li_3902868050,File Services,File Services,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+li_3902868050:skill:7,li_3902868050,Office 365 administration,Office 365 administration,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+li_3902868050:skill:8,li_3902868050,Exchange Online,Exchange Online,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+li_3902868050:skill:9,li_3902868050,SharePoint Online,SharePoint Online,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+li_3902868050:skill:10,li_3902868050,Microsoft Teams,Microsoft Teams,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+li_3902868050:skill:11,li_3902868050,virtualization,virtualization technologies,True,anthropic,claude-opus-5-5,skill_extraction_v8,knowledge
+li_3902868050:skill:12,li_3902868050,VMware,VMware,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+li_3902868050:skill:13,li_3902868050,Hyper-V,Hyper-V,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+li_3902868050:skill:14,li_3902868050,problem-solving,Excellent problem-solving skills,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+li_3902868050:skill:15,li_3902868050,prioritization,prioritize tasks,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+li_3902868050:skill:16,li_3902868050,written communication,"communication skills, both written",True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+li_3902868050:skill:17,li_3902868050,verbal communication,and verbal,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+li_3902868050:skill:18,li_3902868050,domain controllers,domain controllers,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+li_3902868050:skill:19,li_3902868050,user provisioning,user provisioning,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+li_3902868050:skill:20,li_3902868050,license management,license management,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+li_3902868050:skill:21,li_3902868050,security configurations,security configurations,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+li_3902868050:skill:22,li_3902868050,troubleshooting,Troubleshoot and resolve technical issues,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+li_3902868050:skill:23,li_3902868050,network infrastructure,server and network infrastructure,True,anthropic,claude-opus-5-5,skill_extraction_v8,knowledge
+li_3902868050:skill:24,li_3902868050,system performance monitoring,Monitor system performance,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+li_3902868050:skill:25,li_3902868050,documentation,"Document system configurations, procedures",True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+li_3902868050:skill:26,li_3902868050,technical support,Provide technical support,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+li_3902868050:skill:27,li_3902868050,collaboration,Collaborate with IT team members,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+li_3901614633:skill:1,li_3901614633,GoLang,Senior level proficiency in GoLang Programming,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+li_3901614633:skill:2,li_3901614633,infrastructure-as-code,bringing an infrastructure-as-code and DevOps culture,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+li_3901614633:skill:3,li_3901614633,DevOps,infrastructure-as-code and DevOps culture,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+li_3901614633:skill:4,li_3901614633,Scaled Agile Framework (SAFe),Scaled Agile Framework (SAFe),True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+li_3901614633:skill:5,li_3901614633,back-end development,Fully back-end development,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+li_3901614633:skill:6,li_3901614633,requirements gathering,requirements gathering,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+li_3901614633:skill:7,li_3901614633,architectural design,architectural design and documentation,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+li_3901614633:skill:8,li_3901614633,documentation,architectural design and documentation,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+li_3901614633:skill:9,li_3901614633,deployment,"implementation, and deployment",True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+li_3901614633:skill:10,li_3901614633,AWS,managing AWS services,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+li_3901614633:skill:11,li_3901614633,Lambda,Lambda,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+li_3901614633:skill:12,li_3901614633,Kinesis,Kinesis,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+li_3901614633:skill:13,li_3901614633,EC2,EC2,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+li_3901614633:skill:14,li_3901614633,SQS,SQS,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+li_3901614633:skill:15,li_3901614633,Terraform,"Terraform, or Infrastructure as code tools",True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+li_3901614633:skill:16,li_3901614633,Docker,Proficient in Docker,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+li_3901614633:skill:17,li_3901614633,Kubernetes,Docker and Kubernetes,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+li_3901614633:skill:18,li_3901614633,containerization,Migrating services into containerization,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+li_3901614633:skill:19,li_3901614633,CI/CD,setting up CI/CD to build docker images,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+li_3901614633:skill:20,li_3901614633,CloudFormation,Terraform and CloudFormation,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+li_3901614633:skill:21,li_3901614633,Prometheus,observability platforms like Prometheus,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+li_3901614633:skill:22,li_3901614633,container orchestration,container orchestration systems like ECS and Kubernetes,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+li_3901614633:skill:23,li_3901614633,ECS,ECS and Kubernetes,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+li_3901614633:skill:24,li_3901614633,OpenTelemetry,Awareness of OpenTelemetry is a plus,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+li_3901614633:skill:25,li_3901614633,telemetry collection,Telemetry collection,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+li_3901699515:skill:1,li_3901699515,.Net architecture,background in .Net architecture,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+li_3901699515:skill:2,li_3901699515,BizTalk Server,BizTalk Server Enterprise Edition (version 2016 or later),True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+li_3901699515:skill:3,li_3901699515,Microsoft SQL Server,Microsoft SQL Server (version 2016 or later),True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+li_3901699515:skill:4,li_3901699515,troubleshooting,"configuration, and troubleshooting",True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+li_3901699515:skill:5,li_3901699515,Microsoft Windows,Microsoft Windows and .NET based solutions,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+li_3901699515:skill:6,li_3901699515,Windows Server,Windows Server Operating System,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+li_3901699515:skill:7,li_3901699515,Internet Information Services (IIS),Internet Information Services (IIS),True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+li_3901699515:skill:8,li_3901699515,Windows Services,Windows Services,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+li_3901699515:skill:9,li_3901699515,.NET Framework,.NET Framework,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+li_3901699515:skill:10,li_3901699515,AWS,AWS cloud platform,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+li_3901699515:skill:11,li_3901699515,cloud migration,migrating on-premises Microsoft Windows server-based solutions to the AWS cloud platform,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+li_3901699515:skill:12,li_3901699515,leadership,two (2) years in a leadership role,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+li_3901699515:skill:13,li_3901699515,mentoring,Mentor and guide a team of developers,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+li_3901699515:skill:14,li_3901699515,solution design,Design and implement robust .Net solutions,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+li_3900963551:skill:1,li_3900963551,SQL,advanced working SQL knowledge,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+li_3900963551:skill:2,li_3900963551,relational databases,experience working with relational databases,True,anthropic,claude-opus-5-5,skill_extraction_v8,knowledge
+li_3900963551:skill:3,li_3900963551,query authoring,query authoring (SQL),True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+li_3900963551:skill:4,li_3900963551,DBT,DBT (data buid tool),True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+li_3900963551:skill:5,li_3900963551,Snowflake,Snowflake Data Warehouse,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+li_3900963551:skill:6,li_3900963551,stored procedures,SQL and stored procedures,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+li_3900963551:skill:7,li_3900963551,data warehousing,building data warehousing solutions,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+li_3900963551:skill:8,li_3900963551,slowly changing dimensions,dealing with slowly changing dimensions,True,anthropic,claude-opus-5-5,skill_extraction_v8,knowledge
+li_3900963551:skill:9,li_3900963551,data transformations,developing and deploying data transformations using DBT,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+li_3900963551:skill:10,li_3900963551,macros,creating/debugging macros,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+li_3900963551:skill:11,li_3900963551,data modeling,end-to-end data model build and maintenance,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+li_3900963551:skill:12,li_3900963551,UAT,testing/UAT,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+li_3900963551:skill:13,li_3900963551,data pipelines,"Build, maintain and test data pipelines",True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+li_3900963551:skill:14,li_3900963551,ETL/ELT tools,cloud ETL/ELT tools,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+li_3900963551:skill:15,li_3900963551,Snaplogic,preferably Snaplogic,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+li_3900963551:skill:16,li_3900963551,SAP HANA,working on SAP HANA,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+li_3900963551:skill:17,li_3900963551,performance optimization,Optimize Snowflake warehouse configurations and DBT models for performance,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+li_3900963551:skill:18,li_3900963551,troubleshooting,Troubleshoot and resolve data pipeline issues,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+li_3900963551:skill:19,li_3900963551,code reviews,Participate in code reviews,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+li_3900963551:skill:20,li_3900963551,data lineage,maintain data lineage,True,anthropic,claude-opus-5-5,skill_extraction_v8,knowledge
+li_3900963551:skill:21,li_3900963551,documentation,"Document data pipelines, transformations, and processes",True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+li_3900963551:skill:22,li_3900963551,agile,agile project planning,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+li_3900963551:skill:23,li_3900963551,collaboration,Collaborate with data engineers and data analysts,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+li_3900963551:skill:24,li_3900963551,SAP ECC,DW models on SAP ECC,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+li_3900963551:skill:25,li_3900963551,Salesforce,Salesforce systems,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+li_3900963551:skill:26,li_3900963551,adaptability,adapt to changing situations,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+li_3900963551:skill:27,li_3900963551,multitasking,handle multiple tasks,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+li_3900963551:skill:28,li_3900963551,problem solving,problem solving,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+li_3900963551:skill:29,li_3900963551,cross-functional analysis,cross-functional analysis,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+li_3899527449:skill:1,li_3899527449,statistical techniques,proficiency in statistical techniques,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+li_3899527449:skill:2,li_3899527449,economic theory,economic theory,True,anthropic,claude-opus-5-5,skill_extraction_v8,knowledge
+li_3899527449:skill:3,li_3899527449,regulatory analysis,regulatory analysis,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+li_3899527449:skill:4,li_3899527449,data analysis,rigorous analysis and interpretation of data,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+li_3899527449:skill:5,li_3899527449,regulatory impact analysis,conduct regulatory impact analyses,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+li_3899527449:skill:6,li_3899527449,economic analysis,economic analyses,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+li_3899527449:skill:7,li_3899527449,benefit-cost analysis,benefit-cost analyses,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+li_3899527449:skill:8,li_3899527449,Administrative Procedure Act,Administrative Procedure Act,True,anthropic,claude-opus-5-5,skill_extraction_v8,knowledge
+li_3899527449:skill:9,li_3899527449,Regulatory Flexibility Act,Regulatory Flexibility Act,True,anthropic,claude-opus-5-5,skill_extraction_v8,knowledge
+li_3899527449:skill:10,li_3899527449,Paperwork Reduction Act,Paperwork Reduction Act,True,anthropic,claude-opus-5-5,skill_extraction_v8,knowledge
+li_3899527449:skill:11,li_3899527449,Unfunded Mandates Reform Act,Unfunded Mandates Reform Act,True,anthropic,claude-opus-5-5,skill_extraction_v8,knowledge
+li_3899527449:skill:12,li_3899527449,Executive Order 12866,Executive Order 12866 Regulatory Planning and Review,True,anthropic,claude-opus-5-5,skill_extraction_v8,knowledge
+li_3899527449:skill:13,li_3899527449,OMB Circular A-4,OMB Circular A-4,True,anthropic,claude-opus-5-5,skill_extraction_v8,knowledge
+li_3899527449:skill:14,li_3899527449,statistical modeling,statistical models,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+li_3899527449:skill:15,li_3899527449,R,R,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+li_3899527449:skill:16,li_3899527449,Python,Python,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+li_3899527449:skill:17,li_3899527449,SAS,SAS,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+li_3899527449:skill:18,li_3899527449,economic modeling tools,economic modeling tools,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+li_3899527449:skill:19,li_3899527449,analytical skills,Strong analytical skills,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+li_3899527449:skill:20,li_3899527449,written communication,written and verbal communication skills,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+li_3899527449:skill:21,li_3899527449,verbal communication,written and verbal communication skills,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+li_3899527449:skill:22,li_3899527449,presenting technical information,present technical information clearly,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+li_3899527449:skill:23,li_3899527449,collaboration,work both independently and collaboratively,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+li_3899523363:skill:1,li_3899523363,ETL,experience in ETL/DW,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+li_3899523363:skill:2,li_3899523363,data warehousing,ETL/DW,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+li_3899523363:skill:3,li_3899523363,enterprise data platforms,setting up enterprise data platforms with modern cloud technologies,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+li_3899523363:skill:4,li_3899523363,DW modeling,DW modeling,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+li_3899523363:skill:5,li_3899523363,ETL / ELT design,ETL / ELT design and development,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+li_3899523363:skill:6,li_3899523363,Data Lake modeling,Data Lake and Lake house modeling,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+li_3899523363:skill:7,li_3899523363,Lake house modeling,Lake house modeling,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+li_3899523363:skill:8,li_3899523363,batch loads,batch loads (Full and Incremental),True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+li_3899523363:skill:9,li_3899523363,CDC,CDC,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+li_3899523363:skill:10,li_3899523363,replication,replication,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+li_3899523363:skill:11,li_3899523363,Qlik Replicate,Qlik Replicate,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+li_3899523363:skill:12,li_3899523363,Stitch,Stitch,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+li_3899523363:skill:13,li_3899523363,Matilion,Matilion,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+li_3899523363:skill:14,li_3899523363,DBMotto,DBMotto,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+li_3899523363:skill:15,li_3899523363,SSIS,SSIS,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+li_3899523363:skill:16,li_3899523363,ADF,ADF,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+li_3899523363:skill:17,li_3899523363,Synapse pipelines,Synapse pipelines,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+li_3899523363:skill:18,li_3899523363,Snow pipe,Snow pipe,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+li_3899523363:skill:19,li_3899523363,Snow park,Snow park,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+li_3899523363:skill:20,li_3899523363,PySpark,PySpark,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+li_3899523363:skill:21,li_3899523363,Informatica,Informatica,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+li_3899523363:skill:22,li_3899523363,Talend,Talend,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+li_3899523363:skill:23,li_3899523363,data governance,setting up data governance,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+li_3899523363:skill:24,li_3899523363,Azure Purview,Azure Purview,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+li_3899523363:skill:25,li_3899523363,Collibra,Collibra,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+li_3899523363:skill:26,li_3899523363,Azure SQL,Azure SQL,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+li_3899523363:skill:27,li_3899523363,Synapse,"Azure SQL, Synapse, Fabric",True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+li_3899523363:skill:28,li_3899523363,Fabric,"Synapse, Fabric",True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+li_3899523363:skill:29,li_3899523363,DataBricks,DataBricks,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+li_3899523363:skill:30,li_3899523363,Snowflake,Snowflake,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+li_3899523363:skill:31,li_3899523363,analytics design,analytics design and development,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+li_3899523363:skill:32,li_3899523363,Power BI,Power BI,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+li_3899523363:skill:33,li_3899523363,SSRS,SSRS,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+li_3899523363:skill:34,li_3899523363,communication,Excellent communication skills,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+li_3899523363:skill:35,li_3899523363,technical team management,Technical team management skills,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+syn_it_01:skill:1,syn_it_01,Azure,Administer our Azure environment,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+syn_it_01:skill:2,syn_it_01,AKS,including AKS and Entra ID,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+syn_it_01:skill:3,syn_it_01,Entra ID,including AKS and Entra ID,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+syn_it_01:skill:4,syn_it_01,CI/CD pipelines,Set up CI/CD pipelines in GitHub Actions,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+syn_it_01:skill:5,syn_it_01,GitHub Actions,CI/CD pipelines in GitHub Actions,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+syn_it_01:skill:6,syn_it_01,Terraform,Write Terraform modules,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+syn_it_01:skill:7,syn_it_01,ITIL 4,Follow ITIL 4 change management practices,True,anthropic,claude-opus-5-5,skill_extraction_v8,knowledge
+syn_it_01:skill:8,syn_it_01,change management,ITIL 4 change management practices,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+syn_it_01:skill:9,syn_it_01,Linux,"experience with Linux, Bash and PowerShell",True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+syn_it_01:skill:10,syn_it_01,Bash,"Linux, Bash and PowerShell",True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+syn_it_01:skill:11,syn_it_01,PowerShell,"Linux, Bash and PowerShell",True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+syn_it_01:skill:12,syn_it_01,Prometheus,Experience with Prometheus and Grafana,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+syn_it_01:skill:13,syn_it_01,Grafana,Prometheus and Grafana,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+syn_it_01:skill:14,syn_it_01,troubleshooting,Strong troubleshooting skills,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+syn_it_01:skill:15,syn_it_01,Ansible,Experience with Ansible,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+syn_it_02:skill:1,syn_it_02,Splunk,Monitor alerts in Splunk,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+syn_it_02:skill:2,syn_it_02,Microsoft Sentinel,Microsoft Sentinel,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+syn_it_02:skill:3,syn_it_02,NIST 800-53,Implement NIST 800-53 controls,True,anthropic,claude-opus-5-5,skill_extraction_v8,knowledge
+syn_it_02:skill:4,syn_it_02,PCI DSS,Support PCI DSS audits,True,anthropic,claude-opus-5-5,skill_extraction_v8,knowledge
+syn_it_02:skill:5,syn_it_02,incident response,Perform incident response,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+syn_it_02:skill:6,syn_it_02,threat hunting,threat hunting,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+syn_it_02:skill:7,syn_it_02,log analysis,able to perform log analysis,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+syn_it_02:skill:8,syn_it_02,TCP/IP,Knowledge of TCP/IP,True,anthropic,claude-opus-5-5,skill_extraction_v8,knowledge
+syn_it_02:skill:9,syn_it_02,firewalls,firewalls,True,anthropic,claude-opus-5-5,skill_extraction_v8,knowledge
+syn_it_02:skill:10,syn_it_02,written communication,Excellent written communication,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+syn_it_03:skill:1,syn_it_03,ServiceNow,log tickets in ServiceNow,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+syn_it_03:skill:2,syn_it_03,Active Directory,Reset passwords in Active Directory,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+syn_it_03:skill:3,syn_it_03,SCCM,Image laptops with SCCM,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+syn_it_03:skill:4,syn_it_03,laptop imaging,Image laptops with SCCM,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+syn_it_03:skill:5,syn_it_03,hardware troubleshooting,Troubleshoot hardware and printer issues,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+syn_it_03:skill:6,syn_it_03,printer troubleshooting,Troubleshoot hardware and printer issues,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+syn_it_03:skill:7,syn_it_03,technical support,Provide technical support to end users,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+syn_it_03:skill:8,syn_it_03,Windows 11,Familiarity with Windows 11,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+syn_it_03:skill:9,syn_it_03,macOS,macOS,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+syn_it_03:skill:10,syn_it_03,customer service,Customer service skills,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+syn_ai_01:skill:1,syn_ai_01,deep learning,Train and evaluate deep learning models,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+syn_ai_01:skill:2,syn_ai_01,PyTorch,deep learning models in PyTorch,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+syn_ai_01:skill:3,syn_ai_01,Amazon SageMaker,Deploy models to production with Amazon SageMaker,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+syn_ai_01:skill:4,syn_ai_01,MLflow,track experiments in MLflow,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+syn_ai_01:skill:5,syn_ai_01,Feast,Build feature pipelines with Feast,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+syn_ai_01:skill:6,syn_ai_01,feature pipelines,Build feature pipelines,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+syn_ai_01:skill:7,syn_ai_01,A/B testing,Run A/B tests to measure model impact,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+syn_ai_01:skill:8,syn_ai_01,Python,Python,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+syn_ai_01:skill:9,syn_ai_01,scikit-learn,scikit-learn,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+syn_ai_01:skill:10,syn_ai_01,SQL,SQL,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+syn_ai_01:skill:11,syn_ai_01,Docker,Experience with Docker,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+syn_ai_01:skill:12,syn_ai_01,written communication,Clear written communication,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+syn_ai_01:skill:13,syn_ai_01,LangGraph,Experience with LangGraph,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+syn_ai_01:skill:14,syn_ai_01,DSPy,or DSPy,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+syn_ai_02:skill:1,syn_ai_02,predictive modeling,Build readmission prediction models,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+syn_ai_02:skill:2,syn_ai_02,logistic regression,logistic regression,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+syn_ai_02:skill:3,syn_ai_02,gradient boosting,gradient boosting,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+syn_ai_02:skill:4,syn_ai_02,survival analysis,Apply survival analysis,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+syn_ai_02:skill:5,syn_ai_02,HIPAA,de-identified according to HIPAA,True,anthropic,claude-opus-5-5,skill_extraction_v8,knowledge
+syn_ai_02:skill:6,syn_ai_02,data de-identification,training data is de-identified,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+syn_ai_02:skill:7,syn_ai_02,presenting findings,Present findings to clinical stakeholders,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+syn_ai_02:skill:8,syn_ai_02,R,"R, Python and SQL",True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+syn_ai_02:skill:9,syn_ai_02,Python,"R, Python and SQL",True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+syn_ai_02:skill:10,syn_ai_02,SQL,"R, Python and SQL",True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+syn_ai_02:skill:11,syn_ai_02,causal inference,Knowledge of causal inference,True,anthropic,claude-opus-5-5,skill_extraction_v8,knowledge
+syn_ai_02:skill:12,syn_ai_02,Epic Clarity,Experience with Epic Clarity data,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+syn_ai_03:skill:1,syn_ai_03,dashboards,Build dashboards in Tableau and Power BI,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+syn_ai_03:skill:2,syn_ai_03,Tableau,Tableau,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+syn_ai_03:skill:3,syn_ai_03,Power BI,Power BI,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+syn_ai_03:skill:4,syn_ai_03,DAX,Write DAX measures,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+syn_ai_03:skill:5,syn_ai_03,SQL,SQL queries,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+syn_ai_03:skill:6,syn_ai_03,Looker,Experience with Looker,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+syn_ai_03:skill:7,syn_ai_03,Qlik Sense,Qlik Sense preferred,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+syn_ai_03:skill:8,syn_ai_03,retail merchandising metrics,Knowledge of retail merchandising metrics,True,anthropic,claude-opus-5-5,skill_extraction_v8,knowledge
+syn_ai_03:skill:9,syn_ai_03,stakeholder management,Strong stakeholder management,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+syn_ai_03:skill:10,syn_ai_03,teamwork,team player,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+syn_ai_04:skill:1,syn_ai_04,retrieval-augmented generation,Build retrieval-augmented generation (RAG) pipelines,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+syn_ai_04:skill:2,syn_ai_04,LangChain,LangChain,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+syn_ai_04:skill:3,syn_ai_04,pgvector,pgvector,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+syn_ai_04:skill:4,syn_ai_04,LLM evaluation,Evaluate LLM outputs,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+syn_ai_04:skill:5,syn_ai_04,Ragas,with Ragas,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+syn_ai_04:skill:6,syn_ai_04,prompt engineering,prompt engineering experiments,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+syn_ai_04:skill:7,syn_ai_04,EU AI Act,in line with the EU AI Act,True,anthropic,claude-opus-5-5,skill_extraction_v8,knowledge
+syn_ai_04:skill:8,syn_ai_04,fine-tuning,Fine-tune open models,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+syn_ai_04:skill:9,syn_ai_04,LoRA,with LoRA,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+syn_ai_04:skill:10,syn_ai_04,Python,Python,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+syn_ai_04:skill:11,syn_ai_04,FastAPI,FastAPI,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+syn_ai_04:skill:12,syn_ai_04,vector databases,vector databases,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+syn_ai_04:skill:13,syn_ai_04,Pinecone,Pinecone,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+syn_ai_04:skill:14,syn_ai_04,Weaviate,Weaviate,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+syn_ai_04:skill:15,syn_ai_04,prompt templates,Write prompt templates,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+syn_ai_06:skill:1,syn_ai_06,Apache Kafka,Apache Kafka,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+syn_ai_06:skill:2,syn_ai_06,Spark Structured Streaming,Spark Structured Streaming,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+syn_ai_06:skill:3,syn_ai_06,streaming pipelines,Build streaming pipelines,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+syn_ai_06:skill:4,syn_ai_06,Airflow,Orchestrate batch jobs in Airflow,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+syn_ai_06:skill:5,syn_ai_06,dbt,model data with dbt,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+syn_ai_06:skill:6,syn_ai_06,data modeling,model data,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+syn_ai_06:skill:7,syn_ai_06,GDPR,to meet GDPR,True,anthropic,claude-opus-5-5,skill_extraction_v8,knowledge
+syn_ai_06:skill:8,syn_ai_06,data quality checks,"daily, weekly and monthly data quality checks",True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+syn_ai_06:skill:9,syn_ai_06,Great Expectations,with Great Expectations,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+syn_ai_06:skill:10,syn_ai_06,Scala,Scala,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+syn_ai_06:skill:11,syn_ai_06,Python,Python,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+syn_ai_06:skill:12,syn_ai_06,Databricks,hands-on Databricks experience,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+syn_ai_06:skill:13,syn_ai_06,problem-solving,Problem-solving skills,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+syn_ai_07:skill:1,syn_ai_07,power calculations,Perform power calculations for clinical trials,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+syn_ai_07:skill:2,syn_ai_07,mixed-effects models,Fit mixed-effects models,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill
+syn_ai_07:skill:3,syn_ai_07,SAS,in SAS and R,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+syn_ai_07:skill:4,syn_ai_07,R,in SAS and R,True,anthropic,claude-opus-5-5,skill_extraction_v8,tool
+syn_ai_07:skill:5,syn_ai_07,CDISC SDTM,CDISC SDTM and ADaM standards,True,anthropic,claude-opus-5-5,skill_extraction_v8,knowledge
+syn_ai_07:skill:6,syn_ai_07,ADaM,CDISC SDTM and ADaM standards,True,anthropic,claude-opus-5-5,skill_extraction_v8,knowledge
+syn_ai_07:skill:7,syn_ai_07,21 CFR Part 11,comply with 21 CFR Part 11,True,anthropic,claude-opus-5-5,skill_extraction_v8,knowledge
+syn_ai_07:skill:8,syn_ai_07,Bayesian methods,Knowledge of Bayesian methods,True,anthropic,claude-opus-5-5,skill_extraction_v8,skill

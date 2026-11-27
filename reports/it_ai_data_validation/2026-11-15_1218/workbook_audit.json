@@ -1,0 +1,737 @@
+{
+ "files": {
+  "lightcast_reference_library_AI_Data.xlsx": {
+   "populated_rows_excl_example": 1638,
+   "by_sector_decision": {
+    "AI/Data | depends on context": 44,
+    "AI/Data | no: certification": 57,
+    "AI/Data | no: trait": 1,
+    "AI/Data | yes": 1536
+   },
+   "by_rule": {
+    "<blank>": 1536,
+    "What does not count": 57,
+    "A": 40,
+    "F": 3,
+    "E": 2
+   },
+   "by_type": {
+    "<blank>": 1581,
+    "Certification": 57
+   },
+   "url_empty": 264,
+   "note_empty": 1501,
+   "max_data_row": 1640,
+   "summary_range_covers_all_rows": true,
+   "dropdown_validation_last_row": 602,
+   "rows_beyond_dropdowns": 1038
+  },
+  "lightcast_reference_library_IT.xlsx": {
+   "populated_rows_excl_example": 6091,
+   "by_sector_decision": {
+    "IT | depends on context": 314,
+    "IT | no: certification": 422,
+    "IT | yes": 3687,
+    "shared (IT + AI/Data) | depends on context": 33,
+    "shared (IT + AI/Data) | no: certification": 59,
+    "shared (IT + AI/Data) | yes": 1576
+   },
+   "by_rule": {
+    "<blank>": 5263,
+    "What does not count": 482,
+    "A": 346
+   },
+   "by_type": {
+    "<blank>": 5610,
+    "Certification": 481
+   },
+   "url_empty": 3289,
+   "note_empty": 4981,
+   "max_data_row": 6093,
+   "summary_range_covers_all_rows": true,
+   "dropdown_validation_last_row": 602,
+   "rows_beyond_dropdowns": 5491
+  }
+ },
+ "summary_check": [
+  {
+   "row_label": "yes",
+   "column": "AI/Data",
+   "cell": "B3",
+   "formula": "=COUNTIFS(Library!$A$3:$A$20000,\"AI/Data\",Library!$F$3:$F$20000,\"yes\")",
+   "cached": 0,
+   "recount": 0,
+   "match": true,
+   "range": "rows 3-20000"
+  },
+  {
+   "row_label": "yes",
+   "column": "shared (IT + AI/Data)",
+   "cell": "C3",
+   "formula": "=COUNTIFS(Library!$A$3:$A$20000,\"shared (IT + AI/Data)\",Library!$F$3:$F$20000,\"yes\")",
+   "cached": 1576,
+   "recount": 1576,
+   "match": true,
+   "range": "rows 3-20000"
+  },
+  {
+   "row_label": "yes",
+   "column": "IT",
+   "cell": "D3",
+   "formula": "=COUNTIFS(Library!$A$3:$A$20000,\"IT\",Library!$F$3:$F$20000,\"yes\")",
+   "cached": 3687,
+   "recount": 3687,
+   "match": true,
+   "range": "rows 3-20000"
+  },
+  {
+   "row_label": "yes",
+   "column": "Legal",
+   "cell": "E3",
+   "formula": "=COUNTIFS(Library!$A$3:$A$20000,\"Legal\",Library!$F$3:$F$20000,\"yes\")",
+   "cached": 0,
+   "recount": 0,
+   "match": true,
+   "range": "rows 3-20000"
+  },
+  {
+   "row_label": "no: certification",
+   "column": "AI/Data",
+   "cell": "B4",
+   "formula": "=COUNTIFS(Library!$A$3:$A$20000,\"AI/Data\",Library!$F$3:$F$20000,\"no: certification\")",
+   "cached": 0,
+   "recount": 0,
+   "match": true,
+   "range": "rows 3-20000"
+  },
+  {
+   "row_label": "no: certification",
+   "column": "shared (IT + AI/Data)",
+   "cell": "C4",
+   "formula": "=COUNTIFS(Library!$A$3:$A$20000,\"shared (IT + AI/Data)\",Library!$F$3:$F$20000,\"no: certification\")",
+   "cached": 59,
+   "recount": 59,
+   "match": true,
+   "range": "rows 3-20000"
+  },
+  {
+   "row_label": "no: certification",
+   "column": "IT",
+   "cell": "D4",
+   "formula": "=COUNTIFS(Library!$A$3:$A$20000,\"IT\",Library!$F$3:$F$20000,\"no: certification\")",
+   "cached": 422,
+   "recount": 422,
+   "match": true,
+   "range": "rows 3-20000"
+  },
+  {
+   "row_label": "no: certification",
+   "column": "Legal",
+   "cell": "E4",
+   "formula": "=COUNTIFS(Library!$A$3:$A$20000,\"Legal\",Library!$F$3:$F$20000,\"no: certification\")",
+   "cached": 0,
+   "recount": 0,
+   "match": true,
+   "range": "rows 3-20000"
+  },
+  {
+   "row_label": "no: trait",
+   "column": "AI/Data",
+   "cell": "B5",
+   "formula": "=COUNTIFS(Library!$A$3:$A$20000,\"AI/Data\",Library!$F$3:$F$20000,\"no: trait\")",
+   "cached": 0,
+   "recount": 0,
+   "match": true,
+   "range": "rows 3-20000"
+  },
+  {
+   "row_label": "no: trait",
+   "column": "shared (IT + AI/Data)",
+   "cell": "C5",
+   "formula": "=COUNTIFS(Library!$A$3:$A$20000,\"shared (IT + AI/Data)\",Library!$F$3:$F$20000,\"no: trait\")",
+   "cached": 0,
+   "recount": 0,
+   "match": true,
+   "range": "rows 3-20000"
+  },
+  {
+   "row_label": "no: trait",
+   "column": "IT",
+   "cell": "D5",
+   "formula": "=COUNTIFS(Library!$A$3:$A$20000,\"IT\",Library!$F$3:$F$20000,\"no: trait\")",
+   "cached": 0,
+   "recount": 0,
+   "match": true,
+   "range": "rows 3-20000"
+  },
+  {
+   "row_label": "no: trait",
+   "column": "Legal",
+   "cell": "E5",
+   "formula": "=COUNTIFS(Library!$A$3:$A$20000,\"Legal\",Library!$F$3:$F$20000,\"no: trait\")",
+   "cached": 0,
+   "recount": 0,
+   "match": true,
+   "range": "rows 3-20000"
+  },
+  {
+   "row_label": "no: industry",
+   "column": "AI/Data",
+   "cell": "B6",
+   "formula": "=COUNTIFS(Library!$A$3:$A$20000,\"AI/Data\",Library!$F$3:$F$20000,\"no: industry\")",
+   "cached": 0,
+   "recount": 0,
+   "match": true,
+   "range": "rows 3-20000"
+  },
+  {
+   "row_label": "no: industry",
+   "column": "shared (IT + AI/Data)",
+   "cell": "C6",
+   "formula": "=COUNTIFS(Library!$A$3:$A$20000,\"shared (IT + AI/Data)\",Library!$F$3:$F$20000,\"no: industry\")",
+   "cached": 0,
+   "recount": 0,
+   "match": true,
+   "range": "rows 3-20000"
+  },
+  {
+   "row_label": "no: industry",
+   "column": "IT",
+   "cell": "D6",
+   "formula": "=COUNTIFS(Library!$A$3:$A$20000,\"IT\",Library!$F$3:$F$20000,\"no: industry\")",
+   "cached": 0,
+   "recount": 0,
+   "match": true,
+   "range": "rows 3-20000"
+  },
+  {
+   "row_label": "no: industry",
+   "column": "Legal",
+   "cell": "E6",
+   "formula": "=COUNTIFS(Library!$A$3:$A$20000,\"Legal\",Library!$F$3:$F$20000,\"no: industry\")",
+   "cached": 0,
+   "recount": 0,
+   "match": true,
+   "range": "rows 3-20000"
+  },
+  {
+   "row_label": "depends on context",
+   "column": "AI/Data",
+   "cell": "B7",
+   "formula": "=COUNTIFS(Library!$A$3:$A$20000,\"AI/Data\",Library!$F$3:$F$20000,\"depends on context\")",
+   "cached": 0,
+   "recount": 0,
+   "match": true,
+   "range": "rows 3-20000"
+  },
+  {
+   "row_label": "depends on context",
+   "column": "shared (IT + AI/Data)",
+   "cell": "C7",
+   "formula": "=COUNTIFS(Library!$A$3:$A$20000,\"shared (IT + AI/Data)\",Library!$F$3:$F$20000,\"depends on context\")",
+   "cached": 33,
+   "recount": 33,
+   "match": true,
+   "range": "rows 3-20000"
+  },
+  {
+   "row_label": "depends on context",
+   "column": "IT",
+   "cell": "D7",
+   "formula": "=COUNTIFS(Library!$A$3:$A$20000,\"IT\",Library!$F$3:$F$20000,\"depends on context\")",
+   "cached": 314,
+   "recount": 314,
+   "match": true,
+   "range": "rows 3-20000"
+  },
+  {
+   "row_label": "depends on context",
+   "column": "Legal",
+   "cell": "E7",
+   "formula": "=COUNTIFS(Library!$A$3:$A$20000,\"Legal\",Library!$F$3:$F$20000,\"depends on context\")",
+   "cached": 0,
+   "recount": 0,
+   "match": true,
+   "range": "rows 3-20000"
+  },
+  {
+   "row_label": "Not yet decided",
+   "column": "AI/Data",
+   "cell": "B8",
+   "formula": "=COUNTIFS(Library!$A$3:$A$20000,\"AI/Data\",Library!$F$3:$F$20000,\"\")",
+   "cached": 0,
+   "recount": 0,
+   "match": true,
+   "range": "rows 3-20000"
+  },
+  {
+   "row_label": "Not yet decided",
+   "column": "shared (IT + AI/Data)",
+   "cell": "C8",
+   "formula": "=COUNTIFS(Library!$A$3:$A$20000,\"shared (IT + AI/Data)\",Library!$F$3:$F$20000,\"\")",
+   "cached": 0,
+   "recount": 0,
+   "match": true,
+   "range": "rows 3-20000"
+  },
+  {
+   "row_label": "Not yet decided",
+   "column": "IT",
+   "cell": "D8",
+   "formula": "=COUNTIFS(Library!$A$3:$A$20000,\"IT\",Library!$F$3:$F$20000,\"\")",
+   "cached": 0,
+   "recount": 0,
+   "match": true,
+   "range": "rows 3-20000"
+  },
+  {
+   "row_label": "Not yet decided",
+   "column": "Legal",
+   "cell": "E8",
+   "formula": "=COUNTIFS(Library!$A$3:$A$20000,\"Legal\",Library!$F$3:$F$20000,\"\")",
+   "cached": 0,
+   "recount": 0,
+   "match": true,
+   "range": "rows 3-20000"
+  },
+  {
+   "row_label": "of which out of scope (software development)",
+   "column": "AI/Data",
+   "cell": "B10",
+   "formula": "=COUNTIFS(Library!$A$3:$A$20000,\"AI/Data\",Library!$H$3:$H$20000,\"Out of scope (software development)*\")",
+   "cached": 0,
+   "recount": 0,
+   "match": true,
+   "range": "rows 3-20000"
+  },
+  {
+   "row_label": "of which out of scope (software development)",
+   "column": "shared (IT + AI/Data)",
+   "cell": "C10",
+   "formula": "=COUNTIFS(Library!$A$3:$A$20000,\"shared (IT + AI/Data)\",Library!$H$3:$H$20000,\"Out of scope (software development)*\")",
+   "cached": 0,
+   "recount": 0,
+   "match": true,
+   "range": "rows 3-20000"
+  },
+  {
+   "row_label": "of which out of scope (software development)",
+   "column": "IT",
+   "cell": "D10",
+   "formula": "=COUNTIFS(Library!$A$3:$A$20000,\"IT\",Library!$H$3:$H$20000,\"Out of scope (software development)*\")",
+   "cached": 103,
+   "recount": 103,
+   "match": true,
+   "range": "rows 3-20000"
+  },
+  {
+   "row_label": "of which out of scope (software development)",
+   "column": "Legal",
+   "cell": "E10",
+   "formula": "=COUNTIFS(Library!$A$3:$A$20000,\"Legal\",Library!$H$3:$H$20000,\"Out of scope (software development)*\")",
+   "cached": 0,
+   "recount": 0,
+   "match": true,
+   "range": "rows 3-20000"
+  },
+  {
+   "row_label": "yes",
+   "column": "AI/Data",
+   "cell": "B4",
+   "formula": "=COUNTIFS(Library!$A$3:$A$20000,\"AI/Data\",Library!$F$3:$F$20000,\"yes\")",
+   "cached": 1536,
+   "recount": 1536,
+   "match": true,
+   "range": "rows 3-20000"
+  },
+  {
+   "row_label": "yes",
+   "column": "shared (IT + AI/Data)",
+   "cell": "C4",
+   "formula": "=COUNTIFS(Library!$A$3:$A$20000,\"shared (IT + AI/Data)\",Library!$F$3:$F$20000,\"yes\")",
+   "cached": 0,
+   "recount": 0,
+   "match": true,
+   "range": "rows 3-20000"
+  },
+  {
+   "row_label": "yes",
+   "column": "IT",
+   "cell": "D4",
+   "formula": "=COUNTIFS(Library!$A$3:$A$20000,\"IT\",Library!$F$3:$F$20000,\"yes\")",
+   "cached": 0,
+   "recount": 0,
+   "match": true,
+   "range": "rows 3-20000"
+  },
+  {
+   "row_label": "yes",
+   "column": "Legal",
+   "cell": "E4",
+   "formula": "=COUNTIFS(Library!$A$3:$A$20000,\"Legal\",Library!$F$3:$F$20000,\"yes\")",
+   "cached": 0,
+   "recount": 0,
+   "match": true,
+   "range": "rows 3-20000"
+  },
+  {
+   "row_label": "no: certification",
+   "column": "AI/Data",
+   "cell": "B5",
+   "formula": "=COUNTIFS(Library!$A$3:$A$20000,\"AI/Data\",Library!$F$3:$F$20000,\"no: certification\")",
+   "cached": 57,
+   "recount": 57,
+   "match": true,
+   "range": "rows 3-20000"
+  },
+  {
+   "row_label": "no: certification",
+   "column": "shared (IT + AI/Data)",
+   "cell": "C5",
+   "formula": "=COUNTIFS(Library!$A$3:$A$20000,\"shared (IT + AI/Data)\",Library!$F$3:$F$20000,\"no: certification\")",
+   "cached": 0,
+   "recount": 0,
+   "match": true,
+   "range": "rows 3-20000"
+  },
+  {
+   "row_label": "no: certification",
+   "column": "IT",
+   "cell": "D5",
+   "formula": "=COUNTIFS(Library!$A$3:$A$20000,\"IT\",Library!$F$3:$F$20000,\"no: certification\")",
+   "cached": 0,
+   "recount": 0,
+   "match": true,
+   "range": "rows 3-20000"
+  },
+  {
+   "row_label": "no: certification",
+   "column": "Legal",
+   "cell": "E5",
+   "formula": "=COUNTIFS(Library!$A$3:$A$20000,\"Legal\",Library!$F$3:$F$20000,\"no: certification\")",
+   "cached": 0,
+   "recount": 0,
+   "match": true,
+   "range": "rows 3-20000"
+  },
+  {
+   "row_label": "no: trait",
+   "column": "AI/Data",
+   "cell": "B6",
+   "formula": "=COUNTIFS(Library!$A$3:$A$20000,\"AI/Data\",Library!$F$3:$F$20000,\"no: trait\")",
+   "cached": 1,
+   "recount": 1,
+   "match": true,
+   "range": "rows 3-20000"
+  },
+  {
+   "row_label": "no: trait",
+   "column": "shared (IT + AI/Data)",
+   "cell": "C6",
+   "formula": "=COUNTIFS(Library!$A$3:$A$20000,\"shared (IT + AI/Data)\",Library!$F$3:$F$20000,\"no: trait\")",
+   "cached": 0,
+   "recount": 0,
+   "match": true,
+   "range": "rows 3-20000"
+  },
+  {
+   "row_label": "no: trait",
+   "column": "IT",
+   "cell": "D6",
+   "formula": "=COUNTIFS(Library!$A$3:$A$20000,\"IT\",Library!$F$3:$F$20000,\"no: trait\")",
+   "cached": 0,
+   "recount": 0,
+   "match": true,
+   "range": "rows 3-20000"
+  },
+  {
+   "row_label": "no: trait",
+   "column": "Legal",
+   "cell": "E6",
+   "formula": "=COUNTIFS(Library!$A$3:$A$20000,\"Legal\",Library!$F$3:$F$20000,\"no: trait\")",
+   "cached": 0,
+   "recount": 0,
+   "match": true,
+   "range": "rows 3-20000"
+  },
+  {
+   "row_label": "no: industry",
+   "column": "AI/Data",
+   "cell": "B7",
+   "formula": "=COUNTIFS(Library!$A$3:$A$20000,\"AI/Data\",Library!$F$3:$F$20000,\"no: industry\")",
+   "cached": 0,
+   "recount": 0,
+   "match": true,
+   "range": "rows 3-20000"
+  },
+  {
+   "row_label": "no: industry",
+   "column": "shared (IT + AI/Data)",
+   "cell": "C7",
+   "formula": "=COUNTIFS(Library!$A$3:$A$20000,\"shared (IT + AI/Data)\",Library!$F$3:$F$20000,\"no: industry\")",
+   "cached": 0,
+   "recount": 0,
+   "match": true,
+   "range": "rows 3-20000"
+  },
+  {
+   "row_label": "no: industry",
+   "column": "IT",
+   "cell": "D7",
+   "formula": "=COUNTIFS(Library!$A$3:$A$20000,\"IT\",Library!$F$3:$F$20000,\"no: industry\")",
+   "cached": 0,
+   "recount": 0,
+   "match": true,
+   "range": "rows 3-20000"
+  },
+  {
+   "row_label": "no: industry",
+   "column": "Legal",
+   "cell": "E7",
+   "formula": "=COUNTIFS(Library!$A$3:$A$20000,\"Legal\",Library!$F$3:$F$20000,\"no: industry\")",
+   "cached": 0,
+   "recount": 0,
+   "match": true,
+   "range": "rows 3-20000"
+  },
+  {
+   "row_label": "depends on context",
+   "column": "AI/Data",
+   "cell": "B8",
+   "formula": "=COUNTIFS(Library!$A$3:$A$20000,\"AI/Data\",Library!$F$3:$F$20000,\"depends on context\")",
+   "cached": 44,
+   "recount": 44,
+   "match": true,
+   "range": "rows 3-20000"
+  },
+  {
+   "row_label": "depends on context",
+   "column": "shared (IT + AI/Data)",
+   "cell": "C8",
+   "formula": "=COUNTIFS(Library!$A$3:$A$20000,\"shared (IT + AI/Data)\",Library!$F$3:$F$20000,\"depends on context\")",
+   "cached": 0,
+   "recount": 0,
+   "match": true,
+   "range": "rows 3-20000"
+  },
+  {
+   "row_label": "depends on context",
+   "column": "IT",
+   "cell": "D8",
+   "formula": "=COUNTIFS(Library!$A$3:$A$20000,\"IT\",Library!$F$3:$F$20000,\"depends on context\")",
+   "cached": 0,
+   "recount": 0,
+   "match": true,
+   "range": "rows 3-20000"
+  },
+  {
+   "row_label": "depends on context",
+   "column": "Legal",
+   "cell": "E8",
+   "formula": "=COUNTIFS(Library!$A$3:$A$20000,\"Legal\",Library!$F$3:$F$20000,\"depends on context\")",
+   "cached": 0,
+   "recount": 0,
+   "match": true,
+   "range": "rows 3-20000"
+  },
+  {
+   "row_label": "Not yet decided",
+   "column": "AI/Data",
+   "cell": "B9",
+   "formula": "=COUNTIFS(Library!$A$3:$A$20000,\"AI/Data\",Library!$F$3:$F$20000,\"\")",
+   "cached": 0,
+   "recount": 0,
+   "match": true,
+   "range": "rows 3-20000"
+  },
+  {
+   "row_label": "Not yet decided",
+   "column": "shared (IT + AI/Data)",
+   "cell": "C9",
+   "formula": "=COUNTIFS(Library!$A$3:$A$20000,\"shared (IT + AI/Data)\",Library!$F$3:$F$20000,\"\")",
+   "cached": 0,
+   "recount": 0,
+   "match": true,
+   "range": "rows 3-20000"
+  },
+  {
+   "row_label": "Not yet decided",
+   "column": "IT",
+   "cell": "D9",
+   "formula": "=COUNTIFS(Library!$A$3:$A$20000,\"IT\",Library!$F$3:$F$20000,\"\")",
+   "cached": 0,
+   "recount": 0,
+   "match": true,
+   "range": "rows 3-20000"
+  },
+  {
+   "row_label": "Not yet decided",
+   "column": "Legal",
+   "cell": "E9",
+   "formula": "=COUNTIFS(Library!$A$3:$A$20000,\"Legal\",Library!$F$3:$F$20000,\"\")",
+   "cached": 0,
+   "recount": 0,
+   "match": true,
+   "range": "rows 3-20000"
+  },
+  {
+   "row_label": "of which out of scope (software development)",
+   "column": "AI/Data",
+   "cell": "B11",
+   "formula": "=COUNTIFS(Library!$A$3:$A$20000,\"AI/Data\",Library!$H$3:$H$20000,\"Out of scope (software development)*\")",
+   "cached": 0,
+   "recount": 0,
+   "match": true,
+   "range": "rows 3-20000"
+  },
+  {
+   "row_label": "of which out of scope (software development)",
+   "column": "shared (IT + AI/Data)",
+   "cell": "C11",
+   "formula": "=COUNTIFS(Library!$A$3:$A$20000,\"shared (IT + AI/Data)\",Library!$H$3:$H$20000,\"Out of scope (software development)*\")",
+   "cached": 0,
+   "recount": 0,
+   "match": true,
+   "range": "rows 3-20000"
+  },
+  {
+   "row_label": "of which out of scope (software development)",
+   "column": "IT",
+   "cell": "D11",
+   "formula": "=COUNTIFS(Library!$A$3:$A$20000,\"IT\",Library!$H$3:$H$20000,\"Out of scope (software development)*\")",
+   "cached": 0,
+   "recount": 0,
+   "match": true,
+   "range": "rows 3-20000"
+  },
+  {
+   "row_label": "of which out of scope (software development)",
+   "column": "Legal",
+   "cell": "E11",
+   "formula": "=COUNTIFS(Library!$A$3:$A$20000,\"Legal\",Library!$H$3:$H$20000,\"Out of scope (software development)*\")",
+   "cached": 0,
+   "recount": 0,
+   "match": true,
+   "range": "rows 3-20000"
+  }
+ ],
+ "lists": {
+  "lightcast_reference_library_IT.xlsx": {
+   "sector": [
+    "AI/Data",
+    "IT",
+    "Legal",
+    "shared (IT + AI/Data)"
+   ],
+   "lightcast_type": [
+    "Specialized Skill",
+    "Common Skill",
+    "Certification"
+   ],
+   "counts_under_our_rules": [
+    "yes",
+    "no: certification",
+    "no: trait",
+    "no: industry",
+    "depends on context"
+   ],
+   "rule": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "What does not count"
+   ],
+   "_validations": [
+    [
+     "A3:A602",
+     "=Lists!$A$2:$A$5"
+    ],
+    [
+     "E3:E602",
+     "=Lists!$B$2:$B$4"
+    ],
+    [
+     "F3:F602",
+     "=Lists!$C$2:$C$6"
+    ],
+    [
+     "G3:G602",
+     "=Lists!$D$2:$D$9"
+    ]
+   ]
+  },
+  "lightcast_reference_library_AI_Data.xlsx": {
+   "sector": [
+    "AI/Data",
+    "IT",
+    "Legal"
+   ],
+   "lightcast_type": [
+    "Specialized Skill",
+    "Common Skill",
+    "Certification"
+   ],
+   "counts_under_our_rules": [
+    "yes",
+    "no: certification",
+    "no: trait",
+    "no: industry",
+    "depends on context"
+   ],
+   "rule": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "What does not count"
+   ],
+   "_validations": [
+    [
+     "A3:A602",
+     "=Lists!$A$2:$A$4"
+    ],
+    [
+     "E3:E602",
+     "=Lists!$B$2:$B$4"
+    ],
+    [
+     "F3:F602",
+     "=Lists!$C$2:$C$6"
+    ],
+    [
+     "G3:G602",
+     "=Lists!$D$2:$D$9"
+    ]
+   ]
+  }
+ },
+ "findings_by_check": {
+  "lightcast_reference_library_AI_Data.xlsx | cert_name_skill_like | semantic: candidate (needs human review)": 4,
+  "lightcast_reference_library_AI_Data.xlsx | cert_unverified | semantic: candidate (needs human review)": 3,
+  "lightcast_reference_library_AI_Data.xlsx | cites_proposed_rule | mechanical: confirmed": 3,
+  "lightcast_reference_library_AI_Data.xlsx | missing_type | mechanical: confirmed": 1581,
+  "lightcast_reference_library_AI_Data.xlsx | missing_url | mechanical: confirmed": 264,
+  "lightcast_reference_library_AI_Data.xlsx | yes_certification_like | semantic: candidate (needs human review)": 1,
+  "lightcast_reference_library_AI_Data.xlsx | yes_generic | semantic: candidate (needs human review)": 2,
+  "lightcast_reference_library_AI_Data.xlsx | yes_industry_like | semantic: candidate (needs human review)": 1,
+  "lightcast_reference_library_AI_Data.xlsx | yes_law_standard | semantic: candidate (needs human review)": 2,
+  "lightcast_reference_library_AI_Data.xlsx | yes_trait_like | semantic: candidate (needs human review)": 2,
+  "lightcast_reference_library_IT.xlsx | cert_name_skill_like | semantic: candidate (needs human review)": 6,
+  "lightcast_reference_library_IT.xlsx | cert_unverified | semantic: candidate (needs human review)": 51,
+  "lightcast_reference_library_IT.xlsx | missing_type | mechanical: confirmed": 5610,
+  "lightcast_reference_library_IT.xlsx | missing_url | mechanical: confirmed": 3289,
+  "lightcast_reference_library_IT.xlsx | rule_decision_conflict | mechanical: confirmed": 1,
+  "lightcast_reference_library_IT.xlsx | yes_certification_like | semantic: candidate (needs human review)": 5,
+  "lightcast_reference_library_IT.xlsx | yes_industry_like | semantic: candidate (needs human review)": 3,
+  "lightcast_reference_library_IT.xlsx | yes_law_standard | semantic: candidate (needs human review)": 9,
+  "lightcast_reference_library_IT.xlsx | yes_routine_like | semantic: candidate (needs human review)": 1,
+  "lightcast_reference_library_IT.xlsx | yes_trait_like | semantic: candidate (needs human review)": 7
+ }
+}

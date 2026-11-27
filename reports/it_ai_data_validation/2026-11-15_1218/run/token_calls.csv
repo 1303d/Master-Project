@@ -1,0 +1,15 @@
+called_at,provider,model,prompt_version,posting_id,tokens_in,tokens_out
+2026-11-15T17:27:41+00:00,groq,qwen/qwen3.8-27b,skill_extraction_v8,li_3901945232,1835,695
+2026-11-15T17:28:22+00:00,groq,qwen/qwen3.8-27b,skill_extraction_v8,li_3906221602,2131,392
+2026-11-15T17:29:04+00:00,groq,qwen/qwen3.8-27b,skill_extraction_v8,li_3886826327,2091,799
+2026-11-15T17:29:46+00:00,groq,qwen/qwen3.8-27b,skill_extraction_v8,li_3899523375,1942,1170
+2026-11-15T17:30:30+00:00,groq,qwen/qwen3.8-27b,skill_extraction_v8,li_3902868050,1920,575
+2026-11-15T17:31:12+00:00,groq,qwen/qwen3.8-27b,skill_extraction_v8,li_3901614633,1831,784
+2026-11-15T17:31:54+00:00,groq,qwen/qwen3.8-27b,skill_extraction_v8,li_3901699515,1878,627
+2026-11-15T17:32:41+00:00,groq,qwen/qwen3.8-27b,skill_extraction_v8,li_3900963551,2027,747
+2026-11-15T17:33:23+00:00,groq,qwen/qwen3.8-27b,skill_extraction_v8,li_3899527449,1973,737
+2026-11-15T17:34:05+00:00,groq,qwen/qwen3.8-27b,skill_extraction_v8,li_3899523363,1718,1222
+2026-11-15T17:34:47+00:00,groq,qwen/qwen3.8-27b,skill_extraction_v8,syn_it_01,1645,507
+2026-11-15T17:35:33+00:00,groq,qwen/qwen3.8-27b,skill_extraction_v8,syn_it_02,1625,388
+2026-11-15T17:36:19+00:00,groq,qwen/qwen3.8-27b,skill_extraction_v8,syn_it_03,1599,157
+2026-11-15T17:37:00+00:00,groq,qwen/qwen3.8-27b,skill_extraction_v8,syn_ai_01,1607,298

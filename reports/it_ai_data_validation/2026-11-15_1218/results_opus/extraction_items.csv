@@ -1,0 +1,361 @@
+posting_id,sector,source,i,skill,type,evidence,evidence_exact,evidence_case_insensitive,flags,reference_match,reference_rows
+li_3901945232,IT,real_dev,0,Python,tool,Python or Node.js Developer,True,True,,possible alias,IT row 1585 'Python (Programming Language)' = yes
+li_3901945232,IT,real_dev,1,Node.js,tool,Python or Node.js Developer,True,True,,unmatched,
+li_3901945232,IT,real_dev,2,AWS,tool,working with AWS services and APIs,True,True,,possible alias,IT row 1073 'AWS Glue' = yes; IT row 1622 'AWS CodeCommit' = yes; IT row 1784 'AWS Architecture' = yes
+li_3901945232,IT,real_dev,3,AWS APIs,tool,integrate with AWS APIs,True,True,,unmatched,
+li_3901945232,IT,real_dev,4,S3,tool,"such as S3, DynamoDB, Lambda",True,True,,possible alias,IT row 1776 'Amazon S3' = yes
+li_3901945232,IT,real_dev,5,DynamoDB,tool,"such as S3, DynamoDB, Lambda",True,True,,possible alias,IT row 67 'Amazon DynamoDB' = yes
+li_3901945232,IT,real_dev,6,Lambda,tool,"such as S3, DynamoDB, Lambda",True,True,,possible alias,IT row 1792 'AWS Lambda' = yes; AI_Data row 1295 'Lambda Calculus' = yes
+li_3901945232,IT,real_dev,7,API integration,skill,AWS API integration,True,True,,unmatched,
+li_3901945232,IT,real_dev,8,documentation,skill,Write clear and concise documentation,True,True,,possible alias,IT row 558 'Data Documentation' = yes; IT row 4890 'Configuration Documentation' = yes
+li_3901945232,IT,real_dev,9,RESTful API design,skill,RESTful API design principles,True,True,,unmatched,
+li_3901945232,IT,real_dev,10,AWS IAM,tool,AWS IAM and OAuth,True,True,,unmatched,
+li_3901945232,IT,real_dev,11,OAuth,tool,AWS IAM and OAuth,True,True,,exact,IT row 2727 'OAuth' = yes
+li_3901945232,IT,real_dev,12,serverless architecture,knowledge,serverless architecture,True,True,,unmatched,
+li_3901945232,IT,real_dev,13,microservices development,skill,microservices development patterns,True,True,,unmatched,
+li_3901945232,IT,real_dev,14,problem-solving,skill,Excellent problem-solving skills,True,True,,unmatched,
+li_3901945232,IT,real_dev,15,API Gateway,tool,Experience with API Gateway,True,True,,unmatched,
+li_3901945232,IT,real_dev,16,AWS SDKs,tool,AWS SDKs,True,True,,unmatched,
+li_3901945232,IT,real_dev,17,API testing,skill,testing frameworks for API testing,True,True,,unmatched,
+li_3901945232,IT,real_dev,18,Postman,tool,such as Postman or Swagger,True,True,,unmatched,
+li_3901945232,IT,real_dev,19,Swagger,tool,such as Postman or Swagger,True,True,,unmatched,
+li_3901945232,IT,real_dev,20,CI/CD pipelines,skill,CI/CD pipelines,True,True,,unmatched,
+li_3901945232,IT,real_dev,21,DevOps,skill,DevOps practices,True,True,,possible alias,IT row 1691 'Cloud DevOps' = yes; IT row 4976 'AWS Devops' = yes; IT row 5003 'DevOps Engineering' = yes
+li_3901945232,IT,real_dev,22,collaboration,skill,Collaborate with cross-functional teams,True,True,skill_words_not_in_evidence (rewritten or inferred); skill_name_not_fully_in_posting (rewrite allowed by rule D; check it is not inferred),possible alias,IT row 1684 'Cloud Collaboration' = yes
+li_3901945232,IT,real_dev,23,requirements gathering,skill,gather requirements,True,True,skill_name_not_fully_in_posting (rewrite allowed by rule D; check it is not inferred),unmatched,
+li_3906221602,IT,real_dev,0,IT audit,skill,Lead and conduct IT audit projects,True,True,,unmatched,
+li_3906221602,IT,real_dev,1,risk-based audit planning,skill,development of the risk-based annual internal audit plan,True,True,skill_name_not_fully_in_posting (rewrite allowed by rule D; check it is not inferred),unmatched,
+li_3906221602,IT,real_dev,2,regulatory compliance,knowledge,regulatory compliance,True,True,,unmatched,
+li_3906221602,IT,real_dev,3,information security,knowledge,information security,True,True,,possible alias,IT row 2171 'Information Systems Security' = yes; IT row 5130 'Information Security Management' = yes
+li_3906221602,IT,real_dev,4,audit scope development,skill,Develop audit scope and detailed testing approach,True,True,,unmatched,
+li_3906221602,IT,real_dev,5,audit reports,skill,submit audit reports and work papers,True,True,,unmatched,
+li_3906221602,IT,real_dev,6,mentoring,skill,Lead and mentor team during multi-person audits,True,True,skill_words_not_in_evidence (rewritten or inferred); skill_name_not_fully_in_posting (rewrite allowed by rule D; check it is not inferred),unmatched,
+li_3906221602,IT,real_dev,7,audit procedures,skill,Perform audit procedures,True,True,,unmatched,
+li_3906221602,IT,real_dev,8,interviews,skill,Conduct interviews,True,True,,unmatched,
+li_3906221602,IT,real_dev,9,oral presentations,skill,written reports and oral presentations,True,True,,unmatched,
+li_3906221602,IT,real_dev,10,written reports,skill,via written reports,True,True,,unmatched,
+li_3906221602,IT,real_dev,11,third-party risk assessment,skill,Assess the impact and potential risk of third-party IT vendors,True,True,skill_name_not_fully_in_posting (rewrite allowed by rule D; check it is not inferred),unmatched,
+li_3906221602,IT,real_dev,12,data flows,knowledge,understand complex data flows,True,True,,possible alias,AI_Data row 741 'Data-Flow Analysis' = yes
+li_3906221602,IT,real_dev,13,controls and governance,knowledge,consider controls and governance impacts,True,True,,unmatched,
+li_3906221602,IT,real_dev,14,IT consulting,skill,IT consulting,True,True,,unmatched,
+li_3906221602,IT,real_dev,15,IT general controls,knowledge,IT general controls,True,True,,possible alias,IT row 5149 'IT General Controls (ITGC)' = yes
+li_3906221602,IT,real_dev,16,Bank Secrecy Act,knowledge,Bank Secrecy Act,True,True,,unmatched,
+li_3906221602,IT,real_dev,17,Privacy Act,knowledge,complies with Privacy Act directives,True,True,,unmatched,
+li_3886826327,IT,real_dev,0,Java,tool,Java,True,True,,possible alias,IT row 2191 'Java Security' = yes; IT row 5887 'Java Caps' = yes
+li_3886826327,IT,real_dev,1,Python,tool,Python,True,True,,possible alias,IT row 1585 'Python (Programming Language)' = yes
+li_3886826327,IT,real_dev,2,JavaScript,tool,JavaScript,True,True,,possible alias,IT row 1558 'JavaScript (Programming Language)' = yes
+li_3886826327,IT,real_dev,3,Ruby,tool,Ruby,True,True,,possible alias,IT row 1590 'Ruby (Programming Language)' = yes
+li_3886826327,IT,real_dev,4,Selenium,tool,Selenium,True,True,,unmatched,
+li_3886826327,IT,real_dev,5,Appium,tool,Appium,True,True,,unmatched,
+li_3886826327,IT,real_dev,6,Cypress,tool,Cypress,True,True,,unmatched,
+li_3886826327,IT,real_dev,7,Postman,tool,Postman,True,True,,unmatched,
+li_3886826327,IT,real_dev,8,SoapUI,tool,SOAPUI,True,True,,unmatched,
+li_3886826327,IT,real_dev,9,CI/CD pipelines,tool,CI/CD pipelines,True,True,,unmatched,
+li_3886826327,IT,real_dev,10,test strategies,skill,design and implementation of test strategies,True,True,skill_name_not_fully_in_posting (rewrite allowed by rule D; check it is not inferred),unmatched,
+li_3886826327,IT,real_dev,11,automated test frameworks,skill,Develop and maintain automated test frameworks,True,True,,unmatched,
+li_3886826327,IT,real_dev,12,functional testing,skill,including functional,True,True,,unmatched,
+li_3886826327,IT,real_dev,13,regression testing,skill,regression,True,True,,unmatched,
+li_3886826327,IT,real_dev,14,performance testing,skill,performance,True,True,,unmatched,
+li_3886826327,IT,real_dev,15,security testing,skill,security testing,True,True,,normalised,IT row 2299 'Security Testing' = yes
+li_3886826327,IT,real_dev,16,mobile application testing,skill,testing of web and mobile applications,True,True,,possible alias,IT row 2218 'Mobile Application Penetration Testing' = yes
+li_3886826327,IT,real_dev,17,web application testing,skill,testing of web and mobile applications,True,True,,possible alias,IT row 2362 'Web Application Penetration Testing' = yes
+li_3886826327,IT,real_dev,18,code reviews,skill,Participate in code reviews,True,True,,unmatched,
+li_3886826327,IT,real_dev,19,mentoring,skill,Mentor and guide junior QA engineers,True,True,skill_words_not_in_evidence (rewritten or inferred); skill_name_not_fully_in_posting (rewrite allowed by rule D; check it is not inferred),unmatched,
+li_3886826327,IT,real_dev,20,software testing principles,knowledge,software testing principles,True,True,,unmatched,
+li_3886826327,IT,real_dev,21,API testing,skill,API testing tools,True,True,,unmatched,
+li_3886826327,IT,real_dev,22,problem-solving,skill,problem-solving skills,True,True,,unmatched,
+li_3886826327,IT,real_dev,23,communication,skill,communicate effectively,True,True,skill_words_not_in_evidence (rewritten or inferred); skill_name_not_fully_in_posting (rewrite allowed by rule D; check it is not inferred),possible alias,IT row 2035 'Communications Security' = yes; IT row 3754 'Wireless Communications' = yes; IT row 3773 'Asynchronous Communication' = yes
+li_3886826327,IT,real_dev,24,collaboration,skill,collaborate with cross-functional teams,True,True,skill_words_not_in_evidence (rewritten or inferred); skill_name_not_fully_in_posting (rewrite allowed by rule D; check it is not inferred),possible alias,IT row 1684 'Cloud Collaboration' = yes
+li_3886826327,IT,real_dev,25,software quality assurance,knowledge,software quality assurance,True,True,,unmatched,
+li_3886826327,IT,real_dev,26,automated testing,skill,experience in automated testing preferred,True,True,,unmatched,
+li_3899523375,IT,real_dev,0,API development,skill,Design and develop APIs,True,True,,unmatched,
+li_3899523375,IT,real_dev,1,unit testing,skill,Conduct unit testing,True,True,,unmatched,
+li_3899523375,IT,real_dev,2,post-production support,skill,Provide post-production support,True,True,,unmatched,
+li_3899523375,IT,real_dev,3,Mule Anypoint Studio,tool,developing flows using Mule Anypoint Studio,True,True,,unmatched,
+li_3899523375,IT,real_dev,4,RAML,tool,"contract languages (RAML, OAS)",True,True,,unmatched,
+li_3899523375,IT,real_dev,5,OAS,tool,"contract languages (RAML, OAS)",True,True,,unmatched,
+li_3899523375,IT,real_dev,6,DataWeave,tool,Proficiency in DataWeave,True,True,,possible alias,IT row 1071 'Adobe DataWeave' = yes
+li_3899523375,IT,real_dev,7,MuleSoft,tool,Familiarity with different MuleSoft offerings,True,True,,exact,IT row 5896 'MuleSoft' = yes
+li_3899523375,IT,real_dev,8,design patterns,knowledge,design patterns used with MuleSoft integrations,True,True,,possible alias,IT row 1206 'Distributed Design Patterns' = yes
+li_3899523375,IT,real_dev,9,MuleSoft Anypoint Connectors,tool,3rd Party MuleSoft Anypoint Connectors,True,True,,unmatched,
+li_3899523375,IT,real_dev,10,MuleSoft CloudHub,tool,Experience with MuleSoft CloudHub,True,True,,unmatched,
+li_3899523375,IT,real_dev,11,SaaS integration,skill,integrate with Cloud/SaaS applications,True,True,,unmatched,
+li_3899523375,IT,real_dev,12,legacy application integration,skill,legacy applications,True,True,,unmatched,
+li_3899523375,IT,real_dev,13,SDK,tool,SDK of packaged applications,True,True,,possible alias,IT row 4436 'Windows SDK' = yes
+li_3899523375,IT,real_dev,14,CI/CD,skill,CI/CD practices with MuleSoft,True,True,,possible alias,IT row 1860 'Harness CI/CD' = yes
+li_3899523375,IT,real_dev,15,troubleshooting,skill,Excellent troubleshooting skills,True,True,,possible alias,IT row 2968 'Network Troubleshooting' = yes; IT row 5590 'Hardware Troubleshooting' = yes; IT row 5607 'Laptop Troubleshooting' = yes
+li_3899523375,IT,real_dev,16,problem solving,skill,analyze and resolve difficult problems quickly,True,True,skill_name_not_fully_in_posting (rewrite allowed by rule D; check it is not inferred),unmatched,
+li_3899523375,IT,real_dev,17,development best practices,knowledge,development best practices in MuleSoft,True,True,,unmatched,
+li_3899523375,IT,real_dev,18,security best practices,knowledge,security best practices,True,True,,unmatched,
+li_3899523375,IT,real_dev,19,servers,knowledge,servers,True,True,,possible alias,IT row 96 'Couchbase Servers' = yes; IT row 519 'Catalog Server' = yes; IT row 1664 'Svn Server' = yes
+li_3899523375,IT,real_dev,20,clusters,knowledge,clusters,True,True,,possible alias,IT row 179 'MySQL Cluster' = yes; IT row 307 'Database Cluster' = yes; IT row 1279 'Solaris Clusters' = yes
+li_3899523375,IT,real_dev,21,load balancers,knowledge,load balancers,True,True,,possible alias,IT row 1188 'Azure Load Balancer' = yes; IT row 1220 'Elastic Load Balancer' = yes; IT row 1225 'F5 Load Balancers' = yes
+li_3899523375,IT,real_dev,22,firewall rules,knowledge,firewall rules,True,True,,unmatched,
+li_3899523375,IT,real_dev,23,SSL,knowledge,SSL,True,True,,possible alias,IT row 2599 'SSL Security' = yes; IT row 2999 'SSL Acceleration' = yes
+li_3899523375,IT,real_dev,24,VPC,knowledge,VPC,True,True,,possible alias,IT row 1779 'Amazon Virtual Private Cloud (VPC)' = yes
+li_3899523375,IT,real_dev,25,VPN,knowledge,VPN,True,True,,possible alias,IT row 2616 'Virtual Private Networks (VPN)' = yes
+li_3899523375,IT,real_dev,26,certificates,knowledge,and certificates,True,True,rule5_certification,possible alias,IT row 1997 'Certificate Authority' = yes; IT row 2023 'Client Certificates' = yes; IT row 2656 'Authorization Certificates' = yes
+li_3899523375,IT,real_dev,27,AWS,tool,MuleSoft and AWS services,True,True,,possible alias,IT row 1073 'AWS Glue' = yes; IT row 1622 'AWS CodeCommit' = yes; IT row 1784 'AWS Architecture' = yes
+li_3899523375,IT,real_dev,28,AWS SQS,tool,AWS SQS,True,True,,unmatched,
+li_3899523375,IT,real_dev,29,Amazon MQ,tool,Amazon MQ,True,True,,exact,IT row 5996 'Amazon MQ' = yes
+li_3899523375,IT,real_dev,30,SNS,tool,SNS,True,True,,possible alias,IT row 1777 'Amazon Simple Notification Service (SNS)' = yes
+li_3902868050,IT,real_dev,0,Active Directory,tool,managing and troubleshooting Active Directory,True,True,,exact,IT row 4567 'Active Directory' = yes
+li_3902868050,IT,real_dev,1,Group Policy management,skill,including Group Policy management,True,True,,unmatched,
+li_3902868050,IT,real_dev,2,Windows server,tool,Windows server operating systems,True,True,,normalised,IT row 4437 'Windows Servers' = yes
+li_3902868050,IT,real_dev,3,DNS,tool,DNS,True,True,,possible alias,IT row 2108 'DNS Spoofing' = yes; IT row 2929 'Microsoft DNS' = yes; IT row 3222 'Multicast DNS' = yes
+li_3902868050,IT,real_dev,4,DHCP,tool,DHCP,True,True,,possible alias,IT row 3113 'Dynamic Host Configuration Protocol (DHCP)' = yes
+li_3902868050,IT,real_dev,5,File Services,tool,File Services,True,True,,possible alias,IT row 927 'File Hosting Service' = yes; IT row 3127 'File Service Protocol' = yes; IT row 4455 'File Replication Service' = yes
+li_3902868050,IT,real_dev,6,Office 365 administration,tool,Office 365 administration,True,True,,unmatched,
+li_3902868050,IT,real_dev,7,Exchange Online,tool,Exchange Online,True,True,,unmatched,
+li_3902868050,IT,real_dev,8,SharePoint Online,tool,SharePoint Online,True,True,,unmatched,
+li_3902868050,IT,real_dev,9,Microsoft Teams,tool,Microsoft Teams,True,True,,possible alias,IT row 3926 'Microsoft Teams Voice' = yes
+li_3902868050,IT,real_dev,10,virtualization,knowledge,virtualization technologies,True,True,,possible alias,IT row 600 'Data Virtualization' = yes; IT row 2352 'Virtualization Security' = yes; IT row 4743 'Application Virtualization' = yes
+li_3902868050,IT,real_dev,11,VMware,tool,VMware,True,True,,possible alias,IT row 4846 'VMware Administration' = yes; IT row 4848 'VMware Certification' = no: certification; IT row 4856 'VMware Fusion' = yes
+li_3902868050,IT,real_dev,12,Hyper-V,tool,Hyper-V,True,True,,exact,IT row 4772 'Hyper-V' = yes
+li_3902868050,IT,real_dev,13,problem-solving,skill,Excellent problem-solving skills,True,True,,unmatched,
+li_3902868050,IT,real_dev,14,prioritization,skill,prioritize tasks,True,True,skill_words_not_in_evidence (rewritten or inferred); skill_name_not_fully_in_posting (rewrite allowed by rule D; check it is not inferred),unmatched,
+li_3902868050,IT,real_dev,15,written communication,skill,"communication skills, both written",True,True,,unmatched,
+li_3902868050,IT,real_dev,16,verbal communication,skill,and verbal,True,True,,unmatched,
+li_3902868050,IT,real_dev,17,domain controllers,tool,domain controllers,True,True,,normalised,IT row 2445 'Domain Controllers' = yes
+li_3902868050,IT,real_dev,18,user provisioning,skill,user provisioning,True,True,,normalised,IT row 2779 'User Provisioning' = yes
+li_3902868050,IT,real_dev,19,license management,skill,license management,True,True,rule5_certification,unmatched,
+li_3902868050,IT,real_dev,20,security configurations,skill,security configurations,True,True,,normalised,IT row 2757 'Security Configuration' = yes
+li_3902868050,IT,real_dev,21,troubleshooting,skill,Troubleshoot and resolve technical issues,True,True,skill_words_not_in_evidence (rewritten or inferred),possible alias,IT row 2968 'Network Troubleshooting' = yes; IT row 5590 'Hardware Troubleshooting' = yes; IT row 5607 'Laptop Troubleshooting' = yes
+li_3902868050,IT,real_dev,22,network infrastructure,knowledge,server and network infrastructure,True,True,,unmatched,
+li_3902868050,IT,real_dev,23,system performance monitoring,skill,Monitor system performance,True,True,skill_name_not_fully_in_posting (rewrite allowed by rule D; check it is not inferred),unmatched,
+li_3902868050,IT,real_dev,24,documentation,skill,"Document system configurations, procedures",True,True,skill_words_not_in_evidence (rewritten or inferred); skill_name_not_fully_in_posting (rewrite allowed by rule D; check it is not inferred),possible alias,IT row 558 'Data Documentation' = yes; IT row 4890 'Configuration Documentation' = yes
+li_3902868050,IT,real_dev,25,technical support,skill,Provide technical support,True,True,,normalised,IT row 5650 'Technical Support' = yes
+li_3902868050,IT,real_dev,26,collaboration,skill,Collaborate with IT team members,True,True,skill_words_not_in_evidence (rewritten or inferred); skill_name_not_fully_in_posting (rewrite allowed by rule D; check it is not inferred),possible alias,IT row 1684 'Cloud Collaboration' = yes
+li_3901614633,IT,real_dev,0,GoLang,tool,Senior level proficiency in GoLang Programming,True,True,,unmatched,
+li_3901614633,IT,real_dev,1,infrastructure-as-code,skill,bringing an infrastructure-as-code and DevOps culture,True,True,,possible alias,IT row 5138 'Infrastructure as Code (IaC)' = yes
+li_3901614633,IT,real_dev,2,DevOps,skill,infrastructure-as-code and DevOps culture,True,True,,possible alias,IT row 1691 'Cloud DevOps' = yes; IT row 4976 'AWS Devops' = yes; IT row 5003 'DevOps Engineering' = yes
+li_3901614633,IT,real_dev,3,Scaled Agile Framework (SAFe),skill,Scaled Agile Framework (SAFe),True,True,,unmatched,
+li_3901614633,IT,real_dev,4,back-end development,skill,Fully back-end development,True,True,,unmatched,
+li_3901614633,IT,real_dev,5,requirements gathering,skill,requirements gathering,True,True,,unmatched,
+li_3901614633,IT,real_dev,6,architectural design,skill,architectural design and documentation,True,True,,unmatched,
+li_3901614633,IT,real_dev,7,documentation,skill,architectural design and documentation,True,True,,possible alias,IT row 558 'Data Documentation' = yes; IT row 4890 'Configuration Documentation' = yes
+li_3901614633,IT,real_dev,8,deployment,skill,"implementation, and deployment",True,True,,possible alias,IT row 1689 'Cloud Deployment' = yes; AI_Data row 1018 'Deployment Diagram' = yes
+li_3901614633,IT,real_dev,9,AWS,tool,managing AWS services,True,True,,possible alias,IT row 1073 'AWS Glue' = yes; IT row 1622 'AWS CodeCommit' = yes; IT row 1784 'AWS Architecture' = yes
+li_3901614633,IT,real_dev,10,Lambda,tool,Lambda,True,True,,possible alias,IT row 1792 'AWS Lambda' = yes; AI_Data row 1295 'Lambda Calculus' = yes
+li_3901614633,IT,real_dev,11,Kinesis,tool,Kinesis,True,True,,possible alias,IT row 1791 'AWS Kinesis' = yes
+li_3901614633,IT,real_dev,12,EC2,tool,EC2,True,True,,unmatched,
+li_3901614633,IT,real_dev,13,SQS,tool,SQS,True,True,,unmatched,
+li_3901614633,IT,real_dev,14,Terraform,tool,"Terraform, or Infrastructure as code tools",True,True,,unmatched,
+li_3901614633,IT,real_dev,15,Docker,tool,Proficient in Docker,True,True,,possible alias,IT row 4764 'Docker Machine' = yes
+li_3901614633,IT,real_dev,16,Kubernetes,tool,Docker and Kubernetes,True,True,,exact,IT row 5022 'Kubernetes' = yes
+li_3901614633,IT,real_dev,17,containerization,skill,Migrating services into containerization,True,True,,normalised,IT row 4759 'Containerization' = yes
+li_3901614633,IT,real_dev,18,CI/CD,skill,setting up CI/CD to build docker images,True,True,,possible alias,IT row 1860 'Harness CI/CD' = yes
+li_3901614633,IT,real_dev,19,CloudFormation,tool,Terraform and CloudFormation,True,True,,possible alias,IT row 1787 'AWS CloudFormation' = yes
+li_3901614633,IT,real_dev,20,Prometheus,tool,observability platforms like Prometheus,True,True,,possible alias,IT row 4671 'Prometheus (Software)' = yes
+li_3901614633,IT,real_dev,21,container orchestration,skill,container orchestration systems like ECS and Kubernetes,True,True,,unmatched,
+li_3901614633,IT,real_dev,22,ECS,tool,ECS and Kubernetes,True,True,,unmatched,
+li_3901614633,IT,real_dev,23,OpenTelemetry,tool,Awareness of OpenTelemetry is a plus,True,True,,exact,IT row 826 'OpenTelemetry' = yes
+li_3901614633,IT,real_dev,24,telemetry collection,skill,Telemetry collection,True,True,,unmatched,
+li_3901699515,IT,real_dev,0,.Net architecture,skill,background in .Net architecture,True,True,,unmatched,
+li_3901699515,IT,real_dev,1,BizTalk Server,tool,BizTalk Server Enterprise Edition (version 2016 or later),True,True,,possible alias,IT row 6016 'Microsoft Biztalk Servers' = yes
+li_3901699515,IT,real_dev,2,Microsoft SQL Server,tool,Microsoft SQL Server (version 2016 or later),True,True,,normalised,IT row 170 'Microsoft SQL Servers' = yes
+li_3901699515,IT,real_dev,3,troubleshooting,skill,"configuration, and troubleshooting",True,True,,possible alias,IT row 2968 'Network Troubleshooting' = yes; IT row 5590 'Hardware Troubleshooting' = yes; IT row 5607 'Laptop Troubleshooting' = yes
+li_3901699515,IT,real_dev,4,Microsoft Windows,tool,Microsoft Windows and .NET based solutions,True,True,,exact,IT row 4328 'Microsoft Windows' = yes
+li_3901699515,IT,real_dev,5,Windows Server,tool,Windows Server Operating System,True,True,,normalised,IT row 4437 'Windows Servers' = yes
+li_3901699515,IT,real_dev,6,Internet Information Services (IIS),tool,Internet Information Services (IIS),True,True,,unmatched,
+li_3901699515,IT,real_dev,7,Windows Services,tool,Windows Services,True,True,,normalised,IT row 4549 'Windows Service' = yes
+li_3901699515,IT,real_dev,8,.NET Framework,tool,.NET Framework,True,True,,unmatched,
+li_3901699515,IT,real_dev,9,AWS,tool,AWS cloud platform,True,True,,possible alias,IT row 1073 'AWS Glue' = yes; IT row 1622 'AWS CodeCommit' = yes; IT row 1784 'AWS Architecture' = yes
+li_3901699515,IT,real_dev,10,cloud migration,skill,migrating on-premises Microsoft Windows server-based solutions to the AWS cloud platform,True,True,skill_name_not_fully_in_posting (rewrite allowed by rule D; check it is not inferred),normalised,IT row 1698 'Cloud Migration' = yes
+li_3901699515,IT,real_dev,11,leadership,skill,two (2) years in a leadership role,True,True,,unmatched,
+li_3901699515,IT,real_dev,12,mentoring,skill,Mentor and guide a team of developers,True,True,skill_words_not_in_evidence (rewritten or inferred); skill_name_not_fully_in_posting (rewrite allowed by rule D; check it is not inferred),unmatched,
+li_3901699515,IT,real_dev,13,solution design,skill,Design and implement robust .Net solutions,True,True,,unmatched,
+li_3900963551,AI/Data,real_dev,0,SQL,tool,advanced working SQL knowledge,True,True,,possible alias,IT row 44 'SQL (Programming Language)' = yes
+li_3900963551,AI/Data,real_dev,1,relational databases,knowledge,experience working with relational databases,True,True,,normalised,IT row 220 'Relational Databases' = yes
+li_3900963551,AI/Data,real_dev,2,query authoring,skill,query authoring (SQL),True,True,,unmatched,
+li_3900963551,AI/Data,real_dev,3,DBT,tool,DBT (data buid tool),True,True,,possible alias,AI_Data row 726 'Data Building Tool (DBT)' = yes
+li_3900963551,AI/Data,real_dev,4,Snowflake,tool,Snowflake Data Warehouse,True,True,,possible alias,AI_Data row 673 'Snowflake (Data Warehouse)' = yes
+li_3900963551,AI/Data,real_dev,5,stored procedures,skill,SQL and stored procedures,True,True,,unmatched,
+li_3900963551,AI/Data,real_dev,6,data warehousing,skill,building data warehousing solutions,True,True,,normalised,AI_Data row 552 'Data Warehousing' = yes
+li_3900963551,AI/Data,real_dev,7,slowly changing dimensions,knowledge,dealing with slowly changing dimensions,True,True,,normalised,IT row 1097 'Slowly Changing Dimensions' = yes
+li_3900963551,AI/Data,real_dev,8,data transformations,skill,developing and deploying data transformations using DBT,True,True,,normalised,IT row 1080 'Data Transformation' = yes
+li_3900963551,AI/Data,real_dev,9,macros,skill,creating/debugging macros,True,True,,possible alias,AI_Data row 760 'Excel Macros' = yes; AI_Data row 1485 'SAS Macros' = yes
+li_3900963551,AI/Data,real_dev,10,data modeling,skill,end-to-end data model build and maintenance,True,True,skill_name_not_fully_in_posting (rewrite allowed by rule D; check it is not inferred),normalised,AI_Data row 902 'Data Modeling' = yes
+li_3900963551,AI/Data,real_dev,11,UAT,skill,testing/UAT,True,True,,unmatched,
+li_3900963551,AI/Data,real_dev,12,data pipelines,skill,"Build, maintain and test data pipelines",True,True,,possible alias,IT row 1765 'Amazon Data Pipeline' = yes
+li_3900963551,AI/Data,real_dev,13,ETL/ELT tools,tool,cloud ETL/ELT tools,True,True,,unmatched,
+li_3900963551,AI/Data,real_dev,14,Snaplogic,tool,preferably Snaplogic,True,True,,normalised,IT row 1933 'SnapLogic' = yes
+li_3900963551,AI/Data,real_dev,15,SAP HANA,tool,working on SAP HANA,True,True,,exact,IT row 226 'SAP HANA' = yes
+li_3900963551,AI/Data,real_dev,16,performance optimization,skill,Optimize Snowflake warehouse configurations and DBT models for performance,True,True,skill_name_not_fully_in_posting (rewrite allowed by rule D; check it is not inferred),unmatched,
+li_3900963551,AI/Data,real_dev,17,troubleshooting,skill,Troubleshoot and resolve data pipeline issues,True,True,skill_words_not_in_evidence (rewritten or inferred); skill_name_not_fully_in_posting (rewrite allowed by rule D; check it is not inferred),possible alias,IT row 2968 'Network Troubleshooting' = yes; IT row 5590 'Hardware Troubleshooting' = yes; IT row 5607 'Laptop Troubleshooting' = yes
+li_3900963551,AI/Data,real_dev,18,code reviews,skill,Participate in code reviews,True,True,,unmatched,
+li_3900963551,AI/Data,real_dev,19,data lineage,knowledge,maintain data lineage,True,True,,normalised,IT row 297 'Data Lineage' = yes
+li_3900963551,AI/Data,real_dev,20,documentation,skill,"Document data pipelines, transformations, and processes",True,True,skill_words_not_in_evidence (rewritten or inferred); skill_name_not_fully_in_posting (rewrite allowed by rule D; check it is not inferred),possible alias,IT row 558 'Data Documentation' = yes; IT row 4890 'Configuration Documentation' = yes
+li_3900963551,AI/Data,real_dev,21,agile,skill,agile project planning,True,True,,unmatched,
+li_3900963551,AI/Data,real_dev,22,collaboration,skill,Collaborate with data engineers and data analysts,True,True,skill_words_not_in_evidence (rewritten or inferred); skill_name_not_fully_in_posting (rewrite allowed by rule D; check it is not inferred),possible alias,IT row 1684 'Cloud Collaboration' = yes
+li_3900963551,AI/Data,real_dev,23,SAP ECC,tool,DW models on SAP ECC,True,True,,unmatched,
+li_3900963551,AI/Data,real_dev,24,Salesforce,tool,Salesforce systems,True,True,,possible alias,IT row 2273 'Salesforce Security' = yes; AI_Data row 424 'Salesforce Einstein' = yes; AI_Data row 1088 'Salesforce Datorama' = yes
+li_3900963551,AI/Data,real_dev,25,adaptability,skill,adapt to changing situations,True,True,skill_words_not_in_evidence (rewritten or inferred); skill_name_not_fully_in_posting (rewrite allowed by rule D; check it is not inferred); rule5_trait,unmatched,
+li_3900963551,AI/Data,real_dev,26,multitasking,skill,handle multiple tasks,True,True,skill_words_not_in_evidence (rewritten or inferred); skill_name_not_fully_in_posting (rewrite allowed by rule D; check it is not inferred),unmatched,
+li_3900963551,AI/Data,real_dev,27,problem solving,skill,problem solving,True,True,,unmatched,
+li_3900963551,AI/Data,real_dev,28,cross-functional analysis,skill,cross-functional analysis,True,True,,unmatched,
+li_3899527449,AI/Data,real_dev,0,statistical techniques,skill,proficiency in statistical techniques,True,True,,unmatched,
+li_3899527449,AI/Data,real_dev,1,economic theory,knowledge,economic theory,True,True,,unmatched,
+li_3899527449,AI/Data,real_dev,2,regulatory analysis,skill,regulatory analysis,True,True,,unmatched,
+li_3899527449,AI/Data,real_dev,3,data analysis,skill,rigorous analysis and interpretation of data,True,True,,normalised,AI_Data row 724 'Data Analysis' = yes
+li_3899527449,AI/Data,real_dev,4,regulatory impact analysis,skill,conduct regulatory impact analyses,True,True,,unmatched,
+li_3899527449,AI/Data,real_dev,5,economic analysis,skill,economic analyses,True,True,,unmatched,
+li_3899527449,AI/Data,real_dev,6,benefit-cost analysis,skill,benefit-cost analyses,True,True,rule5_benefit_or_eeo,unmatched,
+li_3899527449,AI/Data,real_dev,7,Administrative Procedure Act,knowledge,Administrative Procedure Act,True,True,,unmatched,
+li_3899527449,AI/Data,real_dev,8,Regulatory Flexibility Act,knowledge,Regulatory Flexibility Act,True,True,,unmatched,
+li_3899527449,AI/Data,real_dev,9,Paperwork Reduction Act,knowledge,Paperwork Reduction Act,True,True,,unmatched,
+li_3899527449,AI/Data,real_dev,10,Unfunded Mandates Reform Act,knowledge,Unfunded Mandates Reform Act,True,True,,unmatched,
+li_3899527449,AI/Data,real_dev,11,Executive Order 12866,knowledge,Executive Order 12866 Regulatory Planning and Review,True,True,,unmatched,
+li_3899527449,AI/Data,real_dev,12,OMB Circular A-4,knowledge,OMB Circular A-4,True,True,,unmatched,
+li_3899527449,AI/Data,real_dev,13,statistical modeling,skill,statistical models,True,True,,normalised,AI_Data row 1624 'Statistical Modeling' = yes
+li_3899527449,AI/Data,real_dev,14,R,tool,R,True,True,,possible alias,IT row 1586 'R (Programming Language)' = yes
+li_3899527449,AI/Data,real_dev,15,Python,tool,Python,True,True,,possible alias,IT row 1585 'Python (Programming Language)' = yes
+li_3899527449,AI/Data,real_dev,16,SAS,tool,SAS,True,True,,possible alias,AI_Data row 1468 'SAS (Software)' = yes
+li_3899527449,AI/Data,real_dev,17,economic modeling tools,tool,economic modeling tools,True,True,,unmatched,
+li_3899527449,AI/Data,real_dev,18,analytical skills,skill,Strong analytical skills,True,True,rule2_filler_left,possible alias,AI_Data row 696 'Analytical Dashboard' = yes; AI_Data row 697 'Analytical Review' = yes; AI_Data row 1512 'Analytical Modeling' = yes
+li_3899527449,AI/Data,real_dev,19,written communication,skill,written and verbal communication skills,True,True,,unmatched,
+li_3899527449,AI/Data,real_dev,20,verbal communication,skill,written and verbal communication skills,True,True,,unmatched,
+li_3899527449,AI/Data,real_dev,21,presenting technical information,skill,present technical information clearly,True,True,skill_name_not_fully_in_posting (rewrite allowed by rule D; check it is not inferred),unmatched,
+li_3899527449,AI/Data,real_dev,22,collaboration,skill,work both independently and collaboratively,True,True,skill_words_not_in_evidence (rewritten or inferred); skill_name_not_fully_in_posting (rewrite allowed by rule D; check it is not inferred),possible alias,IT row 1684 'Cloud Collaboration' = yes
+li_3899523363,AI/Data,real_dev,0,ETL,skill,experience in ETL/DW,True,True,,possible alias,IT row 1083 'Extract Transform Load (ETL)' = yes
+li_3899523363,AI/Data,real_dev,1,data warehousing,skill,ETL/DW,True,True,skill_words_not_in_evidence (rewritten or inferred); skill_name_not_fully_in_posting (rewrite allowed by rule D; check it is not inferred),normalised,AI_Data row 552 'Data Warehousing' = yes
+li_3899523363,AI/Data,real_dev,2,enterprise data platforms,skill,setting up enterprise data platforms with modern cloud technologies,True,True,,unmatched,
+li_3899523363,AI/Data,real_dev,3,DW modeling,skill,DW modeling,True,True,,unmatched,
+li_3899523363,AI/Data,real_dev,4,ETL / ELT design,skill,ETL / ELT design and development,True,True,,unmatched,
+li_3899523363,AI/Data,real_dev,5,Data Lake modeling,skill,Data Lake and Lake house modeling,True,True,,unmatched,
+li_3899523363,AI/Data,real_dev,6,Lake house modeling,skill,Lake house modeling,True,True,,unmatched,
+li_3899523363,AI/Data,real_dev,7,batch loads,skill,batch loads (Full and Incremental),True,True,,unmatched,
+li_3899523363,AI/Data,real_dev,8,CDC,skill,CDC,True,True,,possible alias,IT row 283 'Change Data Capture (CDC)' = yes
+li_3899523363,AI/Data,real_dev,9,replication,skill,replication,True,True,,possible alias,IT row 367 'Merge Replication' = yes; IT row 479 'Transactional Replication' = yes; IT row 5265 'Backup Replication' = yes
+li_3899523363,AI/Data,real_dev,10,Qlik Replicate,tool,Qlik Replicate,True,True,,unmatched,
+li_3899523363,AI/Data,real_dev,11,Stitch,tool,Stitch,True,True,,unmatched,
+li_3899523363,AI/Data,real_dev,12,Matilion,tool,Matilion,True,True,,unmatched,
+li_3899523363,AI/Data,real_dev,13,DBMotto,tool,DBMotto,True,True,,unmatched,
+li_3899523363,AI/Data,real_dev,14,SSIS,tool,SSIS,True,True,,possible alias,IT row 462 'SQL Server Integration Services (SSIS)' = yes
+li_3899523363,AI/Data,real_dev,15,ADF,tool,ADF,True,True,,unmatched,
+li_3899523363,AI/Data,real_dev,16,Synapse pipelines,tool,Synapse pipelines,True,True,,unmatched,
+li_3899523363,AI/Data,real_dev,17,Snow pipe,tool,Snow pipe,True,True,,unmatched,
+li_3899523363,AI/Data,real_dev,18,Snow park,tool,Snow park,True,True,,unmatched,
+li_3899523363,AI/Data,real_dev,19,PySpark,tool,PySpark,True,True,,exact,AI_Data row 950 'PySpark' = yes
+li_3899523363,AI/Data,real_dev,20,Informatica,tool,Informatica,True,True,,exact,IT row 1085 'Informatica' = yes
+li_3899523363,AI/Data,real_dev,21,Talend,tool,Talend,True,True,,exact,IT row 248 'Talend' = yes
+li_3899523363,AI/Data,real_dev,22,data governance,skill,setting up data governance,True,True,,normalised,IT row 567 'Data Governance' = yes
+li_3899523363,AI/Data,real_dev,23,Azure Purview,tool,Azure Purview,True,True,,unmatched,
+li_3899523363,AI/Data,real_dev,24,Collibra,tool,Collibra,True,True,,possible alias,IT row 5734 'Collibra (Software)' = yes
+li_3899523363,AI/Data,real_dev,25,Azure SQL,tool,Azure SQL,True,True,,possible alias,IT row 235 'SQL Azure' = yes
+li_3899523363,AI/Data,real_dev,26,Synapse,tool,"Azure SQL, Synapse, Fabric",True,True,,unmatched,
+li_3899523363,AI/Data,real_dev,27,Fabric,tool,"Synapse, Fabric",True,True,,possible alias,IT row 716 'Microsoft Fabric' = yes; IT row 3005 'Switched Fabric' = yes
+li_3899523363,AI/Data,real_dev,28,DataBricks,tool,DataBricks,True,True,,normalised,AI_Data row 911 'Databricks' = yes
+li_3899523363,AI/Data,real_dev,29,Snowflake,tool,Snowflake,True,True,,possible alias,AI_Data row 673 'Snowflake (Data Warehouse)' = yes
+li_3899523363,AI/Data,real_dev,30,analytics design,skill,analytics design and development,True,True,,unmatched,
+li_3899523363,AI/Data,real_dev,31,Power BI,tool,Power BI,True,True,,exact,AI_Data row 648 'Power BI' = yes
+li_3899523363,AI/Data,real_dev,32,SSRS,tool,SSRS,True,True,,possible alias,AI_Data row 677 'Ssrs 2005' = yes
+li_3899523363,AI/Data,real_dev,33,communication,skill,Excellent communication skills,True,True,,possible alias,IT row 2035 'Communications Security' = yes; IT row 3754 'Wireless Communications' = yes; IT row 3773 'Asynchronous Communication' = yes
+li_3899523363,AI/Data,real_dev,34,technical team management,skill,Technical team management skills,True,True,,unmatched,
+syn_it_01,IT,synthetic,0,Azure,tool,Administer our Azure environment,True,True,,possible alias,IT row 235 'SQL Azure' = yes; IT row 1113 'Azure Databricks' = yes; IT row 1796 'Azure Automation' = yes
+syn_it_01,IT,synthetic,1,AKS,tool,including AKS and Entra ID,True,True,,unmatched,
+syn_it_01,IT,synthetic,2,Entra ID,tool,including AKS and Entra ID,True,True,,unmatched,
+syn_it_01,IT,synthetic,3,CI/CD pipelines,skill,Set up CI/CD pipelines in GitHub Actions,True,True,,unmatched,
+syn_it_01,IT,synthetic,4,GitHub Actions,tool,CI/CD pipelines in GitHub Actions,True,True,,unmatched,
+syn_it_01,IT,synthetic,5,Terraform,tool,Write Terraform modules,True,True,,unmatched,
+syn_it_01,IT,synthetic,6,ITIL 4,knowledge,Follow ITIL 4 change management practices,True,True,reference_says_depends_on_context (check the evidence),exact,IT row 5154 'ITIL 4' = depends on context
+syn_it_01,IT,synthetic,7,change management,skill,ITIL 4 change management practices,True,True,,possible alias,IT row 5148 'IT Change Management' = yes
+syn_it_01,IT,synthetic,8,Linux,tool,"experience with Linux, Bash and PowerShell",True,True,,exact,IT row 4299 'Linux' = yes
+syn_it_01,IT,synthetic,9,Bash,tool,"Linux, Bash and PowerShell",True,True,,possible alias,IT row 1532 'Bash (Scripting Language)' = yes
+syn_it_01,IT,synthetic,10,PowerShell,tool,"Linux, Bash and PowerShell",True,True,,unmatched,
+syn_it_01,IT,synthetic,11,Prometheus,tool,Experience with Prometheus and Grafana,True,True,,possible alias,IT row 4671 'Prometheus (Software)' = yes
+syn_it_01,IT,synthetic,12,Grafana,tool,Prometheus and Grafana,True,True,,exact,AI_Data row 1034 'Grafana' = yes
+syn_it_01,IT,synthetic,13,troubleshooting,skill,Strong troubleshooting skills,True,True,,possible alias,IT row 2968 'Network Troubleshooting' = yes; IT row 5590 'Hardware Troubleshooting' = yes; IT row 5607 'Laptop Troubleshooting' = yes
+syn_it_01,IT,synthetic,14,Ansible,tool,Experience with Ansible,True,True,,exact,IT row 4949 'Ansible' = yes
+syn_it_02,IT,synthetic,0,Splunk,tool,Monitor alerts in Splunk,True,True,,exact,AI_Data row 965 'Splunk' = yes
+syn_it_02,IT,synthetic,1,Microsoft Sentinel,tool,Microsoft Sentinel,True,True,,exact,IT row 2216 'Microsoft Sentinel' = yes
+syn_it_02,IT,synthetic,2,NIST 800-53,knowledge,Implement NIST 800-53 controls,True,True,reference_says_depends_on_context (check the evidence),exact,IT row 2225 'NIST 800-53' = depends on context
+syn_it_02,IT,synthetic,3,PCI DSS,knowledge,Support PCI DSS audits,True,True,,unmatched,
+syn_it_02,IT,synthetic,4,incident response,skill,Perform incident response,True,True,,normalised,IT row 2167 'Incident Response' = yes
+syn_it_02,IT,synthetic,5,threat hunting,skill,threat hunting,True,True,,possible alias,IT row 2080 'Cyber Threat Hunting' = yes
+syn_it_02,IT,synthetic,6,log analysis,skill,able to perform log analysis,True,True,,normalised,IT row 5229 'Log Analysis' = yes
+syn_it_02,IT,synthetic,7,TCP/IP,knowledge,Knowledge of TCP/IP,True,True,,exact,IT row 3336 'TCP/IP' = yes
+syn_it_02,IT,synthetic,8,firewalls,knowledge,firewalls,True,True,,normalised,IT row 2462 'Firewall' = yes
+syn_it_02,IT,synthetic,9,written communication,skill,Excellent written communication,True,True,,unmatched,
+syn_it_03,IT,synthetic,0,ServiceNow,tool,log tickets in ServiceNow,True,True,,exact,IT row 5191 'ServiceNow' = yes
+syn_it_03,IT,synthetic,1,Active Directory,tool,Reset passwords in Active Directory,True,True,,exact,IT row 4567 'Active Directory' = yes
+syn_it_03,IT,synthetic,2,SCCM,tool,Image laptops with SCCM,True,True,,unmatched,
+syn_it_03,IT,synthetic,3,laptop imaging,skill,Image laptops with SCCM,True,True,skill_name_not_fully_in_posting (rewrite allowed by rule D; check it is not inferred),unmatched,
+syn_it_03,IT,synthetic,4,hardware troubleshooting,skill,Troubleshoot hardware and printer issues,True,True,skill_name_not_fully_in_posting (rewrite allowed by rule D; check it is not inferred),normalised,IT row 5590 'Hardware Troubleshooting' = yes
+syn_it_03,IT,synthetic,5,printer troubleshooting,skill,Troubleshoot hardware and printer issues,True,True,skill_name_not_fully_in_posting (rewrite allowed by rule D; check it is not inferred),unmatched,
+syn_it_03,IT,synthetic,6,technical support,skill,Provide technical support to end users,True,True,,normalised,IT row 5650 'Technical Support' = yes
+syn_it_03,IT,synthetic,7,Windows 11,tool,Familiarity with Windows 11,True,True,,unmatched,
+syn_it_03,IT,synthetic,8,macOS,tool,macOS,True,True,,possible alias,IT row 4318 'macOS Mojave' = yes; IT row 4319 'macOS Sierra' = yes
+syn_it_03,IT,synthetic,9,customer service,skill,Customer service skills,True,True,,unmatched,
+syn_ai_01,AI/Data,synthetic,0,deep learning,skill,Train and evaluate deep learning models,True,True,,normalised,AI_Data row 263 'Deep Learning' = yes
+syn_ai_01,AI/Data,synthetic,1,PyTorch,tool,deep learning models in PyTorch,True,True,,possible alias,AI_Data row 297 'PyTorch (Machine Learning Library)' = yes
+syn_ai_01,AI/Data,synthetic,2,Amazon SageMaker,tool,Deploy models to production with Amazon SageMaker,True,True,,unmatched,
+syn_ai_01,AI/Data,synthetic,3,MLflow,tool,track experiments in MLflow,True,True,,exact,AI_Data row 37 'MLflow' = yes
+syn_ai_01,AI/Data,synthetic,4,Feast,tool,Build feature pipelines with Feast,True,True,,unmatched,
+syn_ai_01,AI/Data,synthetic,5,feature pipelines,skill,Build feature pipelines,True,True,,unmatched,
+syn_ai_01,AI/Data,synthetic,6,A/B testing,skill,Run A/B tests to measure model impact,True,True,skill_name_not_fully_in_posting (rewrite allowed by rule D; check it is not inferred),unmatched,
+syn_ai_01,AI/Data,synthetic,7,Python,tool,Python,True,True,,possible alias,IT row 1585 'Python (Programming Language)' = yes
+syn_ai_01,AI/Data,synthetic,8,scikit-learn,tool,scikit-learn,True,True,,possible alias,AI_Data row 428 'Scikit-Learn (Python Package)' = yes
+syn_ai_01,AI/Data,synthetic,9,SQL,tool,SQL,True,True,,possible alias,IT row 44 'SQL (Programming Language)' = yes
+syn_ai_01,AI/Data,synthetic,10,Docker,tool,Experience with Docker,True,True,,possible alias,IT row 4764 'Docker Machine' = yes
+syn_ai_01,AI/Data,synthetic,11,written communication,skill,Clear written communication,True,True,,unmatched,
+syn_ai_01,AI/Data,synthetic,12,LangGraph,tool,Experience with LangGraph,True,True,,normalised,AI_Data row 200 'Langgraph' = yes
+syn_ai_01,AI/Data,synthetic,13,DSPy,tool,or DSPy,True,True,,unmatched,
+syn_ai_02,AI/Data,synthetic,0,predictive modeling,skill,Build readmission prediction models,True,True,skill_words_not_in_evidence (rewritten or inferred); skill_name_not_fully_in_posting (rewrite allowed by rule D; check it is not inferred),normalised,AI_Data row 1590 'Predictive Modeling' = yes
+syn_ai_02,AI/Data,synthetic,1,logistic regression,skill,logistic regression,True,True,,normalised,AI_Data row 1555 'Logistic Regression' = yes
+syn_ai_02,AI/Data,synthetic,2,gradient boosting,skill,gradient boosting,True,True,,normalised,AI_Data row 389 'Gradient Boosting' = yes
+syn_ai_02,AI/Data,synthetic,3,survival analysis,skill,Apply survival analysis,True,True,,normalised,AI_Data row 1633 'Survival Analysis' = yes
+syn_ai_02,AI/Data,synthetic,4,HIPAA,knowledge,de-identified according to HIPAA,True,True,,unmatched,
+syn_ai_02,AI/Data,synthetic,5,data de-identification,skill,training data is de-identified,True,True,skill_name_not_fully_in_posting (rewrite allowed by rule D; check it is not inferred),unmatched,
+syn_ai_02,AI/Data,synthetic,6,presenting findings,skill,Present findings to clinical stakeholders,True,True,skill_name_not_fully_in_posting (rewrite allowed by rule D; check it is not inferred),unmatched,
+syn_ai_02,AI/Data,synthetic,7,R,tool,"R, Python and SQL",True,True,,possible alias,IT row 1586 'R (Programming Language)' = yes
+syn_ai_02,AI/Data,synthetic,8,Python,tool,"R, Python and SQL",True,True,,possible alias,IT row 1585 'Python (Programming Language)' = yes
+syn_ai_02,AI/Data,synthetic,9,SQL,tool,"R, Python and SQL",True,True,,possible alias,IT row 44 'SQL (Programming Language)' = yes
+syn_ai_02,AI/Data,synthetic,10,causal inference,knowledge,Knowledge of causal inference,True,True,,normalised,AI_Data row 885 'Causal Inference' = yes
+syn_ai_02,AI/Data,synthetic,11,Epic Clarity,tool,Experience with Epic Clarity data,True,True,,exact,IT row 131 'Epic Clarity' = yes
+syn_ai_03,AI/Data,synthetic,0,dashboards,skill,Build dashboards in Tableau and Power BI,True,True,,normalised,AI_Data row 723 'Dashboard' = yes
+syn_ai_03,AI/Data,synthetic,1,Tableau,tool,Tableau,True,True,,possible alias,AI_Data row 678 'Tableau (Business Intelligence Software)' = yes
+syn_ai_03,AI/Data,synthetic,2,Power BI,tool,Power BI,True,True,,exact,AI_Data row 648 'Power BI' = yes
+syn_ai_03,AI/Data,synthetic,3,DAX,tool,Write DAX measures,True,True,,possible alias,IT row 1346 'Data Analysis Expressions (DAX)' = yes
+syn_ai_03,AI/Data,synthetic,4,SQL,tool,SQL queries,True,True,,possible alias,IT row 44 'SQL (Programming Language)' = yes
+syn_ai_03,AI/Data,synthetic,5,Looker,tool,Experience with Looker,True,True,,unmatched,
+syn_ai_03,AI/Data,synthetic,6,Qlik Sense,tool,Qlik Sense preferred,True,True,,possible alias,AI_Data row 809 'Qlik Sense (Data Analytics Software)' = yes
+syn_ai_03,AI/Data,synthetic,7,retail merchandising metrics,knowledge,Knowledge of retail merchandising metrics,True,True,,unmatched,
+syn_ai_03,AI/Data,synthetic,8,stakeholder management,skill,Strong stakeholder management,True,True,,unmatched,
+syn_ai_03,AI/Data,synthetic,9,teamwork,skill,team player,True,True,skill_words_not_in_evidence (rewritten or inferred); skill_name_not_fully_in_posting (rewrite allowed by rule D; check it is not inferred),unmatched,
+syn_ai_04,AI/Data,synthetic,0,retrieval-augmented generation,skill,Build retrieval-augmented generation (RAG) pipelines,True,True,,normalised,AI_Data row 182 'Retrieval Augmented Generation' = yes
+syn_ai_04,AI/Data,synthetic,1,LangChain,tool,LangChain,True,True,,exact,AI_Data row 325 'LangChain' = yes
+syn_ai_04,AI/Data,synthetic,2,pgvector,tool,pgvector,True,True,,unmatched,
+syn_ai_04,AI/Data,synthetic,3,LLM evaluation,skill,Evaluate LLM outputs,True,True,skill_name_not_fully_in_posting (rewrite allowed by rule D; check it is not inferred),unmatched,
+syn_ai_04,AI/Data,synthetic,4,Ragas,tool,with Ragas,True,True,,unmatched,
+syn_ai_04,AI/Data,synthetic,5,prompt engineering,skill,prompt engineering experiments,True,True,,normalised,AI_Data row 178 'Prompt Engineering' = yes
+syn_ai_04,AI/Data,synthetic,6,EU AI Act,knowledge,in line with the EU AI Act,True,True,,unmatched,
+syn_ai_04,AI/Data,synthetic,7,fine-tuning,skill,Fine-tune open models,True,True,skill_name_not_fully_in_posting (rewrite allowed by rule D; check it is not inferred),possible alias,AI_Data row 512 'Fine-tuning (Deep Learning)' = yes
+syn_ai_04,AI/Data,synthetic,8,LoRA,skill,with LoRA,True,True,,unmatched,
+syn_ai_04,AI/Data,synthetic,9,Python,tool,Python,True,True,,possible alias,IT row 1585 'Python (Programming Language)' = yes
+syn_ai_04,AI/Data,synthetic,10,FastAPI,tool,FastAPI,True,True,,unmatched,
+syn_ai_04,AI/Data,synthetic,11,vector databases,tool,vector databases,True,True,,normalised,AI_Data row 55 'Vector Database' = yes
+syn_ai_04,AI/Data,synthetic,12,Pinecone,tool,Pinecone,True,True,,normalised,AI_Data row 47 'PineCone' = yes
+syn_ai_04,AI/Data,synthetic,13,Weaviate,tool,Weaviate,True,True,,exact,AI_Data row 483 'Weaviate' = yes
+syn_ai_04,AI/Data,synthetic,14,prompt templates,skill,Write prompt templates,True,True,,unmatched,
+syn_ai_06,AI/Data,synthetic,0,Apache Kafka,tool,Apache Kafka,True,True,,exact,IT row 78 'Apache Kafka' = yes
+syn_ai_06,AI/Data,synthetic,1,Spark Structured Streaming,tool,Spark Structured Streaming,True,True,,unmatched,
+syn_ai_06,AI/Data,synthetic,2,streaming pipelines,skill,Build streaming pipelines,True,True,,unmatched,
+syn_ai_06,AI/Data,synthetic,3,Airflow,tool,Orchestrate batch jobs in Airflow,True,True,,possible alias,AI_Data row 864 'Apache Airflow' = yes
+syn_ai_06,AI/Data,synthetic,4,dbt,tool,model data with dbt,True,True,,possible alias,AI_Data row 726 'Data Building Tool (DBT)' = yes
+syn_ai_06,AI/Data,synthetic,5,data modeling,skill,model data,True,True,skill_name_not_fully_in_posting (rewrite allowed by rule D; check it is not inferred),normalised,AI_Data row 902 'Data Modeling' = yes
+syn_ai_06,AI/Data,synthetic,6,GDPR,knowledge,to meet GDPR,True,True,,unmatched,
+syn_ai_06,AI/Data,synthetic,7,data quality checks,skill,"daily, weekly and monthly data quality checks",True,True,,unmatched,
+syn_ai_06,AI/Data,synthetic,8,Great Expectations,tool,with Great Expectations,True,True,,unmatched,
+syn_ai_06,AI/Data,synthetic,9,Scala,tool,Scala,True,True,,possible alias,IT row 1472 'Scala (Programming Language)' = yes
+syn_ai_06,AI/Data,synthetic,10,Python,tool,Python,True,True,,possible alias,IT row 1585 'Python (Programming Language)' = yes
+syn_ai_06,AI/Data,synthetic,11,Databricks,tool,hands-on Databricks experience,True,True,,exact,AI_Data row 911 'Databricks' = yes
+syn_ai_06,AI/Data,synthetic,12,problem-solving,skill,Problem-solving skills,True,True,,unmatched,
+syn_ai_07,AI/Data,synthetic,0,power calculations,skill,Perform power calculations for clinical trials,True,True,,unmatched,
+syn_ai_07,AI/Data,synthetic,1,mixed-effects models,skill,Fit mixed-effects models,True,True,,unmatched,
+syn_ai_07,AI/Data,synthetic,2,SAS,tool,in SAS and R,True,True,,possible alias,AI_Data row 1468 'SAS (Software)' = yes
+syn_ai_07,AI/Data,synthetic,3,R,tool,in SAS and R,True,True,,possible alias,IT row 1586 'R (Programming Language)' = yes
+syn_ai_07,AI/Data,synthetic,4,CDISC SDTM,knowledge,CDISC SDTM and ADaM standards,True,True,,unmatched,
+syn_ai_07,AI/Data,synthetic,5,ADaM,knowledge,CDISC SDTM and ADaM standards,True,True,,unmatched,
+syn_ai_07,AI/Data,synthetic,6,21 CFR Part 11,knowledge,comply with 21 CFR Part 11,True,True,,unmatched,
+syn_ai_07,AI/Data,synthetic,7,Bayesian methods,skill,Knowledge of Bayesian methods,True,True,,unmatched,

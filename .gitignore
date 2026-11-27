@@ -79,3 +79,16 @@ old/reports/noise_review/reviewed_lochan.xlsx
 # Cleanup 2026-11-18: no zip bundles in git; the gold audit sheet lives only in data/gold/audit/
 *.zip
 data/gold/gold_audit_dev_v3_proposed.xlsx
+
+# 2026-11-27: local-only (secrets, blind review material, raw posting text, Lightcast copies)
+.env.save
+.env.*
+!.env.example
+data/validation/manifests/part2_v*_key.json
+reports/intrusion_v2/*/private/
+reports/intrusion_v2/*/responses/
+reports/intrusion_v2/*/submitted/
+/\ review_inputs/*.xlsx
+reports/it_ai_data_validation/*/inputs/postings_for_runner.csv
+reports/it_ai_data_validation/*/test_inputs.jsonl
+reports/it_ai_data_validation/*/results_*/extraction_results.jsonl

@@ -1,0 +1,15 @@
+posting_id,sector,source,qwen_items,opus_items,shared_strict,only_qwen,only_opus
+li_3886826327,IT,real_dev,22,27,19,test strategy design; test automation; defect analysis,test strategies; automated test frameworks; mobile application testing; web application testing; mentoring; API testing; software quality assurance; automated testing
+li_3899523363,AI/Data,real_dev,35,35,31,ETL/DW; cloud technologies; ETL / ELT design and development; analytics design and development,ETL; data warehousing; ETL / ELT design; analytics design
+li_3899523375,IT,real_dev,25,31,24,API integration,API development; unit testing; post-production support; SaaS integration; legacy application integration; SDK; problem solving
+li_3899527449,AI/Data,real_dev,20,23,18,statistical models; economic modeling,data analysis; statistical modeling; economic modeling tools; presenting technical information; collaboration
+li_3900963551,AI/Data,real_dev,20,29,18,ETL; ELT,macros; UAT; data pipelines; ETL/ELT tools; performance optimization; troubleshooting; code reviews; data lineage; documentation; collaboration; adaptability
+li_3901614633,IT,real_dev,20,25,19,Scaled Agile Framework,DevOps; Scaled Agile Framework (SAFe); back-end development; containerization; container orchestration; telemetry collection
+li_3901699515,IT,real_dev,17,14,8,.Net; BizTalk Server Enterprise Edition; Windows Server Operating System; AWS cloud platform; architecture; design; installation; configuration; migration,.Net architecture; BizTalk Server; Windows Server; AWS; cloud migration; solution design
+li_3901945232,IT,real_dev,18,24,17,DevOps practices,AWS; API integration; documentation; API testing; DevOps; collaboration; requirements gathering
+li_3902868050,IT,real_dev,15,27,14,Windows server operating systems,Windows server; virtualization; prioritization; domain controllers; user provisioning; license management; security configurations; troubleshooting; network infrastructure; system performance monitoring; documentation; technical support; collaboration
+li_3906221602,IT,real_dev,11,18,9,risk-based annual internal audit plan; working papers,risk-based audit planning; audit scope development; mentoring; audit procedures; interviews; third-party risk assessment; data flows; controls and governance; IT general controls
+syn_ai_01,AI/Data,synthetic,13,14,13,,feature pipelines
+syn_it_01,IT,synthetic,14,15,13,ITIL 4 change management,ITIL 4; change management
+syn_it_02,IT,synthetic,10,10,10,,
+syn_it_03,IT,synthetic,6,10,6,,laptop imaging; hardware troubleshooting; printer troubleshooting; technical support

@@ -1,0 +1,23 @@
+#1 li_3901945232: 24 skills
+#2 li_3906221602: 18 skills
+#3 li_3886826327: 27 skills
+#4 li_3899523375: 31 skills
+#5 li_3902868050: 27 skills
+#6 li_3901614633: 25 skills
+#7 li_3901699515: 14 skills
+#8 li_3900963551: 29 skills
+#9 li_3899527449: 23 skills
+#10 li_3899523363: 35 skills
+#11 syn_it_01: 15 skills
+#12 syn_it_02: 10 skills
+#13 syn_it_03: 10 skills
+#14 syn_ai_01: 14 skills
+#15 syn_ai_02: 12 skills
+#16 syn_ai_03: 10 skills
+#17 syn_ai_04: 15 skills
+#18 syn_ai_05: 0 skills
+#19 syn_ai_06: 13 skills
+#20 syn_ai_07: 8 skills
+
+360 statements -> reports/it_ai_data_validation/2026-11-15_1218/run_opus/statements_claude-opus-5-5_itai_audit.csv | new API calls 20 | tokens in 58,967 out 12,452
+exit 0

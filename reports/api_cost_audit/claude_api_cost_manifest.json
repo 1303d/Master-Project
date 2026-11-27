@@ -1,0 +1,340 @@
+{
+ "schema": "claude_api_cost_audit/1",
+ "generated_utc": "2026-11-06T20:17:16+00:00",
+ "generator": "reports/api_cost_audit/build_claude_cost_audit.py",
+ "api_calls_made": 0,
+ "billing_reconciliation": {
+  "status": "not_possible",
+  "reason": "no Anthropic billing / Console usage export exists in the repository; the Messages API returns usage but no charge. Totals are usage-based estimates, not an invoice."
+ },
+ "pricing": {
+  "claude-haiku-5-5": {
+   "input": "0.10",
+   "output": "0.50",
+   "cache_write_5m": null,
+   "cache_read": null,
+   "source": "claude-api skill model table (cached 2026-10-06): Haiku 5.5 $0.10 / $0.50 per MTok for prompts up to 100K tokens ($0.50 / $2.50 beyond). No pricing file exists in config/pricing/ for Haiku. Cross-check: docs/HANDOFF.md records ~$1.74 for 4.74M in / 2.53M out, which equals these rates.",
+   "status": "assumed_published_rate"
+  },
+  "claude-sonnet-5-5": {
+   "input": "2.00",
+   "output": "10.00",
+   "cache_write_5m": "2.50",
+   "cache_read": "0.10",
+   "source": "config/pricing/anthropic_claude-sonnet-5-5.json (version anthropic_claude-sonnet-5-5_2026-11-03), the snapshot recorded with the runs",
+   "status": "recorded_historical_snapshot"
+  }
+ },
+ "pricing_conditions": [
+  "first-party Claude API, synchronous Messages API, standard tier, global inference (no inference_geo sent)",
+  "no Batch API used (would be 50% off) - code path is messages.create only",
+  "Haiku long-context rate (>100K-token prompts) not applied: max logged per-call input is 4,182 tokens; Sprint 2 run averages ~2.4K",
+  "thinking tokens are included in usage.output_tokens and billed as output",
+  "Sonnet snapshot lists cache read $0.10/MTok while the claude-api skill table says $0.20; irrelevant here because 0 cache tokens were recorded"
+ ],
+ "sources": [
+  {
+   "path": "reports/token_usage.csv",
+   "sha256": "911cb0c2ac76f9611318a4964e007d3f196a84f63fa108154f99cbf37875c2ee"
+  },
+  {
+   "path": "reports/token_calls.csv",
+   "sha256": "252d091f47153c045da055bdc74231fb88fed147a03119ea7e4bb48ac4b88b4e"
+  },
+  {
+   "path": "config/pricing/anthropic_claude-sonnet-5-5.json",
+   "sha256": "e1ca9a7b88e68b8a1474eab7746f7da7c1f1f999eab38b840c7cf7317fc82301"
+  },
+  {
+   "path": "data/gold/gold_split.csv",
+   "sha256": "c36f81d9984fd91969e93814aa47e91e51e52593a6e1af69cfe97431df6ec15c"
+  },
+  {
+   "path": "reports/sprint4_naming/hdbscan_10_umap10_ms1_2026-10-23/topic_naming_v1_claude-sonnet-5-5_pilot_20261104T001309Z/cost_report.csv",
+   "sha256": "f9657113be5e410c8335232156c9e128d75edc6b51278331698b28632c5e7372"
+  },
+  {
+   "path": "reports/sprint4_naming/hdbscan_10_umap10_ms1_2026-10-23/topic_naming_v1_claude-sonnet-5-5_pilot_20261104T001309Z/cost_summary.json",
+   "sha256": "c3119212b8c6e5851ed43147fa12868c1d72fe8dcc2b1057a5a9852cd8971470"
+  },
+  {
+   "path": "reports/sprint4_naming/hdbscan_10_umap10_ms1_2026-10-23/topic_naming_v1_claude-sonnet-5-5_pilot_20261104T001309Z/pricing_snapshot.json",
+   "sha256": "e1ca9a7b88e68b8a1474eab7746f7da7c1f1f999eab38b840c7cf7317fc82301"
+  },
+  {
+   "path": "reports/sprint4_naming/hdbscan_10_umap10_ms1_2026-10-23/topic_naming_v1_claude-sonnet-5-5_all_20261104T002753Z/cost_report.csv",
+   "sha256": "d6779b88421e31eed9ce24d1c64f01a3d5375c4693e321bd339106b8cf54f823"
+  },
+  {
+   "path": "reports/sprint4_naming/hdbscan_10_umap10_ms1_2026-10-23/topic_naming_v1_claude-sonnet-5-5_all_20261104T002753Z/cost_summary.json",
+   "sha256": "92cc73c4eb24d3eeccc87d0f584d454bf21e1012c5fa31b3c4c3b6bed8b1ba4f"
+  },
+  {
+   "path": "reports/sprint4_naming/hdbscan_10_umap10_ms1_2026-10-23/topic_naming_v1_claude-sonnet-5-5_all_20261104T002753Z/pricing_snapshot.json",
+   "sha256": "e1ca9a7b88e68b8a1474eab7746f7da7c1f1f999eab38b840c7cf7317fc82301"
+  }
+ ],
+ "dedup": {
+  "extraction_runs_from_call_log_not_run_log": "run rows with run_at >= 2026-10-21T18:23:17+00:00",
+  "exact_duplicate_call_rows_dropped": 0,
+  "topic_naming_local_cache_hits_excluded": 20,
+  "ignored_identical_copies": "data/processed/sprint4_naming_*/topic_naming_v1_claude-sonnet-5-5_*/cost_report.csv (same SHA-1 as reports/ copies)",
+  "skipped_zero_call_runs": [
+   "2026-10-30T05:22:29+00:00"
+  ]
+ },
+ "crosscheck_call_log_vs_run_log": [
+  {
+   "prompt_version": "skill_extraction_v3",
+   "run_log_calls": 0,
+   "run_log_in": 0,
+   "run_log_out": 0,
+   "call_log_calls": 0,
+   "call_log_in": 0,
+   "call_log_out": 0,
+   "match": true
+  },
+  {
+   "prompt_version": "skill_extraction_v5",
+   "run_log_calls": 50,
+   "run_log_in": 139589,
+   "run_log_out": 70668,
+   "call_log_calls": 50,
+   "call_log_in": 139589,
+   "call_log_out": 70668,
+   "match": true
+  },
+  {
+   "prompt_version": "skill_extraction_v6",
+   "run_log_calls": 50,
+   "run_log_in": 143939,
+   "run_log_out": 138727,
+   "call_log_calls": 100,
+   "call_log_in": 287487,
+   "call_log_out": 271404,
+   "match": false
+  },
+  {
+   "prompt_version": "skill_extraction_v7",
+   "run_log_calls": 50,
+   "run_log_in": 155639,
+   "run_log_out": 87360,
+   "call_log_calls": 50,
+   "call_log_in": 155639,
+   "call_log_out": 87360,
+   "match": true
+  },
+  {
+   "prompt_version": "skill_extraction_v8",
+   "run_log_calls": 50,
+   "run_log_in": 169489,
+   "run_log_out": 80741,
+   "call_log_calls": 50,
+   "call_log_in": 169489,
+   "call_log_out": 80741,
+   "match": true
+  },
+  {
+   "prompt_version": "skill_extraction_v8_duties",
+   "run_log_calls": 50,
+   "run_log_in": 97689,
+   "run_log_out": 46711,
+   "call_log_calls": 50,
+   "call_log_in": 97689,
+   "call_log_out": 46711,
+   "match": true
+  },
+  {
+   "prompt_version": "skill_extraction_v8a",
+   "run_log_calls": 50,
+   "run_log_in": 155989,
+   "run_log_out": 85653,
+   "call_log_calls": 50,
+   "call_log_in": 155989,
+   "call_log_out": 85653,
+   "match": true
+  }
+ ],
+ "crosscheck_sprint2_report": {
+  "reports/sprint2_final_report.md": "Haiku 2,100 calls, 4,977,448 in, 2,657,978 out",
+  "this_audit": {
+   "requests": 2100,
+   "ok": 2100,
+   "failed": 0,
+   "input_tokens": 4977448,
+   "output_tokens": 2657978,
+   "cache_creation_tokens": 0,
+   "cache_read_tokens": 0
+  }
+ },
+ "topic_naming_runs": [
+  {
+   "run_id": "topic_naming_v1_claude-sonnet-5-5_pilot_20261104T001309Z",
+   "rows": 20,
+   "api_requests": 20,
+   "local_cache_hits_excluded": 0,
+   "recorded_estimated_total_usd": "0.10563200",
+   "recalculated_usd": "0.10563200",
+   "billed_total_recorded": null,
+   "retries": 0,
+   "error_attempts_without_usage": 0,
+   "cost_report_sha256": "f9657113be5e410c8335232156c9e128d75edc6b51278331698b28632c5e7372"
+  },
+  {
+   "run_id": "topic_naming_v1_claude-sonnet-5-5_all_20261104T002753Z",
+   "rows": 213,
+   "api_requests": 193,
+   "local_cache_hits_excluded": 20,
+   "recorded_estimated_total_usd": "1.01934400",
+   "recalculated_usd": "1.01934400",
+   "billed_total_recorded": null,
+   "retries": 0,
+   "error_attempts_without_usage": 0,
+   "cost_report_sha256": "d6779b88421e31eed9ce24d1c64f01a3d5375c4693e321bd339106b8cf54f823"
+  }
+ ],
+ "outputs": [
+  "claude_api_cost_report.md",
+  "claude_api_usage_detail.csv",
+  "claude_api_cost_by_sprint.csv",
+  "claude_api_cost_by_model.csv",
+  "claude_api_cost_by_task.csv",
+  "claude_api_cost_manifest.json"
+ ],
+ "summary": {
+  "total_estimated_cost_usd": "3.373594",
+  "total_requests": 2663,
+  "successful_requests": 2663,
+  "failed_requests_recorded": 0,
+  "input_tokens": 6350293,
+  "output_tokens": 3339620,
+  "cache_creation_tokens_recorded": 0,
+  "cache_read_tokens_recorded": 0,
+  "avg_cost_per_request_usd": "0.00126684",
+  "by_sprint_usd": {
+   "Sprint 2": "1.826735",
+   "Sprint 4": "1.546859"
+  },
+  "by_model_usd": {
+   "claude-haiku-5-5": "2.248618",
+   "claude-sonnet-5-5": "1.124976"
+  },
+  "by_task_usd": {
+   "Skill extraction - duties two-pass test (v8_duties)": "0.033126",
+   "Skill extraction - prompt revision tests (v5-v8a, dev split)": "0.388757",
+   "Skill extraction - prompt v3 benchmark (dev/test) and 2,000-posting research benchmark": "1.826735",
+   "Topic naming (Sprint 4 taxonomy labels)": "1.124976"
+  },
+  "cost_per_extracted_statement": {
+   "basis": "Haiku extraction groups whose statement count is recorded in local reports",
+   "covered_cost_usd": "2.134795",
+   "covered_statements": 34046,
+   "usd_per_statement": "0.00006270",
+   "uncovered_haiku_cost_usd": "0.113823",
+   "groups": [
+    {
+     "prompt_version": "skill_extraction_v3",
+     "group": "pilot+dev",
+     "requests": 50,
+     "estimated_cost_usd": "0.044984",
+     "statements": 773,
+     "cost_per_statement_usd": "0.00005819",
+     "statement_source": "reports/sprint2_extraction_quality_claude-haiku-5-5_v3_dev.md (Predicted, 50 dev postings incl. 1-posting pilot)"
+    },
+    {
+     "prompt_version": "skill_extraction_v3",
+     "group": "sample2000",
+     "requests": 2000,
+     "estimated_cost_usd": "1.739658",
+     "statements": 28834,
+     "cost_per_statement_usd": "0.00006033",
+     "statement_source": "docs/HANDOFF.md / reports/sprint2_final_report.md (28,834 statements)"
+    },
+    {
+     "prompt_version": "skill_extraction_v3",
+     "group": "test",
+     "requests": 50,
+     "estimated_cost_usd": "0.042093",
+     "statements": 702,
+     "cost_per_statement_usd": "0.00005996",
+     "statement_source": "reports/sprint2_extraction_quality_claude-haiku-5-5_v3_test.md (Predicted)"
+    },
+    {
+     "prompt_version": "skill_extraction_v5",
+     "group": "dev",
+     "requests": 50,
+     "estimated_cost_usd": "0.049292",
+     "statements": 762,
+     "cost_per_statement_usd": "0.00006469",
+     "statement_source": "reports/sprint2_extraction_quality_claude-haiku-5-5_v5_dev.md (Predicted)"
+    },
+    {
+     "prompt_version": "skill_extraction_v6",
+     "group": "dev",
+     "requests": 50,
+     "estimated_cost_usd": "0.083765",
+     "statements": 906,
+     "cost_per_statement_usd": "0.00009246",
+     "statement_source": "reports/sprint2_extraction_quality_claude-haiku-5-5_v6_dev.md (Predicted; dev 50 only)"
+    },
+    {
+     "prompt_version": "skill_extraction_v6",
+     "group": "non_gold",
+     "requests": 50,
+     "estimated_cost_usd": "0.080697",
+     "statements": null,
+     "cost_per_statement_usd": null,
+     "statement_source": "no statement count recorded locally"
+    },
+    {
+     "prompt_version": "skill_extraction_v7",
+     "group": "dev",
+     "requests": 50,
+     "estimated_cost_usd": "0.059250",
+     "statements": 728,
+     "cost_per_statement_usd": "0.00008139",
+     "statement_source": "reports/sprint2_extraction_quality_claude-haiku-5-5_v7_dev.md (Predicted)"
+    },
+    {
+     "prompt_version": "skill_extraction_v8",
+     "group": "dev",
+     "requests": 50,
+     "estimated_cost_usd": "0.057324",
+     "statements": 671,
+     "cost_per_statement_usd": "0.00008543",
+     "statement_source": "reports/sprint2_extraction_quality_claude-haiku-5-5_v8_dev_v3_dev_proposed_paired.md (Predicted, scored types)"
+    },
+    {
+     "prompt_version": "skill_extraction_v8_duties",
+     "group": "dev",
+     "requests": 50,
+     "estimated_cost_usd": "0.033126",
+     "statements": null,
+     "cost_per_statement_usd": null,
+     "statement_source": "no statement count recorded locally"
+    },
+    {
+     "prompt_version": "skill_extraction_v8a",
+     "group": "dev",
+     "requests": 50,
+     "estimated_cost_usd": "0.058429",
+     "statements": 670,
+     "cost_per_statement_usd": "0.00008721",
+     "statement_source": "reports/sprint2_extraction_quality_claude-haiku-5-5_v8a_dev_v3_dev_proposed_paired.md (Predicted, scored types)"
+    }
+   ]
+  },
+  "topic_naming_cost_per_topic_usd": "0.00528158",
+  "confidence": {
+   "confirmed_usage_tokens": "all rows: tokens copied from API usage fields logged at call time",
+   "estimated": "all costs: logged tokens x published/snapshot rates; no billed amount exists locally",
+   "unknown_unrecorded": [
+    "extraction attempts that were billed but then failed (stop_reason != end_turn, invalid JSON) are not logged by extract_skills.py; every Claude quality report shows 50/50 postings scored and the 2,000 run recorded 0 failures, but a failed-then-re-run attempt would be missing from the logs",
+    "HTTP 429/5xx retries inside call_with_retry are not logged (errors are normally not billed)",
+    "cache_creation / cache_read tokens are not logged for extraction (no cache_control is sent, so expected 0)",
+    "any Claude usage outside this repo (Claude Code sessions, console workbench, teammates' machines) is out of scope",
+    "Claude-suggested gold labels (Sprint 2) were drafted in chat / Claude Code, not via logged API calls"
+   ]
+  }
+ }
+}

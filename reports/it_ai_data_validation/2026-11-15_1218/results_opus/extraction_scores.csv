@@ -1,0 +1,9 @@
+source,expectation,sector,postings,gold_items,pred_items,P_strict,R_strict,F1_strict,P_lenient,R_lenient,F1_lenient,excluded_hits
+real_dev,v1 (human),AI/Data,3,77,87,0.701,0.792,0.744,0.724,0.818,0.768,0
+real_dev,v1 (human),IT,7,141,166,0.663,0.78,0.717,0.753,0.887,0.814,0
+real_dev,v2 (human; primary),AI/Data,3,76,87,0.701,0.803,0.748,0.724,0.829,0.773,0
+real_dev,v2 (human; primary),IT,7,138,166,0.663,0.797,0.724,0.753,0.906,0.822,0
+real_dev,"v3_dev_proposed (PROPOSED, not approved)",AI/Data,3,87,87,0.828,0.828,0.828,0.851,0.851,0.851,0
+real_dev,"v3_dev_proposed (PROPOSED, not approved)",IT,7,147,166,0.735,0.83,0.78,0.795,0.898,0.843,0
+synthetic,AI-reviewed (Claude),AI/Data,7,62,72,0.847,0.984,0.91,0.847,0.984,0.91,0
+synthetic,AI-reviewed (Claude),IT,3,31,35,0.829,0.935,0.879,0.886,1.0,0.939,0

@@ -1,0 +1,311 @@
+{
+ "provider": "anthropic (official anthropic Python SDK)",
+ "endpoint": "POST https://api.anthropic.com/v1/messages (SDK messages.create)",
+ "model_id_requested": "claude-opus-5-5",
+ "model_id_recorded_in_outputs": [
+  "claude-opus-5-5"
+ ],
+ "api_key_env_var": "ANTHROPIC_API_KEY (loaded from .env by the runner; never printed)",
+ "request_settings": {
+  "max_tokens": 16000,
+  "system": "prompt only (no JSON hint; schema enforced instead)",
+  "output_config.format": "json_schema, strict, type enum skill|knowledge|tool",
+  "temperature": "not sent (runner sends none for anthropic)",
+  "thinking": "not sent -> adaptive (always on for claude-opus-5-5)",
+  "effort": "not sent -> model default 'medium'"
+ },
+ "runner": "src/extract_skills.py main() via scripts/run_extraction_opus.py (output paths redirected only)",
+ "command": "extract_skills.main() with argv:\n--provider anthropic --model claude-opus-5-5 --typed --types skill,knowledge,tool --prompt /Users/lochan/Documents/AI-Powered-Job-Finder-master-s-Project-/ review_inputs/skill_extraction_v8.txt --postings /Users/lochan/Documents/AI-Powered-Job-Finder-master-s-Project-/reports/it_ai_data_validation/2026-11-15_1218/inputs/postings_for_runner.csv --tag itai_audit --delay 1",
+ "call_settings": {
+  "json_hint_sha256": "583472bc15bb583e",
+  "temperature": null,
+  "typed": true,
+  "types": [
+   "skill",
+   "knowledge",
+   "tool"
+  ]
+ },
+ "typed": true,
+ "allowed_types": [
+  "skill",
+  "knowledge",
+  "tool"
+ ],
+ "delay_s": 1,
+ "retry": "8 attempts, back-off on 429/5xx",
+ "langfuse": "disabled for this audit",
+ "prompt_file": " review_inputs/skill_extraction_v8.txt",
+ "prompt_file_sha256_bytes": "5f0302cd8a9de5158d49670f052cc69eaeac1ff68fe248d500cb028ed83ee03a",
+ "prompt_text_sha256_as_read_by_runner": "b246b2445ae6a875fbcfdee025224a04d5017ead41bd7d143f59722c029abcb1",
+ "note_prompt": "the received file has CRLF line ends; the runner reads it with read_text(), which gives the same text as prompts/skill_extraction_v8.txt (sha b246b244...). The file bytes match the v8 dev run manifest sha 5f0302cd... (reports/v8_dev_evaluation_2026-10-30/01_run_manifest.csv).",
+ "json_hint": "not sent (anthropic path uses output_config schema)",
+ "system_message_file": "prompt/system_message_as_sent.txt (Groq); Anthropic system = prompt text only",
+ "inputs": {
+  "test_inputs_sha256": "34433530a78b9b9d449e36a013afb544c0bd1cb163c464e46abce1c7f0dbafc1",
+  "runner_csv_sha256": "61381e5e5a8ee145fd2088b6afdb2ac1c7bd0ac16993350b01867db02b5ec6e9",
+  "postings": [
+   {
+    "posting_id": "li_3901945232",
+    "sector": "IT",
+    "source": "real_dev",
+    "text_sha256": "5425716c0a809e3c3b88375f20d301310fa28a5df5e211ef824d61976f04221c"
+   },
+   {
+    "posting_id": "li_3906221602",
+    "sector": "IT",
+    "source": "real_dev",
+    "text_sha256": "f87c9d2b0d2cff2af2ce02c65cfb1f2594f623a856d57900faccd8783040f03b"
+   },
+   {
+    "posting_id": "li_3886826327",
+    "sector": "IT",
+    "source": "real_dev",
+    "text_sha256": "42360de9f7f882e8b3b39e1ce0e2d694a942865005735788e30c538dd73f5214"
+   },
+   {
+    "posting_id": "li_3899523375",
+    "sector": "IT",
+    "source": "real_dev",
+    "text_sha256": "4c4fa7699e49d32fa15e65c89c2a458bcc8dbb5fe42a0c7328495bf91bf5d0ba"
+   },
+   {
+    "posting_id": "li_3902868050",
+    "sector": "IT",
+    "source": "real_dev",
+    "text_sha256": "afcc52feaf2b5c2faf36564bea7decdca90700f6757046cf4ecf66dde7fbfd47"
+   },
+   {
+    "posting_id": "li_3901614633",
+    "sector": "IT",
+    "source": "real_dev",
+    "text_sha256": "866c31f27219bd6ef417eb6314ae4f8f11ff2e8f75ce28da4e6dca5449ad0189"
+   },
+   {
+    "posting_id": "li_3901699515",
+    "sector": "IT",
+    "source": "real_dev",
+    "text_sha256": "57a721294643df9095b869bbb8f69aff5b447faa302a805bd3712fe1803316ad"
+   },
+   {
+    "posting_id": "li_3900963551",
+    "sector": "AI/Data",
+    "source": "real_dev",
+    "text_sha256": "94479744c72f66d6f72aed2ed131ad29e85a123c38e308625e543df10b15f1ac"
+   },
+   {
+    "posting_id": "li_3899527449",
+    "sector": "AI/Data",
+    "source": "real_dev",
+    "text_sha256": "c303a403379a25bcce027d02a9eef6aa55357e10667f89757cf31d12fdd58019"
+   },
+   {
+    "posting_id": "li_3899523363",
+    "sector": "AI/Data",
+    "source": "real_dev",
+    "text_sha256": "7b3eb85f09d25a215d38b15c24b084331f89f81b0f5b03b19ac1b1f661e61d2e"
+   },
+   {
+    "posting_id": "syn_it_01",
+    "sector": "IT",
+    "source": "synthetic",
+    "text_sha256": "10dcfa4e7460177ef1c1d33902362295a336b9c39b93e9f7dedf06e92274ec92"
+   },
+   {
+    "posting_id": "syn_it_02",
+    "sector": "IT",
+    "source": "synthetic",
+    "text_sha256": "bfc0a19b7e09f8815148c8e3f83e292850a6a9767b7887b6b6c3dc0557a2dc6d"
+   },
+   {
+    "posting_id": "syn_it_03",
+    "sector": "IT",
+    "source": "synthetic",
+    "text_sha256": "84cf7651f8af01f8dfc63e1d6a0cda1492cbc85ca39eda7de82e60ad306b7546"
+   },
+   {
+    "posting_id": "syn_ai_01",
+    "sector": "AI/Data",
+    "source": "synthetic",
+    "text_sha256": "32b6421722042b9d88538e415276993a25e27e69fa6019ee4c4c3620d40020c1"
+   },
+   {
+    "posting_id": "syn_ai_02",
+    "sector": "AI/Data",
+    "source": "synthetic",
+    "text_sha256": "3a3f610019e2d8673b84680a8107d79bb96cf6a601cb609604f9dc765e1409da"
+   },
+   {
+    "posting_id": "syn_ai_03",
+    "sector": "AI/Data",
+    "source": "synthetic",
+    "text_sha256": "5d2fe9dd1e2ab03517f3636055dab7980e614e5d8fdc5b7f26df3cd2fa335ce2"
+   },
+   {
+    "posting_id": "syn_ai_04",
+    "sector": "AI/Data",
+    "source": "synthetic",
+    "text_sha256": "a58f5deca2472435cccb2648e97b690e29d9bd18cffd20f52e7e2b0768669221"
+   },
+   {
+    "posting_id": "syn_ai_05",
+    "sector": "AI/Data",
+    "source": "synthetic",
+    "text_sha256": "8c8fdf1ab3e41e77917a84be5e62f5edb7ba76774a7b6c48fe2ddd73e61669dc"
+   },
+   {
+    "posting_id": "syn_ai_06",
+    "sector": "AI/Data",
+    "source": "synthetic",
+    "text_sha256": "ab15dbdf91235257d5520e7c72563174864ed6568389da34145b91a7200f1ff8"
+   },
+   {
+    "posting_id": "syn_ai_07",
+    "sector": "AI/Data",
+    "source": "synthetic",
+    "text_sha256": "d9a223edb731aed3af0797c8c6fed5c43888b53187da8da34b0c0183f04d1768"
+   }
+  ]
+ },
+ "reference_inputs_sha256": {
+  "LABELING_RULES (2).md": "94951fa26448efd3a2f4458c96acec6563e3dc5e694e2608ebac40d6a1f23c6f",
+  "README.md": "3a33b0ed4ba92f5a158a8d9b2652ace9edcb820a48d33de432ba4e22ed18463d",
+  "lightcast_reference_library_AI_Data.xlsx": "724d76c4ba42254699140c6f68dce8c624494d4ce9512c2a12b1ce34dbc5a240",
+  "lightcast_reference_library_IT.xlsx": "3e479522496422510f43ab6effda95bd29c9703309088dd16807dadbfb545f73",
+  "rules_F_G_proposal.md": "b25b48a51e13b7b41aceaa04f7515983e1f6d137450cdfaa7c3efe04c95d8e65",
+  "skill_extraction_v8.txt": "5f0302cd8a9de5158d49670f052cc69eaeac1ff68fe248d500cb028ed83ee03a"
+ },
+ "gold_files_sha256": {
+  "v2 (human; primary)": "8034c6224a4f3fd35449829f611ee28516c99d9a7d738deabf76edce708f4b5f",
+  "v1 (human)": "380707cb391b671eae5fb7d11662f37523382aa112c5a8dda8d952afa15ff332",
+  "v3_dev_proposed (PROPOSED, not approved)": "47496d962e2c5359bb51e9f2280774a514cd520b6d1f7df7534d08e75efb3e7c"
+ },
+ "execution": {
+  "run_log": "run_opus/run.log",
+  "postings_without_output": [],
+  "posting_status": [
+   {
+    "posting_id": "li_3901945232",
+    "status": "done",
+    "n_skills": 24
+   },
+   {
+    "posting_id": "li_3906221602",
+    "status": "done",
+    "n_skills": 18
+   },
+   {
+    "posting_id": "li_3886826327",
+    "status": "done",
+    "n_skills": 27
+   },
+   {
+    "posting_id": "li_3899523375",
+    "status": "done",
+    "n_skills": 31
+   },
+   {
+    "posting_id": "li_3902868050",
+    "status": "done",
+    "n_skills": 27
+   },
+   {
+    "posting_id": "li_3901614633",
+    "status": "done",
+    "n_skills": 25
+   },
+   {
+    "posting_id": "li_3901699515",
+    "status": "done",
+    "n_skills": 14
+   },
+   {
+    "posting_id": "li_3900963551",
+    "status": "done",
+    "n_skills": 29
+   },
+   {
+    "posting_id": "li_3899527449",
+    "status": "done",
+    "n_skills": 23
+   },
+   {
+    "posting_id": "li_3899523363",
+    "status": "done",
+    "n_skills": 35
+   },
+   {
+    "posting_id": "syn_it_01",
+    "status": "done",
+    "n_skills": 15
+   },
+   {
+    "posting_id": "syn_it_02",
+    "status": "done",
+    "n_skills": 10
+   },
+   {
+    "posting_id": "syn_it_03",
+    "status": "done",
+    "n_skills": 10
+   },
+   {
+    "posting_id": "syn_ai_01",
+    "status": "done",
+    "n_skills": 14
+   },
+   {
+    "posting_id": "syn_ai_02",
+    "status": "done",
+    "n_skills": 12
+   },
+   {
+    "posting_id": "syn_ai_03",
+    "status": "done",
+    "n_skills": 10
+   },
+   {
+    "posting_id": "syn_ai_04",
+    "status": "done",
+    "n_skills": 15
+   },
+   {
+    "posting_id": "syn_ai_05",
+    "status": "done",
+    "n_skills": 0
+   },
+   {
+    "posting_id": "syn_ai_06",
+    "status": "done",
+    "n_skills": 13
+   },
+   {
+    "posting_id": "syn_ai_07",
+    "status": "done",
+    "n_skills": 8
+   }
+  ],
+  "postings_done": 20,
+  "postings_failed": 0
+ },
+ "token_usage": {
+  "new_api_calls": 20,
+  "tokens_in": 58967,
+  "tokens_out": 12452,
+  "per_call_log": "run/token_calls.csv",
+  "calls_logged": 20
+ },
+ "cost": {
+  "tokens_in_all_outputs": 58967,
+  "tokens_out_all_outputs": 12452,
+  "note": "computed from recorded input/output tokens; thinking tokens are billed as output and are included in the recorded output tokens.",
+  "price_usd_per_mtok": {
+   "input": 4.0,
+   "output": 20.0,
+   "source": "claude-api skill model table (cached 2026-10-06), Anthropic first-party rates"
+  },
+  "usd_input": 0.2359,
+  "usd_output": 0.249,
+  "usd_total": 0.4849
+ }
+}

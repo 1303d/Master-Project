@@ -1,0 +1,27 @@
+#1 li_3901945232: 18 skills
+#2 li_3906221602: 11 skills
+#3 li_3886826327: 22 skills
+#4 li_3899523375: 25 skills
+  429 from API, retrying in 2s
+#5 li_3902868050: 15 skills
+#6 li_3901614633: 20 skills
+#7 li_3901699515: 17 skills
+  429 from API, retrying in 5s
+#8 li_3900963551: 20 skills
+#9 li_3899527449: 20 skills
+#10 li_3899523363: 35 skills
+#11 syn_it_01: 14 skills
+  429 from API, retrying in 5s
+#12 syn_it_02: 10 skills
+  429 from API, retrying in 5s
+#13 syn_it_03: 6 skills
+#14 syn_ai_01: 13 skills
+
+246 statements -> reports/it_ai_data_validation/2026-11-15_1218/run/statements_qwen_qwen3.8-27b_itai_audit.csv | new API calls 14 | tokens in 25,822 out 9,098
+Traceback (most recent call last):
+  File "/Users/lochan/Documents/AI-Powered-Job-Finder-master-s-Project-/reports/it_ai_data_validation/2026-11-15_1218/scripts/run_extraction.py", line 42, in <module>
+    ex.main()
+  File "/Users/lochan/Documents/AI-Powered-Job-Finder-master-s-Project-/src/extract_skills.py", line 418, in main
+    time.sleep(args.delay)
+KeyboardInterrupt
+exit 130

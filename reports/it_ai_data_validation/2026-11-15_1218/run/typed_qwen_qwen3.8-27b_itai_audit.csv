@@ -1,0 +1,247 @@
+statement_id,posting_id,skill,evidence,evidence_in_text,provider,model,prompt_version,type
+li_3901945232:skill:1,li_3901945232,Python,Python or Node.js Developer,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,tool
+li_3901945232:skill:2,li_3901945232,Node.js,Python or Node.js Developer,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,tool
+li_3901945232:skill:3,li_3901945232,AWS APIs,expertise in developing applications that leverage AWS APIs,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,tool
+li_3901945232:skill:4,li_3901945232,S3,"such as S3, DynamoDB, Lambda, and others",True,groq,qwen/qwen3.8-27b,skill_extraction_v8,tool
+li_3901945232:skill:5,li_3901945232,DynamoDB,"such as S3, DynamoDB, Lambda, and others",True,groq,qwen/qwen3.8-27b,skill_extraction_v8,tool
+li_3901945232:skill:6,li_3901945232,Lambda,"such as S3, DynamoDB, Lambda, and others",True,groq,qwen/qwen3.8-27b,skill_extraction_v8,tool
+li_3901945232:skill:7,li_3901945232,RESTful API design,Strong understanding of RESTful API design principles,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,knowledge
+li_3901945232:skill:8,li_3901945232,AWS IAM,authentication mechanisms such as AWS IAM and OAuth,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,tool
+li_3901945232:skill:9,li_3901945232,OAuth,authentication mechanisms such as AWS IAM and OAuth,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,tool
+li_3901945232:skill:10,li_3901945232,serverless architecture,Knowledge of serverless architecture,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,knowledge
+li_3901945232:skill:11,li_3901945232,microservices development,microservices development patterns,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,knowledge
+li_3901945232:skill:12,li_3901945232,problem-solving,Excellent problem-solving skills,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,skill
+li_3901945232:skill:13,li_3901945232,API Gateway,Experience with API Gateway,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,tool
+li_3901945232:skill:14,li_3901945232,AWS SDKs,AWS SDKs,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,tool
+li_3901945232:skill:15,li_3901945232,Postman,such as Postman or Swagger,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,tool
+li_3901945232:skill:16,li_3901945232,Swagger,such as Postman or Swagger,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,tool
+li_3901945232:skill:17,li_3901945232,CI/CD pipelines,Understanding of CI/CD pipelines,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,knowledge
+li_3901945232:skill:18,li_3901945232,DevOps practices,DevOps practices,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,knowledge
+li_3906221602:skill:1,li_3906221602,IT audit,IT audit,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,skill
+li_3906221602:skill:2,li_3906221602,IT consulting,IT consulting,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,skill
+li_3906221602:skill:3,li_3906221602,information security,information security,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,knowledge
+li_3906221602:skill:4,li_3906221602,risk-based annual internal audit plan,risk-based annual internal audit plan,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,skill
+li_3906221602:skill:5,li_3906221602,regulatory compliance,regulatory compliance,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,knowledge
+li_3906221602:skill:6,li_3906221602,audit reports,audit reports,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,skill
+li_3906221602:skill:7,li_3906221602,working papers,working papers,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,skill
+li_3906221602:skill:8,li_3906221602,written reports,written reports,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,skill
+li_3906221602:skill:9,li_3906221602,oral presentations,oral presentations,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,skill
+li_3906221602:skill:10,li_3906221602,Bank Secrecy Act,Bank Secrecy Act,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,knowledge
+li_3906221602:skill:11,li_3906221602,Privacy Act,Privacy Act,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,knowledge
+li_3886826327:skill:1,li_3886826327,Java,Java,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,tool
+li_3886826327:skill:2,li_3886826327,Python,Python,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,tool
+li_3886826327:skill:3,li_3886826327,JavaScript,JavaScript,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,tool
+li_3886826327:skill:4,li_3886826327,Ruby,Ruby,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,tool
+li_3886826327:skill:5,li_3886826327,Selenium,Selenium,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,tool
+li_3886826327:skill:6,li_3886826327,Appium,Appium,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,tool
+li_3886826327:skill:7,li_3886826327,Cypress,Cypress,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,tool
+li_3886826327:skill:8,li_3886826327,Postman,Postman,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,tool
+li_3886826327:skill:9,li_3886826327,SOAPUI,SOAPUI,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,tool
+li_3886826327:skill:10,li_3886826327,CI/CD pipelines,CI/CD pipelines,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,skill
+li_3886826327:skill:11,li_3886826327,test strategy design,Lead the design and implementation of test strategies,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,skill
+li_3886826327:skill:12,li_3886826327,test automation,Develop and maintain automated test frameworks,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,skill
+li_3886826327:skill:13,li_3886826327,functional testing,"functional, regression, performance, and security testing",True,groq,qwen/qwen3.8-27b,skill_extraction_v8,skill
+li_3886826327:skill:14,li_3886826327,regression testing,"functional, regression, performance, and security testing",True,groq,qwen/qwen3.8-27b,skill_extraction_v8,skill
+li_3886826327:skill:15,li_3886826327,performance testing,"functional, regression, performance, and security testing",True,groq,qwen/qwen3.8-27b,skill_extraction_v8,skill
+li_3886826327:skill:16,li_3886826327,security testing,"functional, regression, performance, and security testing",True,groq,qwen/qwen3.8-27b,skill_extraction_v8,skill
+li_3886826327:skill:17,li_3886826327,defect analysis,"Analyze test results, identify defects",True,groq,qwen/qwen3.8-27b,skill_extraction_v8,skill
+li_3886826327:skill:18,li_3886826327,code review,Participate in code reviews,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,skill
+li_3886826327:skill:19,li_3886826327,software testing principles,Strong understanding of software testing principles,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,knowledge
+li_3886826327:skill:20,li_3886826327,problem solving,Excellent problem-solving skills,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,skill
+li_3886826327:skill:21,li_3886826327,communication,Ability to communicate effectively,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,skill
+li_3886826327:skill:22,li_3886826327,collaboration,collaborate with cross-functional teams,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,skill
+li_3899523375:skill:1,li_3899523375,Mule Anypoint Studio,Expertise in developing flows using Mule Anypoint Studio,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,tool
+li_3899523375:skill:2,li_3899523375,RAML,"Strong knowledge of contract languages (RAML, OAS)",True,groq,qwen/qwen3.8-27b,skill_extraction_v8,tool
+li_3899523375:skill:3,li_3899523375,OAS,"Strong knowledge of contract languages (RAML, OAS)",True,groq,qwen/qwen3.8-27b,skill_extraction_v8,tool
+li_3899523375:skill:4,li_3899523375,DataWeave,Proficiency in DataWeave,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,tool
+li_3899523375:skill:5,li_3899523375,MuleSoft,Familiarity with different MuleSoft offerings,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,tool
+li_3899523375:skill:6,li_3899523375,design patterns,Understanding of design patterns used with MuleSoft integrations,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,knowledge
+li_3899523375:skill:7,li_3899523375,MuleSoft Anypoint Connectors,Knowledge of 3rd Party MuleSoft Anypoint Connectors,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,tool
+li_3899523375:skill:8,li_3899523375,MuleSoft CloudHub,Experience with MuleSoft CloudHub,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,tool
+li_3899523375:skill:9,li_3899523375,API integration,"Ability to integrate with Cloud/SaaS applications, APIs, SDK of packaged applications, and legacy applications",True,groq,qwen/qwen3.8-27b,skill_extraction_v8,skill
+li_3899523375:skill:10,li_3899523375,CI/CD,Familiarity with CI/CD practices with MuleSoft,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,skill
+li_3899523375:skill:11,li_3899523375,troubleshooting,Excellent troubleshooting skills,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,skill
+li_3899523375:skill:12,li_3899523375,development best practices,Strong knowledge of development best practices in MuleSoft,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,knowledge
+li_3899523375:skill:13,li_3899523375,security best practices,and security best practices,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,knowledge
+li_3899523375:skill:14,li_3899523375,servers,"Good infrastructure knowledge (servers, clusters, load balancers, firewall rules, SSL, VPC, VPN, and certificates)",True,groq,qwen/qwen3.8-27b,skill_extraction_v8,knowledge
+li_3899523375:skill:15,li_3899523375,clusters,"Good infrastructure knowledge (servers, clusters, load balancers, firewall rules, SSL, VPC, VPN, and certificates)",True,groq,qwen/qwen3.8-27b,skill_extraction_v8,knowledge
+li_3899523375:skill:16,li_3899523375,load balancers,"Good infrastructure knowledge (servers, clusters, load balancers, firewall rules, SSL, VPC, VPN, and certificates)",True,groq,qwen/qwen3.8-27b,skill_extraction_v8,knowledge
+li_3899523375:skill:17,li_3899523375,firewall rules,"Good infrastructure knowledge (servers, clusters, load balancers, firewall rules, SSL, VPC, VPN, and certificates)",True,groq,qwen/qwen3.8-27b,skill_extraction_v8,knowledge
+li_3899523375:skill:18,li_3899523375,SSL,"Good infrastructure knowledge (servers, clusters, load balancers, firewall rules, SSL, VPC, VPN, and certificates)",True,groq,qwen/qwen3.8-27b,skill_extraction_v8,knowledge
+li_3899523375:skill:19,li_3899523375,VPC,"Good infrastructure knowledge (servers, clusters, load balancers, firewall rules, SSL, VPC, VPN, and certificates)",True,groq,qwen/qwen3.8-27b,skill_extraction_v8,knowledge
+li_3899523375:skill:20,li_3899523375,VPN,"Good infrastructure knowledge (servers, clusters, load balancers, firewall rules, SSL, VPC, VPN, and certificates)",True,groq,qwen/qwen3.8-27b,skill_extraction_v8,knowledge
+li_3899523375:skill:21,li_3899523375,certificates,"Good infrastructure knowledge (servers, clusters, load balancers, firewall rules, SSL, VPC, VPN, and certificates)",True,groq,qwen/qwen3.8-27b,skill_extraction_v8,knowledge
+li_3899523375:skill:22,li_3899523375,AWS,Ability to design integrations with MuleSoft and AWS services,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,tool
+li_3899523375:skill:23,li_3899523375,AWS SQS,"Experience in using AWS SQS, Amazon MQ, SNS",True,groq,qwen/qwen3.8-27b,skill_extraction_v8,tool
+li_3899523375:skill:24,li_3899523375,Amazon MQ,"Experience in using AWS SQS, Amazon MQ, SNS",True,groq,qwen/qwen3.8-27b,skill_extraction_v8,tool
+li_3899523375:skill:25,li_3899523375,SNS,"Experience in using AWS SQS, Amazon MQ, SNS",True,groq,qwen/qwen3.8-27b,skill_extraction_v8,tool
+li_3902868050:skill:1,li_3902868050,Active Directory,managing and troubleshooting Active Directory,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,tool
+li_3902868050:skill:2,li_3902868050,Group Policy management,Group Policy management,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,skill
+li_3902868050:skill:3,li_3902868050,Windows server operating systems,Strong understanding of Windows server operating systems,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,knowledge
+li_3902868050:skill:4,li_3902868050,DNS,"e.g., DNS, DHCP, File Services",True,groq,qwen/qwen3.8-27b,skill_extraction_v8,tool
+li_3902868050:skill:5,li_3902868050,DHCP,"e.g., DNS, DHCP, File Services",True,groq,qwen/qwen3.8-27b,skill_extraction_v8,tool
+li_3902868050:skill:6,li_3902868050,File Services,"e.g., DNS, DHCP, File Services",True,groq,qwen/qwen3.8-27b,skill_extraction_v8,tool
+li_3902868050:skill:7,li_3902868050,Office 365 administration,Experience with Office 365 administration,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,skill
+li_3902868050:skill:8,li_3902868050,Exchange Online,including Exchange Online,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,tool
+li_3902868050:skill:9,li_3902868050,SharePoint Online,SharePoint Online,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,tool
+li_3902868050:skill:10,li_3902868050,Microsoft Teams,and Microsoft Teams,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,tool
+li_3902868050:skill:11,li_3902868050,VMware,virtualization technologies such as VMware,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,tool
+li_3902868050:skill:12,li_3902868050,Hyper-V,or Hyper-V,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,tool
+li_3902868050:skill:13,li_3902868050,problem-solving,Excellent problem-solving skills,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,skill
+li_3902868050:skill:14,li_3902868050,written communication,"Strong communication skills, both written and verbal",True,groq,qwen/qwen3.8-27b,skill_extraction_v8,skill
+li_3902868050:skill:15,li_3902868050,verbal communication,"Strong communication skills, both written and verbal",True,groq,qwen/qwen3.8-27b,skill_extraction_v8,skill
+li_3901614633:skill:1,li_3901614633,GoLang,Senior level proficiency in GoLang Programming,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,tool
+li_3901614633:skill:2,li_3901614633,AWS,Proficient in managing AWS services,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,tool
+li_3901614633:skill:3,li_3901614633,Lambda,managing AWS services like Lambda,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,tool
+li_3901614633:skill:4,li_3901614633,Kinesis,managing AWS services like ... Kinesis,False,groq,qwen/qwen3.8-27b,skill_extraction_v8,tool
+li_3901614633:skill:5,li_3901614633,EC2,managing AWS services like ... EC2,False,groq,qwen/qwen3.8-27b,skill_extraction_v8,tool
+li_3901614633:skill:6,li_3901614633,SQS,managing AWS services like ... SQS,False,groq,qwen/qwen3.8-27b,skill_extraction_v8,tool
+li_3901614633:skill:7,li_3901614633,Terraform,"Terraform, or Infrastructure as code tools",True,groq,qwen/qwen3.8-27b,skill_extraction_v8,tool
+li_3901614633:skill:8,li_3901614633,Infrastructure as code,"Terraform, or Infrastructure as code tools",True,groq,qwen/qwen3.8-27b,skill_extraction_v8,skill
+li_3901614633:skill:9,li_3901614633,Docker,Docker and Kubernetes,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,tool
+li_3901614633:skill:10,li_3901614633,Kubernetes,Docker and Kubernetes,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,tool
+li_3901614633:skill:11,li_3901614633,CI/CD,setting up CI/CD to build docker images,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,skill
+li_3901614633:skill:12,li_3901614633,CloudFormation,Familiar with setting up infrastructure in AWS with Terraform and CloudFormation,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,tool
+li_3901614633:skill:13,li_3901614633,Prometheus,Familiar with observability platforms like Prometheus,False,groq,qwen/qwen3.8-27b,skill_extraction_v8,tool
+li_3901614633:skill:14,li_3901614633,ECS,Familiar with container orchestration systems like ECS,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,tool
+li_3901614633:skill:15,li_3901614633,OpenTelemetry,Awareness of OpenTelemetry is a plus,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,tool
+li_3901614633:skill:16,li_3901614633,Scaled Agile Framework,adoption of the Scaled Agile Framework (SAFe),True,groq,qwen/qwen3.8-27b,skill_extraction_v8,knowledge
+li_3901614633:skill:17,li_3901614633,requirements gathering,including requirements gathering,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,skill
+li_3901614633:skill:18,li_3901614633,architectural design,architectural design and documentation,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,skill
+li_3901614633:skill:19,li_3901614633,documentation,architectural design and documentation,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,skill
+li_3901614633:skill:20,li_3901614633,deployment,"implementation, and deployment",True,groq,qwen/qwen3.8-27b,skill_extraction_v8,skill
+li_3901699515:skill:1,li_3901699515,.Net,.Net Lead / Architect,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,tool
+li_3901699515:skill:2,li_3901699515,BizTalk Server Enterprise Edition,BizTalk Server Enterprise Edition,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,tool
+li_3901699515:skill:3,li_3901699515,Microsoft SQL Server,Microsoft SQL Server,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,tool
+li_3901699515:skill:4,li_3901699515,Microsoft Windows,Microsoft Windows,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,tool
+li_3901699515:skill:5,li_3901699515,Windows Server Operating System,Windows Server Operating System,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,tool
+li_3901699515:skill:6,li_3901699515,Internet Information Services (IIS),Internet Information Services (IIS),True,groq,qwen/qwen3.8-27b,skill_extraction_v8,tool
+li_3901699515:skill:7,li_3901699515,Windows Services,Windows Services,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,tool
+li_3901699515:skill:8,li_3901699515,.NET Framework,.NET Framework,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,tool
+li_3901699515:skill:9,li_3901699515,AWS cloud platform,AWS cloud platform,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,tool
+li_3901699515:skill:10,li_3901699515,troubleshooting,troubleshooting of BizTalk Server,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,skill
+li_3901699515:skill:11,li_3901699515,architecture,"architecture, design, installation",True,groq,qwen/qwen3.8-27b,skill_extraction_v8,skill
+li_3901699515:skill:12,li_3901699515,design,"architecture, design, installation",True,groq,qwen/qwen3.8-27b,skill_extraction_v8,skill
+li_3901699515:skill:13,li_3901699515,installation,"architecture, design, installation",True,groq,qwen/qwen3.8-27b,skill_extraction_v8,skill
+li_3901699515:skill:14,li_3901699515,configuration,"installation, configuration, and troubleshooting",True,groq,qwen/qwen3.8-27b,skill_extraction_v8,skill
+li_3901699515:skill:15,li_3901699515,migration,migrating on-premises Microsoft Windows server-based solutions,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,skill
+li_3901699515:skill:16,li_3901699515,leadership,leadership role,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,skill
+li_3901699515:skill:17,li_3901699515,mentoring,Mentor and guide a team,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,skill
+li_3900963551:skill:1,li_3900963551,SQL,advanced working SQL knowledge,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,tool
+li_3900963551:skill:2,li_3900963551,relational databases,experience working with relational databases,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,knowledge
+li_3900963551:skill:3,li_3900963551,query authoring,query authoring (SQL),True,groq,qwen/qwen3.8-27b,skill_extraction_v8,skill
+li_3900963551:skill:4,li_3900963551,DBT,DBT (data buid tool),True,groq,qwen/qwen3.8-27b,skill_extraction_v8,tool
+li_3900963551:skill:5,li_3900963551,Snowflake,Snowflake Data Warehouse,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,tool
+li_3900963551:skill:6,li_3900963551,stored procedures,experience with SQL and stored procedures,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,skill
+li_3900963551:skill:7,li_3900963551,data warehousing,building data warehousing solutions,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,skill
+li_3900963551:skill:8,li_3900963551,slowly changing dimensions,dealing with slowly changing dimensions,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,skill
+li_3900963551:skill:9,li_3900963551,data transformations,developing and deploying data transformations,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,skill
+li_3900963551:skill:10,li_3900963551,data modeling,supporting end-to-end data model build,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,skill
+li_3900963551:skill:11,li_3900963551,ETL,cloud ETL/ELT tools,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,skill
+li_3900963551:skill:12,li_3900963551,ELT,cloud ETL/ELT tools,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,skill
+li_3900963551:skill:13,li_3900963551,Snaplogic,preferably Snaplogic,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,tool
+li_3900963551:skill:14,li_3900963551,SAP HANA,Prior experience in working on SAP HANA,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,tool
+li_3900963551:skill:15,li_3900963551,SAP ECC,creating DW models on SAP ECC,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,tool
+li_3900963551:skill:16,li_3900963551,Salesforce,Salesforce systems,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,tool
+li_3900963551:skill:17,li_3900963551,multitasking,handle multiple tasks,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,skill
+li_3900963551:skill:18,li_3900963551,problem solving,problem solving,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,skill
+li_3900963551:skill:19,li_3900963551,cross-functional analysis,cross-functional analysis,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,skill
+li_3900963551:skill:20,li_3900963551,agile,Contribute to agile project planning,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,skill
+li_3899527449:skill:1,li_3899527449,statistical techniques,proficiency in statistical techniques,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,skill
+li_3899527449:skill:2,li_3899527449,economic theory,economic theory,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,knowledge
+li_3899527449:skill:3,li_3899527449,regulatory analysis,regulatory analysis,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,skill
+li_3899527449:skill:4,li_3899527449,regulatory impact analyses,conduct regulatory impact analyses,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,skill
+li_3899527449:skill:5,li_3899527449,economic analyses,economic analyses,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,skill
+li_3899527449:skill:6,li_3899527449,benefit-cost analyses,benefit-cost analyses,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,skill
+li_3899527449:skill:7,li_3899527449,Administrative Procedure Act,Administrative Procedure Act,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,knowledge
+li_3899527449:skill:8,li_3899527449,Regulatory Flexibility Act,Regulatory Flexibility Act,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,knowledge
+li_3899527449:skill:9,li_3899527449,Paperwork Reduction Act,Paperwork Reduction Act,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,knowledge
+li_3899527449:skill:10,li_3899527449,Unfunded Mandates Reform Act,Unfunded Mandates Reform Act,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,knowledge
+li_3899527449:skill:11,li_3899527449,Executive Order 12866,Executive Order 12866,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,knowledge
+li_3899527449:skill:12,li_3899527449,OMB Circular A-4,OMB Circular A-4,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,knowledge
+li_3899527449:skill:13,li_3899527449,statistical models,statistical models,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,skill
+li_3899527449:skill:14,li_3899527449,R,R,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,tool
+li_3899527449:skill:15,li_3899527449,Python,Python,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,tool
+li_3899527449:skill:16,li_3899527449,SAS,SAS,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,tool
+li_3899527449:skill:17,li_3899527449,economic modeling,economic modeling tools,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,skill
+li_3899527449:skill:18,li_3899527449,analytical skills,Strong analytical skills,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,skill
+li_3899527449:skill:19,li_3899527449,written communication,written and verbal communication skills,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,skill
+li_3899527449:skill:20,li_3899527449,verbal communication,written and verbal communication skills,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,skill
+li_3899523363:skill:1,li_3899523363,ETL/DW,experience in ETL/DW,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,knowledge
+li_3899523363:skill:2,li_3899523363,enterprise data platforms,setting up enterprise data platforms,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,knowledge
+li_3899523363:skill:3,li_3899523363,cloud technologies,modern cloud technologies,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,knowledge
+li_3899523363:skill:4,li_3899523363,DW modeling,DW modeling,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,skill
+li_3899523363:skill:5,li_3899523363,ETL / ELT design and development,ETL / ELT design and development,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,skill
+li_3899523363:skill:6,li_3899523363,Data Lake modeling,Data Lake and Lake house modeling,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,skill
+li_3899523363:skill:7,li_3899523363,Lake house modeling,Data Lake and Lake house modeling,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,skill
+li_3899523363:skill:8,li_3899523363,batch loads,batch loads (Full and Incremental),True,groq,qwen/qwen3.8-27b,skill_extraction_v8,skill
+li_3899523363:skill:9,li_3899523363,CDC,CDC,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,skill
+li_3899523363:skill:10,li_3899523363,replication,replication,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,skill
+li_3899523363:skill:11,li_3899523363,Qlik Replicate,Qlik Replicate,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,tool
+li_3899523363:skill:12,li_3899523363,Stitch,Stitch,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,tool
+li_3899523363:skill:13,li_3899523363,Matilion,Matilion,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,tool
+li_3899523363:skill:14,li_3899523363,DBMotto,DBMotto,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,tool
+li_3899523363:skill:15,li_3899523363,SSIS,SSIS,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,tool
+li_3899523363:skill:16,li_3899523363,ADF,ADF,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,tool
+li_3899523363:skill:17,li_3899523363,Synapse pipelines,Synapse pipelines,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,tool
+li_3899523363:skill:18,li_3899523363,Snow pipe,Snow pipe,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,tool
+li_3899523363:skill:19,li_3899523363,Snow park,Snow park,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,tool
+li_3899523363:skill:20,li_3899523363,PySpark,PySpark,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,tool
+li_3899523363:skill:21,li_3899523363,Informatica,Informatica,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,tool
+li_3899523363:skill:22,li_3899523363,Talend,Talend,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,tool
+li_3899523363:skill:23,li_3899523363,data governance,setting up data governance,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,skill
+li_3899523363:skill:24,li_3899523363,Azure Purview,Azure Purview,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,tool
+li_3899523363:skill:25,li_3899523363,Collibra,Collibra,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,tool
+li_3899523363:skill:26,li_3899523363,Azure SQL,Azure SQL,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,tool
+li_3899523363:skill:27,li_3899523363,Synapse,Synapse,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,tool
+li_3899523363:skill:28,li_3899523363,Fabric,Fabric,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,tool
+li_3899523363:skill:29,li_3899523363,DataBricks,DataBricks,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,tool
+li_3899523363:skill:30,li_3899523363,Snowflake,Snowflake,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,tool
+li_3899523363:skill:31,li_3899523363,analytics design and development,analytics design and development,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,skill
+li_3899523363:skill:32,li_3899523363,Power BI,Power BI,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,tool
+li_3899523363:skill:33,li_3899523363,SSRS,SSRS,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,tool
+li_3899523363:skill:34,li_3899523363,communication skills,Excellent communication skills,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,skill
+li_3899523363:skill:35,li_3899523363,technical team management,Technical team management skills,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,skill
+syn_it_01:skill:1,syn_it_01,Azure,Administer our Azure environment,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,tool
+syn_it_01:skill:2,syn_it_01,AKS,including AKS,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,tool
+syn_it_01:skill:3,syn_it_01,Entra ID,and Entra ID,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,tool
+syn_it_01:skill:4,syn_it_01,CI/CD pipelines,Set up CI/CD pipelines,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,skill
+syn_it_01:skill:5,syn_it_01,GitHub Actions,in GitHub Actions,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,tool
+syn_it_01:skill:6,syn_it_01,Terraform,Write Terraform modules,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,tool
+syn_it_01:skill:7,syn_it_01,ITIL 4 change management,Follow ITIL 4 change management practices,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,knowledge
+syn_it_01:skill:8,syn_it_01,Linux,experience with Linux,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,tool
+syn_it_01:skill:9,syn_it_01,Bash,Bash,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,tool
+syn_it_01:skill:10,syn_it_01,PowerShell,and PowerShell,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,tool
+syn_it_01:skill:11,syn_it_01,Prometheus,Experience with Prometheus,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,tool
+syn_it_01:skill:12,syn_it_01,Grafana,and Grafana,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,tool
+syn_it_01:skill:13,syn_it_01,troubleshooting,Strong troubleshooting skills,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,skill
+syn_it_01:skill:14,syn_it_01,Ansible,Experience with Ansible,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,tool
+syn_it_02:skill:1,syn_it_02,Splunk,Monitor alerts in Splunk,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,tool
+syn_it_02:skill:2,syn_it_02,Microsoft Sentinel,Monitor alerts in Splunk and Microsoft Sentinel,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,tool
+syn_it_02:skill:3,syn_it_02,NIST 800-53,Implement NIST 800-53 controls,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,knowledge
+syn_it_02:skill:4,syn_it_02,PCI DSS,Support PCI DSS audits,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,knowledge
+syn_it_02:skill:5,syn_it_02,incident response,Perform incident response,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,skill
+syn_it_02:skill:6,syn_it_02,threat hunting,Perform incident response and threat hunting,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,skill
+syn_it_02:skill:7,syn_it_02,log analysis,able to perform log analysis,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,skill
+syn_it_02:skill:8,syn_it_02,TCP/IP,Knowledge of TCP/IP,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,knowledge
+syn_it_02:skill:9,syn_it_02,firewalls,Knowledge of TCP/IP and firewalls,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,knowledge
+syn_it_02:skill:10,syn_it_02,written communication,Excellent written communication,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,skill
+syn_it_03:skill:1,syn_it_03,ServiceNow,log tickets in ServiceNow,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,tool
+syn_it_03:skill:2,syn_it_03,Active Directory,Reset passwords in Active Directory,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,tool
+syn_it_03:skill:3,syn_it_03,SCCM,Image laptops with SCCM,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,tool
+syn_it_03:skill:4,syn_it_03,Windows 11,Familiarity with Windows 11,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,tool
+syn_it_03:skill:5,syn_it_03,macOS,Familiarity with Windows 11 and macOS,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,tool
+syn_it_03:skill:6,syn_it_03,customer service,Customer service skills,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,skill
+syn_ai_01:skill:1,syn_ai_01,deep learning,Train and evaluate deep learning models,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,skill
+syn_ai_01:skill:2,syn_ai_01,PyTorch,in PyTorch,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,tool
+syn_ai_01:skill:3,syn_ai_01,Amazon SageMaker,with Amazon SageMaker,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,tool
+syn_ai_01:skill:4,syn_ai_01,MLflow,in MLflow,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,tool
+syn_ai_01:skill:5,syn_ai_01,Feast,with Feast,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,tool
+syn_ai_01:skill:6,syn_ai_01,A/B testing,Run A/B tests,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,skill
+syn_ai_01:skill:7,syn_ai_01,Python,Python,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,tool
+syn_ai_01:skill:8,syn_ai_01,scikit-learn,scikit-learn,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,tool
+syn_ai_01:skill:9,syn_ai_01,SQL,and SQL,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,tool
+syn_ai_01:skill:10,syn_ai_01,Docker,Experience with Docker,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,tool
+syn_ai_01:skill:11,syn_ai_01,written communication,Clear written communication,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,skill
+syn_ai_01:skill:12,syn_ai_01,LangGraph,Experience with LangGraph,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,tool
+syn_ai_01:skill:13,syn_ai_01,DSPy,or DSPy,True,groq,qwen/qwen3.8-27b,skill_extraction_v8,tool
