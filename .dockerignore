@@ -1,0 +1,30 @@
+# secrets: never in an image
+.env
+*.env
+!.env.example
+
+# git and editor files
+.git
+.claude/
+.vscode/
+.DS_Store
+
+# data and caches: too big, plugged in at run time
+data/raw/
+data/interim/
+data/processed/
+data/batch/
+cache/
+logs/
+
+# python leftovers
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# history and reports, not needed to run
+old/
+!old/src/
+notebooks/
+reports/
