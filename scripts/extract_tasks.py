@@ -14,6 +14,10 @@ v1 prompt kept unchanged).
   python scripts/extract_tasks.py verify-eval      # check set + prompt + schema + gate + settings are still frozen
   python scripts/extract_tasks.py label-sheets --set eval25   # blind labelling workbook for the 25 (local only)
   python scripts/extract_tasks.py run --set eval25 [--live]   # later, separately approved: run exactly the 25
+  python scripts/extract_tasks.py collect --set eval25 --live  # collect ONLY the eval25 run's batches
+  (--set eval25 always uses its own run folder tasks_v2_<model>_eval25/ and ledger run id task_extraction_v2_eval25;
+   the pilot / smoke folder tasks_v2_<model>_pilot30/ is never read or written by eval25 commands. The request cache
+   is shared, so an identical request is never paid twice. run / collect / adopt-batch / reassemble all take --set.)
   python scripts/extract_tasks.py run --limit 5    # smoke subset: sectors taken in turn (2 / 2 / 1), frozen order
   (resume after any interruption = run the same command again; see src/batch_runner.py for the guarantees)
 
@@ -54,7 +58,8 @@ PER_SECTOR, SEED = 10, "task_pilot_v1"
 MODEL, EFFORT, MAX_TOKENS = "claude-sonnet-5-5", "medium", 16000
 CHARS_PER_TOKEN = 3.5   # heuristic for the offline (dry-run) input estimate; live runs use count_tokens
 MAX_USD_PILOT = 0.50    # RUN-WIDE cap: completed spend of this run folder + its pending reservations + new worst case
-RUN_TAG = "pilot30"
+RUN_TAG = "pilot30"          # pilot / smoke run folder + ledger run id
+EVAL_RUN_TAG = "eval25"      # the frozen evaluation set gets its OWN run folder + ledger run id (never the smoke one)
 BLANK_ROWS = 40
 EVAL_SET, EVAL_MANIFEST = PILOT_DIR / "eval_25.csv", PILOT_DIR / "eval_25_manifest.json"
 SMOKE_N = 5                         # the smoke test ran select_limit(pilot, 5); those postings are excluded
@@ -415,24 +420,40 @@ def check_labels(path: Path):
 
 
 # ---------------------------------------------------------------- run / collect / assemble
-def runner(model) -> BR.BatchRunner:
+def run_tag(set_name: str = "pilot") -> str:
+    """Run folder / ledger tag of a posting set: 'pilot' -> RUN_TAG (smoke + pilot), 'eval25' -> EVAL_RUN_TAG."""
+    if set_name not in ("pilot", "eval25"):
+        raise ValueError(f"unknown set {set_name!r}")
+    return EVAL_RUN_TAG if set_name == "eval25" else RUN_TAG
+
+
+def set_postings(set_name: str = "pilot") -> pd.DataFrame:
+    return eval_postings() if set_name == "eval25" else pilot_postings()
+
+
+def runner(model, set_name: str = "pilot") -> BR.BatchRunner:
+    """Run folder depends on the set; the request cache (CACHE, keyed by model + prompt + settings + text) is shared."""
     system = PROMPT.read_text(encoding="utf-8")
     settings = {"prompt_version": TE.PROMPT_VERSION, "effort": EFFORT, "max_tokens": MAX_TOKENS, "batch": True,
                 "system_cache_control": "ephemeral_5m", "thinking": "model default (adaptive)",
                 "structured_output": "json_schema strict", "schema_sha256": BR.schema_sha256(TE.SCHEMA)}
     ver = TE.PROMPT_VERSION.rsplit("_", 1)[-1]                       # "v2"
-    return BR.BatchRunner(RUNS / f"tasks_{ver}_{model}_{RUN_TAG}", CACHE, model, system, TE.SCHEMA, settings,
-                          MAX_TOKENS, EFFORT, check=lambda ans, c: TE.schema_problem(ans))
+    R = BR.BatchRunner(RUNS / f"tasks_{ver}_{model}_{run_tag(set_name)}", CACHE, model, system, TE.SCHEMA, settings,
+                       MAX_TOKENS, EFFORT, check=lambda ans, c: TE.schema_problem(ans))
+    if set_name == "eval25" and RUN_TAG == EVAL_RUN_TAG:
+        raise ValueError("eval25 must not share the pilot / smoke run folder")
+    return R
 
 
-def run_id() -> str:
-    return f"{TE.PROMPT_VERSION}_{RUN_TAG}"
+def run_id(set_name: str = "pilot") -> str:
+    return f"{TE.PROMPT_VERSION}_{run_tag(set_name)}"
 
 
-def recorder(model):
+def recorder(model, set_name: str = "pilot"):
     """Ledger recorder with a durable event id per billed response (idempotent on re-collection)."""
     import spend_tracker as S
-    return lambda c, u, eid: S.record(run_id(), model, c, u, event_id=eid)
+    rid = run_id(set_name)
+    return lambda c, u, eid: S.record(rid, model, c, u, event_id=eid)
 
 
 def batch_files() -> list[Path]:
@@ -484,10 +505,11 @@ def enforce_caps(R, new_usd: float, max_usd: float) -> dict:
 
 
 def run(a):
-    eval_set = getattr(a, "set", "pilot") == "eval25"
-    p = select_limit(eval_postings() if eval_set else pilot_postings(), a.limit)
-    R = runner(a.model)
-    if eval_set:
+    set_name = getattr(a, "set", "pilot")
+    p = select_limit(set_postings(set_name), a.limit)
+    R = runner(a.model, set_name)
+    print(f"set {set_name}: run folder {_rel(R.run_dir)}, ledger run id {run_id(set_name)}")
+    if set_name == "eval25":
         probs = eval_config_problems(R)
         if probs:
             msg = "frozen evaluation config changed:\n  " + "\n  ".join(probs)
@@ -526,7 +548,7 @@ def live_submit(a, R, req, plan):
     R.lock(a.force_unlock)
     try:
         R.resolve_intents("abandon" if a.abandon_intent else None)
-        R.collect(client, req, recorder(a.model))
+        R.collect(client, req, recorder(a.model, getattr(a, "set", "pilot")))
         plan = R.plan(req, a.retry_invalid)
         todo = plan["todo"]
         if not todo:
@@ -541,7 +563,7 @@ def live_submit(a, R, req, plan):
             enforce_caps(R, proj, a.max_usd)
             intent = R.reserve(req, todo, new)
         bid = R.send(client, intent, req)  # outside the lock; on error the reservation stays (uncertain outcome)
-        _write_run_json(R, a.model)
+        _write_run_json(R, a.model, getattr(a, "set", "pilot"))
         print(f"submitted {bid} ({len(todo)} requests); collect later with `collect --live`")
     finally:
         R.unlock()
@@ -550,13 +572,16 @@ def live_submit(a, R, req, plan):
 def collect(a):
     import spend_tracker as S
     S.require_event_column()
-    p = pilot_postings()
-    R = runner(a.model)
+    set_name = getattr(a, "set", "pilot")
+    p = set_postings(set_name)
+    R = runner(a.model, set_name)
+    if set_name == "eval25" and eval_config_problems(R):
+        sys.exit("STOP: frozen evaluation config changed: " + "; ".join(eval_config_problems(R)))
     req = dict(zip(p.posting_id, p.description))
     client = live_client()
     R.lock(a.force_unlock)
     try:
-        print(R.collect(client, req, recorder(a.model)))
+        print(R.collect(client, req, recorder(a.model, set_name)))
         S.write_md()
     finally:
         R.unlock()
@@ -565,7 +590,7 @@ def collect(a):
 
 def adopt(a):
     """Offline: record a batch id seen in the Console for an open intent (see BatchRunner.adopt_batch)."""
-    R = runner(a.model)
+    R = runner(a.model, getattr(a, "set", "pilot"))
     R.lock(a.force_unlock)
     try:
         R.adopt_batch(a.intent_id, a.batch_id)
@@ -574,9 +599,12 @@ def adopt(a):
     print(f"recorded {a.batch_id} for intent {a.intent_id}; results are checked against the intent at `collect --live`")
 
 
-def _write_run_json(R, model):
+def _write_run_json(R, model, set_name: str = "pilot"):
     R.run_dir.mkdir(parents=True, exist_ok=True)
+    extra = ({"eval_set": _rel(EVAL_SET), "eval_set_sha256": sha256_bytes(EVAL_SET.read_bytes()),
+              "eval_manifest_sha256": sha256_bytes(EVAL_MANIFEST.read_bytes())} if set_name == "eval25" else {})
     BR._write_json(R.run_dir / "run.json", {
+        "set": set_name, "run_id": run_id(set_name), **extra,
         "prompt": PROMPT.name, "prompt_version": TE.PROMPT_VERSION, "prompt_sha256": R.prompt_sha, "model": model,
         "provider": "anthropic", "api": "Message Batches", "settings": R.settings,
         "projection": "worst case: input at 5m cache-write rate + max_tokens output, batch 50%; prices from "
@@ -614,10 +642,11 @@ def snapshot_outputs(R) -> Path | None:
 def reassemble(a):
     """Offline: snapshot the current outputs, then rebuild them from the cached model answers with the current gate
     (no API call). Task ids come from the item position in the cached answer, so they must not change: checked."""
-    R = runner(a.model)
+    set_name = getattr(a, "set", "pilot")
+    R = runner(a.model, set_name)
     snap = snapshot_outputs(R)
     old_ids = (list(pd.read_csv(snap / "task_statements.csv", dtype=str).task_statement_id) if snap else [])
-    assemble(R, pilot_postings(), False, label=f"reassembled from cache, {TE.GATE_VERSION}")
+    assemble(R, set_postings(set_name), False, label=f"reassembled from cache, {TE.GATE_VERSION}")
     new_ids = list(pd.read_csv(R.run_dir / "task_statements.csv", dtype=str).task_statement_id)
     if snap is None:
         print("no earlier outputs: nothing to compare")
@@ -680,11 +709,13 @@ def main():
     sub.add_parser("verify")
     ra = sub.add_parser("reassemble", help="offline: snapshot outputs, re-run the gate on cached answers")
     ra.add_argument("--model", default=MODEL)
+    ra.add_argument("--set", choices=("pilot", "eval25"), default="pilot")
     ad = sub.add_parser("adopt-batch", help="record a batch id seen in the Console for an open intent (offline)")
     ad.add_argument("batch_id")
     ad.add_argument("--intent-id", required=True)
     ad.add_argument("--model", default=MODEL)
     ad.add_argument("--force-unlock", action="store_true")
+    ad.add_argument("--set", choices=("pilot", "eval25"), default="pilot")
     sub.add_parser("freeze-eval")
     sub.add_parser("verify-eval")
     ls = sub.add_parser("label-sheets")
