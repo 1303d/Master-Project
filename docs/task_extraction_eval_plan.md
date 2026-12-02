@@ -118,3 +118,20 @@ Fewer review rows is not evidence of better accuracy; only these label-based num
 - Budget: $21.052789 spent + $2.0706 = $23.1233 of $25 in the worst case.
 - For orientation only: the smoke run cost $0.0076 per posting on average; ×25 ≈ $0.19. This is an observation
   from 5 postings, not a bound.
+
+## 8. Update 2026-12-02 (Dhanush): codebook R1-R20, tuning / test split
+
+The sections above are Lochan's original plan, kept unchanged. This section replaces them where they differ.
+
+- **Codebook:** `docs/task_codebook_R1_R20.md` is frozen as of 2026-12-02. It is used for both gold labelling and the
+  extractor prompt. Any change needs a new version, with date and reason.
+- **E01-E13 = TUNING set.** The codebook rules were written from errors in these postings, so they cannot serve as a test.
+- **E14-E25 = TEST set.** These are relabelled under R1-R20 and scored once, at the end. Nothing is tuned on them.
+- **Lochan's eval25 F1 (0.874)** is an internal result: single-pass gold under a different rulebook. It must not be
+  reported as a final score.
+- **Task → skill matching needs its own test postings.** 12 of the 25 were used as its development pilot:
+  E03 E04 E05 E13 E14 E16 E17 E19 E20 E21 E23 E24. That includes 8 of the 12 extraction test postings
+  (E14 E16 E17 E19 E20 E21 E23 E24). This is fine for extraction scoring, but those postings cannot test matching.
+- **Scorer matching:** evidence overlap + main verb, not exact task text. This is a **required change**: the current
+  `task_scoring_v2` (`src/task_scoring.py`) matches on evidence overlap + content-stem F1 of the task text. The new
+  rule needs a new scorer version, frozen before the test set is scored.
