@@ -1,0 +1,62 @@
+{
+ "created_at": "2026-11-29T18:45:02+00:00",
+ "n": 25,
+ "derived_from": {
+  "pilot_file": "data/task_extraction/pilot_30.csv",
+  "pilot_file_sha256": "9f6dc60d4a6911f2a596c729399f79884c7bc59194aa769bff244559ecc88c9c",
+  "pilot_manifest_sha256": "f3e5b1d7e1d26ff231b053075a1209df78c699c05f72031738fa53f460601fea"
+ },
+ "excluded_smoke": {
+  "rule": "select_limit(pilot, 5) = the postings of the live smoke test",
+  "posting_ids": [
+   "li_3904983008",
+   "li_3903453780",
+   "li_3905299156",
+   "li_3891276702",
+   "li_3899516744"
+  ]
+ },
+ "eval_file_sha256": "8f70d783266d34819c690cbaa64f905a125df562d74a0df1e25d6ebc8013babd",
+ "by_sector": {
+  "AI/Data": 8,
+  "IT": 8,
+  "Legal": 9
+ },
+ "by_role_group": {
+  "IT management / DBA": 1,
+  "ML / AI engineer": 2,
+  "attorney / counsel": 2,
+  "cloud / devops / SRE": 1,
+  "compliance": 3,
+  "contracts": 2,
+  "data analyst": 2,
+  "data engineer": 2,
+  "data scientist": 2,
+  "paralegal / legal assistant": 2,
+  "security": 2,
+  "support / help desk": 2,
+  "systems / network admin": 2
+ },
+ "frozen_config": {
+  "model": "claude-sonnet-5-5",
+  "effort": "medium",
+  "max_tokens": 16000,
+  "api": "Message Batches",
+  "prompt_file": "prompts/task_extraction_v2.txt",
+  "prompt_version": "task_extraction_v2",
+  "prompt_sha256": "ccc3565682df0ec5429123fe8901b69e69405812ad5180b55085d5f3ec0f3dc1",
+  "schema_sha256": "1860cfecbdda9bfef97a41a45a6cb985be395e48a38084bfecf1321e53858772",
+  "gate_version": "gate_v2.2",
+  "gate_source_sha256": "b8c2237ed9c691480334be6d959684fe574696766dfce37fdbc8246041050a7e",
+  "settings": {
+   "prompt_version": "task_extraction_v2",
+   "effort": "medium",
+   "max_tokens": 16000,
+   "batch": true,
+   "system_cache_control": "ephemeral_5m",
+   "thinking": "model default (adaptive)",
+   "structured_output": "json_schema strict",
+   "schema_sha256": "1860cfecbdda9bfef97a41a45a6cb985be395e48a38084bfecf1321e53858772"
+  }
+ }
+}

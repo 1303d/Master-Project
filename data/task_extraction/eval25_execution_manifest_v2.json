@@ -1,0 +1,152 @@
+{
+ "name": "eval25 execution manifest v2",
+ "created_at": "2026-12-01T01:54:48+00:00",
+ "status": "PREPARED OFFLINE - live extraction NOT run, NOT approved; scoring NOT run",
+ "labels": {
+  "reference_manifest": "data/eval/task_gold/locked/label_manifest_reference_v1.json",
+  "reference_manifest_sha256": "a416e1ccce989ed551fa176ab32fd34a164981362765afbb547c861fded09dd5",
+  "file": "data/eval/task_gold/locked/task_gold_eval25_reference_v1.xlsx",
+  "sha256": "d935d654d0e50c67afe07b839660585abee237d885a6b28c9ffbcaf56bdd2861",
+  "note": "reference v1 manifest is not modified; this manifest links to it"
+ },
+ "cli_change": {
+  "summary": [
+   "--set eval25 uses its own run folder tasks_v2_<model>_eval25 and ledger run id task_extraction_v2_eval25 (EVAL_RUN_TAG); the pilot / smoke folder tasks_v2_<model>_pilot30 is never read or written by eval25 commands",
+   "run, collect, adopt-batch and reassemble take --set and select runner(model, set) + set_postings(set) consistently",
+   "collect --set eval25 stops if the frozen evaluation config changed (as run --live already did)",
+   "run.json records set, run_id and eval set / manifest sha256",
+   "request cache (cache/anthropic/task_extraction, keyed by model + prompt + settings + text) is shared and unchanged",
+   "budget: enforce_caps unchanged - run cap counts THIS run folder only, the $25 budget counts all ledger spend + all pending reservations"
+  ],
+  "file": "scripts/extract_tasks.py",
+  "sha256_before": "d66236efaf378ad6b2726fd369c77c2f7b4f876e73a5bb4945fceadff66ad640",
+  "sha256_after": "fb3c208b375b801f6f60306ed2461a3cb8cecaa5fa24fa2df1d197127aba0009",
+  "patch": "data/task_extraction/eval25_cli_change_v1.patch",
+  "patch_sha256": "f421e161dcb7025c0c3bb5d6118d5335609e5eb8a9ac69c878c26631aac60589"
+ },
+ "code_sha256": {
+  "scripts/extract_tasks.py": "fb3c208b375b801f6f60306ed2461a3cb8cecaa5fa24fa2df1d197127aba0009",
+  "src/batch_runner.py": "c1bdafd85122b3a58e3b1286ec470e6cef9ad926771087a97dd38acf16528469",
+  "scripts/spend_tracker.py": "189f44b62dbfe0af92f2818fb601f22b2936c85c3fa61e9fe916926689a2db67",
+  "src/task_extraction.py": "b8c2237ed9c691480334be6d959684fe574696766dfce37fdbc8246041050a7e",
+  "prompts/task_extraction_v2.txt": "ccc3565682df0ec5429123fe8901b69e69405812ad5180b55085d5f3ec0f3dc1",
+  "src/task_scoring.py": "2fde5330060eddd1e1e0a7115482a75c0124510308792e4edbb7d626b90a2e2f",
+  "scripts/score_tasks.py": "d74b967c70976c61ab3f19532bd48ce3fabd49d0079fc30311200eedd75389c0"
+ },
+ "unchanged_vs_reference": {
+  "labels_reference_v1": true,
+  "labels_source_v2": true,
+  "labels_lineage_v1": true,
+  "decision_checklist_reviewed": true,
+  "decision_checklist_original": true,
+  "consolidated_draft": true,
+  "source_E01_E13_copy": true,
+  "source_E14_E25_copy": true,
+  "eval_ids": true,
+  "eval_manifest": true,
+  "pilot_ids": true,
+  "pilot_manifest": true,
+  "postings_source": true,
+  "prompt": true,
+  "gate_source (src/task_extraction.py)": true,
+  "assembly_cli (scripts/extract_tasks.py)": false,
+  "batch_runner (src/batch_runner.py)": true,
+  "spend_tracker (scripts/spend_tracker.py)": true
+ },
+ "frozen_config": {
+  "verify_eval": "OK",
+  "schema_sha256": "1860cfecbdda9bfef97a41a45a6cb985be395e48a38084bfecf1321e53858772",
+  "gate_version": "gate_v2.2",
+  "prompt_sha256": "ccc3565682df0ec5429123fe8901b69e69405812ad5180b55085d5f3ec0f3dc1"
+ },
+ "run": {
+  "set": "eval25",
+  "run_dir": "data/batch/runs/tasks_v2_claude-sonnet-5-5_eval25",
+  "run_id": "task_extraction_v2_eval25",
+  "cache_dir": "cache/anthropic/task_extraction",
+  "smoke_run_dir": "data/batch/runs/tasks_v2_claude-sonnet-5-5_pilot30",
+  "smoke_snapshot": "data/batch/runs/_frozen_snapshots/tasks_v2_pilot30_smoke_pre_eval25_20261130",
+  "smoke_snapshot_manifest_sha256": "cf3c40861e4f7fbdca9730595ff0de97094bebe1392d964365b0502efd1be7f3",
+  "smoke_folder_matches_snapshot": true
+ },
+ "scoring": {
+  "scoring_version": "task_scoring_v2",
+  "rules_doc": "docs/task_scoring_rules_v2.md",
+  "rules_doc_sha256": "f8ba191f7076f93169670f6d8501a799aaff43ad680a190025ecae998e3f2972",
+  "code_sha256": {
+   "src/task_scoring.py": "2fde5330060eddd1e1e0a7115482a75c0124510308792e4edbb7d626b90a2e2f",
+   "scripts/score_tasks.py": "d74b967c70976c61ab3f19532bd48ce3fabd49d0079fc30311200eedd75389c0"
+  },
+  "constants": {
+   "STRICT_F1": 0.5,
+   "LENIENT_F1": 0.3,
+   "TIE_BREAK": 0.0001,
+   "BOOT_N": 10000,
+   "BOOT_SEED": 25,
+   "views": [
+    "raw",
+    "kept",
+    "accepted"
+   ],
+   "modes": [
+    "strict",
+    "lenient"
+   ],
+   "policies": [
+    "primary",
+    "sensitivity"
+   ]
+  },
+  "unsure_policy": "primary: two-stage assignment (certain rows first, then remaining predictions one-to-one to unsure rows); ONLY stage-2 one-to-one matches are neutral; every other unmatched prediction is FP; sensitivity: all rows ordinary gold",
+  "zero_task_postings": "predictions in gold complete_no_tasks postings are FP in overall precision (recall unaffected); separate 2x2 table kept",
+  "changes_vs_v1": [
+   "zero-task posting predictions counted as FP in overall precision (v1: posting skipped)",
+   "leftover predictions merely compatible with an unsure row are FP (v1: neutral)"
+  ]
+ },
+ "tests": {
+  "files": {
+   "tests/test_eval_run_separation.py": "00c3e0eba5244219eb2cd8a525838ad6f98899448dc087cb7e832d251f0412fc",
+   "tests/test_task_scoring.py": "e11cfdd75c05f6986dfa10e22d636d748b11b01e37988e3a06b51f6bf10579a5"
+  },
+  "full_suite": "180 passed in 6.36s",
+  "new_tests": "27 passed in 0.52s",
+  "mutation_checks": [
+   "eval25 forced into the shared smoke folder/id: 7 of 9 separation tests fail",
+   "joint (not two-stage) unsure assignment: certain-first test fails (checked on v1, logic unchanged in v2)",
+   "archived v1 scorer swapped in: the 3 new v2 regression tests + the updated views test fail (4 of 18)"
+  ]
+ },
+ "proposed_live": {
+  "commands": [
+   ".venv/bin/python scripts/extract_tasks.py verify-eval",
+   ".venv/bin/python scripts/extract_tasks.py run --set eval25 --live --max-usd 2.20",
+   ".venv/bin/python scripts/extract_tasks.py collect --set eval25 --live",
+   ".venv/bin/python scripts/score_tasks.py score"
+  ],
+  "requests": 25,
+  "worst_case_usd_offline": 2.070558,
+  "worst_case_max_one_posting_usd": 0.084186,
+  "run_spent_usd": 0,
+  "run_pending_usd": 0.0,
+  "run_cap_required_usd": 2.070558,
+  "proposed_max_usd": 2.2,
+  "all_spent_usd": 21.052789,
+  "all_pending_usd": 0.0,
+  "budget_usd": 25.0,
+  "budget_after_worst_case_usd": 23.123347,
+  "approved": false
+ },
+ "supersedes": {
+  "manifest": "data/task_extraction/eval25_execution_manifest_v1.json",
+  "sha256": "5c01f76f49a09c2ad85fedfe28147a6c4f12fe1fcda931b3e339a70b8d7bad0f",
+  "reason": "scorer corrections (task_scoring_v1 -> v2); CLI, labels, extraction settings unchanged",
+  "v1_scorer_archive": "data/task_extraction/frozen_code/task_scoring_v1",
+  "v1_scorer_archive_sha256": {
+   "data/task_extraction/frozen_code/task_scoring_v1/docs/task_scoring_rules_v1.md": "15445c2a0862079bd76407e6cd57694151fd9538c31d867dc6e6c5894322bc7e",
+   "data/task_extraction/frozen_code/task_scoring_v1/scripts/score_tasks.py": "880a6b09e1eb015686d53e7793e4f8b564d46ed7f2bee75f460ba6b2fb8ce20c",
+   "data/task_extraction/frozen_code/task_scoring_v1/src/__pycache__/task_scoring.cpython-311.pyc": "178e146cc15b180d7ff4cac2547d3b3e5c49cd44d0be5d0217b9991a3d0d90c6",
+   "data/task_extraction/frozen_code/task_scoring_v1/src/task_scoring.py": "39a7f2773701682fc50308c6d903e9c7393a70c98b7ef44d209ca381a0fd50cf"
+  }
+ }
+}

@@ -1,0 +1,13 @@
+# 2026-12-02: frozen files are hashed byte-for-byte; never convert their line endings on checkout
+prompts/*.txt -text
+data/task_extraction/** -text
+src/task_extraction.py -text
+src/batch_runner.py -text
+src/task_scoring.py -text
+scripts/extract_tasks.py -text
+scripts/score_tasks.py -text
+scripts/spend_tracker.py -text
+tests/test_eval_run_separation.py -text
+tests/test_task_scoring.py -text
+docs/task_scoring_rules_v2.md -text
+data/eval/spend_ledger.csv -text

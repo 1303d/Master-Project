@@ -1,0 +1,28 @@
+{
+ "created_at": "2026-11-25T00:18:36+00:00",
+ "method": "10 per sector, role groups round robin, order sha256('task_pilot_v1|posting_id')",
+ "source_file": "data/batch/batch3s_2000.csv",
+ "source_sha256": "c8712fa5af769a39a23de638519f8ebd71274e0e10ba49ca5c4dad98e7ccb828",
+ "pilot_file_sha256": "9f6dc60d4a6911f2a596c729399f79884c7bc59194aa769bff244559ecc88c9c",
+ "n": 30,
+ "by_sector": {
+  "AI/Data": 10,
+  "IT": 10,
+  "Legal": 10
+ },
+ "by_role_group": {
+  "IT management / DBA": 2,
+  "ML / AI engineer": 3,
+  "attorney / counsel": 3,
+  "cloud / devops / SRE": 2,
+  "compliance": 3,
+  "contracts": 2,
+  "data analyst": 3,
+  "data engineer": 2,
+  "data scientist": 2,
+  "paralegal / legal assistant": 2,
+  "security": 2,
+  "support / help desk": 2,
+  "systems / network admin": 2
+ }
+}
