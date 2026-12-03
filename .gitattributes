@@ -11,3 +11,6 @@ tests/test_eval_run_separation.py -text
 tests/test_task_scoring.py -text
 docs/task_scoring_rules_v2.md -text
 data/eval/spend_ledger.csv -text
+src/task_scoring_v3.py -text
+scripts/score_tasks_v3.py -text
+docs/task_scoring_rules_v3.md -text
