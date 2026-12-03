@@ -1,0 +1,62 @@
+{
+  "n_tasks": 148,
+  "canonical_v2": {
+    "status": {
+      "ok": 140,
+      "from_evidence": 8
+    },
+    "keys_changed": 10,
+    "distinct_keys_v1": 146,
+    "distinct_keys_v2": 148,
+    "changed": {
+      "work| -> work|vendor and users in planning": "E01:B33",
+      "work| -> work|vendor": "E01:B34",
+      "liais| -> liais|project stakeholders on ongoing basis": "E01:B36",
+      "configur|various network devices and services e.g -> configur|various network devices and services": "E01:B38",
+      "install|various network devices and services e.g -> install|various network devices and services": "E01:B39",
+      "work| -> work|director of infrastructure": "E02:B8",
+      "learn| -> learn|serve content is relevant": "E03:B13",
+      "collaborat| -> collaborat|colleagues on production search systems": "E03:B19",
+      "responsibl| -> responsibl|administration of user access and privileges": "E05:B8",
+      "assist| -> assist|client-related projects as needed": "E07:B19"
+    }
+  },
+  "prior": {
+    "role_groups_fallback_to_all_dwas": [],
+    "allowed_dwas_per_role_group": {
+      "ML / AI engineer": 32,
+      "attorney / counsel": 17,
+      "contracts": 17,
+      "data analyst": 27,
+      "data scientist": 16,
+      "paralegal / legal assistant": 30,
+      "security": 28,
+      "support / help desk": 35,
+      "systems / network admin": 47
+    }
+  },
+  "v1_thin_slice_consistency": {
+    "consistent": 14,
+    "matched": 33
+  },
+  "review_contracts_task_ids": [
+    "E06:B10"
+  ],
+  "chosen": "V5",
+  "review_rows": 40,
+  "review_same_ids_as_v1": true,
+  "models": {
+    "bge": {
+      "id": "BAAI/bge-small-en-v1.5",
+      "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"
+    },
+    "minilm": {
+      "id": "sentence-transformers/all-MiniLM-L6-v2",
+      "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
+    },
+    "bge_base": {
+      "id": "BAAI/bge-base-en-v1.5",
+      "revision": "a5beb1e3e68b9ab74eb54cfd186867f64f240e1a"
+    }
+  }
+}

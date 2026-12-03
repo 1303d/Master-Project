@@ -1,0 +1,149 @@
+task_id,canonical_key_v1,canonical_key_v2,canonical_status
+E01:B8,support|levels of it network and cloud/saas operations,support|levels of it network and cloud/saas operations,ok
+E01:B9,resolv|issues tiers of support have escalated,resolv|issues tiers of support have escalated,ok
+E01:B10,mentor|team members,mentor|team members,ok
+E01:B11,address|user needs,address|user needs,ok
+E01:B12,support|security evolution and compliance auditing,support|security evolution and compliance auditing,ok
+E01:B13,develop|programs/procedures,develop|programs/procedures,ok
+E01:B14,provid|technical expertise in network topology development,provid|technical expertise in network topology development,ok
+E01:B15,keep|abreast of technological changes,keep|abreast of technological changes,ok
+E01:B16,recommend|cloud/lan/wan products,recommend|cloud/lan/wan products,ok
+E01:B17,perform|formal assessments or audits of cloud and network infrastructure,perform|formal assessments or audits of cloud and network infrastructure,ok
+E01:B18,assist|in formal assessments or audits of cloud and network infrastructure,assist|in formal assessments or audits of cloud and network infrastructure,ok
+E01:B19,perform|cloud/lan/wan-related assignments,perform|cloud/lan/wan-related assignments,ok
+E01:B20,attend|classes and trade shows related,attend|classes and trade shows related,ok
+E01:B21,configur|network hardware and software,configur|network hardware and software,ok
+E01:B22,implement|network hardware and software,implement|network hardware and software,ok
+E01:B23,maintain|network hardware and software,maintain|network hardware and software,ok
+E01:B24,distribut|network hardware and software,distribut|network hardware and software,ok
+E01:B25,document|network hardware and software,document|network hardware and software,ok
+E01:B26,monitor|cloud connectivity performance,monitor|cloud connectivity performance,ok
+E01:B27,manag|cloud connectivity performance,manag|cloud connectivity performance,ok
+E01:B28,document|cloud connectivity performance,document|cloud connectivity performance,ok
+E01:B29,develop|disaster recovery procedures,develop|disaster recovery procedures,ok
+E01:B30,maintain|disaster recovery procedures,maintain|disaster recovery procedures,ok
+E01:B31,provid|second-level end-user support,provid|second-level end-user support,ok
+E01:B32,act|as internal consultant,act|as internal consultant,ok
+E01:B33,work|,work|vendor and users in planning,from_evidence
+E01:B34,work|,work|vendor,from_evidence
+E01:B35,ensur|hardening of systems and devices and patches are applied as necessary,ensur|hardening of systems and devices and patches are applied as necessary,ok
+E01:B36,liais|,liais|project stakeholders on ongoing basis,from_evidence
+E01:B37,monitor|system resource utilization,monitor|system resource utilization,ok
+E01:B38,configur|various network devices and services e.g,configur|various network devices and services,ok
+E01:B39,install|various network devices and services e.g,install|various network devices and services,ok
+E01:B40,perform|network maintenance and system upgrades,perform|network maintenance and system upgrades,ok
+E02:B8,work|,work|director of infrastructure,from_evidence
+E02:B9,switch|environment from multi-isp environment at three legacy brick and mortar locations,switch|environment from multi-isp environment at three legacy brick and mortar locations,ok
+E02:B10,sit|in on design and architectural planning meetings,sit|in on design and architectural planning meetings,ok
+E03:B8,build|technologies and tools,build|technologies and tools,ok
+E03:B9,handl|millions of queries daily,handl|millions of queries daily,ok
+E03:B10,architect|backend apis,architect|backend apis,ok
+E03:B11,produc|reusable,produc|reusable,ok
+E03:B12,develop|next generation of federated search systems,develop|next generation of federated search systems,ok
+E03:B13,learn|,learn|serve content is relevant,from_evidence
+E03:B14,sourc|results from multiple collections securities,sourc|results from multiple collections securities,ok
+E03:B15,improv|way we understand user needs,improv|way we understand user needs,ok
+E03:B16,design|metrics measure various aspects of search experience,design|metrics measure various aspects of search experience,ok
+E03:B17,implement|metrics measure various aspects of search experience,implement|metrics measure various aspects of search experience,ok
+E03:B18,enhanc|client experience,enhanc|client experience,ok
+E03:B19,collaborat|,collaborat|colleagues on production search systems,from_evidence
+E03:B20,writ|production quality code,writ|production quality code,ok
+E03:B21,test|production quality code,test|production quality code,ok
+E03:B22,maintain|production quality code,maintain|production quality code,ok
+E03:B23,improv|performance and maintainability of codebase,improv|performance and maintainability of codebase,ok
+E03:B24,improv|data pipelines,improv|data pipelines,ok
+E03:B25,optimiz|indexing time and query latency of search systems,optimiz|indexing time and query latency of search systems,ok
+E03:B26,train|search models and architectures,train|search models and architectures,ok
+E03:B27,evaluat|search models and architectures,evaluat|search models and architectures,ok
+E03:B28,represent|bloomberg at conferences and open-source communities,represent|bloomberg at conferences and open-source communities,ok
+E03:B29,demonstrat|technical leadership,demonstrat|technical leadership,ok
+E04:B8,design|reports,design|reports,ok
+E04:B9,develop|reports,develop|reports,ok
+E04:B10,test|reports,test|reports,ok
+E04:B11,generat|reports,generat|reports,ok
+E04:B12,review|data,review|data,ok
+E04:B13,revis|data,revis|data,ok
+E04:B14,format|data,format|data,ok
+E04:B15,analyz|data,analyz|data,ok
+E04:B16,creat|metrics,creat|metrics,ok
+E04:B17,develop|actionable recommendations,develop|actionable recommendations,ok
+E04:B18,identify|process improvements related,identify|process improvements related,ok
+E04:B19,manag|process improvements related,manag|process improvements related,ok
+E04:B20,implement|process improvements related,implement|process improvements related,ok
+E04:B21,identify|reporting needs,identify|reporting needs,ok
+E04:B22,work|closely,work|closely,ok
+E04:B23,assist|in data discovery,assist|in data discovery,ok
+E04:B24,train|new and existing staff on query development and usage,train|new and existing staff on query development and usage,ok
+E05:B8,responsibl|,responsibl|administration of user access and privileges,from_evidence
+E05:B9,troubleshoot|user access issues,troubleshoot|user access issues,ok
+E05:B10,provid|user level access,provid|user level access,ok
+E05:B11,assist|systems programmers in design and management of acf2 racf,assist|systems programmers in design and management of acf2 racf,ok
+E05:B12,execut|regulatory and operational control activities related,execut|regulatory and operational control activities related,ok
+E06:B8,prepar|contracts,prepar|contracts,ok
+E06:B9,negotiat|contracts,negotiat|contracts,ok
+E06:B10,review|contracts,review|contracts,ok
+E06:B11,handl|negotiation collaboration,handl|negotiation collaboration,ok
+E06:B12,engag|in full contract lifecycle planning stage,engag|in full contract lifecycle planning stage,ok
+E07:B8,provid|legal administration services,provid|legal administration services,ok
+E07:B9,prepar|board materials and regulatory filings,prepar|board materials and regulatory filings,ok
+E07:B10,manag|regulatory calendars,manag|regulatory calendars,ok
+E07:B11,provid|general legal,provid|general legal,ok
+E07:B12,oversee|other client-related matters,oversee|other client-related matters,ok
+E07:B13,prepar|client registration statement updates,prepar|client registration statement updates,ok
+E07:B14,distribut|client board and committee materials,distribut|client board and committee materials,ok
+E07:B15,prepar|minutes of client board and committee meetings,prepar|minutes of client board and committee meetings,ok
+E07:B16,maintain|contractual agreements and corporate governance documents,maintain|contractual agreements and corporate governance documents,ok
+E07:B17,manag|regulatory calendars and filing processes,manag|regulatory calendars and filing processes,ok
+E07:B18,assist|in development of legal administration procedures relating,assist|in development of legal administration procedures relating,ok
+E07:B19,assist|,assist|client-related projects as needed,from_evidence
+E07:B20,implement|day-,implement|day-,ok
+E07:B21,contact|clients regarding general information,contact|clients regarding general information,ok
+E07:B22,contact|members of team and internal teams regarding follow-up on inquiries,contact|members of team and internal teams regarding follow-up on inquiries,ok
+E08:B8,teach|data science,teach|data science,ok
+E08:B9,deliver|live sessions on various topics are relevant,deliver|live sessions on various topics are relevant,ok
+E08:B10,improv|session flow and delivery,improv|session flow and delivery,ok
+E08:B11,simplify|complex topics,simplify|complex topics,ok
+E08:B12,explain|complex topics in engaging manner,explain|complex topics in engaging manner,ok
+E08:B13,hav|regular discussions,hav|regular discussions,ok
+E08:B14,help|in onboarding and training other instructors and coaches,help|in onboarding and training other instructors and coaches,ok
+E10:B8,provid|technical support of hardware,provid|technical support of hardware,ok
+E10:B9,assist|end-users/customers in resolving it issues accurately and promptly,assist|end-users/customers in resolving it issues accurately and promptly,ok
+E10:B10,tak|detailed notes of problem user is experiencing,tak|detailed notes of problem user is experiencing,ok
+E10:B11,determin|steps they can take,determin|steps they can take,ok
+E10:B12,manag|flow of incoming support requests,manag|flow of incoming support requests,ok
+E10:B13,resolv|user's technical issues,resolv|user's technical issues,ok
+E10:B14,access|user's computer,access|user's computer,ok
+E10:B15,mak|changes,mak|changes,ok
+E10:B16,remot|into customer's computer,remot|into customer's computer,ok
+E10:B17,walk|user through steps they can take,walk|user through steps they can take,ok
+E10:B18,troubleshoot|network connectivity issues,troubleshoot|network connectivity issues,ok
+E10:B19,develop|productive customer relationship,develop|productive customer relationship,ok
+E10:B20,sustain|productive customer relationship,sustain|productive customer relationship,ok
+E10:B21,escalat|complex problems,escalat|complex problems,ok
+E10:B22,provid|supervisors or specialists,provid|supervisors or specialists,ok
+E10:B23,perform|system tests and updates after troubleshooting and necessary repairs,perform|system tests and updates after troubleshooting and necessary repairs,ok
+E10:B24,support|creation,support|creation,ok
+E11:B8,manag|stages of litigation,manag|stages of litigation,ok
+E11:B9,oversee|stages of litigation,oversee|stages of litigation,ok
+E11:B10,handl|broad range of real estate disputes,handl|broad range of real estate disputes,ok
+E11:B11,provid|expert legal advice,provid|expert legal advice,ok
+E11:B12,represent|clients in court or before government agencies,represent|clients in court or before government agencies,ok
+E11:B13,defend|clients,defend|clients,ok
+E11:B14,prosecut|defendants in real estate litigation,prosecut|defendants in real estate litigation,ok
+E11:B15,negotiat|settlements on behalf of clients,negotiat|settlements on behalf of clients,ok
+E11:B16,devis|effective litigation strategies,devis|effective litigation strategies,ok
+E11:B17,maintain|up-,maintain|up-,ok
+E12:B8,build|machine-learning models,build|machine-learning models,ok
+E12:B9,solv|critical and highly visible business problems,solv|critical and highly visible business problems,ok
+E12:B10,support|end-,support|end-,ok
+E12:B11,support|customer-centric design of solutions,support|customer-centric design of solutions,ok
+E13:B8,aggregat|data from multiple sources,aggregat|data from multiple sources,ok
+E13:B9,conduct|in-depth analysis of go-,conduct|in-depth analysis of go-,ok
+E13:B10,develop|dynamic dashboards in salesforce and other bi tools,develop|dynamic dashboards in salesforce and other bi tools,ok
+E13:B11,maintain|dynamic dashboards in salesforce and other bi tools,maintain|dynamic dashboards in salesforce and other bi tools,ok
+E13:B12,query|databases efficiently,query|databases efficiently,ok
+E13:B13,deliver|actionable insights drive strategic decision-making,deliver|actionable insights drive strategic decision-making,ok
+E13:B14,present|complex analysis in understandable manner,present|complex analysis in understandable manner,ok
+E13:B15,stay|abreast of industry trends and advancements in data analytics and bi tools,stay|abreast of industry trends and advancements in data analytics and bi tools,ok
+E13:B16,recommend|improvements,recommend|improvements,ok
+E13:B17,ensur|data integrity and compliance,ensur|data integrity and compliance,ok
