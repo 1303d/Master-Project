@@ -2,18 +2,19 @@
 
 Base (2026-12-02): files copied from Lochan's `feature/task-extraction-validation` at `a926c11` (files only, no history).
 - Done there: stage a (extraction, prompt `task_extraction_v2`), stage b (evidence gate `gate_v2.2`), and scorer `task_scoring_v2`.
-- Everything below is **not started**. Codebook: `docs/task_codebook_R1_R20.md` (rule text pending).
+- Thin slice results: `reports/task_taxonomy/2026-12-03-slice/summary.md` (module letters there follow the brief: f = O*NET map, e = emerging, g = task -> skill).
+- Stages without a slice result are **not started**. Codebook: `docs/task_codebook_R1_R20.md` (rule text pending).
 
 ## Stages
 
 | stage | what | status |
 |---|---|---|
-| c. Canonical form | One canonical verb + object per task (verb list, object head, keep tools / laws / documents as qualifiers) | not started |
-| d. Cross-posting dedup | Merge the same task across postings (canonical form + embedding check; stable `task_id`) | not started |
-| e. O\*NET activity mapping | Map tasks to O\*NET work activities (DWA → IWA → GWA); report coverage per level | not started |
-| f. Emerging-task clusters | Cluster tasks that map to no O\*NET activity (new / emerging work) | not started |
+| c. Canonical form | One canonical verb + object per task (verb list, object head, keep tools / laws / documents as qualifiers) | thin slice 2026-12-03 (148 gold tasks): works, caveats |
+| d. Cross-posting dedup | Merge the same task across postings (canonical form + embedding check; stable `task_id`) | thin slice 2026-12-03 (148 gold tasks): works |
+| e. O\*NET activity mapping | Map tasks to O\*NET work activities (DWA → IWA → GWA); report coverage per level | thin slice 2026-12-03 (148 gold tasks): weak (22% coverage; margin rule) |
+| f. Emerging-task clusters | Cluster tasks that map to no O\*NET activity (new / emerging work) | thin slice 2026-12-03 (148 gold tasks): list only; not a signal yet |
 | g. Stability tests | Seed, 80% subset and embedding-swap tests for stages d-f (same method as `reports/stability/`) | not started |
-| h. Task → skill links | Within the posting: link each task to the posting's own extracted skills. Score with lift / support across postings. No LLM matcher. | not started |
+| h. Task → skill links | Within the posting: link each task to the posting's own extracted skills. Score with lift / support across postings. No LLM matcher. | thin slice 2026-12-03 (148 gold tasks): works; lift Pending |
 | i. Level cues + seniority | `responsibility` (perform / assist / lead, already extracted) + seniority from `formatted_experience_level` (raw postings) | not started |
 
 ## Evaluation

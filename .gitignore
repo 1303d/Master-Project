@@ -93,3 +93,8 @@ reports/**/workbook_*.csv
 reports/it_ai_data_validation/
 / review_inputs/
 review_inputs/
+
+# 2026-12-03: external reference downloads (O*NET database text files; CC BY 4.0, see docs/onet_attribution.md)
+data/external/
+# 2026-12-03: review workbooks hold task text and evidence quotes (posting text); local + Downloads only
+reports/task_taxonomy/**/*.xlsx
