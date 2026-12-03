@@ -1,0 +1,40 @@
+{
+  "overall": {
+    "core": 2906,
+    "edge": 3621,
+    "loose": 1815
+  },
+  "members": 8342,
+  "noise_skills_excluded": 2612,
+  "topics_without_core": 140,
+  "loose_alt_beats_own": 219,
+  "skill_id_missing": 0,
+  "pairs_ever_coclustered": 1325525,
+  "checks": [
+    {
+      "skill_key": "wsus",
+      "topic_id": "T0005",
+      "strength": 0.6823,
+      "label": "edge",
+      "best_alt_topic": "T0006",
+      "best_alt_strength": 0.459
+    },
+    {
+      "skill_key": "financial reporting",
+      "topic_id": "T0278",
+      "strength": 0.3118,
+      "label": "loose",
+      "best_alt_topic": "T0281",
+      "best_alt_strength": 0.0438
+    },
+    {
+      "skill_key": "regulatory requirements",
+      "topic_id": "T0025",
+      "strength": 0.5052,
+      "label": "edge",
+      "best_alt_topic": "T0278",
+      "best_alt_strength": 0.1306
+    }
+  ],
+  "runtime_s": 3.7
+}

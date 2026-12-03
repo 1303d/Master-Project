@@ -1,0 +1,13 @@
+set,n,runs,every_run,some_runs,never
+baseline noise (343-topic run),2612,all_main,0,2612,0
+baseline noise (343-topic run),2612,T1_seed,521,1986,105
+baseline noise (343-topic run),2612,T2_boot,0,2602,10
+baseline noise (343-topic run),2612,T2_sub,0,2595,17
+baseline noise (343-topic run),2612,T3_knobs,501,2111,0
+baseline noise (343-topic run),2612,T7_minilm,872,0,1740
+final tool-layer noise (481 nodes),1714,all_main,0,1714,0
+final tool-layer noise (481 nodes),1714,T1_seed,334,1311,69
+final tool-layer noise (481 nodes),1714,T2_boot,0,1707,7
+final tool-layer noise (481 nodes),1714,T2_sub,0,1700,14
+final tool-layer noise (481 nodes),1714,T3_knobs,334,1380,0
+final tool-layer noise (481 nodes),1714,T7_minilm,523,0,1191

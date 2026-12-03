@@ -1,0 +1,79 @@
+{
+  "pin_check_identical_to_saved": true,
+  "consensus": {
+    "0.7": {
+      "pairs_with_share": 1325525,
+      "edges_ge_thr": 51970,
+      "largest_component": 97
+    },
+    "0.8": {
+      "pairs_with_share": 1325525,
+      "edges_ge_thr": 34695,
+      "largest_component": 73
+    }
+  },
+  "recommended": "nn15_mcs10",
+  "review_sample": [
+    {
+      "topic": 284,
+      "size": 14,
+      "subset_J": 0.367,
+      "top10": "federal regulations; 32 CFR 117; Code of Federal Regulations (Title 37); e911 regulations; FAA regulations; 35 U.S.C. \u00a7101; Federal Acquisition Regulations; federal and state rules and regulations; Federal Motor Carrier Safety Act; Federal Motor Carrier Safety Regulations"
+    },
+    {
+      "topic": 278,
+      "size": 30,
+      "subset_J": 0.549,
+      "top10": "regulatory compliance; financial reporting; regulatory strategy; regulatory reporting; regulatory advice; regulatory affairs; regulatory frameworks; regulatory environment; global CMC regulatory requirements; regulatory research"
+    },
+    {
+      "topic": 213,
+      "size": 10,
+      "subset_J": 0.291,
+      "top10": "schema design; schema definition; data schemas; backend database development; database schema definition; database schema creation; Glue schema registry; schema management; schema refinement; Schema Workbench"
+    },
+    {
+      "topic": 171,
+      "size": 29,
+      "subset_J": 0.517,
+      "top10": "documentation; system documentation; process documentation; design documentation; procedure documentation; operations documentation; documentation creation; design document creation; support documentation; data documentation"
+    },
+    {
+      "topic": 90,
+      "size": 19,
+      "subset_J": 0.48,
+      "top10": "computer vision; pattern recognition; image processing; OCR systems; object detection; object tracking; 3D computer vision; Advanced Pattern Recognition; image preprocessing; image analysis"
+    },
+    {
+      "topic": 13,
+      "size": 12,
+      "subset_J": 0.635,
+      "top10": "LLMs; LLMOps; LLM agents; LLM-based applications; LLM evaluation; LLM training; LLM applications; finetuning; LLM tuning; LLM serving"
+    },
+    {
+      "topic": 5,
+      "size": 46,
+      "subset_J": 0.79,
+      "top10": "backup; backup and recovery; database backups; system backups; backup strategies; Data Backup; WSUS; backup methodologies; system recovery; backup/restore procedures"
+    },
+    {
+      "topic": 104,
+      "size": 10,
+      "subset_J": 0.463,
+      "top10": "packet captures; network traffic analysis; packet analysis; Ethernet traffic analysis; network sniffer data analysis; network traffic monitoring; packet analytics; packet capture tools; packet manipulation; packet trace analysis"
+    },
+    {
+      "topic": 59,
+      "size": 17,
+      "subset_J": 0.399,
+      "top10": "root cause analysis; problem resolution; problem analysis; root cause identification; problem identification; diagnostic skills; incident troubleshooting; diagnostics; escalated problem resolution; problem investigation"
+    },
+    {
+      "topic": 25,
+      "size": 31,
+      "subset_J": 0.826,
+      "top10": "requirements gathering; requirements analysis; requirements translation; requirements documentation; requirements definition; requirements prioritization; data requirements documentation; non-functional requirements; regulatory requirements; functional requirements writing"
+    }
+  ],
+  "analysis_runtime_s": 45.1
+}

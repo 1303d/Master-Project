@@ -1,0 +1,131 @@
+role_group,skill_id,skill_name,tag,share,n_postings,flip_rate,borderline
+IT management / DBA,SKba830112c7,MS SQL,Optional,0.0588,51,0.444,True
+IT management / DBA,SK4dc2ef799b,mentoring,Optional,0.0588,51,0.443,True
+IT management / DBA,SKb86a569782,load balancing,Optional,0.0588,51,0.442,True
+IT management / DBA,SKebe0b74928,written communication,Core,0.2549,51,0.437,True
+IT management / DBA,SK9f23195940,access controls,Optional,0.0588,51,0.436,True
+IT management / DBA,SKe3d32170fe,database administration,Optional,0.2353,51,0.435,True
+IT management / DBA,SK6e1e6b20b0,database patching,Optional,0.0588,51,0.432,True
+IT management / DBA,SKba9a52e06a,PL/SQL,Optional,0.0588,51,0.43,True
+IT management / DBA,SKc8a16b493c,Bash,Optional,0.0588,51,0.429,True
+IT management / DBA,SK3d168e2386,database security,Optional,0.2353,51,0.427,True
+ML / AI engineer,SK3d37b86f17,chatbot development,Optional,0.0594,101,0.466,True
+ML / AI engineer,SK38369e94e8,MXNet,Optional,0.0594,101,0.456,True
+ML / AI engineer,SK9d5a4ca3e8,CI/CD pipelines,Optional,0.0594,101,0.453,True
+ML / AI engineer,SK908c34705b,Langchain,Optional,0.0594,101,0.448,True
+ML / AI engineer,SK27ceddc25b,machine learning frameworks,Optional,0.0594,101,0.446,True
+ML / AI engineer,SK4d863e1390,Hadoop,Optional,0.0594,101,0.444,True
+ML / AI engineer,SK28edd54889,code reviews,Optional,0.0594,101,0.441,True
+ML / AI engineer,SKc72b1d708d,prompt engineering,Optional,0.0594,101,0.441,True
+ML / AI engineer,SK166a63a389,Agile methodologies,Optional,0.0594,101,0.44,True
+ML / AI engineer,SK7f1c982e83,MongoDB,Optional,0.0594,101,0.437,True
+attorney / counsel,SK4382e14979,outside counsel management,Optional,0.0501,399,0.479,True
+attorney / counsel,SKd269403b17,arbitrations,Optional,0.0501,399,0.471,True
+attorney / counsel,SKf42b6b63b6,corporate governance,Optional,0.0501,399,0.47,True
+attorney / counsel,SKbb811f4bf4,deposition taking,not listed,0.0476,399,0.435,True
+attorney / counsel,SK60c58ad2ef,communication,Optional,0.2456,399,0.428,True
+attorney / counsel,SKbc7c7e9c9a,Microsoft Office,not listed,0.0476,399,0.427,True
+attorney / counsel,SKe244534b22,Excel,Optional,0.0526,399,0.393,True
+attorney / counsel,SK79eb805dd8,legal analysis,Optional,0.0526,399,0.375,True
+attorney / counsel,SK911224d5a2,leadership,not listed,0.0451,399,0.361,True
+attorney / counsel,SKe3d92827c0,Spanish,not listed,0.0451,399,0.345,True
+cloud / devops / SRE,SK48573897ca,ECS,Optional,0.0517,116,0.469,True
+cloud / devops / SRE,SKa6e5d713c8,Dynatrace,Optional,0.0517,116,0.468,True
+cloud / devops / SRE,SK4803a48955,debugging,Optional,0.0517,116,0.461,True
+cloud / devops / SRE,SK02b814fd52,system administration,Optional,0.0517,116,0.457,True
+cloud / devops / SRE,SK999f3e7a70,microservices,Optional,0.0517,116,0.456,True
+cloud / devops / SRE,SKd13bbbd92b,UNIX,Optional,0.0517,116,0.456,True
+cloud / devops / SRE,SK6e9b504d49,Google Cloud,Optional,0.0517,116,0.45,True
+cloud / devops / SRE,SK90de35a580,Node.js,Optional,0.0517,116,0.45,True
+cloud / devops / SRE,SK96caf97c8a,OpenShift,Optional,0.0517,116,0.446,True
+cloud / devops / SRE,SKc46e9771d2,CICD,Optional,0.0517,116,0.444,True
+compliance,SK43cde7d04f,control development,Optional,0.06,50,0.453,True
+compliance,SK23c19c9351,quality assurance,Optional,0.06,50,0.447,True
+compliance,SK0d08c623b1,root cause analysis,Optional,0.06,50,0.434,True
+compliance,SK8cb7ffac10,information security,Optional,0.06,50,0.432,True
+compliance,SKc1489025d4,policy development,Optional,0.06,50,0.426,True
+compliance,SK0ea69fa560,regulatory filings preparation,Optional,0.06,50,0.42,True
+compliance,SK76de5b0b02,PowerPoint,Optional,0.06,50,0.416,True
+compliance,SKf14093117a,prioritization,Optional,0.24,50,0.415,True
+compliance,SKbec7d1e846,relationship building,Optional,0.06,50,0.414,True
+compliance,SK1935d7b6e1,writing,Optional,0.06,50,0.411,True
+contracts,SK60c58ad2ef,communication,Core,0.3,10,0.396,True
+contracts,SKc51285a3a1,interpersonal skills,Core,0.3,10,0.395,True
+contracts,SK11a8825d67,verbal communication,Core,0.3,10,0.394,True
+contracts,SKfd421b9d2d,Outlook,Core,0.3,10,0.387,True
+contracts,SK0e09645951,problem-solving,Core,0.3,10,0.381,True
+contracts,SK0cfc4e0243,contract management,Core,0.3,10,0.375,True
+contracts,SK4e2b8ed72f,contract administration,not listed,0.2,10,0.342,True
+contracts,SKbe582e5d5f,multitasking,not listed,0.2,10,0.342,True
+contracts,SK0df139c8c2,redlining,not listed,0.2,10,0.329,True
+contracts,SK0e47c4d82d,contract preparation,not listed,0.2,10,0.329,True
+data analyst,SK2d1831e7c2,statistical methods,Optional,0.0526,228,0.463,True
+data analyst,SK75ad8fdc0b,data extraction,Optional,0.0526,228,0.463,True
+data analyst,SK2ef0ce7930,Redshift,Optional,0.0526,228,0.461,True
+data analyst,SKfbe2915367,forecasting,Optional,0.0526,228,0.456,True
+data analyst,SKa86d1aec98,pivot tables,Optional,0.0526,228,0.455,True
+data analyst,SK645563ff75,Word,Optional,0.0526,228,0.453,True
+data analyst,SK8ecf325a4a,Agile,Optional,0.0526,228,0.453,True
+data analyst,SK4cde84abea,Databricks,not listed,0.0482,228,0.441,True
+data analyst,SK1ce19a6f4f,oral communication,not listed,0.0482,228,0.434,True
+data analyst,SK4a1625c955,data integration,not listed,0.0482,228,0.425,True
+data engineer,SK911224d5a2,leadership,Optional,0.0524,210,0.483,True
+data engineer,SK7c515e2517,DynamoDB,Optional,0.0524,210,0.478,True
+data engineer,SK1ae4969aa6,big data,Optional,0.0524,210,0.476,True
+data engineer,SK80b3364deb,Azure,Optional,0.2476,210,0.467,True
+data engineer,SK3fb76ec47a,Jira,Optional,0.0524,210,0.464,True
+data engineer,SK23524be9db,Java,Core,0.2524,210,0.459,True
+data engineer,SKd73813ec75,critical thinking,Optional,0.0524,210,0.457,True
+data engineer,SK2668ebdfdd,data migration,Optional,0.0524,210,0.446,True
+data engineer,SKe68111d47f,MapReduce,not listed,0.0476,210,0.446,True
+data engineer,SK5f67e63ee7,Cassandra,not listed,0.0476,210,0.442,True
+data scientist,SK1b08ec3b94,data visualization,Optional,0.2441,127,0.481,True
+data scientist,SKbc5f3957f7,Transformers,Optional,0.0551,127,0.467,True
+data scientist,SK7cb06027e8,organization,Optional,0.0551,127,0.465,True
+data scientist,SK911224d5a2,leadership,Optional,0.0551,127,0.465,True
+data scientist,SK13cae7a51a,data analysis,Optional,0.2441,127,0.464,True
+data scientist,SK137e8aacf5,Large Language Models,Optional,0.0551,127,0.451,True
+data scientist,SK2f04e9aa54,storytelling,Optional,0.0551,127,0.448,True
+data scientist,SK0869133f80,data manipulation,Optional,0.0551,127,0.447,True
+data scientist,SK860afcbe89,mathematics,Optional,0.0551,127,0.447,True
+data scientist,SK6bdda2fd6a,predictive analytics,Optional,0.0551,127,0.443,True
+paralegal / legal assistant,SK02d7d34758,typing,Optional,0.0529,208,0.483,True
+paralegal / legal assistant,SKc138f7db2c,discovery request drafting,Optional,0.0529,208,0.456,True
+paralegal / legal assistant,SKd73813ec75,critical thinking,Optional,0.0529,208,0.448,True
+paralegal / legal assistant,SKf3649bebcf,legal terminology,Optional,0.0529,208,0.442,True
+paralegal / legal assistant,SK3459ca19d7,document production,not listed,0.0481,208,0.434,True
+paralegal / legal assistant,SKfbab88e1c6,confidentiality,not listed,0.0481,208,0.432,True
+paralegal / legal assistant,SK922c9fba37,legal procedures,not listed,0.0481,208,0.43,True
+paralegal / legal assistant,SKa918fb790e,Adobe Acrobat,not listed,0.0481,208,0.418,True
+paralegal / legal assistant,SKfb50cd6f8b,motion preparation,not listed,0.0481,208,0.415,True
+paralegal / legal assistant,SKb59f1cab86,docketing,not listed,0.0481,208,0.381,True
+security,SKd780042543,encryption,Optional,0.053,151,0.496,True
+security,SK331305fb3a,intrusion detection,Optional,0.053,151,0.474,True
+security,SKac4ec747f6,cybersecurity,Optional,0.053,151,0.472,True
+security,SKfc385582ed,application security,Optional,0.053,151,0.465,True
+security,SKb631cd7e34,HIPAA,Optional,0.053,151,0.46,True
+security,SK051595a66e,scripting,Optional,0.053,151,0.458,True
+security,SK742b0ee697,security operations,Optional,0.053,151,0.442,True
+security,SK61a135089e,LDAP,not listed,0.0464,151,0.438,True
+security,SK8ecf325a4a,Agile,Optional,0.053,151,0.429,True
+security,SK2eb99e528b,FedRAMP,not listed,0.0464,151,0.424,True
+support / help desk,SK5c860b3fa0,asset management,Optional,0.0536,168,0.478,True
+support / help desk,SKab7cc3c4c0,ITIL,Optional,0.0536,168,0.459,True
+support / help desk,SK2227ca34f7,decision making,Optional,0.0536,168,0.454,True
+support / help desk,SK5595578af5,DHCP,Optional,0.0536,168,0.453,True
+support / help desk,SK29ab05fe1d,coaching,Optional,0.0536,168,0.445,True
+support / help desk,SK0d08c623b1,root cause analysis,Optional,0.0536,168,0.436,True
+support / help desk,SK3314aaee39,change management,not listed,0.0476,168,0.416,True
+support / help desk,SKc3aaeca7d6,Windows 11,not listed,0.0476,168,0.412,True
+support / help desk,SK3509705ca5,O365,not listed,0.0476,168,0.407,True
+support / help desk,SK2c48861e69,Intune,not listed,0.0476,168,0.403,True
+systems / network admin,SKcf57801b33,QoS,Optional,0.0552,181,0.466,True
+systems / network admin,SK3bf875b6cc,load balancers,Optional,0.0552,181,0.458,True
+systems / network admin,SK416289d94a,server administration,Optional,0.0552,181,0.456,True
+systems / network admin,SKd73d4a8b6a,Fortinet,Optional,0.0552,181,0.456,True
+systems / network admin,SKfadec7d357,Wireshark,Optional,0.0552,181,0.443,True
+systems / network admin,SK211b482627,Hyper-V,Optional,0.0552,181,0.439,True
+systems / network admin,SKbd40c1acbb,technical documentation,Optional,0.0552,181,0.433,True
+systems / network admin,SKe244534b22,Excel,Optional,0.0552,181,0.431,True
+systems / network admin,SK0d08c623b1,root cause analysis,not listed,0.0497,181,0.43,True
+systems / network admin,SK75ada95d87,Terraform,not listed,0.0497,181,0.429,True

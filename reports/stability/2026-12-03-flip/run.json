@@ -1,0 +1,30 @@
+{
+  "chosen_cutoff": 0.25,
+  "inputs_sha256": {
+    "data\\batch\\batch3s_2000.csv": "c8712fa5af769a39a23de638519f8ebd71274e0e10ba49ca5c4dad98e7ccb828",
+    "data\\processed\\sprint3_batch3s_2026-11-18\\prepared_mentions.csv": "ea17ca0ee363ab3e90d04ee58ba5d4eccadf834d3999545eb278dda86a57dc98",
+    "data\\processed\\sprint3_batch3s_2026-11-18\\canonical_er\\aliases.csv": "7a309099cf8424482f3a9d9a55cf66dc1e71b28544cb3597e449fe6d7491825e",
+    "data\\processed\\sprint3_batch3s_2026-11-18\\canonical_er\\entity_resolution.csv": "d99fff96c3eed6c89a40ae531b9114d5e1dd80528b7905374f2ff50dc14d9395",
+    "data\\processed\\sprint3_batch3s_2026-11-18\\canonical_er\\unique_skills.csv": "f36318c1f8c761c5e552655a5c32735c90b8daf98a4dbeda331c398e020389b6"
+  },
+  "n_postings": 2000,
+  "n_mentions": 39821,
+  "n_postings_with_skills": 1995,
+  "constants": {
+    "OPTIONAL_FLOOR": 0.05,
+    "OPTIONAL_MIN_POSTINGS": 3,
+    "CANDIDATE_CUTOFFS": [
+      0.25,
+      0.33,
+      0.5
+    ],
+    "FLIP_RESAMPLES": 1000,
+    "FLIP_SEED": 20261203,
+    "BORDERLINE_FLIP": 0.1,
+    "MIN_MEDIAN_CORE": 5
+  },
+  "versions": {
+    "numpy": "2.2.6",
+    "pandas": "2.2.3"
+  }
+}
