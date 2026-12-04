@@ -19,6 +19,12 @@ nothing dropped) + three codebook checks, all review flags (a flagged kept row b
                              Purpose / manner / example clauses are not counted (R16).
 Posting level: no_tasks_conflict when no_tasks = true but tasks were returned, or false with none.
 
+gate_v3.1 (round 2, prompt v3.1) = gate_v3.0 with r11_verb_not_in_evidence replaced by
+  verb_not_in_evidence       R5/R19: the task's first-word lemma must appear in its evidence, OR R19 applies (an R19
+                             frame verb - use, utilize, work, collaborate, engage, interact, operate - is in the
+                             evidence); else flag. No R18 exception: R18 rows use the posting's own phrase.
+Posting-level completeness (src/task_completeness.py) is checked by the runner, not here.
+
 UI levels (code, not prompt): assist -> "With support", perform -> "Independently", lead -> "Leads others".
 Skill levels (Basic-Expert) are not assigned yet: "Pending".
 """
@@ -31,6 +37,10 @@ import task_scoring_v3 as SV
 
 PROMPT_VERSION = "task_extraction_v3"
 GATE_VERSION = "gate_v3.0"
+PROMPT_VERSION_3_1 = "task_extraction_v3_1"
+GATE_VERSION_3_1 = "gate_v3.1"
+GATES = {PROMPT_VERSION: GATE_VERSION, PROMPT_VERSION_3_1: GATE_VERSION_3_1}
+R19_FRAME_VERBS = {SV.verb_lemma(w) for w in ("use", "utilize", "work", "collaborate", "engage", "interact", "operate")}
 RULE_IDS = tuple(f"R{i}" for i in range(1, 21))
 UI_LEVEL = {"assist": "With support", "perform": "Independently", "lead": "Leads others"}
 SKILL_LEVEL_PENDING = "Pending"
@@ -78,12 +88,25 @@ def verb_in_evidence(task: str, evidence: str) -> bool:
     return not v or v in {SV.verb_lemma(w) for w in re.findall(r"[A-Za-z]+", evidence or "")}
 
 
-def v3_flags(item: dict, loc_type: str, evidence_text: str) -> list[str]:
+def _evidence_lemmas(evidence: str) -> set[str]:
+    return {SV.verb_lemma(w) for w in re.findall(r"[A-Za-z]+", evidence or "")}
+
+
+def verb_not_in_evidence(task: str, evidence: str) -> bool:
+    """gate_v3.1: True = flag. First-word lemma not in the evidence and no R19 frame verb in the evidence."""
+    v, ev = SV.main_verb(task), _evidence_lemmas(evidence)
+    return bool(v) and v not in ev and not (ev & R19_FRAME_VERBS)
+
+
+def v3_flags(item: dict, loc_type: str, evidence_text: str, gate_version: str = GATE_VERSION) -> list[str]:
     flags = []
     if loc_type in ("case_insensitive", "normalized", "fuzzy"):
         flags.append("r11_evidence_not_exact")
     noun_row = "R18" in (item.get("rules_applied") or [])
-    if loc_type != "none" and not noun_row and not verb_in_evidence(item["task"], evidence_text):
+    if gate_version == GATE_VERSION_3_1:
+        if loc_type != "none" and verb_not_in_evidence(item["task"], evidence_text):
+            flags.append("verb_not_in_evidence")
+    elif loc_type != "none" and not noun_row and not verb_in_evidence(item["task"], evidence_text):
         flags.append("r11_verb_not_in_evidence")
     comp = responsibility_r13(item["task"], evidence_text or item["evidence"])
     if comp != item.get("responsibility"):
@@ -93,13 +116,15 @@ def v3_flags(item: dict, loc_type: str, evidence_text: str) -> list[str]:
     return flags
 
 
-def gate(posting_id: str, text: str, answer: dict) -> list[dict]:
-    """One row per model item (nothing dropped): the v2 gate's rows + v3 fields and flags (see module docstring)."""
+def gate(posting_id: str, text: str, answer: dict, prompt_version: str = PROMPT_VERSION) -> list[dict]:
+    """One row per model item (nothing dropped): the v2 gate's rows + v3 fields and flags (see module docstring).
+    prompt_version picks the gate: v3 -> gate_v3.0, v3_1 -> gate_v3.1."""
+    gv = GATES[prompt_version]
     items = answer.get("tasks", []) if isinstance(answer, dict) else []
     no_tasks = answer.get("no_tasks") if isinstance(answer, dict) else None
     v2 = TE.gate(posting_id, text, {"tasks": [{k: it.get(k) for k in ("task", "evidence", "section", "responsibility")}
                                                if isinstance(it, dict) else it for it in items]},
-                 prompt_version=PROMPT_VERSION)
+                 prompt_version=prompt_version)
     conflict = (no_tasks is True and bool(items)) or (no_tasks is False and not items)
     out = []
     for row, it in zip(v2, items):
@@ -111,12 +136,12 @@ def gate(posting_id: str, text: str, answer: dict) -> list[dict]:
             if not extra_ok:
                 row["status"] = "rejected_schema"
             else:
-                flags += v3_flags({**it, "task": row["task"]}, row["evidence_match_type"], row["evidence_text"])
+                flags += v3_flags({**it, "task": row["task"]}, row["evidence_match_type"], row["evidence_text"], gv)
                 if conflict:
                     flags.append("no_tasks_conflict")
                 row["status"] = "review" if flags else "accepted"
         comp = responsibility_r13(row["task"], row.get("evidence_text") or row.get("evidence_model") or "")
-        out.append({**row, "gate_version": GATE_VERSION, "flags": "; ".join(dict.fromkeys(flags)),
+        out.append({**row, "gate_version": gv, "flags": "; ".join(dict.fromkeys(flags)),
                     "unsure": it.get("unsure"), "notes": it.get("notes", ""), "rules_applied": ";".join(rules),
                     "r13_computed": comp, "ui_level": UI_LEVEL.get(row["responsibility"], ""),
                     "skill_level": SKILL_LEVEL_PENDING, "no_tasks": no_tasks})

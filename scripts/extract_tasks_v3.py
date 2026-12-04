@@ -447,6 +447,299 @@ def cmd_errors(a):
         print(df[df.group == g].sort_values(["sheet", "id"]).head(2)[["side", "id", "task", "evidence"]].to_string(index=False))
 
 
+# ---------------------------------------------------------------- verb-choice breakdown (round 1, free)
+VERB_KINDS = ("a: model verb not in its evidence (R5)", "b: model kept an R19 frame verb (R19)",
+              "c: another verb from the same evidence")
+
+
+def verb_kind(model_item) -> str:
+    """Kind of one model (extra) item whose only problem is the verb. Fixed order: a, b, c."""
+    if model_item is None:
+        return VERB_KINDS[2]
+    if model_item.verb not in TE3._evidence_lemmas(model_item.evidence):
+        return VERB_KINDS[0]
+    if model_item.verb in TE3.R19_FRAME_VERBS:
+        return VERB_KINDS[1]
+    return VERB_KINDS[2]
+
+
+def verb_breakdown(postings: list[dict]) -> pd.DataFrame:
+    """Every verb-choice error (lenient match, no strict match): its kind comes from the model item (for a miss,
+    the model item it matches leniently)."""
+    out = []
+    for s in postings:
+        g, p = s["golds"], s["preds"]
+        sp, lp = SV.assign(g, p, True), SV.assign(g, p, False)
+        sg, spd = {i for i, _ in sp}, {j for _, j in sp}
+        for i, j in lp:
+            if i not in sg:
+                out.append({"sheet": s["sheet"], "side": "miss", "id": g[i].id, "pair": p[j].id,
+                            "kind": verb_kind(p[j]), "gold_verb": g[i].verb, "model_verb": p[j].verb})
+            if j not in spd:
+                out.append({"sheet": s["sheet"], "side": "extra", "id": p[j].id, "pair": g[i].id,
+                            "kind": verb_kind(p[j]), "gold_verb": g[i].verb, "model_verb": p[j].verb})
+    return pd.DataFrame(out).drop_duplicates(["side", "id"])
+
+
+def cmd_verb_breakdown(a):
+    texts, _ = CLI.postings_texts(MAIN_POSTINGS)
+    sheets, _ = CLI.load_gold(GOLD, texts, include_in_progress=True)
+    SV.test_guard([s["sheet"] for s in sheets], False)
+    ts, _ = preds_of(a.rep)
+    preds = items_of(ts, texts)
+    df = verb_breakdown([{**s, "preds": preds.get(s["posting_id"], [])} for s in sheets])
+    res = {"label": SV.TUNING_LABEL, "rep": a.rep, "n_items": len(df),
+           "by_side": df.side.value_counts().to_dict(),
+           "counts": {k: int((df.kind == k).sum()) for k in VERB_KINDS},
+           "examples": {k: df[df.kind == k].sort_values(["side", "sheet", "id"]).drop_duplicates("sheet").head(2)[
+               ["sheet", "side", "id", "pair", "gold_verb", "model_verb"]].to_dict("records") for k in VERB_KINDS},
+           "rule": "kind from the model item: a = its first-word lemma is not in its evidence; b = that lemma is an "
+                   "R19 frame verb (use, utilize, work, collaborate, engage, interact, operate); c = otherwise"}
+    OUT.mkdir(parents=True, exist_ok=True)
+    (OUT / f"run{a.rep}_verb_breakdown_TUNING.json").write_text(json.dumps(res, indent=1), encoding="utf-8")
+    print(json.dumps(res, indent=1))
+
+
+# ---------------------------------------------------------------- round 2 (prompt v3.1, Sonnet + Haiku, retry)
+import task_completeness as TC  # noqa: E402
+
+PROMPT_3_1 = ROOT / "prompts/task_extraction_v3_1.txt"
+MODELS = {"sonnet": "claude-sonnet-5-5", "haiku": "claude-haiku-5-5"}
+SET2 = "tuning13_r2"
+OUT2 = ROOT / "reports/task_extraction_v3/2026-12-03-round2"
+FULL_N = 2000
+
+
+def run_id2(m: str, rep: int, attempt: int = 1) -> str:
+    return f"task_extraction_v3_1_{m}_tuning13_rep{rep}" + ("_retry" if attempt == 2 else "")
+
+
+ROUND2_RUN_IDS = [run_id2(m, r, a) for m in MODELS for r in (1, 2) for a in (1, 2)]
+
+
+def settings2(rep: int, attempt: int = 1) -> dict:
+    """Same request params for every attempt and replicate; only the local cache key differs."""
+    s = {"prompt_version": TE3.PROMPT_VERSION_3_1, "effort": EFFORT, "max_tokens": MAX_TOKENS, "batch": True,
+         "system_cache_control": "ephemeral_5m", "thinking": "model default (adaptive)",
+         "temperature": "not sent (Sonnet 5.5 and Haiku 5.5 reject non-default sampling values)",
+         "structured_output": "json_schema strict", "schema_sha256": BR.schema_sha256(TE3.SCHEMA), "replicate": rep}
+    return {**s, "attempt": 2} if attempt == 2 else s
+
+
+def runner2(m: str, rep: int, attempt: int = 1, runs: Path = RUNS, cache: Path = CACHE) -> BR.BatchRunner:
+    name = f"tasks_v3_1_{MODELS[m]}_{SET2}_rep{rep}" + ("_retry" if attempt == 2 else "")
+    return BR.BatchRunner(runs / name, cache, MODELS[m], PROMPT_3_1.read_text(encoding="utf-8"), TE3.SCHEMA,
+                          settings2(rep, attempt), MAX_TOKENS, EFFORT, check=lambda ans, c: TE3.schema_problem(ans))
+
+
+def round2_runners() -> list[BR.BatchRunner]:
+    return [runner2(m, r, a) for m in MODELS for r in (1, 2) for a in (1, 2)]
+
+
+def attempts(R1: BR.BatchRunner, R2: BR.BatchRunner, p: pd.DataFrame) -> dict:
+    """{posting_id: (duty_sentences, first state, retry state)}; states from task_completeness.attempt_state."""
+    f1, f2 = R1.failures(), R2.failures()
+    out = {}
+    for r in p.itertuples():
+        nd = TC.duty_sentences(r.description)["n"]
+        out[r.posting_id] = (nd, TC.attempt_state(R1.cached(r.description), f1, r.posting_id, nd),
+                             TC.attempt_state(R2.cached(r.description), f2, r.posting_id, nd))
+    return out
+
+
+def retry_ids(R2: BR.BatchRunner, att: dict, req: dict) -> list[str]:
+    """Incomplete first answers with no retry answer, no retry in flight / reserved: each is re-sent ONCE."""
+    pl = R2.plan({c: req[c] for c in att})
+    busy = set(pl["in_flight"]) | set(pl["blocked_intent"])
+    return [c for c, (_, first, retry) in att.items()
+            if first is not None and first["reasons"] and retry is None and c not in busy]
+
+
+def submit2(client, R: BR.BatchRunner, req: dict, ids: list[str]) -> str | None:
+    """count_tokens -> worst case -> caps (this prompt = all round-2 run ids, retries included) -> reserve -> send."""
+    sub = {c: req[c] for c in ids}
+    R.lock()
+    try:
+        R.resolve_intents(None)
+        failed = {f["custom_id"] for f in R.failures()}
+        todo = [c for c in R.plan(sub)["todo"] if c not in failed]      # a failed attempt is never re-sent
+        if not todo:
+            return None
+        n_in = [client.messages.count_tokens(**{k: v for k, v in R.params(sub[c]).items() if k != "max_tokens"})
+                .input_tokens for c in todo]
+        new = {c: X.worst_case_usd(R.model, n, MAX_TOKENS) for c, n in zip(todo, n_in)}
+        print(f"{R.run_dir.name}: count_tokens input {sum(n_in):,}; worst case ${sum(new.values()):.4f}")
+        with K.lock(KEY):
+            caps(sum(new.values()), round2_runners(), ROUND2_RUN_IDS)
+            intent = R.reserve(sub, todo, new)
+        bid = R.send(client, intent, sub)
+        print(f"submitted {bid} ({len(todo)} requests)")
+        return bid
+    finally:
+        R.unlock()
+
+
+def cmd_round2(a):
+    """Idempotent step: collect ended batches, send first attempts, send ONE retry per incomplete posting, assemble.
+    Repeat until every posting is complete / retried_ok / needs_review."""
+    p = tuning_postings()
+    refuse_held_out(p.posting_id, Q.default_ids())
+    R1, R2 = runner2(a.model, a.rep, 1), runner2(a.model, a.rep, 2)
+    req = dict(zip(p.posting_id, p.description))
+    if a.live:
+        client = live_client()
+        for R, att in ((R1, 1), (R2, 2)):
+            R.lock()
+            try:
+                rid = run_id2(a.model, a.rep, att)
+                print(R.run_dir.name, R.collect(client, req, lambda c, u, eid, rid=rid, mod=R.model:
+                                                 K.record(KEY, rid, mod, c, u, eid)))
+            finally:
+                R.unlock()
+        submit2(client, R1, req, list(req))
+        retry = retry_ids(R2, attempts(R1, R2, p), req)
+        if retry:
+            print("retry (incomplete first answers):", retry)
+            submit2(client, R2, req, retry)
+    else:
+        print("plan first:", {k: len(v) for k, v in R1.plan(req).items()},
+              "| retry candidates:", retry_ids(R2, attempts(R1, R2, p), req))
+    assemble2(a.model, a.rep, p)
+
+
+def assemble2(m: str, rep: int, p: pd.DataFrame, held: set[str] | None = None) -> pd.DataFrame:
+    """Both attempts gated (gate_v3.1) and kept in task_statements_all.csv (column attempt); the chosen attempt per
+    posting (task_completeness.choose) goes to task_statements.csv; posting_status.csv has the completeness record."""
+    R1, R2 = runner2(m, rep, 1), runner2(m, rep, 2)
+    att = attempts(R1, R2, p)
+    texts = dict(zip(p.posting_id, p.description))
+    rows, status = [], []
+    for pid, (nd, first, retry) in att.items():
+        use, comp = TC.choose(first, retry)
+        for name, st, R in (("first", first, R1), ("retry", retry, R2)):
+            if st is None or st.get("output") is None:
+                continue
+            c = R.cached(texts[pid]) or {}
+            g = TE3.gate(pid, texts[pid], st["output"], prompt_version=TE3.PROMPT_VERSION_3_1)
+            rows += [{**x, "model": R.model, "batch_id": c.get("batch_id", ""), "request_custom_id": pid,
+                      "attempt": name, "used": name == use} for x in g]
+        ch = {"first": first, "retry": retry}.get(use) or {}
+        out = ch.get("output") or {}
+        status.append({"posting_id": pid, "status": comp, "duty_sentences": nd, "used_attempt": use or "",
+                       "first_n_tasks": None if first is None else first["n_tasks"],
+                       "first_stop_reason": None if first is None else first["stop_reason"],
+                       "first_reasons": "" if first is None else ";".join(first["reasons"]),
+                       "retry_sent": retry is not None or pid in set(R2.plan({pid: texts[pid]})["in_flight"]),
+                       "retry_n_tasks": None if retry is None else retry["n_tasks"],
+                       "retry_reasons": "" if retry is None else ";".join(retry["reasons"]),
+                       "no_tasks": out.get("no_tasks"), "posting_flags": ";".join(
+                           TE3.posting_flags(out) + (["needs_review"] if comp == "needs_review" else []))})
+    cols = TE3.ROW_COLUMNS + ["model", "batch_id", "request_custom_id", "attempt", "used"]
+    ts_all = pd.DataFrame(rows, columns=cols)
+    sd = pd.DataFrame(status)
+    held = Q.default_ids() if held is None else held
+    ts_all, ts_q = Q.split(ts_all, held)
+    sd, _ = Q.split(sd, held)
+    Q.seal(ts_q, R1.run_dir.name)
+    R1.run_dir.mkdir(parents=True, exist_ok=True)
+    ts = ts_all[ts_all.used.astype(bool)]
+    ts_all.to_csv(R1.run_dir / "task_statements_all.csv", index=False)
+    ts.to_csv(R1.run_dir / "task_statements.csv", index=False)
+    sd.to_csv(R1.run_dir / "posting_status.csv", index=False)
+    print(f"assembled {m} rep{rep}: postings {sd.status.value_counts().to_dict() if len(sd) else {}}; "
+          f"rows used {len(ts)} of {len(ts_all)} -> {R1.run_dir}")
+    return ts
+
+
+def preds2(m: str, rep: int) -> tuple[pd.DataFrame, Path]:
+    path = runner2(m, rep).run_dir / "task_statements.csv"
+    if Q.is_quarantine_path(path):
+        sys.exit("STOP: quarantined outputs are opened only through src/task_quarantine.open_sealed")
+    return pd.read_csv(path, dtype=str, keep_default_na=False), path
+
+
+def cmd_score2(a):
+    texts, sectors = CLI.postings_texts(MAIN_POSTINGS)
+    ts, path = preds2(a.model, a.rep)
+    res = CLI.run(GOLD, texts, sectors, ts, include_in_progress=True, pred_path=path)
+    kept = ts[ts.status.isin(SV.KEPT_STATUSES)]
+    st = pd.read_csv(path.with_name("posting_status.csv"), dtype=str, keep_default_na=False)
+    e09 = tuning_postings().set_index("sheet").posting_id["E09"]
+    rids = {run_id2(a.model, a.rep, 1), run_id2(a.model, a.rep, 2)}
+    led = [r for r in K.rows(KEY) if r["run_id"] in rids]
+    fl = lambda d: pd.Series([f.split(":")[0] for x in d["flags"] for f in x.split("; ") if f]).value_counts().to_dict()
+    res["v3_1"] = {"label": res["label"], "model": MODELS[a.model], "rep": a.rep, "gate": TE3.GATE_VERSION_3_1,
+                   "statuses": ts.status.value_counts().to_dict(), "gate_flags_by_type (all rows)": fl(ts),
+                   "gate_flags_by_type (kept rows)": fl(kept),
+                   "completeness": st.status.value_counts().to_dict(),
+                   "retries": st[st.retry_sent == "True"][["posting_id", "first_reasons", "first_n_tasks",
+                                                           "duty_sentences", "retry_n_tasks", "retry_reasons",
+                                                           "status"]].to_dict("records"),
+                   "E09": {"posting_id": e09, "gold": "NONE", "model_no_tasks": st.set_index("posting_id").no_tasks.get(e09),
+                           "model_rows": int((ts.posting_id == e09).sum()),
+                           "model_kept_rows": int((kept.posting_id == e09).sum())},
+                   "actual_cost_usd": round(sum(float(r["usd"]) for r in led), 6),
+                   "actual_cost_first_attempts_usd": round(sum(float(r["usd"]) for r in led
+                                                               if r["run_id"] == run_id2(a.model, a.rep, 1)), 6),
+                   "responses": len(led), "postings": len(st),
+                   "tokens": {k: sum(int(r[k]) for r in led) for k in ("input_tokens", "cache_write_5m", "cache_read",
+                                                                      "output_tokens")}}
+    OUT2.mkdir(parents=True, exist_ok=True)
+    f = OUT2 / f"{a.model}_rep{a.rep}_score_TUNING.json"
+    f.write_text(json.dumps(res, indent=2), encoding="utf-8")
+    print(CLI.summary(res))
+    print(json.dumps({k: v for k, v in res["v3_1"].items() if k != "retries"}, indent=1))
+    print("written:", f)
+
+
+def cmd_agreement2(a):
+    texts, _ = CLI.postings_texts(MAIN_POSTINGS)
+    p = tuning_postings()
+    (t1, _), (t2, _) = preds2(a.model, 1), preds2(a.model, 2)
+    res = agreement(items_of(t1, texts), items_of(t2, texts), list(p.posting_id))
+    res["only_in_run1"] = [f"run1:{i}" for i in res["only_in_run1"]]
+    res["only_in_run2"] = [f"run2:{i}" for i in res["only_in_run2"]]
+    OUT2.mkdir(parents=True, exist_ok=True)
+    (OUT2 / f"{a.model}_agreement_rep2_vs_rep1.json").write_text(json.dumps(res, indent=1), encoding="utf-8")
+    print(json.dumps({k: v for k, v in res.items() if k != "per_posting"}, indent=1))
+
+
+def model_rule(s: dict, h: dict) -> dict:
+    """Fixed in the brief before the runs. s / h: {'f1': mean strict F1 of rep 1 and rep 2 vs gold,
+    'agree': strict F1 of rep 2 scored against rep 1}. Haiku if both conditions hold, else Sonnet."""
+    c1 = h["f1"] >= s["f1"] - 0.03 - 1e-12
+    c2 = h["agree"] >= s["agree"] - 0.02 - 1e-12
+    return {"haiku_f1_within_0.03": c1, "haiku_agreement_ge_sonnet_minus_0.02": c2,
+            "choice": MODELS["haiku"] if c1 and c2 else MODELS["sonnet"]}
+
+
+def cmd_decide(_a):
+    p = tuning_postings()
+    full = pd.read_csv(MAIN_POSTINGS, usecols=["description"], encoding="utf-8-sig", keep_default_na=False)
+    ratio = float(full.description.str.len().mean() / p.description.str.len().mean())
+    led = K.rows(KEY)
+    per, cost = {}, {}
+    for m in MODELS:
+        sc = [json.loads((OUT2 / f"{m}_rep{r}_score_TUNING.json").read_text()) for r in (1, 2)]
+        ag = json.loads((OUT2 / f"{m}_agreement_rep2_vs_rep1.json").read_text())
+        f1s = [x["micro"]["strict"]["f1"] for x in sc]
+        per[m] = {"f1": float(np.mean(f1s)), "f1_rep1": f1s[0], "f1_rep2": f1s[1], "agree": ag["strict"]["f1"]}
+        usd = sum(float(r["usd"]) for r in led if r["run_id"] in {run_id2(m, k, t) for k in (1, 2) for t in (1, 2)})
+        pp = usd / (2 * len(p))
+        cost[m] = {"usd_round2_incl_retries": round(usd, 6), "posting_runs": 2 * len(p),
+                   "usd_per_posting": round(pp, 6), "projected_2000_usd": round(pp * FULL_N * ratio, 2)}
+    res = {"label": SV.TUNING_LABEL, "rule": "Haiku 5.5 if its strict F1 >= Sonnet's - 0.03 AND its run-to-run strict "
+                                             "F1 >= Sonnet's - 0.02; else Sonnet 5.5. Strict F1 = mean of rep 1 and "
+                                             "rep 2 vs gold; run-to-run = rep 2 scored against rep 1.",
+           "models": per, **model_rule(per["sonnet"], per["haiku"]),
+           "cost": cost, "length_ratio_2000_vs_E01_E13": round(ratio, 4),
+           "mean_chars": {"batch3s_2000": round(float(full.description.str.len().mean()), 1),
+                          "E01_E13": round(float(p.description.str.len().mean()), 1)}}
+    OUT2.mkdir(parents=True, exist_ok=True)
+    (OUT2 / "model_decision.json").write_text(json.dumps(res, indent=1), encoding="utf-8")
+    print(json.dumps(res, indent=1))
+
+
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -454,14 +747,23 @@ def main():
     sub.add_parser("join-check")
     sub.add_parser("dry-run")
     sub.add_parser("agreement")
-    for n in ("run", "collect", "score", "errors"):
+    for n in ("run", "collect", "score", "errors", "verb-breakdown"):
         r = sub.add_parser(n)
         r.add_argument("--rep", type=int, choices=(1, 2), required=True)
         if n in ("run", "collect"):
             r.add_argument("--live", action="store_true")
+    for n in ("round2", "score2", "agreement2"):
+        r = sub.add_parser(n)
+        r.add_argument("--model", choices=tuple(MODELS), required=True)
+        if n != "agreement2":
+            r.add_argument("--rep", type=int, choices=(1, 2), required=True)
+        if n == "round2":
+            r.add_argument("--live", action="store_true")
+    sub.add_parser("decide")
     a = ap.parse_args()
     {"join-check": cmd_join_check, "dry-run": cmd_dry_run, "run": run, "collect": collect, "score": cmd_score,
-     "agreement": cmd_agreement, "errors": cmd_errors}[a.cmd](a)
+     "agreement": cmd_agreement, "errors": cmd_errors, "verb-breakdown": cmd_verb_breakdown, "round2": cmd_round2,
+     "score2": cmd_score2, "agreement2": cmd_agreement2, "decide": cmd_decide}[a.cmd](a)
 
 
 if __name__ == "__main__":

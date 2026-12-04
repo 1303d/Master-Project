@@ -1,7 +1,8 @@
 """The ONE place that says where the secrets file is (API keys, DB URL, UI password).
 
-It lives OUTSIDE C:\\master, because C:\\master is a Google Drive sync root (moved 2026-11-15).
-Default: %USERPROFILE%\\secrets\\taxonomy.env. Override with the environment variable TAXONOMY_ENV_FILE.
+Default: C:\\master\\.env (moved into the repo 2026-12-03, after Google Drive was uninstalled; gitignored by .gitignore).
+Absolute path, so the git worktrees (C:\\master-*) use the same file. Override with the environment variable
+TAXONOMY_ENV_FILE.
 Documented in CLAUDE.md ("Secrets file"). Never print, log or commit its contents.
 """
 import os
@@ -9,7 +10,7 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 
-ENV_FILE = Path(os.getenv("TAXONOMY_ENV_FILE", str(Path.home() / "secrets" / "taxonomy.env")))
+ENV_FILE = Path(os.getenv("TAXONOMY_ENV_FILE", r"C:\master\.env"))
 
 
 def load():

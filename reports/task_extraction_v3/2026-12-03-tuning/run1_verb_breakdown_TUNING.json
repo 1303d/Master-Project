@@ -1,0 +1,54 @@
+{
+ "label": "TUNING - not a test score",
+ "rep": 1,
+ "n_items": 17,
+ "by_side": {
+  "extra": 9,
+  "miss": 8
+ },
+ "counts": {
+  "a: model verb not in its evidence (R5)": 0,
+  "b: model kept an R19 frame verb (R19)": 11,
+  "c: another verb from the same evidence": 6
+ },
+ "examples": {
+  "a: model verb not in its evidence (R5)": [],
+  "b: model kept an R19 frame verb (R19)": [
+   {
+    "sheet": "E01",
+    "side": "extra",
+    "id": "li_3889761039:task:26",
+    "pair": "E01:B35",
+    "gold_verb": "ensur",
+    "model_verb": "work"
+   },
+   {
+    "sheet": "E10",
+    "side": "extra",
+    "id": "li_3905332247:task:1",
+    "pair": "E10:B8",
+    "gold_verb": "provid",
+    "model_verb": "operat"
+   }
+  ],
+  "c: another verb from the same evidence": [
+   {
+    "sheet": "E05",
+    "side": "extra",
+    "id": "li_3906200102:task:1",
+    "pair": "E05:B8",
+    "gold_verb": "responsibl",
+    "model_verb": "administration"
+   },
+   {
+    "sheet": "E06",
+    "side": "extra",
+    "id": "li_3901947061:task:1",
+    "pair": "E06:B8",
+    "gold_verb": "prepar",
+    "model_verb": "serv"
+   }
+  ]
+ },
+ "rule": "kind from the model item: a = its first-word lemma is not in its evidence; b = that lemma is an R19 frame verb (use, utilize, work, collaborate, engage, interact, operate); c = otherwise"
+}
