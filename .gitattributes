@@ -14,3 +14,10 @@ data/eval/spend_ledger.csv -text
 src/task_scoring_v3.py -text
 scripts/score_tasks_v3.py -text
 docs/task_scoring_rules_v3.md -text
+# 2026-12-04: O*NET mapping v3 frozen files
+src/task_taxonomy/onet_v3.py -text
+src/task_taxonomy/occupation_sets.py -text
+src/task_taxonomy/onet_map.py -text
+src/task_taxonomy/embed.py -text
+scripts/task_taxonomy_onet_v3.py -text
+config/role_onet_map_v2.csv -text

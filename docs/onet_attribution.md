@@ -10,5 +10,7 @@ USDOL/ETA has not approved, endorsed or tested these changes.
 - Downloaded 2026-12-03 to `data/external/onet/31.0/` (gitignored). Version, URL, date and file hashes:
   `data/external/onet/onet_31.0_manifest.json`, copied into `reports/task_taxonomy/2026-12-03-slice/metrics.json` (`inputs.onet`).
 - Files used: Task Statements, Tasks to DWAs, GWAs to IWAs to DWAs, GWAs to IWAs, Work Activities, Occupation Data.
+  Since 2026-12-04 (O*NET mapping v3) also 'Job Titles.txt' (31.0's name for 'Alternate Titles.txt'; same zip, hash in
+  the manifest) to match posting titles to occupations.
   O*NET 31.0 has no separate "DWA Reference" / "IWA Reference" files; the two "GWAs to IWAs" files hold the same IDs
   and titles.
