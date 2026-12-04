@@ -57,6 +57,7 @@ data/eval/*
 !data/eval/LOG.md
 !data/eval/SPEND.md
 !data/eval/spend_ledger.csv
+!data/eval/spend_ledger_key2.csv
 
 # Sprint 5 production batch: posting text local only; ID list in git
 data/batch/*
@@ -98,3 +99,6 @@ review_inputs/
 data/external/
 # 2026-12-03: review workbooks hold task text and evidence quotes (posting text); local + Downloads only
 reports/task_taxonomy/**/*.xlsx
+# 2026-12-03: task extraction v3 (task text / evidence in xlsx; held-out outputs sealed locally)
+reports/task_extraction_v3/**/*.xlsx
+data/quarantine/

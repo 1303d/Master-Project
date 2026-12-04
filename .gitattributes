@@ -21,3 +21,4 @@ src/task_taxonomy/onet_map.py -text
 src/task_taxonomy/embed.py -text
 scripts/task_taxonomy_onet_v3.py -text
 config/role_onet_map_v2.csv -text
+data/eval/spend_ledger_key2.csv -text
