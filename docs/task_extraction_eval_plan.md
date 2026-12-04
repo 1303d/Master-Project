@@ -135,3 +135,12 @@ The sections above are Lochan's original plan, kept unchanged. This section repl
 - **Scorer matching:** evidence overlap + main verb, not exact task text. This is a **required change**: the current
   `task_scoring_v2` (`src/task_scoring.py`) matches on evidence overlap + content-stem F1 of the task text. The new
   rule needs a new scorer version, frozen before the test set is scored.
+
+## 9. Update 2026-12-03 (Dhanush): the task TEST set is E14-E25 only
+
+- `data/eval/FROZEN.txt` forbids extraction runs on the 30 surprise postings. So the task TEST set is **E14-E25 only
+  (12 postings)**. It is scored once, with scorer v3 `--test-run`, after their R1-R20 labels exist.
+- The S01-S30 sheets in `data/eval/task_gold/task_gold_TEST_blank.xlsx` (the surprise postings) are **not labelled and
+  not used**.
+- The E14-E25 outputs of the full run (frozen config `data/task_extraction/extraction_v3_1_manifest.json`) are sealed
+  under `data/quarantine/` (`src/task_quarantine.py`) and opened only for that one scoring.

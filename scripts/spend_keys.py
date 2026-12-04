@@ -3,7 +3,8 @@ manifests); this module only adds a second ledger for the new key and reuses spe
 
 key1  the old key: data/eval/spend_ledger.csv, $21.1978 recorded (~$21.20). Not written by this module.
 key2  the professor's shared class key from 2026-12-03: data/eval/spend_ledger_key2.csv, every row key_label "key2".
-      Team budget on key2 = $25 (PROVISIONAL, pending the professor's confirmation of our share).
+      No team cap on key2 (confirmed 2026-12-03): budget_usd = inf. Spend is limited per prompt / per job
+      (e.g. the full v3.1 run: $30, scripts/extract_full_v3_1.py).
 
 The key itself is never read, printed or stored here; only the label of the key in use.
 """
@@ -19,8 +20,8 @@ ROOT = Path(__file__).resolve().parents[1]
 KEYS = {
     "key1": {"ledger": ROOT / "data/eval/spend_ledger.csv", "budget_usd": 25.0, "provisional": False,
              "note": "old key; $21.1978 recorded; not written here"},
-    "key2": {"ledger": ROOT / "data/eval/spend_ledger_key2.csv", "budget_usd": 25.0, "provisional": True,
-             "note": "professor's shared class key (2026-12-03); team budget provisional"},
+    "key2": {"ledger": ROOT / "data/eval/spend_ledger_key2.csv", "budget_usd": float("inf"), "provisional": False,
+             "note": "professor's shared class key (2026-12-03); no team cap (confirmed); per-job caps only"},
 }
 COLS = S.COLS + ["key_label", S.EVENT_COL]
 

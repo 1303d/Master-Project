@@ -144,3 +144,8 @@ def test_held_out_go_to_quarantine_runner_and_are_sealed(fr, monkeypatch, tmp_pa
     assert (tmp_path / "q" / fr(1).run_dir.name / Q.SEALED_NAME).exists()
     rows = K.rows("key2")
     assert {r["run_id"] for r in rows} == {F.run_id(1)} and len(rows) == 2
+
+
+def test_key2_has_no_team_cap_job_cap_stands():
+    assert K.KEYS["key2"]["budget_usd"] == float("inf") and not K.KEYS["key2"]["provisional"]
+    assert F.JOB_CAP == 30.0
