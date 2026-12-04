@@ -22,3 +22,7 @@ src/task_taxonomy/embed.py -text
 scripts/task_taxonomy_onet_v3.py -text
 config/role_onet_map_v2.csv -text
 data/eval/spend_ledger_key2.csv -text
+# 2026-12-03: extraction v3.1 frozen files
+src/task_extraction_v3.py -text
+src/task_completeness.py -text
+scripts/extract_tasks_v3.py -text

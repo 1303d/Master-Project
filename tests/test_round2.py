@@ -32,6 +32,7 @@ def test_duty_sentences_from_caps_headings_and_glued_text():
 def test_accountabilities_is_duties_not_requirements():
     assert TC._section_of("KEY ACCOUNTABILITIES") == "duties"
     assert TC._section_of("Skills and Abilities") == "requirements"
+    assert TC._section_of("Abilities") == "requirements"            # word boundary, not a control character
 
 
 def test_colon_heading_glued_to_previous_word():

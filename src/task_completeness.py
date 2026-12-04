@@ -33,7 +33,7 @@ SECTION_KEYS = [   # first match wins; checked on the heading text, lower case
     ("other", r"benefit|perks|compensation|salary|pay range|about us|about the company|who we are|equal opportunity|"
               r"eeo|why join|our culture"),
     ("preferred", r"preferred|nice to have|bonus points|desired|plus"),
-    ("requirements", r"qualification|requirement|education|experience|skills|knowledge|abilit|what you (?:bring|need|"
+    ("requirements", r"qualification|requirement|education|experience|skills|knowledge|\babilit|what you (?:bring|need|"
                      r"have)|who you are|certification|competenc"),
     ("duties", r"responsibilit|duties|accountabilit|essential function|what you(?:'ll| will) do|key tasks|"
                r"job functions|day[- ]to[- ]day|in this role|your role|the role|you will"),
