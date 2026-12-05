@@ -85,6 +85,15 @@ def test_same_request_twice_gives_identical_response(c):
     for name, f in SC.calls().items():
         assert f(c).json() == f(c).json(), name
 
+    def reasons_of(x):                       # v1.1.0: same input, same reason text (fixed templates, no LLM)
+        if isinstance(x, dict):
+            return ([x["reason"]] if "reason" in x else []) + [r for v in x.values() for r in reasons_of(v)]
+        return [r for v in x for r in reasons_of(v)] if isinstance(x, list) else []
+    for name in ("GET /roles/{id}/tasks", "POST /requirements/suggest"):
+        f = SC.calls()[name]
+        a, b = reasons_of(f(c).json()), reasons_of(f(c).json())
+        assert a and a == b and all(isinstance(r, str) and r for r in a), name
+
 
 @needs_db
 def test_paraphrase_titles(c):

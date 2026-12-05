@@ -35,7 +35,22 @@ def test_demo_story_outcomes(runs):
     assert sec["needed_for_tasks"] and sec["common_for_role"]
     items = s["4b edit items"]["data"]["items"]
     assert {i["section"] for i in items if i["kind"] == "skill"} == {"needed_for_tasks", "common_for_role",
-                                                                     "added_by_user"}
+                                                                     "company_standard", "added_by_user"}
+    # v1.1.0: reasons in every section, company standard items auto-added and kept
+    std = s["1d company standard list (any persona reads it; only admin changes it)"]["data"]["skills"]
+    std = [x["skill_id"] for x in std]
+    assert len(std) == 5
+    assert all(g["reason"] for g in s["2b role page: task groups"]["data"]["groups"])
+    for k in ("needed_for_tasks", "common_for_role", "company_standard"):
+        assert sec[k] and all(x["reason"] for x in sec[k]), k
+    assert [x["skill_id"] for x in sec["company_standard"]] == std
+    assert not set(std) & {x["skill_id"] for x in sec["needed_for_tasks"] + sec["common_for_role"]}   # precedence
+    assert sec["needed_for_tasks"][0]["reason"].startswith("Needed for your tasks: linked to ")
+    created = s["3a create draft"]["data"]["items"]
+    assert [(i["ref_id"], i["section"]) for i in created] == [(x, "company_standard") for x in std]
+    assert [i["ref_id"] for i in items if i["section"] == "company_standard"] == std              # not removed
+    assert all(i["reason"] for i in items) and {i["reason"] for i in items if i["section"] == "added_by_user"} ==         {"Added by you."}
+    assert {i["user_note"] for i in items if i["section"] == "added_by_user"} == {"team uses it"}
     hist = s["5g HR sees the full history"]["data"]
     assert [h["to"] for h in hist] == ["With HR", "Draft", "With HR", "Approved", "Sent to TA"]
     assert hist[1]["note"] == "Please confirm the network skills."

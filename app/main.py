@@ -15,16 +15,16 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
-from fastapi import Depends, FastAPI, HTTPException, Query
+from fastapi import Depends, FastAPI, HTTPException, Query, Request
 from pydantic import BaseModel, Field
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "src")]
-from app import rules  # noqa: E402
+from app import reasons, rules  # noqa: E402
 from app.repository import SQLiteRepository  # noqa: E402
 
 PENDING = "Pending"
-API_VERSION = "1.0.0"   # API contract version: docs/api/openapi_v1.json (tests/test_api_contract.py); bump on any change
+API_VERSION = "1.1.0"   # API contract version: docs/api/openapi_v1.json (tests/test_api_contract.py); bump on any change
 app = FastAPI(title="Taxonomy serving API", version=API_VERSION,
               description="Read side (taxonomy facts and statistics) and write side (demo app state, sample data). "
                           "Guide: docs/frontend_api_guide.md")
@@ -125,11 +125,13 @@ def get_role_tasks(role_id: str, seniority: str = "all", limit: int = Query(25, 
     k = r.config["representatives"]
     out = []
     for x in st.itertuples():
+        common = boolish(x.also_common)
         rp = reps[reps.iwa_id == x.iwa_id].sort_values("rank").head(k) if len(reps) else reps
         out.append({"iwa_id": x.iwa_id, "iwa": iw.iwa[x.iwa_id], "gwa": iw.gwa[x.iwa_id],
                     "share": val(x.share), "n_found": int(x.n_found), "n_postings": int(x.n_postings),
-                    "common": boolish(x.also_common), "borderline": boolish(x.borderline),
+                    "common": common, "borderline": boolish(x.borderline),
                     "level": "cell" if x.level == "cell" else "role",
+                    "reason": reasons.task_group(role.role_group, common is True),
                     "representative_tasks": [{"wording": p.wording, "mentions": int(p.mentions),
                                               "postings": int(p.postings)} for p in rp.itertuples()]})
     return env(r, {"role_id": role_id, "seniority": seniority, "common_share": r.config["common_share"], "groups": out})
@@ -204,8 +206,31 @@ class SuggestIn(BaseModel):
     added_by_user: list[str] = Field(default_factory=list, max_length=200)
 
 
+def org_standard_ids(request: Request | None) -> list[str]:
+    """The company standard list of the caller's org (signed in), else of the sample org (the demo has one org).
+    No app-state store -> empty list."""
+    from app import state, write
+    p = state.db_path()
+    if not p.exists():
+        return []
+    c = state.connect(p)
+    try:
+        uid = write.verify(request.cookies.get(write.COOKIE)) if request is not None else None
+        row = c.execute("select org_id from users where user_id = ?", (uid,)).fetchone() if uid else None
+        org = row["org_id"] if row else write.DEFAULT_ORG
+        try:
+            return [x[0] for x in c.execute("select skill_id from org_standard_skills where org_id = ? "
+                                            "order by position", (org,))]
+        except Exception:                                   # store not migrated to 0005 yet
+            return []
+    finally:
+        c.close()
+
+
 @app.post("/requirements/suggest")
-def requirements_suggest(body: SuggestIn, r: SQLiteRepository = Depends(repo)):
+def requirements_suggest(body: SuggestIn, r: SQLiteRepository = Depends(repo), request: Request = None):
+    """Sections. Precedence (v1.1.0): a skill on the company standard list is shown only under company_standard;
+    it is left out of needed_for_tasks and common_for_role. company_standard in the body overrides the org's list."""
     role = role_or_404(r, body.role_id)
     cfg = r.config
     rs = r.role_skill_stats(role.role_group, body.seniority)
@@ -217,20 +242,26 @@ def requirements_suggest(body: SuggestIn, r: SQLiteRepository = Depends(repo)):
                                   r.cross_links()[["iwa_id", "skill_id", "support", "lift"]], counts,
                                   sorted(set(body.iwa_ids)), cfg["cross_role_min_role_postings"])
     need["lift"] = need.lift.astype(float)
-    common = rules.common_for_role(rs, cfg["common_share"], cfg["min_postings_cell"], set(need.skill_id))
     known = set(r.skills().index)
-    taken = set(need.skill_id) | set(common.skill_id)
-    if body.company_standard is None:
-        comp = PENDING
-    else:
-        comp = [skill_item(r, s) for s in sorted(set(body.company_standard)) if s in known and s not in taken]
-    added = [skill_item(r, s) for s in dict.fromkeys(body.added_by_user) if s in known]
+    std = body.company_standard if body.company_standard is not None else org_standard_ids(request)
+    std = [s for s in dict.fromkeys(std) if s in known]
+    need = need[~need.skill_id.isin(std)]
+    common = rules.common_for_role(rs, cfg["common_share"], cfg["min_postings_cell"], set(need.skill_id) | set(std))
+    taken = set(need.skill_id) | set(common.skill_id) | set(std)
+    iw = r.iwas().iwa
+    chosen = [g for g in sorted(set(body.iwa_ids))]
+    linked = {s: [iw[g] for g in chosen if g in set(d.iwa_id)] for s, d in need.groupby("skill_id")}
+    added = [skill_item(r, s, reason=reasons.added_by_user()) for s in dict.fromkeys(body.added_by_user)
+             if s in known and s not in taken]
     data = {"role_id": body.role_id, "seniority": body.seniority, "level": str(rs.level.iloc[0]),
             "needed_for_tasks": [skill_item(r, x.skill_id, iwa_id=x.iwa_id, support=x.support, lift=x.lift,
-                                            link_scope=x.link_scope) for x in need.itertuples()],
+                                            link_scope=x.link_scope, reason=reasons.needed(linked[x.skill_id]))
+                                 for x in need.itertuples()],
             "common_for_role": [skill_item(r, x.skill_id, share=x.share, n_found=x.n_found, n_postings=x.n_postings,
-                                           borderline=boolish(x.borderline)) for x in common.itertuples()],
-            "company_standard": comp, "added_by_user": added,
+                                           borderline=boolish(x.borderline), reason=reasons.common(role.role_group))
+                                for x in common.itertuples()],
+            "company_standard": [skill_item(r, s, reason=reasons.company_standard()) for s in std],
+            "added_by_user": added,
             "thresholds": {k: cfg[k] for k in ("common_share", "min_postings_cell", "link_min_support",
                                                "cross_role_min_role_postings")}}
     return env(r, data)

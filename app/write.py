@@ -28,7 +28,7 @@ from typing import Literal
 from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response
 from pydantic import BaseModel, Field
 
-from app import state
+from app import reasons, state
 
 router = APIRouter()
 
@@ -48,6 +48,8 @@ CTRL = re.compile("[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]")
 COOKIE = "session"
 _SECRET = (os.getenv("APP_SESSION_SECRET") or secrets.token_hex(32)).encode()  # per process when unset (demo)
 SAMPLE_LABEL = "sample data: fictional people and numbers, not measured"
+DEFAULT_ORG = "org-sample"        # the demo has one org; read-side calls without a session use its standard list
+MAX_STANDARD = 50
 
 
 # ---------------------------------------------------------------- plumbing
@@ -145,7 +147,7 @@ def req_view(c, u, x, items: bool = True) -> dict:
         rows = c.execute("select * from requisition_items where req_id = ? order by position", (x["req_id"],))
         out["items"] = [{"kind": i["kind"], "ref_id": i["ref_id"], "name": ref_name(i["kind"], i["ref_id"]),
                          "source": i["source"], "section": i["section"], "reason": i["reason"],
-                         "position": i["position"]} for i in rows]
+                         "user_note": i["user_note"], "position": i["position"]} for i in rows]
     return out
 
 
@@ -239,6 +241,11 @@ def create_req(body: ReqIn, u: dict = Depends(me), c: sqlite3.Connection = Depen
     c.execute("insert into requisitions values (?,?,?,?,?,?,?,?,?,?,?,?)",
               (rid, u["org_id"], u["user_id"], title, body.role_id, body.seniority,
                read_repo().settings()["taxonomy_version"], "Draft", 1, "user", t, t))
+    # the org's company standard list, copied now: later admin edits apply to new drafts only
+    std = [x[0] for x in c.execute("select skill_id from org_standard_skills where org_id = ? order by position",
+                                   (u["org_id"],))]
+    c.executemany(INSERT_ITEM, [(str(uuid.uuid4()), rid, "skill", s, "company_standard", "company_standard",
+                                 reasons.company_standard(), None, i) for i, s in enumerate(std)])
     c.commit()
     return envelope(req_view(c, u, load_req(c, u, rid)), "app_state")
 
@@ -258,6 +265,16 @@ def list_reqs(u: dict = Depends(me), c: sqlite3.Connection = Depends(db)):
 @router.get("/requisitions/{req_id}")
 def get_req(req_id: str, u: dict = Depends(me), c: sqlite3.Connection = Depends(db)):
     return envelope(req_view(c, u, load_req(c, u, req_id)), "app_state")
+
+
+INSERT_ITEM = ("insert into requisition_items (item_id, req_id, kind, ref_id, source, section, reason, user_note, "
+               "position) values (?,?,?,?,?,?,?,?,?)")
+
+
+def draft_standard(c, req_id) -> list[str]:
+    """The company standard skills this draft got when it was created (they cannot be removed)."""
+    return [x[0] for x in c.execute("select ref_id from requisition_items where req_id = ? and kind = 'skill' and "
+                                    "source = 'company_standard' order by position", (req_id,))]
 
 
 def editable(c, u, req_id):
@@ -280,8 +297,10 @@ def patch_req(req_id: str, body: ReqPatch, u: dict = Depends(me), c: sqlite3.Con
     sen = body.seniority or x["seniority"]
     if sen != x["seniority"]:
         role_and_seniority(x["role_id"], sen)
-        if c.execute("select 1 from requisition_items where req_id = ?", (req_id,)).fetchone():
-            raise HTTPException(422, "seniority changes only while the requisition has no items")
+        if c.execute("select 1 from requisition_items where req_id = ? and source != 'company_standard'",
+                     (req_id,)).fetchone():
+            raise HTTPException(422, "seniority changes only while the requisition has no items "
+                                     "(company standard items do not count)")
     c.execute("update requisitions set title = ?, seniority = ?, row_version = row_version + 1, updated_at = ? "
               "where req_id = ?", (title, sen, state.now(), req_id))
     c.commit()
@@ -290,7 +309,7 @@ def patch_req(req_id: str, body: ReqPatch, u: dict = Depends(me), c: sqlite3.Con
 
 @router.put("/requisitions/{req_id}/items")
 def put_items(req_id: str, body: ItemsIn, u: dict = Depends(me), c: sqlite3.Connection = Depends(db)):
-    from app.main import SuggestIn, requirements_suggest
+    from app.main import SuggestIn, boolish, requirements_suggest
     x = editable(c, u, req_id)
     check_version(x, body.row_version)
     r = read_repo()
@@ -307,31 +326,45 @@ def put_items(req_id: str, body: ItemsIn, u: dict = Depends(me), c: sqlite3.Conn
         if it.ref_id not in known:
             raise HTTPException(422, f"items[{i}]: unknown {it.kind} {it.ref_id} in taxonomy_version "
                                      f"{x['taxonomy_version']}")
-        if it.source == "company_standard":
-            raise HTTPException(422, f"items[{i}]: no company standard list is set for this org (Pending)")
         clean(it.reason, f"items[{i}].reason", 300)
-    tasks = [it.ref_id for it in body.items if it.kind == "task"]
-    role_groups = set(r.role_group_stats(rg, x["seniority"]).get("iwa_id", []))
-    sec = requirements_suggest(SuggestIn(role_id=x["role_id"], seniority=x["seniority"], iwa_ids=tasks), r)["data"]
-    need = {s["skill_id"] for s in sec["needed_for_tasks"]}
-    common = {s["skill_id"] for s in sec["common_for_role"]}
-    rows = []
+    std = draft_standard(c, req_id)
     for i, it in enumerate(body.items):
-        section = None
-        if it.kind == "task" and it.source == "posting_data" and it.ref_id not in role_groups:
-            raise HTTPException(422, f"items[{i}]: task group {it.ref_id} is not in the posting data of this role")
-        if it.kind == "skill":
-            if it.source == "posting_data":
-                section = "needed_for_tasks" if it.ref_id in need else "common_for_role" if it.ref_id in common else None
-                if section is None:
-                    raise HTTPException(422, f"items[{i}]: skill {it.ref_id} is not in a posting-data section for "
-                                             "these tasks; use source added_by_user")
-            else:
-                section = "added_by_user"
-        rows.append((str(uuid.uuid4()), req_id, it.kind, it.ref_id, it.source, section,
-                     clean(it.reason, "reason", 300), i))
+        if it.source == "company_standard" and (it.kind != "skill" or it.ref_id not in std):
+            raise HTTPException(422, f"items[{i}]: {it.kind} {it.ref_id} is not on this draft's company standard list")
+    tasks = [it.ref_id for it in body.items if it.kind == "task"]
+    st = r.role_group_stats(rg, x["seniority"])
+    role_groups = set(st.get("iwa_id", []))
+    common_groups = set(st.iwa_id[st.also_common.map(lambda v: boolish(v) is True)]) if len(st) else set()
+    sec = requirements_suggest(SuggestIn(role_id=x["role_id"], seniority=x["seniority"], iwa_ids=tasks,
+                                         company_standard=std), r)["data"]
+    need = {s["skill_id"]: s["reason"] for s in sec["needed_for_tasks"]}
+    common = {s["skill_id"]: s["reason"] for s in sec["common_for_role"]}
+    rows, kept = [], set()
+    for i, it in enumerate(body.items):
+        section, source = None, it.source
+        if it.kind == "task":
+            if it.source == "posting_data" and it.ref_id not in role_groups:
+                raise HTTPException(422, f"items[{i}]: task group {it.ref_id} is not in the posting data of this role")
+            why = (reasons.task_group(rg, it.ref_id in common_groups) if it.source == "posting_data"
+                   else reasons.added_by_user())
+        elif it.ref_id in std:                      # precedence: company standard wins over every other section
+            section, source, why = "company_standard", "company_standard", reasons.company_standard()
+            kept.add(it.ref_id)
+        elif it.source == "posting_data":
+            section = "needed_for_tasks" if it.ref_id in need else "common_for_role" if it.ref_id in common else None
+            if section is None:
+                raise HTTPException(422, f"items[{i}]: skill {it.ref_id} is not in a posting-data section for "
+                                         "these tasks; use source added_by_user")
+            why = need.get(it.ref_id) or common[it.ref_id]
+        else:
+            section, why = "added_by_user", reasons.added_by_user()
+        rows.append([str(uuid.uuid4()), req_id, it.kind, it.ref_id, source, section, why,
+                     clean(it.reason, "reason", 300)])
+    # company standard items the list left out stay on the draft (the HM cannot remove them)
+    rows += [[str(uuid.uuid4()), req_id, "skill", s, "company_standard", "company_standard",
+              reasons.company_standard(), None] for s in std if s not in kept]
     c.execute("delete from requisition_items where req_id = ?", (req_id,))
-    c.executemany("insert into requisition_items values (?,?,?,?,?,?,?,?)", rows)
+    c.executemany(INSERT_ITEM, [tuple(x + [pos]) for pos, x in enumerate(rows)])
     c.execute("update requisitions set row_version = row_version + 1, updated_at = ? where req_id = ?",
               (state.now(), req_id))
     c.commit()
@@ -597,3 +630,43 @@ def engagement(req: str = Query(..., max_length=100), u: dict = Depends(me), c: 
     data = {m: [{"period": x["period"], "value": x["value"]} for x in rows if x["metric"] == m] or "Pending"
             for m in ENGAGEMENT_METRICS}
     return envelope({"label": SAMPLE_LABEL, "metrics": data}, "sample")
+
+
+# ---------------------------------------------------------------- company standard list (API v1.1.0)
+class StandardsIn(BaseModel):
+    skill_ids: list[str] = Field(max_length=MAX_STANDARD)
+
+
+def standards_view(c, org_id: str) -> dict:
+    r = read_repo()
+    rows = c.execute("select skill_id, position, updated_at from org_standard_skills where org_id = ? "
+                     "order by position", (org_id,)).fetchall()
+    sk = r.skills()
+    return {"org_id": org_id,
+            "skills": [{"skill_id": x["skill_id"], "name": sk.skill_name[x["skill_id"]],
+                        "esco_id": sk.esco_id[x["skill_id"]] or None, "position": x["position"]} for x in rows],
+            "updated_at": max((x["updated_at"] for x in rows), default=None),
+            "applies_to": "new drafts only; existing drafts keep the list they got when created"}
+
+
+@router.get("/org/standards")
+def get_standards(u: dict = Depends(me), c: sqlite3.Connection = Depends(db)):
+    return envelope(standards_view(c, u["org_id"]), "app_state")
+
+
+@router.put("/org/standards")
+def put_standards(body: StandardsIn, u: dict = Depends(me), c: sqlite3.Connection = Depends(db)):
+    if "admin" not in u["roles"]:
+        raise HTTPException(403, "only the admin changes the company standard list")
+    known = read_repo().skills().index
+    for i, s in enumerate(body.skill_ids):
+        if s not in known:
+            raise HTTPException(422, f"skill_ids[{i}]: unknown skill {s}")
+    if len(set(body.skill_ids)) != len(body.skill_ids):
+        raise HTTPException(422, "skill_ids: duplicate skill")
+    t = state.now()
+    c.execute("delete from org_standard_skills where org_id = ?", (u["org_id"],))
+    c.executemany("insert into org_standard_skills values (?,?,?,?,?)",
+                  [(u["org_id"], s, i, u["user_id"], t) for i, s in enumerate(body.skill_ids)])
+    c.commit()
+    return envelope(standards_view(c, u["org_id"]), "app_state")

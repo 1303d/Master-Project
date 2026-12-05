@@ -59,6 +59,7 @@ def run() -> list[dict]:
     for k, uid in PERSONAS.items():
         f.call(f"1b sign in as {k}", k, "POST", "/session", body={"user_id": uid})
     f.call("1c who am I", "hm", "GET", "/users/me")
+    f.call("1d company standard list (any persona reads it; only admin changes it)", "hm", "GET", "/org/standards")
     # 2. role page: task groups and skills in their sections
     f.call("2a roles", "hm", "GET", "/roles")
     tasks = f.call("2b role page: task groups", "hm", "GET", "/roles/systems-network-admin/tasks",
@@ -66,12 +67,12 @@ def run() -> list[dict]:
     iwa_ids = [t["iwa_id"] for t in tasks[:3]]
     sec = f.call("2c skills in sections for the chosen task groups", "hm", "POST", "/requirements/suggest",
                  body={"role_id": "systems-network-admin", "seniority": "all", "iwa_ids": iwa_ids})["data"]
-    # the other demo roles; paralegal uses groups 2-3 (group 1 lists contract skills; demo avoids contracts, E18)
-    for k, other, pick in (("2d", "paralegal-legal-assistant", slice(1, 3)), ("2e", "data-scientist", slice(0, 2))):
+    # the other two demo roles (their top 2 task groups each)
+    for k, other in (("2d", "paralegal-legal-assistant"), ("2e", "data-scientist")):
         g = f.call(f"{k} role page: {other}", "hm", "GET", f"/roles/{other}/tasks",
                    params={"seniority": "all", "limit": 3})["data"]["groups"]
         f.call(f"{k} skills in sections: {other}", "hm", "POST", "/requirements/suggest",
-               body={"role_id": other, "seniority": "all", "iwa_ids": [x["iwa_id"] for x in g[pick]]})
+               body={"role_id": other, "seniority": "all", "iwa_ids": [x["iwa_id"] for x in g[:2]]})
     # 3. create the draft and save its items
     q = f.call("3a create draft", "hm", "POST", "/requisitions",
                body={"title": "Senior Systems Administrator", "role_id": "systems-network-admin", "seniority": "all"}, expect=201)["data"]

@@ -128,6 +128,56 @@
   }
  },
  {
+  "step": "1d company standard list (any persona reads it; only admin changes it)",
+  "persona": "hm",
+  "method": "GET",
+  "path": "/org/standards",
+  "params": null,
+  "body": null,
+  "status": 200,
+  "response": {
+   "taxonomy_version": "v1",
+   "provenance": "app_state",
+   "data": {
+    "org_id": "org-sample",
+    "skills": [
+     {
+      "skill_id": "SK60c58ad2ef",
+      "name": "communication",
+      "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
+      "position": 0
+     },
+     {
+      "skill_id": "SKebe0b74928",
+      "name": "written communication",
+      "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
+      "position": 1
+     },
+     {
+      "skill_id": "SK11a8825d67",
+      "name": "verbal communication",
+      "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
+      "position": 2
+     },
+     {
+      "skill_id": "SK90072e4474",
+      "name": "interpersonal communication",
+      "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
+      "position": 3
+     },
+     {
+      "skill_id": "SK5363682657",
+      "name": "active listening",
+      "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
+      "position": 4
+     }
+    ],
+    "updated_at": "<time>",
+    "applies_to": "new drafts only; existing drafts keep the list they got when created"
+   }
+  }
+ },
+ {
   "step": "2a roles",
   "persona": "hm",
   "method": "GET",
@@ -635,6 +685,7 @@
       "common": true,
       "borderline": false,
       "level": "role",
+      "reason": "A common task group in systems / network admin job postings.",
       "representative_tasks": [
        {
         "wording": "<task wording>",
@@ -663,6 +714,7 @@
       "common": true,
       "borderline": false,
       "level": "role",
+      "reason": "A common task group in systems / network admin job postings.",
       "representative_tasks": [
        {
         "wording": "<task wording>",
@@ -691,6 +743,7 @@
       "common": true,
       "borderline": false,
       "level": "role",
+      "reason": "A common task group in systems / network admin job postings.",
       "representative_tasks": [
        {
         "wording": "<task wording>",
@@ -719,6 +772,7 @@
       "common": true,
       "borderline": false,
       "level": "role",
+      "reason": "A common task group in systems / network admin job postings.",
       "representative_tasks": [
        {
         "wording": "<task wording>",
@@ -747,6 +801,7 @@
       "common": true,
       "borderline": false,
       "level": "role",
+      "reason": "A common task group in systems / network admin job postings.",
       "representative_tasks": [
        {
         "wording": "<task wording>",
@@ -802,7 +857,8 @@
       "iwa_id": "4.A.3.b.1.c",
       "support": 17,
       "lift": 4.06,
-      "link_scope": "all_roles"
+      "link_scope": "all_roles",
+      "reason": "Needed for your tasks: linked to \"Set up computer systems, networks, or other information systems\"."
      },
      {
       "skill_id": "SK3fe17355b4",
@@ -813,7 +869,8 @@
       "iwa_id": "4.A.3.b.1.c",
       "support": 15,
       "lift": 1.9239,
-      "link_scope": "all_roles"
+      "link_scope": "all_roles",
+      "reason": "Needed for your tasks: linked to \"Set up computer systems, networks, or other information systems\"."
      },
      {
       "skill_id": "SK3ed79aa6d5",
@@ -824,7 +881,8 @@
       "iwa_id": "4.A.3.b.1.c",
       "support": 14,
       "lift": 2.9383,
-      "link_scope": "all_roles"
+      "link_scope": "all_roles",
+      "reason": "Needed for your tasks: linked to \"Set up computer systems, networks, or other information systems\"."
      },
      {
       "skill_id": "SK273798b0e5",
@@ -835,7 +893,8 @@
       "iwa_id": "4.A.3.b.1.c",
       "support": 14,
       "lift": 1.7956,
-      "link_scope": "all_roles"
+      "link_scope": "all_roles",
+      "reason": "Needed for your tasks: linked to \"Set up computer systems, networks, or other information systems\"."
      },
      {
       "skill_id": "SK622054d395",
@@ -846,7 +905,8 @@
       "iwa_id": "4.A.3.b.1.c",
       "support": 13,
       "lift": 3.6015,
-      "link_scope": "all_roles"
+      "link_scope": "all_roles",
+      "reason": "Needed for your tasks: linked to \"Set up computer systems, networks, or other information systems\"."
      },
      {
       "skill_id": "SKce997b8ec4",
@@ -857,7 +917,8 @@
       "iwa_id": "4.A.3.b.1.c",
       "support": 12,
       "lift": 2.3086,
-      "link_scope": "all_roles"
+      "link_scope": "all_roles",
+      "reason": "Needed for your tasks: linked to \"Set up computer systems, networks, or other information systems\"."
      },
      {
       "skill_id": "SK644e3a05b4",
@@ -868,7 +929,8 @@
       "iwa_id": "4.A.3.b.1.c",
       "support": 12,
       "lift": 2.2462,
-      "link_scope": "all_roles"
+      "link_scope": "all_roles",
+      "reason": "Needed for your tasks: linked to \"Set up computer systems, networks, or other information systems\"."
      },
      {
       "skill_id": "SKfe50f7b65b",
@@ -879,7 +941,8 @@
       "iwa_id": "4.A.3.b.1.c",
       "support": 7,
       "lift": 3.463,
-      "link_scope": "all_roles"
+      "link_scope": "all_roles",
+      "reason": "Needed for your tasks: linked to \"Set up computer systems, networks, or other information systems\"."
      },
      {
       "skill_id": "SKa652fa531b",
@@ -890,7 +953,8 @@
       "iwa_id": "4.A.3.b.1.c",
       "support": 7,
       "lift": 3.0301,
-      "link_scope": "all_roles"
+      "link_scope": "all_roles",
+      "reason": "Needed for your tasks: linked to \"Set up computer systems, networks, or other information systems\"."
      },
      {
       "skill_id": "SKf9589c34c6",
@@ -901,7 +965,8 @@
       "iwa_id": "4.A.3.b.1.c",
       "support": 5,
       "lift": 6.9259,
-      "link_scope": "all_roles"
+      "link_scope": "all_roles",
+      "reason": "Needed for your tasks: linked to \"Set up computer systems, networks, or other information systems\"."
      },
      {
       "skill_id": "SK3bf875b6cc",
@@ -912,7 +977,8 @@
       "iwa_id": "4.A.3.b.1.c",
       "support": 5,
       "lift": 2.3086,
-      "link_scope": "all_roles"
+      "link_scope": "all_roles",
+      "reason": "Needed for your tasks: linked to \"Set up computer systems, networks, or other information systems\"."
      },
      {
       "skill_id": "SKf3e7cf5a7c",
@@ -923,7 +989,8 @@
       "iwa_id": "4.A.3.b.1.d",
       "support": 220,
       "lift": 2.9599,
-      "link_scope": "all_roles"
+      "link_scope": "all_roles",
+      "reason": "Needed for your tasks: linked to \"Resolve computer problems\"."
      }
     ],
     "common_for_role": [
@@ -936,18 +1003,8 @@
       "share": 0.3094,
       "n_found": 56,
       "n_postings": 181,
-      "borderline": false
-     },
-     {
-      "skill_id": "SK60c58ad2ef",
-      "name": "communication",
-      "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
-      "topic_id": "T0262",
-      "topic_membership": "edge",
-      "share": 0.2983,
-      "n_found": 54,
-      "n_postings": 181,
-      "borderline": false
+      "borderline": false,
+      "reason": "Also common for this role: often asked for in systems / network admin job postings."
      },
      {
       "skill_id": "SK19e24920b0",
@@ -958,10 +1015,52 @@
       "share": 0.2597,
       "n_found": 47,
       "n_postings": 181,
-      "borderline": true
+      "borderline": true,
+      "reason": "Also common for this role: often asked for in systems / network admin job postings."
      }
     ],
-    "company_standard": "Pending",
+    "company_standard": [
+     {
+      "skill_id": "SK60c58ad2ef",
+      "name": "communication",
+      "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
+      "topic_id": "T0262",
+      "topic_membership": "edge",
+      "reason": "Company standard: your company asks for this skill in every requisition."
+     },
+     {
+      "skill_id": "SKebe0b74928",
+      "name": "written communication",
+      "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
+      "topic_id": "T0262",
+      "topic_membership": "edge",
+      "reason": "Company standard: your company asks for this skill in every requisition."
+     },
+     {
+      "skill_id": "SK11a8825d67",
+      "name": "verbal communication",
+      "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
+      "topic_id": "T0262",
+      "topic_membership": "edge",
+      "reason": "Company standard: your company asks for this skill in every requisition."
+     },
+     {
+      "skill_id": "SK90072e4474",
+      "name": "interpersonal communication",
+      "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
+      "topic_id": "T0262",
+      "topic_membership": "edge",
+      "reason": "Company standard: your company asks for this skill in every requisition."
+     },
+     {
+      "skill_id": "SK5363682657",
+      "name": "active listening",
+      "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
+      "topic_id": null,
+      "topic_membership": "noise",
+      "reason": "Company standard: your company asks for this skill in every requisition."
+     }
+    ],
     "added_by_user": [],
     "thresholds": {
      "common_share": 0.25,
@@ -1001,6 +1100,7 @@
       "common": true,
       "borderline": false,
       "level": "role",
+      "reason": "A common task group in paralegal / legal assistant job postings.",
       "representative_tasks": [
        {
         "wording": "<task wording>",
@@ -1029,6 +1129,7 @@
       "common": true,
       "borderline": false,
       "level": "role",
+      "reason": "A common task group in paralegal / legal assistant job postings.",
       "representative_tasks": [
        {
         "wording": "<task wording>",
@@ -1057,6 +1158,7 @@
       "common": true,
       "borderline": false,
       "level": "role",
+      "reason": "A common task group in paralegal / legal assistant job postings.",
       "representative_tasks": [
        {
         "wording": "<task wording>",
@@ -1089,8 +1191,8 @@
    "role_id": "paralegal-legal-assistant",
    "seniority": "all",
    "iwa_ids": [
-    "4.A.4.a.2.i",
-    "4.A.2.a.4.h"
+    "4.A.3.b.6.n",
+    "4.A.4.a.2.i"
    ]
   },
   "status": 200,
@@ -1103,169 +1205,40 @@
     "level": "role",
     "needed_for_tasks": [
      {
-      "skill_id": "SK84c01ea729",
-      "name": "trial preparation",
-      "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
-      "topic_id": "T0294",
-      "topic_membership": "edge",
-      "iwa_id": "4.A.2.a.4.h",
-      "support": 23,
-      "lift": 1.3014,
-      "link_scope": "role"
-     },
-     {
-      "skill_id": "SK9c2e4b5586",
-      "name": "pleading drafting",
-      "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
-      "topic_id": "T0318",
-      "topic_membership": "edge",
-      "iwa_id": "4.A.2.a.4.h",
-      "support": 22,
-      "lift": 1.2448,
-      "link_scope": "role"
-     },
-     {
-      "skill_id": "SK3c6c7cd4d5",
-      "name": "discovery drafting",
-      "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
-      "topic_id": "T0237",
-      "topic_membership": "core",
-      "iwa_id": "4.A.2.a.4.h",
-      "support": 12,
-      "lift": 1.4853,
-      "link_scope": "role"
-     },
-     {
-      "skill_id": "SK2b793bd28c",
-      "name": "exhibit preparation",
-      "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
-      "topic_id": null,
-      "topic_membership": "noise",
-      "iwa_id": "4.A.2.a.4.h",
-      "support": 11,
-      "lift": 1.556,
-      "link_scope": "role"
-     },
-     {
-      "skill_id": "SKc138f7db2c",
-      "name": "discovery request drafting",
-      "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
-      "topic_id": "T0237",
-      "topic_membership": "core",
-      "iwa_id": "4.A.2.a.4.h",
-      "support": 8,
-      "lift": 1.4403,
-      "link_scope": "role"
-     },
-     {
-      "skill_id": "SK0597ee01c6",
-      "name": "witness list preparation",
-      "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
-      "topic_id": "T0295",
-      "topic_membership": "core",
-      "iwa_id": "4.A.2.a.4.h",
-      "support": 5,
-      "lift": 1.9804,
-      "link_scope": "role"
-     },
-     {
-      "skill_id": "SK9da1362ac6",
-      "name": "trial exhibit preparation",
-      "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
-      "topic_id": "T0295",
-      "topic_membership": "core",
-      "iwa_id": "4.A.2.a.4.h",
-      "support": 5,
-      "lift": 1.9804,
-      "link_scope": "role"
-     },
-     {
-      "skill_id": "SKf4389a1f8f",
-      "name": "trial binder preparation",
-      "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
-      "topic_id": "T0295",
-      "topic_membership": "edge",
-      "iwa_id": "4.A.2.a.4.h",
-      "support": 5,
-      "lift": 1.6503,
-      "link_scope": "role"
-     },
-     {
-      "skill_id": "SK9f6c1ecc6a",
-      "name": "motion drafting",
-      "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
-      "topic_id": "T0254",
-      "topic_membership": "core",
-      "iwa_id": "4.A.2.a.4.h",
-      "support": 54,
-      "lift": 4.6824,
-      "link_scope": "all_roles"
-     },
-     {
       "skill_id": "SK4b573888bf",
       "name": "legal research",
       "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
       "topic_id": "T0305",
       "topic_membership": "edge",
-      "iwa_id": "4.A.2.a.4.h",
-      "support": 42,
-      "lift": 1.5801,
-      "link_scope": "all_roles"
+      "iwa_id": "4.A.3.b.6.n",
+      "support": 36,
+      "lift": 1.4966,
+      "link_scope": "all_roles",
+      "reason": "Needed for your tasks: linked to \"Prepare legal or regulatory documents\"."
      },
      {
-      "skill_id": "SKc2c45258cc",
-      "name": "discovery",
-      "esco_id": null,
-      "topic_id": "T0237",
-      "topic_membership": "core",
-      "iwa_id": "4.A.2.a.4.h",
-      "support": 22,
-      "lift": 3.0672,
-      "link_scope": "all_roles"
-     },
-     {
-      "skill_id": "SK39617f38cb",
-      "name": "pleading preparation",
+      "skill_id": "SK6c3bce4c80",
+      "name": "legal document drafting",
       "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
-      "topic_id": "T0318",
-      "topic_membership": "edge",
-      "iwa_id": "4.A.2.a.4.h",
-      "support": 16,
-      "lift": 4.7402,
-      "link_scope": "all_roles"
-     },
-     {
-      "skill_id": "SKf5e506ab9a",
-      "name": "litigation",
-      "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
-      "topic_id": "T0238",
-      "topic_membership": "edge",
-      "iwa_id": "4.A.2.a.4.h",
-      "support": 16,
-      "lift": 1.9282,
-      "link_scope": "all_roles"
-     },
-     {
-      "skill_id": "SK4d525f04fb",
-      "name": "brief drafting",
-      "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
-      "topic_id": "T0315",
-      "topic_membership": "loose",
-      "iwa_id": "4.A.2.a.4.h",
+      "topic_id": null,
+      "topic_membership": "noise",
+      "iwa_id": "4.A.3.b.6.n",
       "support": 15,
-      "lift": 3.1369,
-      "link_scope": "all_roles"
+      "lift": 2.6786,
+      "link_scope": "all_roles",
+      "reason": "Needed for your tasks: linked to \"Prepare legal or regulatory documents\"."
      },
      {
-      "skill_id": "SKcdaea0d384",
-      "name": "e-filing",
-      "esco_id": null,
-      "topic_id": "T0126",
+      "skill_id": "SKe55b42717d",
+      "name": "legal document preparation",
+      "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
+      "topic_id": "T0311",
       "topic_membership": "edge",
-      "iwa_id": "4.A.2.a.4.h",
-      "support": 10,
-      "lift": 2.7347,
-      "link_scope": "all_roles"
+      "iwa_id": "4.A.3.b.6.n",
+      "support": 12,
+      "lift": 3.3673,
+      "link_scope": "all_roles",
+      "reason": "Needed for your tasks: linked to \"Prepare legal or regulatory documents\"."
      },
      {
       "skill_id": "SKd190bcbc81",
@@ -1273,54 +1246,59 @@
       "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
       "topic_id": null,
       "topic_membership": "noise",
-      "iwa_id": "4.A.2.a.4.h",
+      "iwa_id": "4.A.3.b.6.n",
       "support": 10,
-      "lift": 2.2936,
-      "link_scope": "all_roles"
+      "lift": 2.5346,
+      "link_scope": "all_roles",
+      "reason": "Needed for your tasks: linked to \"Prepare legal or regulatory documents\"."
      },
      {
-      "skill_id": "SK905a393bfc",
-      "name": "case management",
-      "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
-      "topic_id": "T0166",
-      "topic_membership": "core",
-      "iwa_id": "4.A.2.a.4.h",
-      "support": 10,
-      "lift": 1.5457,
-      "link_scope": "all_roles"
-     },
-     {
-      "skill_id": "SK0bf4da0255",
-      "name": "settlement negotiation",
+      "skill_id": "SK1747236b0c",
+      "name": "contract drafting",
       "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
       "topic_id": "T0298",
       "topic_membership": "loose",
-      "iwa_id": "4.A.2.a.4.h",
+      "iwa_id": "4.A.3.b.6.n",
+      "support": 10,
+      "lift": 1.8272,
+      "link_scope": "all_roles",
+      "reason": "Needed for your tasks: linked to \"Prepare legal or regulatory documents\"."
+     },
+     {
+      "skill_id": "SK2b3c4209a2",
+      "name": "proofreading",
+      "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
+      "topic_id": null,
+      "topic_membership": "noise",
+      "iwa_id": "4.A.3.b.6.n",
+      "support": 9,
+      "lift": 1.8132,
+      "link_scope": "all_roles",
+      "reason": "Needed for your tasks: linked to \"Prepare legal or regulatory documents\"."
+     },
+     {
+      "skill_id": "SK39617f38cb",
+      "name": "pleading preparation",
+      "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
+      "topic_id": "T0318",
+      "topic_membership": "edge",
+      "iwa_id": "4.A.3.b.6.n",
       "support": 8,
-      "lift": 1.9615,
-      "link_scope": "all_roles"
+      "lift": 2.619,
+      "link_scope": "all_roles",
+      "reason": "Needed for your tasks: linked to \"Prepare legal or regulatory documents\"."
      },
      {
-      "skill_id": "SK08c2b3f1b5",
-      "name": "discovery response drafting",
+      "skill_id": "SKde5b4a0ba6",
+      "name": "brief preparation",
       "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
-      "topic_id": "T0237",
-      "topic_membership": "core",
-      "iwa_id": "4.A.2.a.4.h",
-      "support": 7,
-      "lift": 4.1477,
-      "link_scope": "all_roles"
-     },
-     {
-      "skill_id": "SK89b1fd589f",
-      "name": "deposition preparation",
-      "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
-      "topic_id": "T0280",
-      "topic_membership": "core",
-      "iwa_id": "4.A.2.a.4.h",
-      "support": 7,
-      "lift": 3.8286,
-      "link_scope": "all_roles"
+      "topic_id": "T0315",
+      "topic_membership": "loose",
+      "iwa_id": "4.A.3.b.6.n",
+      "support": 6,
+      "lift": 5.2381,
+      "link_scope": "all_roles",
+      "reason": "Needed for your tasks: linked to \"Prepare legal or regulatory documents\"."
      },
      {
       "skill_id": "SKfb50cd6f8b",
@@ -1328,21 +1306,11 @@
       "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
       "topic_id": "T0254",
       "topic_membership": "core",
-      "iwa_id": "4.A.2.a.4.h",
-      "support": 7,
-      "lift": 3.1107,
-      "link_scope": "all_roles"
-     },
-     {
-      "skill_id": "SKb7404d3573",
-      "name": "affidavit drafting",
-      "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
-      "topic_id": null,
-      "topic_membership": "noise",
-      "iwa_id": "4.A.2.a.4.h",
+      "iwa_id": "4.A.3.b.6.n",
       "support": 6,
-      "lift": 3.8783,
-      "link_scope": "all_roles"
+      "lift": 2.9464,
+      "link_scope": "all_roles",
+      "reason": "Needed for your tasks: linked to \"Prepare legal or regulatory documents\"."
      },
      {
       "skill_id": "SK9c2e4b5586",
@@ -1353,7 +1321,8 @@
       "iwa_id": "4.A.4.a.2.i",
       "support": 19,
       "lift": 1.5126,
-      "link_scope": "all_roles"
+      "link_scope": "all_roles",
+      "reason": "Needed for your tasks: linked to \"Discuss legal matters with clients, disputants, or legal professionals or staff\"."
      },
      {
       "skill_id": "SKf5e506ab9a",
@@ -1364,7 +1333,8 @@
       "iwa_id": "4.A.4.a.2.i",
       "support": 13,
       "lift": 1.4208,
-      "link_scope": "all_roles"
+      "link_scope": "all_roles",
+      "reason": "Needed for your tasks: linked to \"Discuss legal matters with clients, disputants, or legal professionals or staff\"."
      },
      {
       "skill_id": "SK0bf4da0255",
@@ -1375,7 +1345,8 @@
       "iwa_id": "4.A.4.a.2.i",
       "support": 10,
       "lift": 2.2235,
-      "link_scope": "all_roles"
+      "link_scope": "all_roles",
+      "reason": "Needed for your tasks: linked to \"Discuss legal matters with clients, disputants, or legal professionals or staff\"."
      },
      {
       "skill_id": "SK676e5cdd69",
@@ -1386,7 +1357,8 @@
       "iwa_id": "4.A.4.a.2.i",
       "support": 8,
       "lift": 3.0345,
-      "link_scope": "all_roles"
+      "link_scope": "all_roles",
+      "reason": "Needed for your tasks: linked to \"Discuss legal matters with clients, disputants, or legal professionals or staff\"."
      },
      {
       "skill_id": "SK51b876503f",
@@ -1397,7 +1369,8 @@
       "iwa_id": "4.A.4.a.2.i",
       "support": 8,
       "lift": 1.8424,
-      "link_scope": "all_roles"
+      "link_scope": "all_roles",
+      "reason": "Needed for your tasks: linked to \"Discuss legal matters with clients, disputants, or legal professionals or staff\"."
      }
     ],
     "common_for_role": [
@@ -1410,18 +1383,8 @@
       "share": 0.5652,
       "n_found": 117,
       "n_postings": 207,
-      "borderline": false
-     },
-     {
-      "skill_id": "SKebe0b74928",
-      "name": "written communication",
-      "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
-      "topic_id": "T0262",
-      "topic_membership": "edge",
-      "share": 0.4203,
-      "n_found": 87,
-      "n_postings": 207,
-      "borderline": false
+      "borderline": false,
+      "reason": "Also common for this role: often asked for in paralegal / legal assistant job postings."
      },
      {
       "skill_id": "SKbc7c7e9c9a",
@@ -1432,18 +1395,8 @@
       "share": 0.3285,
       "n_found": 68,
       "n_postings": 207,
-      "borderline": false
-     },
-     {
-      "skill_id": "SK11a8825d67",
-      "name": "verbal communication",
-      "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
-      "topic_id": "T0262",
-      "topic_membership": "edge",
-      "share": 0.3188,
-      "n_found": 66,
-      "n_postings": 207,
-      "borderline": false
+      "borderline": false,
+      "reason": "Also common for this role: often asked for in paralegal / legal assistant job postings."
      },
      {
       "skill_id": "SK645563ff75",
@@ -1454,18 +1407,8 @@
       "share": 0.314,
       "n_found": 65,
       "n_postings": 207,
-      "borderline": false
-     },
-     {
-      "skill_id": "SK60c58ad2ef",
-      "name": "communication",
-      "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
-      "topic_id": "T0262",
-      "topic_membership": "edge",
-      "share": 0.2947,
-      "n_found": 61,
-      "n_postings": 207,
-      "borderline": false
+      "borderline": false,
+      "reason": "Also common for this role: often asked for in paralegal / legal assistant job postings."
      },
      {
       "skill_id": "SKe244534b22",
@@ -1476,7 +1419,8 @@
       "share": 0.2899,
       "n_found": 60,
       "n_postings": 207,
-      "borderline": true
+      "borderline": true,
+      "reason": "Also common for this role: often asked for in paralegal / legal assistant job postings."
      },
      {
       "skill_id": "SKf14093117a",
@@ -1487,7 +1431,8 @@
       "share": 0.285,
       "n_found": 59,
       "n_postings": 207,
-      "borderline": true
+      "borderline": true,
+      "reason": "Also common for this role: often asked for in paralegal / legal assistant job postings."
      },
      {
       "skill_id": "SKbe582e5d5f",
@@ -1498,10 +1443,52 @@
       "share": 0.2754,
       "n_found": 57,
       "n_postings": 207,
-      "borderline": true
+      "borderline": true,
+      "reason": "Also common for this role: often asked for in paralegal / legal assistant job postings."
      }
     ],
-    "company_standard": "Pending",
+    "company_standard": [
+     {
+      "skill_id": "SK60c58ad2ef",
+      "name": "communication",
+      "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
+      "topic_id": "T0262",
+      "topic_membership": "edge",
+      "reason": "Company standard: your company asks for this skill in every requisition."
+     },
+     {
+      "skill_id": "SKebe0b74928",
+      "name": "written communication",
+      "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
+      "topic_id": "T0262",
+      "topic_membership": "edge",
+      "reason": "Company standard: your company asks for this skill in every requisition."
+     },
+     {
+      "skill_id": "SK11a8825d67",
+      "name": "verbal communication",
+      "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
+      "topic_id": "T0262",
+      "topic_membership": "edge",
+      "reason": "Company standard: your company asks for this skill in every requisition."
+     },
+     {
+      "skill_id": "SK90072e4474",
+      "name": "interpersonal communication",
+      "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
+      "topic_id": "T0262",
+      "topic_membership": "edge",
+      "reason": "Company standard: your company asks for this skill in every requisition."
+     },
+     {
+      "skill_id": "SK5363682657",
+      "name": "active listening",
+      "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
+      "topic_id": null,
+      "topic_membership": "noise",
+      "reason": "Company standard: your company asks for this skill in every requisition."
+     }
+    ],
     "added_by_user": [],
     "thresholds": {
      "common_share": 0.25,
@@ -1541,6 +1528,7 @@
       "common": true,
       "borderline": false,
       "level": "role",
+      "reason": "A common task group in data scientist job postings.",
       "representative_tasks": [
        {
         "wording": "<task wording>",
@@ -1569,6 +1557,7 @@
       "common": true,
       "borderline": false,
       "level": "role",
+      "reason": "A common task group in data scientist job postings.",
       "representative_tasks": [
        {
         "wording": "<task wording>",
@@ -1597,6 +1586,7 @@
       "common": true,
       "borderline": false,
       "level": "role",
+      "reason": "A common task group in data scientist job postings.",
       "representative_tasks": [
        {
         "wording": "<task wording>",
@@ -1651,7 +1641,8 @@
       "iwa_id": "4.A.2.a.4.g",
       "support": 36,
       "lift": 1.6372,
-      "link_scope": "all_roles"
+      "link_scope": "all_roles",
+      "reason": "Needed for your tasks: linked to \"Analyze data to improve operations\"."
      },
      {
       "skill_id": "SKdad3b4d79f",
@@ -1662,7 +1653,8 @@
       "iwa_id": "4.A.2.a.4.g",
       "support": 27,
       "lift": 1.3317,
-      "link_scope": "all_roles"
+      "link_scope": "all_roles",
+      "reason": "Needed for your tasks: linked to \"Analyze data to improve operations\"."
      },
      {
       "skill_id": "SK05f109ba0c",
@@ -1673,7 +1665,8 @@
       "iwa_id": "4.A.2.a.4.g",
       "support": 12,
       "lift": 4.0021,
-      "link_scope": "all_roles"
+      "link_scope": "all_roles",
+      "reason": "Needed for your tasks: linked to \"Analyze data to improve operations\"."
      },
      {
       "skill_id": "SKaa2feaf390",
@@ -1684,7 +1677,8 @@
       "iwa_id": "4.A.2.a.4.g",
       "support": 11,
       "lift": 1.8343,
-      "link_scope": "all_roles"
+      "link_scope": "all_roles",
+      "reason": "Needed for your tasks: linked to \"Analyze data to improve operations\"."
      },
      {
       "skill_id": "SK2d1831e7c2",
@@ -1695,7 +1689,8 @@
       "iwa_id": "4.A.2.a.4.g",
       "support": 7,
       "lift": 2.1316,
-      "link_scope": "all_roles"
+      "link_scope": "all_roles",
+      "reason": "Needed for your tasks: linked to \"Analyze data to improve operations\"."
      },
      {
       "skill_id": "SKfbcf9d9a88",
@@ -1706,7 +1701,8 @@
       "iwa_id": "4.A.2.a.4.g",
       "support": 5,
       "lift": 1.9455,
-      "link_scope": "all_roles"
+      "link_scope": "all_roles",
+      "reason": "Needed for your tasks: linked to \"Analyze data to improve operations\"."
      }
     ],
     "common_for_role": [
@@ -1719,7 +1715,8 @@
       "share": 0.8268,
       "n_found": 105,
       "n_postings": 127,
-      "borderline": false
+      "borderline": false,
+      "reason": "Also common for this role: often asked for in data scientist job postings."
      },
      {
       "skill_id": "SKdb1dfd45b1",
@@ -1730,7 +1727,8 @@
       "share": 0.5669,
       "n_found": 72,
       "n_postings": 127,
-      "borderline": false
+      "borderline": false,
+      "reason": "Also common for this role: often asked for in data scientist job postings."
      },
      {
       "skill_id": "SKefac6f62c3",
@@ -1741,7 +1739,8 @@
       "share": 0.5669,
       "n_found": 72,
       "n_postings": 127,
-      "borderline": false
+      "borderline": false,
+      "reason": "Also common for this role: often asked for in data scientist job postings."
      },
      {
       "skill_id": "SK4dc7c9ec43",
@@ -1752,18 +1751,8 @@
       "share": 0.5433,
       "n_found": 69,
       "n_postings": 127,
-      "borderline": false
-     },
-     {
-      "skill_id": "SK60c58ad2ef",
-      "name": "communication",
-      "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
-      "topic_id": "T0262",
-      "topic_membership": "edge",
-      "share": 0.4488,
-      "n_found": 57,
-      "n_postings": 127,
-      "borderline": false
+      "borderline": false,
+      "reason": "Also common for this role: often asked for in data scientist job postings."
      },
      {
       "skill_id": "SK0e09645951",
@@ -1774,10 +1763,52 @@
       "share": 0.2598,
       "n_found": 33,
       "n_postings": 127,
-      "borderline": true
+      "borderline": true,
+      "reason": "Also common for this role: often asked for in data scientist job postings."
      }
     ],
-    "company_standard": "Pending",
+    "company_standard": [
+     {
+      "skill_id": "SK60c58ad2ef",
+      "name": "communication",
+      "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
+      "topic_id": "T0262",
+      "topic_membership": "edge",
+      "reason": "Company standard: your company asks for this skill in every requisition."
+     },
+     {
+      "skill_id": "SKebe0b74928",
+      "name": "written communication",
+      "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
+      "topic_id": "T0262",
+      "topic_membership": "edge",
+      "reason": "Company standard: your company asks for this skill in every requisition."
+     },
+     {
+      "skill_id": "SK11a8825d67",
+      "name": "verbal communication",
+      "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
+      "topic_id": "T0262",
+      "topic_membership": "edge",
+      "reason": "Company standard: your company asks for this skill in every requisition."
+     },
+     {
+      "skill_id": "SK90072e4474",
+      "name": "interpersonal communication",
+      "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
+      "topic_id": "T0262",
+      "topic_membership": "edge",
+      "reason": "Company standard: your company asks for this skill in every requisition."
+     },
+     {
+      "skill_id": "SK5363682657",
+      "name": "active listening",
+      "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
+      "topic_id": null,
+      "topic_membership": "noise",
+      "reason": "Company standard: your company asks for this skill in every requisition."
+     }
+    ],
     "added_by_user": [],
     "thresholds": {
      "common_share": 0.25,
@@ -1815,7 +1846,58 @@
     "provenance": "user",
     "created_at": "<time>",
     "updated_at": "<time>",
-    "items": []
+    "items": [
+     {
+      "kind": "skill",
+      "ref_id": "SK60c58ad2ef",
+      "name": "communication",
+      "source": "company_standard",
+      "section": "company_standard",
+      "reason": "Company standard: your company asks for this skill in every requisition.",
+      "user_note": null,
+      "position": 0
+     },
+     {
+      "kind": "skill",
+      "ref_id": "SKebe0b74928",
+      "name": "written communication",
+      "source": "company_standard",
+      "section": "company_standard",
+      "reason": "Company standard: your company asks for this skill in every requisition.",
+      "user_note": null,
+      "position": 1
+     },
+     {
+      "kind": "skill",
+      "ref_id": "SK11a8825d67",
+      "name": "verbal communication",
+      "source": "company_standard",
+      "section": "company_standard",
+      "reason": "Company standard: your company asks for this skill in every requisition.",
+      "user_note": null,
+      "position": 2
+     },
+     {
+      "kind": "skill",
+      "ref_id": "SK90072e4474",
+      "name": "interpersonal communication",
+      "source": "company_standard",
+      "section": "company_standard",
+      "reason": "Company standard: your company asks for this skill in every requisition.",
+      "user_note": null,
+      "position": 3
+     },
+     {
+      "kind": "skill",
+      "ref_id": "SK5363682657",
+      "name": "active listening",
+      "source": "company_standard",
+      "section": "company_standard",
+      "reason": "Company standard: your company asks for this skill in every requisition.",
+      "user_note": null,
+      "position": 4
+     }
+    ]
    }
   }
  },
@@ -1878,7 +1960,7 @@
     },
     {
      "kind": "skill",
-     "ref_id": "SK60c58ad2ef",
+     "ref_id": "SK19e24920b0",
      "source": "posting_data",
      "reason": "common for the role"
     }
@@ -1907,7 +1989,8 @@
       "name": "Set up computer systems, networks, or other information systems.",
       "source": "posting_data",
       "section": null,
-      "reason": "common task group for the role",
+      "reason": "A common task group in systems / network admin job postings.",
+      "user_note": "common task group for the role",
       "position": 0
      },
      {
@@ -1916,7 +1999,8 @@
       "name": "Advise others on the design or use of technologies.",
       "source": "posting_data",
       "section": null,
-      "reason": "common task group for the role",
+      "reason": "A common task group in systems / network admin job postings.",
+      "user_note": "common task group for the role",
       "position": 1
      },
      {
@@ -1925,7 +2009,8 @@
       "name": "Resolve computer problems.",
       "source": "posting_data",
       "section": null,
-      "reason": "common task group for the role",
+      "reason": "A common task group in systems / network admin job postings.",
+      "user_note": "common task group for the role",
       "position": 2
      },
      {
@@ -1934,7 +2019,8 @@
       "name": "network design",
       "source": "posting_data",
       "section": "needed_for_tasks",
-      "reason": "linked to: Set up computer systems, networks, or other information systems.",
+      "reason": "Needed for your tasks: linked to \"Set up computer systems, networks, or other information systems\".",
+      "user_note": "linked to: Set up computer systems, networks, or other information systems.",
       "position": 3
      },
      {
@@ -1943,7 +2029,8 @@
       "name": "VPN",
       "source": "posting_data",
       "section": "needed_for_tasks",
-      "reason": "linked to: Set up computer systems, networks, or other information systems.",
+      "reason": "Needed for your tasks: linked to \"Set up computer systems, networks, or other information systems\".",
+      "user_note": "linked to: Set up computer systems, networks, or other information systems.",
       "position": 4
      },
      {
@@ -1952,7 +2039,8 @@
       "name": "LAN",
       "source": "posting_data",
       "section": "needed_for_tasks",
-      "reason": "linked to: Set up computer systems, networks, or other information systems.",
+      "reason": "Needed for your tasks: linked to \"Set up computer systems, networks, or other information systems\".",
+      "user_note": "linked to: Set up computer systems, networks, or other information systems.",
       "position": 5
      },
      {
@@ -1961,7 +2049,8 @@
       "name": "VMware",
       "source": "posting_data",
       "section": "needed_for_tasks",
-      "reason": "linked to: Set up computer systems, networks, or other information systems.",
+      "reason": "Needed for your tasks: linked to \"Set up computer systems, networks, or other information systems\".",
+      "user_note": "linked to: Set up computer systems, networks, or other information systems.",
       "position": 6
      },
      {
@@ -1970,17 +2059,69 @@
       "name": "collaboration",
       "source": "posting_data",
       "section": "common_for_role",
-      "reason": "common for the role",
+      "reason": "Also common for this role: often asked for in systems / network admin job postings.",
+      "user_note": "common for the role",
       "position": 7
+     },
+     {
+      "kind": "skill",
+      "ref_id": "SK19e24920b0",
+      "name": "firewalls",
+      "source": "posting_data",
+      "section": "common_for_role",
+      "reason": "Also common for this role: often asked for in systems / network admin job postings.",
+      "user_note": "common for the role",
+      "position": 8
      },
      {
       "kind": "skill",
       "ref_id": "SK60c58ad2ef",
       "name": "communication",
-      "source": "posting_data",
-      "section": "common_for_role",
-      "reason": "common for the role",
-      "position": 8
+      "source": "company_standard",
+      "section": "company_standard",
+      "reason": "Company standard: your company asks for this skill in every requisition.",
+      "user_note": null,
+      "position": 9
+     },
+     {
+      "kind": "skill",
+      "ref_id": "SKebe0b74928",
+      "name": "written communication",
+      "source": "company_standard",
+      "section": "company_standard",
+      "reason": "Company standard: your company asks for this skill in every requisition.",
+      "user_note": null,
+      "position": 10
+     },
+     {
+      "kind": "skill",
+      "ref_id": "SK11a8825d67",
+      "name": "verbal communication",
+      "source": "company_standard",
+      "section": "company_standard",
+      "reason": "Company standard: your company asks for this skill in every requisition.",
+      "user_note": null,
+      "position": 11
+     },
+     {
+      "kind": "skill",
+      "ref_id": "SK90072e4474",
+      "name": "interpersonal communication",
+      "source": "company_standard",
+      "section": "company_standard",
+      "reason": "Company standard: your company asks for this skill in every requisition.",
+      "user_note": null,
+      "position": 12
+     },
+     {
+      "kind": "skill",
+      "ref_id": "SK5363682657",
+      "name": "active listening",
+      "source": "company_standard",
+      "section": "company_standard",
+      "reason": "Company standard: your company asks for this skill in every requisition.",
+      "user_note": null,
+      "position": 13
      }
     ]
    }
@@ -2106,7 +2247,8 @@
       "name": "Set up computer systems, networks, or other information systems.",
       "source": "posting_data",
       "section": null,
-      "reason": "common task group for the role",
+      "reason": "A common task group in systems / network admin job postings.",
+      "user_note": "common task group for the role",
       "position": 0
      },
      {
@@ -2115,7 +2257,8 @@
       "name": "Advise others on the design or use of technologies.",
       "source": "posting_data",
       "section": null,
-      "reason": "common task group for the role",
+      "reason": "A common task group in systems / network admin job postings.",
+      "user_note": "common task group for the role",
       "position": 1
      },
      {
@@ -2124,7 +2267,8 @@
       "name": "Resolve computer problems.",
       "source": "posting_data",
       "section": null,
-      "reason": "common task group for the role",
+      "reason": "A common task group in systems / network admin job postings.",
+      "user_note": "common task group for the role",
       "position": 2
      },
      {
@@ -2133,7 +2277,8 @@
       "name": "network design",
       "source": "posting_data",
       "section": "needed_for_tasks",
-      "reason": "linked to: Set up computer systems, networks, or other information systems.",
+      "reason": "Needed for your tasks: linked to \"Set up computer systems, networks, or other information systems\".",
+      "user_note": "linked to: Set up computer systems, networks, or other information systems.",
       "position": 3
      },
      {
@@ -2142,7 +2287,8 @@
       "name": "VPN",
       "source": "posting_data",
       "section": "needed_for_tasks",
-      "reason": "linked to: Set up computer systems, networks, or other information systems.",
+      "reason": "Needed for your tasks: linked to \"Set up computer systems, networks, or other information systems\".",
+      "user_note": "linked to: Set up computer systems, networks, or other information systems.",
       "position": 4
      },
      {
@@ -2151,7 +2297,8 @@
       "name": "LAN",
       "source": "posting_data",
       "section": "needed_for_tasks",
-      "reason": "linked to: Set up computer systems, networks, or other information systems.",
+      "reason": "Needed for your tasks: linked to \"Set up computer systems, networks, or other information systems\".",
+      "user_note": "linked to: Set up computer systems, networks, or other information systems.",
       "position": 5
      },
      {
@@ -2160,7 +2307,8 @@
       "name": "VMware",
       "source": "posting_data",
       "section": "needed_for_tasks",
-      "reason": "linked to: Set up computer systems, networks, or other information systems.",
+      "reason": "Needed for your tasks: linked to \"Set up computer systems, networks, or other information systems\".",
+      "user_note": "linked to: Set up computer systems, networks, or other information systems.",
       "position": 6
      },
      {
@@ -2169,7 +2317,8 @@
       "name": "collaboration",
       "source": "posting_data",
       "section": "common_for_role",
-      "reason": "common for the role",
+      "reason": "Also common for this role: often asked for in systems / network admin job postings.",
+      "user_note": "common for the role",
       "position": 7
      },
      {
@@ -2178,8 +2327,59 @@
       "name": "Ansible",
       "source": "added_by_user",
       "section": "added_by_user",
-      "reason": "team uses it",
+      "reason": "Added by you.",
+      "user_note": "team uses it",
       "position": 8
+     },
+     {
+      "kind": "skill",
+      "ref_id": "SK60c58ad2ef",
+      "name": "communication",
+      "source": "company_standard",
+      "section": "company_standard",
+      "reason": "Company standard: your company asks for this skill in every requisition.",
+      "user_note": null,
+      "position": 9
+     },
+     {
+      "kind": "skill",
+      "ref_id": "SKebe0b74928",
+      "name": "written communication",
+      "source": "company_standard",
+      "section": "company_standard",
+      "reason": "Company standard: your company asks for this skill in every requisition.",
+      "user_note": null,
+      "position": 10
+     },
+     {
+      "kind": "skill",
+      "ref_id": "SK11a8825d67",
+      "name": "verbal communication",
+      "source": "company_standard",
+      "section": "company_standard",
+      "reason": "Company standard: your company asks for this skill in every requisition.",
+      "user_note": null,
+      "position": 11
+     },
+     {
+      "kind": "skill",
+      "ref_id": "SK90072e4474",
+      "name": "interpersonal communication",
+      "source": "company_standard",
+      "section": "company_standard",
+      "reason": "Company standard: your company asks for this skill in every requisition.",
+      "user_note": null,
+      "position": 12
+     },
+     {
+      "kind": "skill",
+      "ref_id": "SK5363682657",
+      "name": "active listening",
+      "source": "company_standard",
+      "section": "company_standard",
+      "reason": "Company standard: your company asks for this skill in every requisition.",
+      "user_note": null,
+      "position": 13
      }
     ]
    }
@@ -2244,7 +2444,8 @@
       "name": "Set up computer systems, networks, or other information systems.",
       "source": "posting_data",
       "section": null,
-      "reason": "common task group for the role",
+      "reason": "A common task group in systems / network admin job postings.",
+      "user_note": "common task group for the role",
       "position": 0
      },
      {
@@ -2253,7 +2454,8 @@
       "name": "Advise others on the design or use of technologies.",
       "source": "posting_data",
       "section": null,
-      "reason": "common task group for the role",
+      "reason": "A common task group in systems / network admin job postings.",
+      "user_note": "common task group for the role",
       "position": 1
      },
      {
@@ -2262,7 +2464,8 @@
       "name": "Resolve computer problems.",
       "source": "posting_data",
       "section": null,
-      "reason": "common task group for the role",
+      "reason": "A common task group in systems / network admin job postings.",
+      "user_note": "common task group for the role",
       "position": 2
      },
      {
@@ -2271,7 +2474,8 @@
       "name": "network design",
       "source": "posting_data",
       "section": "needed_for_tasks",
-      "reason": "linked to: Set up computer systems, networks, or other information systems.",
+      "reason": "Needed for your tasks: linked to \"Set up computer systems, networks, or other information systems\".",
+      "user_note": "linked to: Set up computer systems, networks, or other information systems.",
       "position": 3
      },
      {
@@ -2280,7 +2484,8 @@
       "name": "VPN",
       "source": "posting_data",
       "section": "needed_for_tasks",
-      "reason": "linked to: Set up computer systems, networks, or other information systems.",
+      "reason": "Needed for your tasks: linked to \"Set up computer systems, networks, or other information systems\".",
+      "user_note": "linked to: Set up computer systems, networks, or other information systems.",
       "position": 4
      },
      {
@@ -2289,7 +2494,8 @@
       "name": "LAN",
       "source": "posting_data",
       "section": "needed_for_tasks",
-      "reason": "linked to: Set up computer systems, networks, or other information systems.",
+      "reason": "Needed for your tasks: linked to \"Set up computer systems, networks, or other information systems\".",
+      "user_note": "linked to: Set up computer systems, networks, or other information systems.",
       "position": 5
      },
      {
@@ -2298,7 +2504,8 @@
       "name": "VMware",
       "source": "posting_data",
       "section": "needed_for_tasks",
-      "reason": "linked to: Set up computer systems, networks, or other information systems.",
+      "reason": "Needed for your tasks: linked to \"Set up computer systems, networks, or other information systems\".",
+      "user_note": "linked to: Set up computer systems, networks, or other information systems.",
       "position": 6
      },
      {
@@ -2307,7 +2514,8 @@
       "name": "collaboration",
       "source": "posting_data",
       "section": "common_for_role",
-      "reason": "common for the role",
+      "reason": "Also common for this role: often asked for in systems / network admin job postings.",
+      "user_note": "common for the role",
       "position": 7
      },
      {
@@ -2316,8 +2524,59 @@
       "name": "Ansible",
       "source": "added_by_user",
       "section": "added_by_user",
-      "reason": "team uses it",
+      "reason": "Added by you.",
+      "user_note": "team uses it",
       "position": 8
+     },
+     {
+      "kind": "skill",
+      "ref_id": "SK60c58ad2ef",
+      "name": "communication",
+      "source": "company_standard",
+      "section": "company_standard",
+      "reason": "Company standard: your company asks for this skill in every requisition.",
+      "user_note": null,
+      "position": 9
+     },
+     {
+      "kind": "skill",
+      "ref_id": "SKebe0b74928",
+      "name": "written communication",
+      "source": "company_standard",
+      "section": "company_standard",
+      "reason": "Company standard: your company asks for this skill in every requisition.",
+      "user_note": null,
+      "position": 10
+     },
+     {
+      "kind": "skill",
+      "ref_id": "SK11a8825d67",
+      "name": "verbal communication",
+      "source": "company_standard",
+      "section": "company_standard",
+      "reason": "Company standard: your company asks for this skill in every requisition.",
+      "user_note": null,
+      "position": 11
+     },
+     {
+      "kind": "skill",
+      "ref_id": "SK90072e4474",
+      "name": "interpersonal communication",
+      "source": "company_standard",
+      "section": "company_standard",
+      "reason": "Company standard: your company asks for this skill in every requisition.",
+      "user_note": null,
+      "position": 12
+     },
+     {
+      "kind": "skill",
+      "ref_id": "SK5363682657",
+      "name": "active listening",
+      "source": "company_standard",
+      "section": "company_standard",
+      "reason": "Company standard: your company asks for this skill in every requisition.",
+      "user_note": null,
+      "position": 13
      }
     ]
    }
@@ -2629,6 +2888,41 @@
       "name": "Ansible",
       "recognitions": 0,
       "people": 0
+     },
+     {
+      "kind": "skill",
+      "ref_id": "SK60c58ad2ef",
+      "name": "communication",
+      "recognitions": 6,
+      "people": 5
+     },
+     {
+      "kind": "skill",
+      "ref_id": "SKebe0b74928",
+      "name": "written communication",
+      "recognitions": 9,
+      "people": 7
+     },
+     {
+      "kind": "skill",
+      "ref_id": "SK11a8825d67",
+      "name": "verbal communication",
+      "recognitions": 8,
+      "people": 8
+     },
+     {
+      "kind": "skill",
+      "ref_id": "SK90072e4474",
+      "name": "interpersonal communication",
+      "recognitions": 0,
+      "people": 0
+     },
+     {
+      "kind": "skill",
+      "ref_id": "SK5363682657",
+      "name": "active listening",
+      "recognitions": 0,
+      "people": 0
      }
     ]
    }
@@ -2653,22 +2947,25 @@
      {
       "candidate_label": "Candidate A",
       "reasons": [
-       "recognised for Advise others on the design or use of technologies., 2 times",
-       "recognised for Set up computer systems, networks, or other information systems., 1 time",
-       "recognised for Resolve computer problems., 1 time"
+       "recognised for written communication, 3 times",
+       "recognised for verbal communication, 1 time",
+       "recognised for collaboration, 1 time"
       ]
      },
      {
       "candidate_label": "Candidate B",
       "reasons": [
-       "recognised for Resolve computer problems., 3 times"
+       "recognised for Advise others on the design or use of technologies., 2 times",
+       "recognised for verbal communication, 1 time",
+       "recognised for Set up computer systems, networks, or other information systems., 1 time"
       ]
      },
      {
       "candidate_label": "Candidate C",
       "reasons": [
        "recognised for Resolve computer problems., 2 times",
-       "recognised for Advise others on the design or use of technologies., 1 time"
+       "recognised for communication, 1 time",
+       "recognised for written communication, 1 time"
       ]
      }
     ]
@@ -2713,7 +3010,7 @@
    "data": [
     {
      "intro_id": "<uuid>",
-     "person_ref": "P-0029",
+     "person_ref": "P-0025",
      "req_title": "Senior Systems Administrator",
      "role_id": "systems-network-admin",
      "expires_at": "<time>",
@@ -2761,23 +3058,26 @@
      {
       "candidate_label": "Candidate A",
       "reasons": [
-       "recognised for Advise others on the design or use of technologies., 2 times",
-       "recognised for Set up computer systems, networks, or other information systems., 1 time",
-       "recognised for Resolve computer problems., 1 time"
+       "recognised for written communication, 3 times",
+       "recognised for verbal communication, 1 time",
+       "recognised for collaboration, 1 time"
       ],
-      "name": "Casey Everly (sample)"
+      "name": "Tatum Dunmore (sample)"
      },
      {
       "candidate_label": "Candidate B",
       "reasons": [
-       "recognised for Resolve computer problems., 3 times"
+       "recognised for Advise others on the design or use of technologies., 2 times",
+       "recognised for verbal communication, 1 time",
+       "recognised for Set up computer systems, networks, or other information systems., 1 time"
       ]
      },
      {
       "candidate_label": "Candidate C",
       "reasons": [
        "recognised for Resolve computer problems., 2 times",
-       "recognised for Advise others on the design or use of technologies., 1 time"
+       "recognised for communication, 1 time",
+       "recognised for written communication, 1 time"
       ]
      }
     ]
@@ -2805,7 +3105,7 @@
      "status": "consented",
      "created_at": "<time>",
      "expires_at": "<time>",
-     "name": "Casey Everly (sample)"
+     "name": "Tatum Dunmore (sample)"
     }
    ]
   }

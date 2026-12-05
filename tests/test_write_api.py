@@ -167,7 +167,8 @@ def test_users_me_and_personas(who):
 # ---------------------------------------------------------------- drafts
 def test_create_requisition_valid_and_pinned(who, r):
     q = new_req(who)
-    assert q["status"] == "Draft" and q["row_version"] == 1 and q["items"] == []
+    assert q["status"] == "Draft" and q["row_version"] == 1
+    assert q["items"] and {i["section"] for i in q["items"]} == {"company_standard"}     # v1.1.0: auto-added
     assert q["taxonomy_version"] == r.settings()["taxonomy_version"] and q["provenance"] == "user"
 
 
@@ -193,7 +194,7 @@ def test_items_valid_sections_and_row_version(who):
     q = req_with_items(who)
     assert q["row_version"] == 2
     secs = {i["section"] for i in q["items"] if i["kind"] == "skill"}
-    assert secs <= {"needed_for_tasks", "common_for_role"} and secs
+    assert secs <= {"needed_for_tasks", "common_for_role", "company_standard"} and "needed_for_tasks" in secs
     assert [i["position"] for i in q["items"]] == list(range(len(q["items"])))
 
 

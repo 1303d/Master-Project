@@ -16,7 +16,8 @@ from app import state  # noqa: E402
 SERVING_DB = ROOT / "data/serving/serving_v1.sqlite"
 needs_db = pytest.mark.skipif(not SERVING_DB.exists(), reason="serving DB not built (python scripts/build_serving_db.py)")
 APP_TABLES = {"orgs", "users", "user_roles", "requisitions", "requisition_items", "requisition_status_log", "people",
-              "recognition_events", "consent", "candidate_labels", "intro_requests", "engagement_metrics"}
+              "recognition_events", "consent", "candidate_labels", "intro_requests", "engagement_metrics",
+              "org_standard_skills"}
 
 
 def tables(p):
@@ -27,9 +28,33 @@ def tables(p):
 # ---------------------------------------------------------------- migrations
 def test_migrations_apply_in_order_then_noop(tmp_path):
     p = tmp_path / "a.sqlite"
-    assert state.migrate(p) == ["0001_app_core", "0002_requisitions", "0003_people_sample", "0004_engagement_sample"]
+    assert state.migrate(p) == ["0001_app_core", "0002_requisitions", "0003_people_sample", "0004_engagement_sample",
+                                "0005_company_standard"]
     assert state.migrate(p) == []
     assert APP_TABLES | {"schema_migrations"} == tables(p)
+
+
+def test_0005_upgrades_a_1_0_store_and_keeps_its_rows(tmp_path):
+    """A store made with 0001-0004 (API 1.0.0) gets 0005 on the next migrate; its rows stay, user_note is empty."""
+    old = tmp_path / "mig"
+    old.mkdir()
+    for f in state.MIGRATIONS.glob("000[1-4]_*.sql"):
+        shutil.copy(f, old / f.name)
+    p = tmp_path / "a.sqlite"
+    state.migrate(p, old)
+    c = sqlite3.connect(p)
+    with c:
+        c.execute("insert into orgs values ('o', 'O', 'sample', 't')")
+        c.execute("insert into users values ('u', 'o', 'U', null, 'sample', 't')")
+        c.execute("insert into requisitions values ('q', 'o', 'u', 'T', 'r', 'all', 'v1', 'Draft', 1, 'user', 't', 't')")
+        c.execute("insert into requisition_items values ('i', 'q', 'skill', 's', 'added_by_user', 'added_by_user', "
+                  "'old text', 0)")
+    c.close()
+    assert state.migrate(p) == ["0005_company_standard"]
+    c = sqlite3.connect(p)
+    with c:
+        assert c.execute("select reason, user_note from requisition_items").fetchall() == [("old text", None)]
+    c.close()
 
 
 def test_edited_migration_stops_the_runner(tmp_path):
@@ -56,13 +81,13 @@ def test_line_endings_do_not_change_the_hash(tmp_path):
 def test_failed_migration_rolls_back(tmp_path):
     mig = tmp_path / "mig"
     shutil.copytree(state.MIGRATIONS, mig)
-    (mig / "0005_bad.sql").write_text("create table ok_t (a text);\ncreate table broken (;\n", encoding="utf-8")
+    (mig / "0099_bad.sql").write_text("create table ok_t (a text);\ncreate table broken (;\n", encoding="utf-8")
     p = tmp_path / "a.sqlite"
     with pytest.raises(sqlite3.OperationalError):
         state.migrate(p, mig)
     assert "ok_t" not in tables(p)
     with sqlite3.connect(p) as c:
-        assert "0005_bad" not in {r[0] for r in c.execute("select version from schema_migrations")}
+        assert "0099_bad" not in {r[0] for r in c.execute("select version from schema_migrations")}
 
 
 def test_migrations_stay_postgres_compatible():
@@ -75,10 +100,11 @@ def test_migrations_stay_postgres_compatible():
 
 
 # ---------------------------------------------------------------- frozen migrations (pushed 2026-12-05)
-def test_frozen_manifest_covers_0001_to_0004_and_matches_the_files():
+def test_frozen_manifest_covers_0001_to_0005_and_matches_the_files():
     import json
     fz = json.loads((state.MIGRATIONS / "FROZEN.json").read_text(encoding="utf-8"))["frozen"]
-    assert set(fz) >= {"0001_app_core", "0002_requisitions", "0003_people_sample", "0004_engagement_sample"}
+    assert set(fz) >= {"0001_app_core", "0002_requisitions", "0003_people_sample", "0004_engagement_sample",
+                       "0005_company_standard"}
     state.check_frozen()                                     # the committed files are unchanged
 
 
