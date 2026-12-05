@@ -32,6 +32,16 @@ def test_committed_spec_lists_every_demo_endpoint():
             "/intro-requests/{intro_id}/respond": "post", "/consent/withdraw": "post", "/engagement": "get"}
     for p, m in want.items():
         assert m in paths.get(p, {}), (p, m)
+    assert {"get", "put"} <= set(paths.get("/org/standards", {}))                      # added in 1.1.0
+
+
+def test_committed_spec_is_1_1_0_and_matches_the_code_version():
+    from app.main import API_VERSION
+    saved = json.loads(COMMITTED.read_text(encoding="utf-8"))
+    assert saved["info"]["version"] == API_VERSION == "1.1.0"
+    item = saved["components"]["schemas"]["ItemIn"]["properties"]
+    assert set(item["source"]["enum"]) == {"posting_data", "company_standard", "added_by_user"}
+    assert "StandardsIn" in saved["components"]["schemas"]
 
 
 CORS_PROBE = """

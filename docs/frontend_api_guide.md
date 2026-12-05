@@ -1,6 +1,16 @@
 # Frontend API guide (demo, Friday 2026-12-11)
 
-For: the React frontend. API contract **v1.0.0** (`docs/api/openapi_v1.json`; live docs at `/docs`).
+For: the React frontend. API contract **v1.1.0** (`docs/api/openapi_v1.json`; live docs at `/docs`).
+
+> **Changed in 1.1.0** (additive; 1.0.0 requests still work):
+> - Every role-page task group, every suggested skill and every draft item has a **`reason`** sentence, built by the
+>   API from fixed templates (no numbers). Show it as is (section 4, rule 3).
+> - Draft items: `reason` is now the API's sentence. The text the client sends as `reason` is kept and returned as
+>   **`user_note`**.
+> - **Company standard** works: a per-org list (`GET /org/standards`, admin-only `PUT`). Every new draft gets these
+>   items; the HM cannot remove them. `company_standard` is a list, never `"Pending"`. Precedence: section 4, rule 8.
+> - Sessions survive an API restart when started with `scripts/run_demo.ps1` (section 2).
+> - Section labels now match the reason sentences ("Needed for your tasks", "Also common for this role").
 All examples below come from `docs/api/demo_transcript.json`. That file is the demo story run against a fresh sample
 seed (`scripts/demo_flow.py`). IDs and times appear there as `<uuid>` and `<time>`. Task wordings appear as
 `<task wording>` (they are real in the API, but redacted in git). Lists are cut to 2 items here.
@@ -40,7 +50,11 @@ No step calls a paid service. The API never calls an LLM.
   2. `POST /session {"user_id": "u-hm"}` → sets an HttpOnly cookie `session`. JavaScript cannot read it. That is intended.
   3. `GET /users/me` → who is signed in, and their roles.
   4. To switch persona, call `POST /session` again. To sign out, call `DELETE /session`.
-  5. Any **401** means "not signed in". Go back to the persona picker. A restart of the API signs everyone out.
+  5. Any **401** means "not signed in". Go back to the persona picker.
+  6. An API restart keeps sessions (1.1.0) when it is started with `scripts/run_demo.ps1`: the script creates a secret
+     once in the untracked file `data/app_state/session_secret.txt` and reuses it (env `APP_SESSION_SECRET`). Started
+     any other way without that env, a restart signs everyone out (401).
+  - `GET /org/standards` needs a session; `PUT /org/standards` needs the admin persona.
 - The read-side endpoints (`/roles`, `/roles/{id}/tasks`, `/requirements/suggest`, `/skills`, `/skills/{id}/why`,
   `/roles/match`, `/tasks/match`) need no session.
 
@@ -76,21 +90,30 @@ Keep the `row_version` from the latest response.
 
    | API key | label on screen |
    |---|---|
-   | `needed_for_tasks` | Needed for these tasks |
-   | `common_for_role` | Common for this role |
+   | `needed_for_tasks` | Needed for your tasks |
+   | `common_for_role` | Also common for this role |
    | `company_standard` | Company standard |
    | `added_by_user` | Added by you |
    | `link_scope: "all_roles"` | add the tag "across roles" |
    | task group `common: true` | tag "common" |
    | `borderline: true` | tag "borderline" |
    | the string `"Pending"` | show "Pending" (not measured or not set yet) |
-2. **No percentages and no raw scores on screen.** Section 6 lists every numeric field. Counts may appear only inside a
-   reason sentence, for example "found in 131 of 181 postings".
-3. **Reasons, not numbers.** Item reasons come from the `reason` field (saved items) or from these templates (read side):
-   - task group: "found in {n_found} of {n_postings} postings"
-   - common skill: "found in {n_found} of {n_postings} postings for this role"
-   - needed skill: "seen with {task group name} in {support} postings"
-   - per skill on demand: `GET /skills/{id}/why?role={role_id}` gives a ready `summary`
+2. **No percentages and no raw scores on screen.** Section 6 lists every numeric field. Counts may appear only in the
+   ready `summary` sentence of `GET /skills/{id}/why` (for example "found in 56 of 181 postings"), on demand.
+3. **Reasons, not numbers.** Show the `reason` field as is, under the item. The API builds it from fixed templates
+   (`app/reasons.py`): same input, same sentence; no numbers or percentages (a task group or skill name may contain
+   digits). One real example per section (from the demo transcript):
+
+   | where | example `reason` |
+   |---|---|
+   | task group (role page, task items) | "A common task group in systems / network admin job postings." (not common: "A task group seen in ... job postings.") |
+   | `needed_for_tasks` | "Needed for your tasks: linked to \"Set up computer systems, networks, or other information systems\"." (names every chosen task group the skill is linked to) |
+   | `common_for_role` | "Also common for this role: often asked for in systems / network admin job postings." |
+   | `company_standard` | "Company standard: your company asks for this skill in every requisition." |
+   | `added_by_user` | "Added by you." |
+
+   Per skill on demand: `GET /skills/{id}/why?role={role_id}` (unchanged) gives a `summary` and a quote. On a saved
+   item, `user_note` is the client's own text (may be null); show it apart from `reason`, labelled as the user's note.
 4. **Sample labels stay visible.** Never strip "(sample)" from a name. Show `data.label` ("sample data: fictional
    people and numbers, not measured") on every recognition, candidate and engagement panel. Show a "sample" badge when
    `provenance` is `sample`.
@@ -99,6 +122,17 @@ Keep the `row_version` from the latest response.
 6. **Names of internal people.** Show `name` only when the API sends it. Otherwise show `candidate_label`
    ("Candidate A"). Never cache a name: after a withdrawal the next response no longer has it.
 7. **Status names exactly:** `Draft`, `With HR`, `Approved`, `Sent to TA`, `Posted`, `Filled internally`.
+8. **Company standard and precedence (1.1.0).** The org has one standard list (`GET /org/standards`; the seed has 5
+   communication skills from `config/company_standards.yaml`, each mapped to ESCO). Rules:
+   - **Company standard wins.** A skill on the list is shown only under "Company standard". It is left out of
+     "Needed for your tasks", "Also common for this role" and "Added by you", so it never appears twice.
+     Example: "communication" is common for systems / network admin, so it shows only as a company standard.
+   - A new draft gets the list as items (`source` and `section` `company_standard`) when it is created.
+   - The HM cannot remove them: a `PUT .../items` that leaves them out keeps them (at the end of the list). Show
+     them without a remove button. If the HM sends such a skill with another source, it is stored once, as a
+     company standard.
+   - Only the admin changes the list (`PUT /org/standards`). Changes apply to **new drafts only**; a draft keeps the
+     list it got when it was created (also when it is saved again).
 
 ## 5. The demo story, step by step
 
@@ -126,28 +160,36 @@ Personas: `u-hm` Hiring Manager (sample), `u-hr` HR Partner (sample), `u-ta` Tal
    "groups": [{"iwa_id": "4.A.3.b.1.c", "iwa": "Set up computer systems, networks, or other information systems.",
      "gwa": "Working with Computers",
      "share": 0.7238, "n_found": 131, "n_postings": 181, "common": true, "borderline": false, "level": "role",
+     "reason": "A common task group in systems / network admin job postings.",
      "representative_tasks": [{"wording": "<task wording>", "mentions": 14, "postings": 12}, "..."]}, "..."]}}
   ```
-  Show `iwa` as the group name. Show up to 3 `representative_tasks[].wording` under it. Add the "common" tag and a
-  reason ("found in 131 of 181 postings"). Do not show `share`.
+  Show `iwa` as the group name. Show up to 3 `representative_tasks[].wording` under it. Add the "common" tag and the
+  `reason`. Do not show `share` or the counts.
 - The HM ticks task groups. Then `POST /requirements/suggest`
   body `{"role_id": "systems-network-admin", "seniority": "all", "iwa_ids": ["4.A.3.b.1.c", "4.A.4.b.6.d", "4.A.3.b.1.d"]}` →
   ```json
   {"provenance": "real_pipeline", "data": {"role_id": "systems-network-admin", "seniority": "all", "level": "role",
    "needed_for_tasks": [{"skill_id": "SKe037d2f03d", "name": "network design", "topic_membership": "core",
-       "iwa_id": "4.A.3.b.1.c", "support": 17, "lift": 4.06, "link_scope": "all_roles"}, "..."],
+       "iwa_id": "4.A.3.b.1.c", "support": 17, "lift": 4.06, "link_scope": "all_roles",
+       "reason": "Needed for your tasks: linked to \"Set up computer systems, networks, or other information systems\"."}, "..."],
    "common_for_role": [{"skill_id": "SKefac6f62c3", "name": "collaboration", "share": 0.3094, "n_found": 56,
-       "n_postings": 181, "borderline": false}, "..."],
-   "company_standard": "Pending", "added_by_user": [],
+       "n_postings": 181, "borderline": false,
+       "reason": "Also common for this role: often asked for in systems / network admin job postings."}, "..."],
+   "company_standard": [{"skill_id": "SK60c58ad2ef", "name": "communication", "topic_membership": "edge",
+       "reason": "Company standard: your company asks for this skill in every requisition."}, "..."],
+   "added_by_user": [],
    "thresholds": {"common_share": 0.25, "min_postings_cell": 30, "link_min_support": 5, "cross_role_min_role_postings": 3}}}
   ```
-  Show the four sections in this order, with the labels from section 4. `company_standard` is `"Pending"` in the demo.
+  Show the four sections in this order, with the labels from section 4, and each item's `reason`.
+  `company_standard` is the org's list (section 4, rule 8). Without a session the API uses the sample org's list.
+  `added_by_user` in the body (skill IDs) previews them with the reason "Added by you.".
 - The other two demo roles (transcript steps 2d and 2e), for a second and third role page:
-  - `paralegal-legal-assistant` (207 postings), groups "Discuss legal matters with clients, ..." and "Research laws,
-    precedents, or other legal data.": needed "trial preparation" (seen in 23 postings, `link_scope: "role"`, no
-    "across roles" tag); common "organization" (found in 117 of 207 postings).
+  - `paralegal-legal-assistant` (207 postings), its top 2 groups "Prepare legal or regulatory documents." and "Discuss
+    legal matters with clients, disputants, or legal professionals or staff.": needed "legal research", "legal document
+    drafting", "contract drafting" (a normal paralegal skill; the demo avoids the contracts *role*, not the skill),
+    all "across roles"; common "organization", "Microsoft Office".
   - `data-scientist` (127 postings), groups "Analyze data to improve operations." and "Develop operational or technical
-    procedures or standards.": needed "data analysis" (36 postings, "across roles"); common "Python" (105 of 127).
+    procedures or standards.": needed "data analysis", "machine learning" ("across roles"); common "Python", "SQL".
 - Errors: 404 `unknown role_id`, 404 `no statistics for seniority '...'`.
 
 ### Step 3: create the draft [HM]
@@ -155,30 +197,46 @@ Personas: `u-hm` Hiring Manager (sample), `u-hr` HR Partner (sample), `u-ta` Tal
   ```json
   {"provenance": "app_state", "data": {"req_id": "<uuid>", "title": "Senior Systems Administrator", "role_id": "systems-network-admin",
    "seniority": "all", "taxonomy_version": "v1", "status": "Draft", "row_version": 1, "owned_by_me": true,
-   "provenance": "user", "created_at": "<time>", "updated_at": "<time>", "items": []}}
+   "provenance": "user", "created_at": "<time>", "updated_at": "<time>",
+   "items": [{"kind": "skill", "ref_id": "SK60c58ad2ef", "name": "communication", "source": "company_standard",
+     "section": "company_standard", "reason": "Company standard: your company asks for this skill in every requisition.",
+     "user_note": null, "position": 0}, "... (5 company standard items)"]}}
   ```
+  The new draft already has the company standard items (section 4, rule 8).
 - Save the ticked items: `PUT /requisitions/{req_id}/items` with body
   `{"row_version": 1, "items": [{"kind": "task", "ref_id": "4.A.3.b.1.c", "source": "posting_data", "reason": "common task group for the role"}, {"kind": "skill", "ref_id": "SKe037d2f03d", "source": "posting_data", "reason": "linked to: Set up computer systems, networks, or other information systems."}, "..."]}`
   → the requisition with `row_version: 2` and `items[]`. Each item has `kind`, `ref_id`, `name`, `source`, `section`,
-  `reason` and `position`. The API sets `section`.
+  `reason`, `user_note` and `position`. The API sets `section` and `reason`; the `reason` the client sent comes back as
+  `user_note`. Example item:
+  `{"kind": "skill", "ref_id": "SKe037d2f03d", "name": "network design", "source": "posting_data", "section": "needed_for_tasks", "reason": "Needed for your tasks: linked to \"Set up computer systems, networks, or other information systems\".", "user_note": "linked to: Set up computer systems, networks, or other information systems.", "position": 3}`
+  The company standard items stay, after the client's items, even when the PUT leaves them out.
 - Rules: `source: "posting_data"` only for items the API suggested (step 2). Anything else uses `"added_by_user"`.
-  `"company_standard"` is refused (no list yet). There are at most 50 items per kind, no duplicates, and `reason` has
-  at most 300 characters. The PUT replaces the whole list.
+  `"company_standard"` is accepted only for skills on this draft's company standard list. There are at most 50 items per
+  kind, no duplicates, and the client's `reason` (returned as `user_note`) has at most 300 characters. The PUT replaces
+  the whole list, except the company standard items, which always stay.
 - Errors: 403 (not the owner, or not an HM); 409 (not in Draft, or stale `row_version`); 422 for these cases:
   - unknown task or skill;
   - "not in a posting-data section for these tasks; use source added_by_user";
   - duplicate item;
   - too many items;
-  - "no company standard list is set for this org (Pending)".
+  - "not on this draft's company standard list" (`source: "company_standard"` for another skill).
 
 ### Step 4: HM edits the items [HM]
 - Search: `GET /skills?q=ansible&limit=3` →
   `{"data": [{"skill_id": "SKbef45157a4", "name": "Ansible", "esco_id": "http://data.europa.eu/esco/skill/<uuid>", "topic_id": null, "topic_membership": "noise"}, {"skill_id": "SK5e2a42b0e3", "name": "Ansible Tower", "...": "..."}]}`
 - `PUT /requisitions/{req_id}/items` with `row_version: 2` and the new full list. The example drops one skill and adds
   `{"kind": "skill", "ref_id": "SKbef45157a4", "source": "added_by_user", "reason": "team uses it"}`.
-  → `row_version: 3`. The new item has `"section": "added_by_user"`.
+  → `row_version: 3`. The new item has `"section": "added_by_user"`, `"reason": "Added by you."` and
+  `"user_note": "team uses it"`.
 - Title or seniority: `PATCH /requisitions/{req_id}` `{"row_version": n, "title": "...", "seniority": "..."}`. Seniority
-  changes only while the requisition has no items (422 otherwise).
+  changes only while the requisition has no items other than the company standard ones (422 otherwise).
+
+### Company standard list [any persona reads; admin changes]
+- `GET /org/standards` →
+  `{"provenance": "app_state", "data": {"org_id": "org-sample", "skills": [{"skill_id": "SK60c58ad2ef", "name": "communication", "esco_id": "http://data.europa.eu/esco/skill/<uuid>", "position": 0}, "..."], "updated_at": "<time>", "applies_to": "new drafts only; existing drafts keep the list they got when created"}}`
+- Admin: `PUT /org/standards` `{"skill_ids": ["SK60c58ad2ef", "..."]}` → the new list (same shape). The order is the
+  `position`. At most 50, no duplicates, known skills only (422 otherwise). Other personas get 403.
+- The seeded list comes from `config/company_standards.yaml` (edit it, then reset the demo).
 
 ### Step 5: submit; HR sends back with a note or approves [HM, HR]
 - All moves: `POST /requisitions/{req_id}/transitions` `{"to": "<status>", "row_version": n, "note": "..."?}` → the
@@ -258,12 +316,14 @@ Personas: `u-hm` Hiring Manager (sample), `u-hr` HR Partner (sample), `u-ta` Tal
 | endpoint | field |
 |---|---|
 | `GET /roles/{id}/tasks` | `data.common_share`, `groups[].share` |
-| `POST /requirements/suggest` | `common_for_role[].share`, `needed_for_tasks[].lift`, `needed_for_tasks[].support` (only inside a reason sentence), all of `data.thresholds.*` |
+| `POST /requirements/suggest` | `common_for_role[].share`, `needed_for_tasks[].lift`, `needed_for_tasks[].support`, all of `data.thresholds.*` |
 | `POST /roles/match` | `data[].score` |
 | `POST /tasks/match` | `data[].score`, `data[].nearest_tasks[].similarity` |
 | all requisition responses | `row_version` (send it back, never show it), `items[].position` (use it for order only) |
+| `GET` / `PUT /org/standards` | `skills[].position` (order only) |
 
-**Counts, only inside a reason sentence** (never as a percentage or a bar):
+**Counts: not needed on screen** (the `reason` sentences carry no numbers). If one is shown, only inside a sentence, never as
+a percentage or a bar:
 `n_found`, `n_postings` (roles, task groups, common skills), `representative_tasks[].mentions` / `.postings`,
 `GET /skills/{id}/why` `found_in` / `of_postings` (use its `summary` text), `recognition/summary` `recognitions` / `people`.
 
@@ -274,15 +334,11 @@ endpoints, which the story does not call.
 
 ## 7. What the API cannot do yet (known gaps for the demo)
 
-1. **No ready-made reason text on read-side items.** `/roles/{id}/tasks` and `/requirements/suggest` return counts.
-   The frontend builds the reason from the templates in section 4, or calls `/skills/{id}/why` per skill.
-2. **Company standard skills** are always `"Pending"`. Items with `source: "company_standard"` are refused (no org list yet).
-3. **Employee consent is simulated** by the admin persona. There is no employee-facing endpoint, and no endpoint for an
+1. **Employee consent is simulated** by the admin persona. There is no employee-facing endpoint, and no endpoint for an
    employee to opt in to HR visibility: the seed opts in every third person.
-4. **No intro request after `Posted`**: the story must do the intro while the requisition is `Sent to TA` or earlier.
-5. **TA history is minimal:** only moves from `Sent to TA` on, without names or notes (privacy default; open question Q10).
-6. **Not built (can wait):** delete a draft, withdraw an intro request, pay bands, real login, consent audit log, retention.
-7. **Sessions do not survive an API restart** unless env `APP_SESSION_SECRET` is set. After a restart, the frontend
-   gets 401 and must show the persona picker.
-8. Open privacy questions Q1–Q10 (`docs/write_side_plan.md`, section 12) may change rules 4–6 above. The code marks
+2. **No intro request after `Posted`**: the story must do the intro while the requisition is `Sent to TA` or earlier.
+3. **TA history is minimal:** only moves from `Sent to TA` on, without names or notes (privacy default; open question Q10).
+4. **Sessions survive a restart only with a fixed secret** (`run_demo.ps1` sets it; section 2). Without it, the frontend
+   gets 401 after a restart and must show the persona picker.
+5. Open privacy questions Q1–Q10 (`docs/write_side_plan.md`, section 12) may change rules 4–6 above. The code marks
    each default `TODO(privacy-Qn)`.
