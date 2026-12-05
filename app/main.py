@@ -247,3 +247,9 @@ def skills_search(q: str = Query(..., min_length=2, max_length=100), limit: int 
     hit = s[s.skill_name.str.lower().str.contains(q.lower(), regex=False)]
     hit = hit.assign(_l=hit.skill_name.str.len()).sort_values(["_l", "skill_name", "skill_id"]).head(limit)
     return env(r, [skill_item(r, x) for x in hit.skill_id])
+
+
+# ---------------------------------------------------------------- write side (app state; docs/write_side_plan.md)
+from app.write import router as _write_router  # noqa: E402
+
+app.include_router(_write_router)

@@ -32,7 +32,7 @@ def now() -> str:
 
 
 def connect(path: Path | str | None = None) -> sqlite3.Connection:
-    c = sqlite3.connect(path or db_path())
+    c = sqlite3.connect(path or db_path(), check_same_thread=False)  # one connection per request (FastAPI threadpool)
     c.row_factory = sqlite3.Row
     c.execute("pragma foreign_keys = on")
     return c
