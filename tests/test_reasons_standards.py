@@ -22,7 +22,7 @@ DEMO_ROLES = ("systems-network-admin", "paralegal-legal-assistant", "data-scient
 def without_names(text: str, role_names) -> str:
     """The reason minus the names put into it (quoted task-group names, role names): an item's own name may contain
     digits, the template text may not."""
-    t = re.sub(r'"[^"]*"', "", text)
+    t = re.sub("“[^”]*”", "", text)
     for n in role_names:
         t = t.replace(n, "")
     return t
@@ -34,10 +34,16 @@ def test_templates_have_no_numbers_or_percentages():
 
 
 def test_templates_follow_the_section():
+    assert reasons.needed(["Resolve computer problems."]) == "Linked to your task group “Resolve computer problems”."
     assert reasons.needed(["Resolve computer problems.", "Set up networks."]) == \
-        'Needed for your tasks: linked to "Resolve computer problems" and "Set up networks".'
+        "Linked to your task groups “Resolve computer problems” and “Set up networks”."
+    # the screen shows the section heading: no section-name prefix in any sentence
+    for v in reasons.TEMPLATES.values():
+        for prefix in ("Needed for your tasks", "Also common", "Company standard"):
+            assert not v.startswith(prefix), v
     assert "paralegal / legal assistant" in reasons.common("paralegal / legal assistant")
-    assert reasons.company_standard().startswith("Company standard:") and "company" in reasons.company_standard()
+    assert reasons.common("x") == "Often asked for in x job postings."
+    assert reasons.company_standard() == "Your company asks for this skill in every requisition."
     assert reasons.added_by_user() == "Added by you."
     assert reasons.task_group("data scientist", True) != reasons.task_group("data scientist", False)
 
@@ -108,8 +114,8 @@ def test_reason_wording_follows_the_section(who):
     iw = repo().iwas().iwa
     g, s = role_page(who["hm"], "systems-network-admin")
     for x in s["needed_for_tasks"]:
-        assert x["reason"].startswith("Needed for your tasks: linked to ") and f'"{iw[x["iwa_id"]].rstrip(".")}"' \
-            in x["reason"]
+        assert x["reason"].startswith("Linked to your task group") and \
+            "“" + iw[x["iwa_id"]].rstrip(".") + "”" in x["reason"]
     assert all(x["reason"] == reasons.common("systems / network admin") for x in s["common_for_role"])
     assert all(x["reason"] == reasons.company_standard() for x in s["company_standard"])
     assert [x["reason"] for x in s["added_by_user"]] == ["Added by you."]
@@ -128,6 +134,25 @@ def test_same_items_give_the_same_reasons(who):
         out.append([(i["ref_id"], i["section"], i["reason"], i["user_note"]) for i in q["items"]])
     assert out[0] == out[1]
     assert ("SKbef45157a4", "added_by_user", "Added by you.", "team uses it") in out[0]   # user's text kept apart
+
+
+@needs_db
+def test_user_note_and_deprecated_reason_input_both_end_up_in_user_note(who):
+    q = who["hm"].post("/requisitions", json={"title": "Note", "role_id": "data-scientist"}).json()["data"]
+    url = f"/requisitions/{q['req_id']}/items"
+    a, b = "SKbef45157a4", "SK5e2a42b0e3"
+    res = who["hm"].put(url, json={"row_version": 1, "items": [
+        {"kind": "skill", "ref_id": a, "source": "added_by_user", "user_note": "new form"},
+        {"kind": "skill", "ref_id": b, "source": "added_by_user", "reason": "old form"}]})      # deprecated alias
+    assert res.status_code == 200, res.text
+    got = {i["ref_id"]: (i["reason"], i["user_note"]) for i in res.json()["data"]["items"]}
+    assert got[a] == ("Added by you.", "new form") and got[b] == ("Added by you.", "old form")
+    both = [{"kind": "skill", "ref_id": a, "source": "added_by_user", "user_note": "x", "reason": "x"}]
+    assert who["hm"].put(url, json={"row_version": 2, "items": both}).status_code == 200      # same text: fine
+    clash = [{"kind": "skill", "ref_id": a, "source": "added_by_user", "user_note": "x", "reason": "y"}]
+    assert who["hm"].put(url, json={"row_version": 3, "items": clash}).status_code == 422
+    long = [{"kind": "skill", "ref_id": a, "source": "added_by_user", "user_note": "n" * 301}]
+    assert who["hm"].put(url, json={"row_version": 3, "items": long}).status_code == 422
 
 
 # ---------------------------------------------------------------- company standard

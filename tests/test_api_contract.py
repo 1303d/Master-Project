@@ -35,13 +35,14 @@ def test_committed_spec_lists_every_demo_endpoint():
     assert {"get", "put"} <= set(paths.get("/org/standards", {}))                      # added in 1.1.0
 
 
-def test_committed_spec_is_1_1_0_and_matches_the_code_version():
+def test_committed_spec_version_matches_the_code_version():
     from app.main import API_VERSION
     saved = json.loads(COMMITTED.read_text(encoding="utf-8"))
-    assert saved["info"]["version"] == API_VERSION == "1.1.0"
+    assert saved["info"]["version"] == API_VERSION == "1.1.1"
     item = saved["components"]["schemas"]["ItemIn"]["properties"]
     assert set(item["source"]["enum"]) == {"posting_data", "company_standard", "added_by_user"}
     assert "StandardsIn" in saved["components"]["schemas"]
+    assert "user_note" in item and item["reason"].get("deprecated") is True           # 1.1.1: reason = input alias
 
 
 CORS_PROBE = """

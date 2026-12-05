@@ -24,7 +24,7 @@ from app import reasons, rules  # noqa: E402
 from app.repository import SQLiteRepository  # noqa: E402
 
 PENDING = "Pending"
-API_VERSION = "1.1.0"   # API contract version: docs/api/openapi_v1.json (tests/test_api_contract.py); bump on any change
+API_VERSION = "1.1.1"   # API contract version: docs/api/openapi_v1.json (tests/test_api_contract.py); bump on any change
 app = FastAPI(title="Taxonomy serving API", version=API_VERSION,
               description="Read side (taxonomy facts and statistics) and write side (demo app state, sample data). "
                           "Guide: docs/frontend_api_guide.md")

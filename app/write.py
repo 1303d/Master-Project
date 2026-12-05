@@ -221,7 +221,18 @@ class ItemIn(BaseModel):
     kind: Literal["task", "skill"]
     ref_id: str = Field(min_length=1, max_length=100)
     source: Literal["posting_data", "company_standard", "added_by_user"]
-    reason: str | None = Field(None, max_length=300)
+    user_note: str | None = Field(None, max_length=300, description="The user's own text about this item (optional).")
+    reason: str | None = Field(None, max_length=300, deprecated=True,
+                               description="Deprecated alias of user_note (API 1.0.0 input). Stored as user_note; "
+                                           "in responses, reason is the API's sentence.")
+
+    def old_reason(self) -> str | None:
+        """The deprecated input field, read without pydantic's DeprecationWarning (meant for API clients)."""
+        return self.__dict__.get("reason")
+
+    def note(self) -> str | None:
+        """user_note, else the deprecated reason alias."""
+        return self.user_note if self.user_note is not None else self.old_reason()
 
 
 class ItemsIn(BaseModel):
@@ -326,7 +337,9 @@ def put_items(req_id: str, body: ItemsIn, u: dict = Depends(me), c: sqlite3.Conn
         if it.ref_id not in known:
             raise HTTPException(422, f"items[{i}]: unknown {it.kind} {it.ref_id} in taxonomy_version "
                                      f"{x['taxonomy_version']}")
-        clean(it.reason, f"items[{i}].reason", 300)
+        if it.user_note is not None and it.old_reason() is not None and it.user_note != it.old_reason():
+            raise HTTPException(422, f"items[{i}]: send user_note only (reason is its deprecated alias)")
+        clean(it.note(), f"items[{i}].user_note", 300)
     std = draft_standard(c, req_id)
     for i, it in enumerate(body.items):
         if it.source == "company_standard" and (it.kind != "skill" or it.ref_id not in std):
@@ -359,7 +372,7 @@ def put_items(req_id: str, body: ItemsIn, u: dict = Depends(me), c: sqlite3.Conn
         else:
             section, why = "added_by_user", reasons.added_by_user()
         rows.append([str(uuid.uuid4()), req_id, it.kind, it.ref_id, source, section, why,
-                     clean(it.reason, "reason", 300)])
+                     clean(it.note(), "user_note", 300)])
     # company standard items the list left out stay on the draft (the HM cannot remove them)
     rows += [[str(uuid.uuid4()), req_id, "skill", s, "company_standard", "company_standard",
               reasons.company_standard(), None] for s in std if s not in kept]

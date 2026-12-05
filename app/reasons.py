@@ -1,22 +1,25 @@
-"""Reason text for role-page task groups, suggested skills and draft items (API v1.1.0).
+"""Reason text for role-page task groups, suggested skills and draft items (API v1.1.0; wording v1.1.1).
+The screen shows the section heading, so the sentences carry no section-name prefix. Task group names are in
+typographic quotes.
 
 Deterministic: fixed templates, filled only with names (role group, task group). No LLM, no numbers, no percentages:
-counts and shares stay in their own fields (guide section 6). tests/test_reasons.py scans these templates.
+counts and shares stay in their own fields (guide section 6). tests/test_reasons_standards.py scans these templates.
 """
 from __future__ import annotations
 
 TEMPLATES = {
     "task_common": "A common task group in {role} job postings.",
     "task_seen": "A task group seen in {role} job postings.",
-    "needed_for_tasks": "Needed for your tasks: linked to {groups}.",
-    "common_for_role": "Also common for this role: often asked for in {role} job postings.",
-    "company_standard": "Company standard: your company asks for this skill in every requisition.",
+    "needed_for_tasks": "Linked to your task group {groups}.",
+    "needed_for_tasks_many": "Linked to your task groups {groups}.",
+    "common_for_role": "Often asked for in {role} job postings.",
+    "company_standard": "Your company asks for this skill in every requisition.",
     "added_by_user": "Added by you.",
 }
 
 
 def _name(x: str) -> str:
-    return f'"{x.strip().rstrip(".")}"'
+    return f"“{x.strip().rstrip('.')}”"
 
 
 def names_list(names: list[str]) -> str:
@@ -30,7 +33,8 @@ def task_group(role: str, common: bool) -> str:
 
 def needed(groups: list[str]) -> str:
     """groups: names of the chosen task groups the skill is linked to, in a fixed order."""
-    return TEMPLATES["needed_for_tasks"].format(groups=names_list(groups))
+    key = "needed_for_tasks" if len(groups) == 1 else "needed_for_tasks_many"
+    return TEMPLATES[key].format(groups=names_list(groups))
 
 
 def common(role: str) -> str:

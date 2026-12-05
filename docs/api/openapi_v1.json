@@ -55,6 +55,8 @@
         "type": "null"
        }
       ],
+      "deprecated": true,
+      "description": "Deprecated alias of user_note (API 1.0.0 input). Stored as user_note; in responses, reason is the API's sentence.",
       "title": "Reason"
      },
      "ref_id": {
@@ -71,6 +73,19 @@
       ],
       "title": "Source",
       "type": "string"
+     },
+     "user_note": {
+      "anyOf": [
+       {
+        "maxLength": 300,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "The user's own text about this item (optional).",
+      "title": "User Note"
      }
     },
     "required": [
@@ -435,7 +450,7 @@
  "info": {
   "description": "Read side (taxonomy facts and statistics) and write side (demo app state, sample data). Guide: docs/frontend_api_guide.md",
   "title": "Taxonomy serving API",
-  "version": "1.1.0"
+  "version": "1.1.1"
  },
  "openapi": "3.1.0",
  "paths": {

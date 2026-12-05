@@ -78,11 +78,11 @@ def run() -> list[dict]:
                body={"title": "Senior Systems Administrator", "role_id": "systems-network-admin", "seniority": "all"}, expect=201)["data"]
     rid = q["req_id"]
     names = {t["iwa_id"]: t["iwa"] for t in tasks}
-    items = [{"kind": "task", "ref_id": t, "source": "posting_data", "reason": "common task group for the role"}
+    items = [{"kind": "task", "ref_id": t, "source": "posting_data", "user_note": "common task group for the role"}
              for t in iwa_ids]
     items += [{"kind": "skill", "ref_id": s["skill_id"], "source": "posting_data",
-               "reason": f"linked to: {names.get(s['iwa_id'], s['iwa_id'])}"} for s in sec["needed_for_tasks"][:4]]
-    items += [{"kind": "skill", "ref_id": s["skill_id"], "source": "posting_data", "reason": "common for the role"}
+               "user_note": f"linked to: {names.get(s['iwa_id'], s['iwa_id'])}"} for s in sec["needed_for_tasks"][:4]]
+    items += [{"kind": "skill", "ref_id": s["skill_id"], "source": "posting_data", "user_note": "common for the role"}
               for s in sec["common_for_role"][:2]]
     q = f.call("3b save items", "hm", "PUT", f"/requisitions/{rid}/items",
                body={"row_version": q["row_version"], "items": items})["data"]
@@ -90,7 +90,7 @@ def run() -> list[dict]:
     found = f.call("4a search a skill to add", "hm", "GET", "/skills", params={"q": "ansible", "limit": 3})["data"]
     have = {i["ref_id"] for i in items}
     add = next(s["skill_id"] for s in found if s["skill_id"] not in have)
-    items2 = items[:-1] + [{"kind": "skill", "ref_id": add, "source": "added_by_user", "reason": "team uses it"}]
+    items2 = items[:-1] + [{"kind": "skill", "ref_id": add, "source": "added_by_user", "user_note": "team uses it"}]
     q = f.call("4b edit items", "hm", "PUT", f"/requisitions/{rid}/items",
                body={"row_version": q["row_version"], "items": items2})["data"]
     # 5. submit; HR sends it back with a note; HM resubmits; HR approves and sends to TA

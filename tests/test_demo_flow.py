@@ -45,7 +45,7 @@ def test_demo_story_outcomes(runs):
         assert sec[k] and all(x["reason"] for x in sec[k]), k
     assert [x["skill_id"] for x in sec["company_standard"]] == std
     assert not set(std) & {x["skill_id"] for x in sec["needed_for_tasks"] + sec["common_for_role"]}   # precedence
-    assert sec["needed_for_tasks"][0]["reason"].startswith("Needed for your tasks: linked to ")
+    assert sec["needed_for_tasks"][0]["reason"].startswith("Linked to your task group")
     created = s["3a create draft"]["data"]["items"]
     assert [(i["ref_id"], i["section"]) for i in created] == [(x, "company_standard") for x in std]
     assert [i["ref_id"] for i in items if i["section"] == "company_standard"] == std              # not removed
