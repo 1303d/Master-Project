@@ -1,12 +1,17 @@
 # Frontend API guide (demo, Friday 2026-12-11)
 
-For: the React frontend. API contract **v1.1.0** (`docs/api/openapi_v1.json`; live docs at `/docs`).
+For: the React frontend. API contract **v1.1.1** (`docs/api/openapi_v1.json`; live docs at `/docs`).
 
+> **Changed in 1.1.1:** draft item input takes **`user_note`**; `reason` on input is a deprecated alias of it (marked
+> `deprecated` in the spec). Reason sentences have no section-name prefix (the screen shows the heading) and put task
+> group names in typographic quotes (“ ”).
+>
 > **Changed in 1.1.0** (additive; 1.0.0 requests still work):
+> - Breaking for draft items: reason is now the API's sentence; your text is in user_note.
 > - Every role-page task group, every suggested skill and every draft item has a **`reason`** sentence, built by the
 >   API from fixed templates (no numbers). Show it as is (section 4, rule 3).
-> - Draft items: `reason` is now the API's sentence. The text the client sends as `reason` is kept and returned as
->   **`user_note`**.
+> - Draft items: `reason` is now the API's sentence. Send your own text as **`user_note`** (1.1.1; the old input
+>   field `reason` still works as a deprecated alias), and it comes back as `user_note`.
 > - **Company standard** works: a per-org list (`GET /org/standards`, admin-only `PUT`). Every new draft gets these
 >   items; the HM cannot remove them. `company_standard` is a list, never `"Pending"`. Precedence: section 4, rule 8.
 > - Sessions survive an API restart when started with `scripts/run_demo.ps1` (section 2).
@@ -107,13 +112,14 @@ Keep the `row_version` from the latest response.
    | where | example `reason` |
    |---|---|
    | task group (role page, task items) | "A common task group in systems / network admin job postings." (not common: "A task group seen in ... job postings.") |
-   | `needed_for_tasks` | "Needed for your tasks: linked to \"Set up computer systems, networks, or other information systems\"." (names every chosen task group the skill is linked to) |
-   | `common_for_role` | "Also common for this role: often asked for in systems / network admin job postings." |
-   | `company_standard` | "Company standard: your company asks for this skill in every requisition." |
+   | `needed_for_tasks` | "Linked to your task group “Set up computer systems, networks, or other information systems”." (names every chosen task group the skill is linked to; with two or more: "Linked to your task groups “A” and “B”.") |
+   | `common_for_role` | "Often asked for in systems / network admin job postings." |
+   | `company_standard` | "Your company asks for this skill in every requisition." |
    | `added_by_user` | "Added by you." |
 
    Per skill on demand: `GET /skills/{id}/why?role={role_id}` (unchanged) gives a `summary` and a quote. On a saved
    item, `user_note` is the client's own text (may be null); show it apart from `reason`, labelled as the user's note.
+   The sentences have no section-name prefix: show them under the section heading.
 4. **Sample labels stay visible.** Never strip "(sample)" from a name. Show `data.label` ("sample data: fictional
    people and numbers, not measured") on every recognition, candidate and engagement panel. Show a "sample" badge when
    `provenance` is `sample`.
@@ -171,12 +177,12 @@ Personas: `u-hm` Hiring Manager (sample), `u-hr` HR Partner (sample), `u-ta` Tal
   {"provenance": "real_pipeline", "data": {"role_id": "systems-network-admin", "seniority": "all", "level": "role",
    "needed_for_tasks": [{"skill_id": "SKe037d2f03d", "name": "network design", "topic_membership": "core",
        "iwa_id": "4.A.3.b.1.c", "support": 17, "lift": 4.06, "link_scope": "all_roles",
-       "reason": "Needed for your tasks: linked to \"Set up computer systems, networks, or other information systems\"."}, "..."],
+       "reason": "Linked to your task group “Set up computer systems, networks, or other information systems”."}, "..."],
    "common_for_role": [{"skill_id": "SKefac6f62c3", "name": "collaboration", "share": 0.3094, "n_found": 56,
        "n_postings": 181, "borderline": false,
-       "reason": "Also common for this role: often asked for in systems / network admin job postings."}, "..."],
+       "reason": "Often asked for in systems / network admin job postings."}, "..."],
    "company_standard": [{"skill_id": "SK60c58ad2ef", "name": "communication", "topic_membership": "edge",
-       "reason": "Company standard: your company asks for this skill in every requisition."}, "..."],
+       "reason": "Your company asks for this skill in every requisition."}, "..."],
    "added_by_user": [],
    "thresholds": {"common_share": 0.25, "min_postings_cell": 30, "link_min_support": 5, "cross_role_min_role_postings": 3}}}
   ```
@@ -199,20 +205,21 @@ Personas: `u-hm` Hiring Manager (sample), `u-hr` HR Partner (sample), `u-ta` Tal
    "seniority": "all", "taxonomy_version": "v1", "status": "Draft", "row_version": 1, "owned_by_me": true,
    "provenance": "user", "created_at": "<time>", "updated_at": "<time>",
    "items": [{"kind": "skill", "ref_id": "SK60c58ad2ef", "name": "communication", "source": "company_standard",
-     "section": "company_standard", "reason": "Company standard: your company asks for this skill in every requisition.",
+     "section": "company_standard", "reason": "Your company asks for this skill in every requisition.",
      "user_note": null, "position": 0}, "... (5 company standard items)"]}}
   ```
   The new draft already has the company standard items (section 4, rule 8).
 - Save the ticked items: `PUT /requisitions/{req_id}/items` with body
-  `{"row_version": 1, "items": [{"kind": "task", "ref_id": "4.A.3.b.1.c", "source": "posting_data", "reason": "common task group for the role"}, {"kind": "skill", "ref_id": "SKe037d2f03d", "source": "posting_data", "reason": "linked to: Set up computer systems, networks, or other information systems."}, "..."]}`
+  `{"row_version": 1, "items": [{"kind": "task", "ref_id": "4.A.3.b.1.c", "source": "posting_data", "user_note": "common task group for the role"}, {"kind": "skill", "ref_id": "SKe037d2f03d", "source": "posting_data", "user_note": "linked to: Set up computer systems, networks, or other information systems."}, "..."]}`
   → the requisition with `row_version: 2` and `items[]`. Each item has `kind`, `ref_id`, `name`, `source`, `section`,
-  `reason`, `user_note` and `position`. The API sets `section` and `reason`; the `reason` the client sent comes back as
-  `user_note`. Example item:
-  `{"kind": "skill", "ref_id": "SKe037d2f03d", "name": "network design", "source": "posting_data", "section": "needed_for_tasks", "reason": "Needed for your tasks: linked to \"Set up computer systems, networks, or other information systems\".", "user_note": "linked to: Set up computer systems, networks, or other information systems.", "position": 3}`
+  `reason`, `user_note` and `position`. The API sets `section` and `reason`; the client's `user_note` comes back
+  unchanged. Example item:
+  `{"kind": "skill", "ref_id": "SKe037d2f03d", "name": "network design", "source": "posting_data", "section": "needed_for_tasks", "reason": "Linked to your task group “Set up computer systems, networks, or other information systems”.", "user_note": "linked to: Set up computer systems, networks, or other information systems.", "position": 3}`
   The company standard items stay, after the client's items, even when the PUT leaves them out.
 - Rules: `source: "posting_data"` only for items the API suggested (step 2). Anything else uses `"added_by_user"`.
   `"company_standard"` is accepted only for skills on this draft's company standard list. There are at most 50 items per
-  kind, no duplicates, and the client's `reason` (returned as `user_note`) has at most 300 characters. The PUT replaces
+  kind, no duplicates, and `user_note` has at most 300 characters. The deprecated input `reason` is stored as
+  `user_note`; sending both with different texts gives 422. The PUT replaces
   the whole list, except the company standard items, which always stay.
 - Errors: 403 (not the owner, or not an HM); 409 (not in Draft, or stale `row_version`); 422 for these cases:
   - unknown task or skill;
@@ -225,7 +232,7 @@ Personas: `u-hm` Hiring Manager (sample), `u-hr` HR Partner (sample), `u-ta` Tal
 - Search: `GET /skills?q=ansible&limit=3` →
   `{"data": [{"skill_id": "SKbef45157a4", "name": "Ansible", "esco_id": "http://data.europa.eu/esco/skill/<uuid>", "topic_id": null, "topic_membership": "noise"}, {"skill_id": "SK5e2a42b0e3", "name": "Ansible Tower", "...": "..."}]}`
 - `PUT /requisitions/{req_id}/items` with `row_version: 2` and the new full list. The example drops one skill and adds
-  `{"kind": "skill", "ref_id": "SKbef45157a4", "source": "added_by_user", "reason": "team uses it"}`.
+  `{"kind": "skill", "ref_id": "SKbef45157a4", "source": "added_by_user", "user_note": "team uses it"}`.
   → `row_version: 3`. The new item has `"section": "added_by_user"`, `"reason": "Added by you."` and
   `"user_note": "team uses it"`.
 - Title or seniority: `PATCH /requisitions/{req_id}` `{"row_version": n, "title": "...", "seniority": "..."}`. Seniority
