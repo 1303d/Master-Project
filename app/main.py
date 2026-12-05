@@ -1,0 +1,243 @@
+"""Serving API, read side (FastAPI). No LLM calls; no clustering per request. Only /roles/match and /tasks/match embed
+the request text with one small local model (bge-small, pinned revision).
+
+  python -m uvicorn app.main:app --port 8000          (from the repo root, after python scripts/build_serving_db.py)
+
+Every response: {"taxonomy_version", "provenance", "data"}; "Pending" where a value is not measured. No posting IDs,
+no company names, no raw posting text (evidence quotes are masked at build time).
+"""
+from __future__ import annotations
+
+import math
+import sys
+from functools import lru_cache
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+from fastapi import Depends, FastAPI, HTTPException, Query
+from pydantic import BaseModel, Field
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(ROOT / "src")]
+from app import rules  # noqa: E402
+from app.repository import SQLiteRepository  # noqa: E402
+
+PENDING = "Pending"
+app = FastAPI(title="Taxonomy serving API (read side)", version="v1")
+
+
+@lru_cache(maxsize=1)
+def repo() -> SQLiteRepository:
+    return SQLiteRepository()
+
+
+@lru_cache(maxsize=1)
+def _encoder():
+    from task_taxonomy.embed import encoder
+    return encoder(repo().config["match_model"])
+
+
+def embed(text: str) -> np.ndarray:
+    return _encoder()([text])[0]
+
+
+def val(x):
+    """JSON-safe value; missing / NaN -> 'Pending'."""
+    if x is None or (isinstance(x, float) and math.isnan(x)) or x is pd.NA:
+        return PENDING
+    if isinstance(x, (np.integer,)):
+        return int(x)
+    if isinstance(x, (np.floating, float)):
+        return round(float(x), 4)
+    if isinstance(x, (np.bool_,)):
+        return bool(x)
+    return x
+
+
+def boolish(x):
+    """SQLite stores booleans as 0/1 (or NULL when not measured)."""
+    if isinstance(x, str):
+        return {"True": True, "False": False, "1": True, "0": False}.get(x, PENDING)
+    if x is None or x is pd.NA or (isinstance(x, (float, np.floating)) and math.isnan(x)):
+        return PENDING
+    return bool(x)
+
+
+def env(r: SQLiteRepository, data):
+    s = r.settings()
+    return {"taxonomy_version": s["taxonomy_version"], "provenance": s["provenance"], "data": data}
+
+
+def role_or_404(r, role_id):
+    x = r.roles()
+    x = x[x.role_id == role_id]
+    if x.empty:
+        raise HTTPException(404, f"unknown role_id {role_id}")
+    return x.iloc[0]
+
+
+def skill_item(r, skill_id, **extra):
+    s = r.skills().loc[skill_id]
+    topic = None if s.topic_id == "-1" else s.topic_id                 # label -1 is never a group
+    return {"skill_id": skill_id, "name": s.skill_name, "esco_id": s.esco_id or None, "topic_id": topic,
+            "topic_membership": s.label, **{k: val(v) for k, v in extra.items()}}
+
+
+# ---------------------------------------------------------------- endpoints
+@app.get("/roles")
+def get_roles(r: SQLiteRepository = Depends(repo)):
+    out = []
+    for x in r.roles().itertuples():
+        c = r.cells(x.role_group).sort_values("seniority")
+        out.append({"role_id": x.role_id, "role_group": x.role_group, "sector": x.sector, "n_postings": int(x.n_postings),
+                    "seniority": [{"seniority": s.seniority, "n_postings": int(s.n_postings), "level": s.level}
+                                  for s in c.itertuples()]})
+    return env(r, out)
+
+
+@app.get("/roles/{role_id}/tasks")
+def get_role_tasks(role_id: str, seniority: str = "all", limit: int = Query(25, ge=1, le=300),
+                   r: SQLiteRepository = Depends(repo)):
+    role = role_or_404(r, role_id)
+    st = r.role_group_stats(role.role_group, seniority)
+    if st.empty:
+        raise HTTPException(404, f"no statistics for seniority {seniority!r}")
+    st = st.sort_values(["share", "iwa_id"], ascending=[False, True]).head(limit)
+    reps = r.representatives(role.role_group)
+    iw = r.iwas()
+    k = r.config["representatives"]
+    out = []
+    for x in st.itertuples():
+        rp = reps[reps.iwa_id == x.iwa_id].sort_values("rank").head(k) if len(reps) else reps
+        out.append({"iwa_id": x.iwa_id, "iwa": iw.iwa[x.iwa_id], "gwa": iw.gwa[x.iwa_id],
+                    "share": val(x.share), "n_found": int(x.n_found), "n_postings": int(x.n_postings),
+                    "common": boolish(x.also_common), "borderline": boolish(x.borderline),
+                    "level": "cell" if x.level == "cell" else "role",
+                    "representative_tasks": [{"wording": p.wording, "mentions": int(p.mentions),
+                                              "postings": int(p.postings)} for p in rp.itertuples()]})
+    return env(r, {"role_id": role_id, "seniority": seniority, "common_share": r.config["common_share"], "groups": out})
+
+
+class TitleIn(BaseModel):
+    title: str = Field(min_length=1, max_length=200)
+
+
+@app.post("/roles/match")
+def roles_match(body: TitleIn, r: SQLiteRepository = Depends(repo)):
+    keys, V = r.vectors("title")
+    sim = V @ embed(body.title.strip().lower())
+    k = r.config["match_title_neighbours"]
+    top = np.lexsort((np.arange(len(sim)), -sim))[:k]
+    t = r.titles()
+    score = {}
+    for i in top:
+        d = t[t.title_norm == keys[i]]
+        for rg, n in zip(d.role_group, d.n):
+            score[rg] = score.get(rg, 0.0) + float(sim[i]) * n / d.n.sum()
+    tot = sum(score.values()) or 1.0
+    ro = r.roles().set_index("role_group")
+    best = sorted(score.items(), key=lambda kv: (-kv[1], kv[0]))[:3]
+    return env(r, [{"role_id": ro.role_id[g], "role_group": g, "score": round(s / tot, 4),
+                    "n_postings": int(ro.n_postings[g])} for g, s in best])
+
+
+class TaskIn(BaseModel):
+    text: str = Field(min_length=1, max_length=500)
+    role_id: str | None = None
+    limit: int = Field(5, ge=1, le=20)
+
+
+def match_tasks(r, v: np.ndarray, role_group: str | None, limit: int, exclude: frozenset = frozenset()) -> list[dict]:
+    """Nearest unique tasks (cosine) -> their IWA group (role-specific mapping when a role is given); group score = its
+    best task similarity. exclude: unique-task IDs left out of the index (used only by the held-out check)."""
+    keys, V = r.vectors("task")
+    sim = V @ v
+    if exclude:
+        sim = np.where([k in exclude for k in keys], -np.inf, sim)
+    top = np.lexsort((np.arange(len(sim)), -sim))[:r.config["match_task_neighbours"]]
+    tasks = r.tasks().set_index("group_id")
+    tri = r.task_role_iwa(role_group) if role_group else {}
+    groups = {}
+    for i in top:
+        g = keys[i]
+        groups.setdefault(tri.get(g, tasks.iwa_id[g]), []).append((float(sim[i]), tasks.wording[g]))
+    iw = r.iwas()
+    best = sorted(groups.items(), key=lambda kv: (-kv[1][0][0], kv[0]))[:limit]
+    return [{"iwa_id": g, "iwa": iw.iwa[g], "gwa": iw.gwa[g], "score": round(v_[0][0], 4),
+             "nearest_tasks": [{"wording": w, "similarity": round(s, 4)} for s, w in v_[:3]]} for g, v_ in best]
+
+
+@app.post("/tasks/match")
+def tasks_match(body: TaskIn, r: SQLiteRepository = Depends(repo)):
+    role = role_or_404(r, body.role_id) if body.role_id else None
+    return env(r, match_tasks(r, embed(body.text.strip()), role.role_group if role is not None else None, body.limit))
+
+
+class SuggestIn(BaseModel):
+    role_id: str
+    seniority: str = "all"
+    iwa_ids: list[str] = Field(default_factory=list, max_length=50)
+    company_standard: list[str] | None = None
+    added_by_user: list[str] = Field(default_factory=list, max_length=200)
+
+
+@app.post("/requirements/suggest")
+def requirements_suggest(body: SuggestIn, r: SQLiteRepository = Depends(repo)):
+    role = role_or_404(r, body.role_id)
+    cfg = r.config
+    rs = r.role_skill_stats(role.role_group, body.seniority)
+    if rs.empty:
+        raise HTTPException(404, f"no statistics for seniority {body.seniority!r}")
+    counts = r.role_skill_stats(role.role_group, "all")
+    counts = dict(zip(counts.skill_id, counts.n_found))
+    need = rules.needed_for_tasks(r.role_links(role.role_group, body.seniority)[["iwa_id", "skill_id", "support", "lift"]],
+                                  r.cross_links()[["iwa_id", "skill_id", "support", "lift"]], counts,
+                                  sorted(set(body.iwa_ids)), cfg["cross_role_min_role_postings"])
+    need["lift"] = need.lift.astype(float)
+    common = rules.common_for_role(rs, cfg["common_share"], cfg["min_postings_cell"], set(need.skill_id))
+    known = set(r.skills().index)
+    taken = set(need.skill_id) | set(common.skill_id)
+    if body.company_standard is None:
+        comp = PENDING
+    else:
+        comp = [skill_item(r, s) for s in sorted(set(body.company_standard)) if s in known and s not in taken]
+    added = [skill_item(r, s) for s in dict.fromkeys(body.added_by_user) if s in known]
+    data = {"role_id": body.role_id, "seniority": body.seniority, "level": str(rs.level.iloc[0]),
+            "needed_for_tasks": [skill_item(r, x.skill_id, iwa_id=x.iwa_id, support=x.support, lift=x.lift,
+                                            link_scope=x.link_scope) for x in need.itertuples()],
+            "common_for_role": [skill_item(r, x.skill_id, share=x.share, n_found=x.n_found, n_postings=x.n_postings,
+                                           borderline=boolish(x.borderline)) for x in common.itertuples()],
+            "company_standard": comp, "added_by_user": added,
+            "thresholds": {k: cfg[k] for k in ("common_share", "min_postings_cell", "link_min_support",
+                                               "cross_role_min_role_postings")}}
+    return env(r, data)
+
+
+@app.get("/skills/{skill_id}/why")
+def skill_why(skill_id: str, role: str | None = None, r: SQLiteRepository = Depends(repo)):
+    if skill_id not in r.skills().index:
+        raise HTTPException(404, f"unknown skill_id {skill_id}")
+    rg = role_or_404(r, role).role_group if role else None
+    if rg:
+        rs = r.role_skill_stats(rg, "all")
+        x = rs[rs.skill_id == skill_id]
+        found, of = (int(x.n_found.iloc[0]), int(x.n_postings.iloc[0])) if len(x) else (0, int(role_or_404(r, role).n_postings))
+        links = r.role_links(rg, "all")
+        groups = sorted(set(links.iwa_id[links.skill_id == skill_id]))
+    else:
+        found = sum(int(d[d.skill_id == skill_id].n_found.sum()) for (g, s), d in r._rss.items() if s == "all")
+        of, groups = int(r.settings()["open_postings"]), []
+    q = r.evidence(skill_id, rg or "all")
+    return env(r, {**skill_item(r, skill_id), "role_id": role, "found_in": found, "of_postings": of,
+                   "summary": f"found in {found} of {of} postings", "quote": q or PENDING,
+                   "linked_iwa_groups": groups})
+
+
+@app.get("/skills")
+def skills_search(q: str = Query(..., min_length=2, max_length=100), limit: int = Query(20, ge=1, le=100),
+                  r: SQLiteRepository = Depends(repo)):
+    s = r.skills().reset_index(drop=True)
+    hit = s[s.skill_name.str.lower().str.contains(q.lower(), regex=False)]
+    hit = hit.assign(_l=hit.skill_name.str.len()).sort_values(["_l", "skill_name", "skill_id"]).head(limit)
+    return env(r, [skill_item(r, x) for x in hit.skill_id])

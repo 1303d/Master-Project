@@ -1,0 +1,102 @@
+{
+ "rule": "needed_for_tasks = role-level shown pairs (link_scope role), then cross-role shown pairs for skills in >= 3 postings of the role group (link_scope all_roles)",
+ "top10_coverage_median": 0.7,
+ "top10_coverage_median_role_only": 0.2,
+ "per_role": {
+  "IT management / DBA": 0.7,
+  "ML / AI engineer": 0.7,
+  "attorney / counsel": 0.9,
+  "cloud / devops / SRE": 0.5,
+  "compliance": 0.4,
+  "contracts": 0.5,
+  "data analyst": 0.9,
+  "data engineer": 0.8,
+  "data scientist": 0.5,
+  "paralegal / legal assistant": 0.8,
+  "security": 0.6,
+  "support / help desk": 0.5,
+  "systems / network admin": 0.7
+ },
+ "per_role_role_only": {
+  "IT management / DBA": 0.1,
+  "ML / AI engineer": 0.3,
+  "attorney / counsel": 0.9,
+  "cloud / devops / SRE": 0.1,
+  "compliance": 0.0,
+  "contracts": 0.0,
+  "data analyst": 0.3,
+  "data engineer": 0.2,
+  "data scientist": 0.1,
+  "paralegal / legal assistant": 0.3,
+  "security": 0.2,
+  "support / help desk": 0.0,
+  "systems / network admin": 0.3
+ },
+ "pairs_by_scope_on_top10": {
+  "role": 58,
+  "all_roles": 331
+ },
+ "examples": [
+  {
+   "role_group": "attorney / counsel",
+   "groups": [
+    {
+     "iwa": "4.A.4.a.2.i Discuss legal matters with clients, disputants, or legal professionals or staff.",
+     "skills": [
+      "case strategy development (role, support 5, lift 2.05)",
+      "pleading drafting (all_roles, support 19, lift 1.51)",
+      "depositions (all_roles, support 14, lift 2.10)"
+     ]
+    },
+    {
+     "iwa": "4.A.2.a.4.h Research laws, precedents, or other legal data.",
+     "skills": [
+      "motion drafting (role, support 43, lift 1.66)",
+      "pleading drafting (role, support 38, lift 1.85)",
+      "discovery drafting (role, support 10, lift 1.60)"
+     ]
+    }
+   ]
+  },
+  {
+   "role_group": "data analyst",
+   "groups": [
+    {
+     "iwa": "4.A.3.b.2.f Develop operational or technical procedures or standards.",
+     "skills": [
+      "data strategy (all_roles, support 7, lift 1.64)"
+     ]
+    },
+    {
+     "iwa": "4.A.3.b.6.c Present research or technical information.",
+     "skills": [
+      "data visualization (all_roles, support 29, lift 1.39)",
+      "trend analysis (all_roles, support 7, lift 2.96)",
+      "reporting (all_roles, support 6, lift 2.36)"
+     ]
+    }
+   ]
+  },
+  {
+   "role_group": "data engineer",
+   "groups": [
+    {
+     "iwa": "4.A.3.b.2.f Develop operational or technical procedures or standards.",
+     "skills": [
+      "data extraction (role, support 5, lift 1.30)",
+      "data strategy (all_roles, support 7, lift 1.64)"
+     ]
+    },
+    {
+     "iwa": "4.A.2.b.2.f Design databases.",
+     "skills": [
+      "data pipelines (all_roles, support 41, lift 2.92)",
+      "data modeling (all_roles, support 34, lift 1.82)",
+      "SQL Server (all_roles, support 15, lift 1.66)"
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "data/serving/serving_v1.sqlite (scripts/build_serving_db.py)"
+}

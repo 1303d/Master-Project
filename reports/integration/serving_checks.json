@@ -1,0 +1,74 @@
+{
+ "titles": {
+  "n": 65,
+  "share_same": 0.9077,
+  "threshold": 0.9,
+  "pass": true,
+  "misses": [
+   [
+    "Contracts Administrator",
+    "contracts",
+    "systems / network admin"
+   ],
+   [
+    "Contract Specialist",
+    "contracts",
+    "support / help desk"
+   ],
+   [
+    "Contract Negotiator",
+    "contracts",
+    "attorney / counsel"
+   ],
+   [
+    "Director of IT",
+    "IT management / DBA",
+    "support / help desk"
+   ],
+   [
+    "MLOps Engineer",
+    "ML / AI engineer",
+    "cloud / devops / SRE"
+   ],
+   [
+    "SOC Analyst",
+    "security",
+    "data analyst"
+   ]
+  ]
+ },
+ "duties": {
+  "pairs": 200,
+  "pool": 2495,
+  "seed": 20261206,
+  "top1_same_share": 0.515,
+  "threshold": 0.7,
+  "pass": false,
+  "held_out_top1_same_share": 0.465,
+  "skill_list_mean_jaccard": 0.8161,
+  "jaccard_threshold": 0.7,
+  "jaccard_pass": true,
+  "needed_only_mean_jaccard": 0.4959,
+  "needed_only_pairs": 169
+ },
+ "control": {
+  "pairs": 50,
+  "different_share": 1.0,
+  "threshold": 0.9,
+  "pass": true,
+  "same_pairs": []
+ },
+ "latency": {
+  "median_ms": {
+   "GET /roles": 14.9,
+   "GET /roles/{id}/tasks": 26.2,
+   "POST /roles/match": 26.8,
+   "POST /tasks/match": 24.8,
+   "POST /requirements/suggest": 18.0,
+   "GET /skills/{id}/why": 6.7,
+   "GET /skills?q=": 12.7
+  },
+  "threshold_ms": 300,
+  "pass": true
+ }
+}

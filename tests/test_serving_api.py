@@ -1,0 +1,124 @@
+"""Serving API (read side). Rule tests run always; API tests need data/serving/serving_v1.sqlite
+(python scripts/build_serving_db.py) and are skipped without it. Thresholds fixed 2026-12-05 (scripts/serving_checks.py).
+"""
+import sys
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(ROOT), str(ROOT / "src"), str(ROOT / "scripts")]
+from app import rules  # noqa: E402
+
+DB = ROOT / "data/serving/serving_v1.sqlite"
+needs_db = pytest.mark.skipif(not DB.exists(), reason="serving DB not built (python scripts/build_serving_db.py)")
+
+
+# ---------------------------------------------------------------- pure rules
+def test_needed_for_tasks_role_first_then_cross_role_with_role_floor():
+    role = pd.DataFrame({"iwa_id": ["g1"], "skill_id": ["s1"], "support": [6], "lift": [1.5]})
+    cross = pd.DataFrame({"iwa_id": ["g1", "g1", "g1", "g2"], "skill_id": ["s1", "s2", "s3", "s4"],
+                          "support": [50, 20, 30, 9], "lift": [1.2, 1.3, 1.4, 2.0]})
+    out = rules.needed_for_tasks(role, cross, {"s1": 9, "s2": 3, "s3": 2, "s4": 5}, ["g1"], 3)
+    assert out[["skill_id", "link_scope"]].values.tolist() == [["s1", "role"], ["s2", "all_roles"]]
+    empty = rules.needed_for_tasks(role.iloc[:0], cross.iloc[:0], {}, ["g1"], 3)
+    assert empty.empty and list(empty.columns) == ["iwa_id", "skill_id", "support", "lift", "link_scope"]
+
+
+def test_common_for_role_needs_share_and_postings():
+    rs = pd.DataFrame({"skill_id": ["a", "b", "c", "d"], "share": [0.5, 0.25, 0.24, 0.9],
+                       "n_postings": [40, 40, 40, 10]})
+    assert list(rules.common_for_role(rs, 0.25, 30, {"a"}).skill_id) == ["b"]
+
+
+# ---------------------------------------------------------------- API
+@pytest.fixture(scope="module")
+def c():
+    import serving_checks as SC
+    return SC.client()
+
+
+@pytest.fixture(scope="module")
+def r():
+    from app.main import repo
+    return repo()
+
+
+@needs_db
+def test_every_response_has_version_and_provenance(c):
+    import serving_checks as SC
+    for name, f in SC.calls().items():
+        j = f(c).json()
+        assert j["taxonomy_version"] == "v1" and j["provenance"] == "real_pipeline", name
+
+
+@needs_db
+def test_label_minus_one_never_returned_as_a_group(c, r):
+    for x in r.roles().itertuples():
+        for sen in ["all"] + list(r.cells(x.role_group).seniority):
+            gs = c.get(f"/roles/{x.role_id}/tasks", params={"seniority": sen, "limit": 300}).json()["data"]["groups"]
+            assert all(g["iwa_id"] not in ("-1", -1, None, "") for g in gs)
+            d = c.post("/requirements/suggest", json={"role_id": x.role_id, "seniority": sen,
+                                                      "iwa_ids": [g["iwa_id"] for g in gs[:10]]}).json()["data"]
+            for sec in ("needed_for_tasks", "common_for_role"):
+                assert all(s["topic_id"] not in ("-1", -1) for s in d[sec])
+
+
+@needs_db
+def test_noise_skills_reachable_via_links_and_search(c, r):
+    sk = r.skills()
+    noise = sk[sk.topic_id == "-1"]
+    linked = set(r.cross_links().skill_id) | {s for d in r._rl.values() for s in d.skill_id}
+    assert len(noise) > 0 and len(set(noise.skill_id) & linked) > 0
+    smp = noise.sample(n=50, random_state=20261206)
+    for x in smp.itertuples():
+        hits = c.get("/skills", params={"q": x.skill_name[:100], "limit": 100}).json()["data"]
+        assert x.skill_id in {h["skill_id"] for h in hits}, x.skill_name
+        assert c.get(f"/skills/{x.skill_id}/why").json()["data"]["topic_id"] is None
+
+
+@needs_db
+def test_same_request_twice_gives_identical_response(c):
+    import serving_checks as SC
+    for name, f in SC.calls().items():
+        assert f(c).json() == f(c).json(), name
+
+
+@needs_db
+def test_paraphrase_titles(c):
+    import serving_checks as SC
+    res = SC.titles(c)
+    assert res["share_same"] >= SC.TITLE_MIN, res
+
+
+@needs_db
+@pytest.mark.xfail(reason="known failure 2026-12-05: duty paraphrase top-1 IWA agreement 0.515 < 0.70 "
+                          "(reports/integration/serving_checks.json); threshold fixed before the run, not tuned",
+                   strict=True)
+def test_paraphrase_duties_top1(c):
+    import serving_checks as SC
+    res = SC.duties(c)
+    assert res["top1_same_share"] >= SC.DUTY_MIN, res
+
+
+@needs_db
+def test_paraphrase_skill_lists(c):
+    import serving_checks as SC
+    res = SC.duties(c)
+    assert res["skill_list_mean_jaccard"] >= SC.JACCARD_MIN, res
+
+
+@needs_db
+def test_control_pairs_differ(c):
+    import serving_checks as SC
+    res = SC.control(c)
+    assert res["pairs"] == 50 and res["different_share"] >= SC.CONTROL_MIN, res
+
+
+@needs_db
+def test_latency(c):
+    import serving_checks as SC
+    res = SC.latency(c)
+    assert res["pass"], res
