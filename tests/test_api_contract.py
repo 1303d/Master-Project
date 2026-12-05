@@ -64,3 +64,19 @@ def test_cors_origins_from_env_only():
     assert all(v[0] == "None" for v in off.values())
     src = (ROOT / "app/main.py").read_text(encoding="utf-8")
     assert 'os.getenv("CORS_ORIGINS", "")' in src                   # no hard-coded default origins
+
+
+def test_every_endpoint_in_the_frontend_guide_exists_in_the_spec():
+    import re
+    spec = json.loads(COMMITTED.read_text(encoding="utf-8"))["paths"]
+    guide = (ROOT / "docs/frontend_api_guide.md").read_text(encoding="utf-8")
+
+    def matches(path, template):
+        a, b = path.strip("/").split("/"), template.strip("/").split("/")
+        return len(a) == len(b) and all(y.startswith("{") or x == y or x.startswith("{") for x, y in zip(a, b))
+
+    found = re.findall(r"`(GET|POST|PUT|PATCH|DELETE) (/[^\s`?]*)", guide)
+    assert len(found) > 20
+    missing = [(m, p) for m, p in found
+               if not any(matches(p.rstrip(".,"), t) and m.lower() in ops for t, ops in spec.items())]
+    assert not missing, missing
