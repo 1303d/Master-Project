@@ -515,7 +515,7 @@ def create_intro(body: IntroIn, u: dict = Depends(me), c: sqlite3.Connection = D
     open_ = [r_ for r_ in rows if intro_status(r_) == "requested"]
     if any(r_["person_ref"] == p[0] for r_ in open_):
         raise HTTPException(409, f"an intro request for {body.candidate_label} is already open")
-    if any(r_["person_ref"] == p[0] and r_["status"] == "consented" for r_ in rows):
+    if consented(c, p[0], "name_visible_to_hm", body.req_id):      # after a withdrawal a new request is allowed
         raise HTTPException(409, f"{body.candidate_label} already consented")
     if len(open_) >= MAX_OPEN_INTROS:
         raise HTTPException(409, f"at most {MAX_OPEN_INTROS} open intro requests per requisition")

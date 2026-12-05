@@ -520,3 +520,55 @@ def test_write_side_latency(who):
         out[name] = round(statistics.median(ts[1:]), 1)
     assert all(v < 300 for v in out.values()), out
     print("write-side latency (median ms):", out)
+
+
+# ---------------------------------------------------------------- consent withdrawal (every view) and re-consent (Q3)
+def name_seen(who, role, rid, name):
+    """Every endpoint of this persona that could show a person's name, for one requisition."""
+    urls = [("/candidates", {"req": rid}), ("/recognition/summary", {"req": rid}), (f"/requisitions/{rid}", None),
+            ("/requisitions", None), (f"/requisitions/{rid}/history", None)]
+    if role == "hm":
+        urls.append(("/intro-requests", {"req": rid}))
+    return {u for u, p in urls if name in json.dumps(who[role].get(u, params=p).json())}
+
+
+def test_withdrawal_hides_the_name_everywhere_at_once_and_reconsent_is_per_requisition(who, store):
+    q1, q2 = req_with_items(who), req_with_items(who)                 # same items -> same people ranked
+    r1, r2 = q1["req_id"], q2["req_id"]
+    who["hm"].get("/candidates", params={"req": r1}), who["hm"].get("/candidates", params={"req": r2})
+    with db(store) as c:
+        pref = c.execute("select person_ref from candidate_labels where req_id = ? and label = 'Candidate A'",
+                         (r1,)).fetchone()[0]
+        name = c.execute("select display_name from people where person_ref = ?", (pref,)).fetchone()[0]
+        lab2 = c.execute("select label from candidate_labels where req_id = ? and person_ref = ?", (r2, pref)).fetchone()
+        c.execute("update consent set withdrawn_at = 'x' where person_ref = ? and withdrawn_at is null", (pref,))
+        c.execute("insert into consent values ('C-hr-optin', ?, 'recognition_visible_to_hr', null, 'x', null, 'person')",
+                  (pref,))
+    assert lab2 is not None, "the same person is a candidate on both requisitions"
+    hm_req1 = {"/candidates", "/intro-requests"}
+
+    def consent_on(rid, label):
+        iid = who["hm"].post("/intro-requests", json={"req_id": rid, "candidate_label": label}).json()["data"]["intro_id"]
+        assert who["admin"].post(f"/intro-requests/{iid}/respond", json={"decision": "consent"}).status_code == 200
+
+    assert name_seen(who, "hm", r1, name) == set()                     # nothing before consent
+    consent_on(r1, "Candidate A")
+    assert name_seen(who, "hm", r1, name) == hm_req1
+    assert name_seen(who, "hm", r2, name) == set()                     # Q3: consent covers requisition 1 only
+    assert name_seen(who, "hr", r1, name) == {"/candidates"}           # HR: own opt-in (Q8), not the HM consent
+    # HR opt-in withdrawn -> gone from HR views at once; HM consent untouched
+    assert who["admin"].post("/consent/withdraw", json={"person_ref": pref,
+                                                        "scope": "recognition_visible_to_hr"}).status_code == 200
+    assert name_seen(who, "hr", r1, name) == set() and name_seen(who, "hr", r2, name) == set()
+    assert name_seen(who, "hm", r1, name) == hm_req1
+    # HM consent withdrawn -> gone from candidates and intro requests at once
+    assert who["admin"].post("/consent/withdraw", json={"person_ref": pref, "scope": "name_visible_to_hm",
+                                                        "req_id": r1}).status_code == 200
+    assert name_seen(who, "hm", r1, name) == set()
+    # re-consent: a new intro request on requisition 1 is allowed; it shows the name on requisition 1 only
+    consent_on(r1, "Candidate A")
+    assert name_seen(who, "hm", r1, name) == hm_req1 and name_seen(who, "hm", r2, name) == set()
+    assert who["hm"].post("/intro-requests", json={"req_id": r1, "candidate_label": "Candidate A"}).status_code == 409
+    consent_on(r2, lab2[0])                                            # requisition 2 needs its own consent
+    assert name_seen(who, "hm", r2, name) == hm_req1
+    assert name_seen(who, "hr", r2, name) == set()                     # HR opt-in still withdrawn
