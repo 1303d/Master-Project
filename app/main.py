@@ -24,7 +24,23 @@ from app import rules  # noqa: E402
 from app.repository import SQLiteRepository  # noqa: E402
 
 PENDING = "Pending"
-app = FastAPI(title="Taxonomy serving API (read side)", version="v1")
+API_VERSION = "1.0.0"   # API contract version: docs/api/openapi_v1.json (tests/test_api_contract.py); bump on any change
+app = FastAPI(title="Taxonomy serving API", version=API_VERSION,
+              description="Read side (taxonomy facts and statistics) and write side (demo app state, sample data). "
+                          "Guide: docs/frontend_api_guide.md")
+
+
+def cors_origins() -> list[str]:
+    """Allowed browser origins, from env CORS_ORIGINS (comma-separated), e.g.
+    "http://localhost:5173,http://localhost:3000" (set by scripts/run_demo.ps1). Unset = no cross-origin access."""
+    import os
+    return [o.strip() for o in os.getenv("CORS_ORIGINS", "").split(",") if o.strip()]
+
+
+if cors_origins():
+    from fastapi.middleware.cors import CORSMiddleware
+    app.add_middleware(CORSMiddleware, allow_origins=cors_origins(), allow_credentials=True,
+                       allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE"], allow_headers=["Content-Type"])
 
 
 @lru_cache(maxsize=1)
