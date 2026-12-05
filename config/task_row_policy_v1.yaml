@@ -1,0 +1,38 @@
+# Task row status policy, version 1 (2026-12-05, Dhanush). Applied by src/task_row_policy.py.
+# Flags are matched on their name before any ':' (e.g. r13_responsibility_disagrees:lead).
+# A row's category, first match wins: blocked > auto_fixed > informational > accepted.
+# usable = accepted + informational + auto_fixed. blocked rows stay in the data but are left out of statistics
+# until reviewed (review_queue.csv). A flag that is not listed here stops the run.
+version: task_row_policy_v1
+
+informational:            # row stays usable, the note is kept
+  - coordinated_objects
+  - coordinated_activities
+  - long_task_text
+  - requirement_section     # R12 allows duties stated in a requirements section
+  - activity_in_clause
+  - ambiguous_location
+  - fuzzy_location
+  - weak_support
+  - low_support
+
+auto_fix:                 # code decides, row usable: responsibility = the R13 wording rule's result
+  flags:
+    - r13_responsibility_disagrees
+    - responsibility_mismatch
+    - responsibility_ambiguous
+    - assist_wording_dropped
+  responsibility_from: r13_computed       # src/task_extraction_v3.responsibility_r13
+  keep_model_label_in: responsibility_model
+
+blocking:                 # row kept, excluded from statistics until reviewed
+  flags:
+    - r3_two_main_verbs
+    - coordinated_verbs
+    - verb_not_in_evidence
+    - lead_not_in_evidence
+    - qualification_evidence
+    - reads_like_qualification
+    - evidence_not_exact
+    - r11_evidence_not_exact
+  statuses_prefix: rejected_              # rejected_duplicate, rejected_evidence_not_found, rejected_schema
