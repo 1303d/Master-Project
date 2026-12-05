@@ -1,0 +1,2333 @@
+[
+ {
+  "step": "1a list personas (no session needed)",
+  "persona": "hm",
+  "method": "GET",
+  "path": "/personas",
+  "params": null,
+  "body": null,
+  "status": 200,
+  "response": {
+   "taxonomy_version": "v1",
+   "provenance": "sample",
+   "data": [
+    {
+     "user_id": "u-admin",
+     "display_name": "Demo Admin (sample)",
+     "role": "admin"
+    },
+    {
+     "user_id": "u-hm",
+     "display_name": "Hiring Manager (sample)",
+     "role": "hiring_manager"
+    },
+    {
+     "user_id": "u-hr",
+     "display_name": "HR Partner (sample)",
+     "role": "hr"
+    },
+    {
+     "user_id": "u-ta",
+     "display_name": "Talent Acquisition (sample)",
+     "role": "ta"
+    }
+   ]
+  }
+ },
+ {
+  "step": "1b sign in as hm",
+  "persona": "hm",
+  "method": "POST",
+  "path": "/session",
+  "params": null,
+  "body": {
+   "user_id": "u-hm"
+  },
+  "status": 200,
+  "response": {
+   "taxonomy_version": "v1",
+   "provenance": "sample",
+   "data": {
+    "user_id": "u-hm"
+   }
+  }
+ },
+ {
+  "step": "1b sign in as hr",
+  "persona": "hr",
+  "method": "POST",
+  "path": "/session",
+  "params": null,
+  "body": {
+   "user_id": "u-hr"
+  },
+  "status": 200,
+  "response": {
+   "taxonomy_version": "v1",
+   "provenance": "sample",
+   "data": {
+    "user_id": "u-hr"
+   }
+  }
+ },
+ {
+  "step": "1b sign in as ta",
+  "persona": "ta",
+  "method": "POST",
+  "path": "/session",
+  "params": null,
+  "body": {
+   "user_id": "u-ta"
+  },
+  "status": 200,
+  "response": {
+   "taxonomy_version": "v1",
+   "provenance": "sample",
+   "data": {
+    "user_id": "u-ta"
+   }
+  }
+ },
+ {
+  "step": "1b sign in as admin",
+  "persona": "admin",
+  "method": "POST",
+  "path": "/session",
+  "params": null,
+  "body": {
+   "user_id": "u-admin"
+  },
+  "status": 200,
+  "response": {
+   "taxonomy_version": "v1",
+   "provenance": "sample",
+   "data": {
+    "user_id": "u-admin"
+   }
+  }
+ },
+ {
+  "step": "1c who am I",
+  "persona": "hm",
+  "method": "GET",
+  "path": "/users/me",
+  "params": null,
+  "body": null,
+  "status": 200,
+  "response": {
+   "taxonomy_version": "v1",
+   "provenance": "sample",
+   "data": {
+    "user_id": "u-hm",
+    "org_id": "org-sample",
+    "display_name": "Hiring Manager (sample)",
+    "roles": [
+     "hiring_manager"
+    ]
+   }
+  }
+ },
+ {
+  "step": "2a roles",
+  "persona": "hm",
+  "method": "GET",
+  "path": "/roles",
+  "params": null,
+  "body": null,
+  "status": 200,
+  "response": {
+   "taxonomy_version": "v1",
+   "provenance": "real_pipeline",
+   "data": [
+    {
+     "role_id": "attorney-counsel",
+     "role_group": "attorney / counsel",
+     "sector": "Legal",
+     "n_postings": 398,
+     "seniority": [
+      {
+       "seniority": "Associate",
+       "n_postings": 79,
+       "level": "cell"
+      },
+      {
+       "seniority": "Director",
+       "n_postings": 17,
+       "level": "role"
+      },
+      {
+       "seniority": "Entry level",
+       "n_postings": 25,
+       "level": "role"
+      },
+      {
+       "seniority": "Executive",
+       "n_postings": 6,
+       "level": "role"
+      },
+      {
+       "seniority": "Internship",
+       "n_postings": 2,
+       "level": "role"
+      },
+      {
+       "seniority": "Mid-Senior level",
+       "n_postings": 146,
+       "level": "cell"
+      },
+      {
+       "seniority": "unknown",
+       "n_postings": 123,
+       "level": "cell"
+      }
+     ]
+    },
+    {
+     "role_id": "cloud-devops-sre",
+     "role_group": "cloud / devops / SRE",
+     "sector": "IT",
+     "n_postings": 115,
+     "seniority": [
+      {
+       "seniority": "Associate",
+       "n_postings": 4,
+       "level": "role"
+      },
+      {
+       "seniority": "Entry level",
+       "n_postings": 13,
+       "level": "role"
+      },
+      {
+       "seniority": "Mid-Senior level",
+       "n_postings": 57,
+       "level": "cell"
+      },
+      {
+       "seniority": "unknown",
+       "n_postings": 41,
+       "level": "cell"
+      }
+     ]
+    },
+    {
+     "role_id": "compliance",
+     "role_group": "compliance",
+     "sector": "Legal",
+     "n_postings": 47,
+     "seniority": [
+      {
+       "seniority": "Associate",
+       "n_postings": 2,
+       "level": "role"
+      },
+      {
+       "seniority": "Director",
+       "n_postings": 6,
+       "level": "role"
+      },
+      {
+       "seniority": "Entry level",
+       "n_postings": 2,
+       "level": "role"
+      },
+      {
+       "seniority": "Executive",
+       "n_postings": 2,
+       "level": "role"
+      },
+      {
+       "seniority": "Mid-Senior level",
+       "n_postings": 21,
+       "level": "role"
+      },
+      {
+       "seniority": "unknown",
+       "n_postings": 14,
+       "level": "role"
+      }
+     ]
+    },
+    {
+     "role_id": "contracts",
+     "role_group": "contracts",
+     "sector": "Legal",
+     "n_postings": 9,
+     "seniority": [
+      {
+       "seniority": "Associate",
+       "n_postings": 2,
+       "level": "role"
+      },
+      {
+       "seniority": "Entry level",
+       "n_postings": 1,
+       "level": "role"
+      },
+      {
+       "seniority": "Mid-Senior level",
+       "n_postings": 6,
+       "level": "role"
+      }
+     ]
+    },
+    {
+     "role_id": "data-analyst",
+     "role_group": "data analyst",
+     "sector": "AI/Data",
+     "n_postings": 228,
+     "seniority": [
+      {
+       "seniority": "Associate",
+       "n_postings": 32,
+       "level": "cell"
+      },
+      {
+       "seniority": "Director",
+       "n_postings": 3,
+       "level": "role"
+      },
+      {
+       "seniority": "Entry level",
+       "n_postings": 41,
+       "level": "cell"
+      },
+      {
+       "seniority": "Executive",
+       "n_postings": 1,
+       "level": "role"
+      },
+      {
+       "seniority": "Internship",
+       "n_postings": 2,
+       "level": "role"
+      },
+      {
+       "seniority": "Mid-Senior level",
+       "n_postings": 97,
+       "level": "cell"
+      },
+      {
+       "seniority": "unknown",
+       "n_postings": 52,
+       "level": "cell"
+      }
+     ]
+    },
+    {
+     "role_id": "data-engineer",
+     "role_group": "data engineer",
+     "sector": "AI/Data",
+     "n_postings": 209,
+     "seniority": [
+      {
+       "seniority": "Associate",
+       "n_postings": 9,
+       "level": "role"
+      },
+      {
+       "seniority": "Director",
+       "n_postings": 1,
+       "level": "role"
+      },
+      {
+       "seniority": "Entry level",
+       "n_postings": 30,
+       "level": "cell"
+      },
+      {
+       "seniority": "Executive",
+       "n_postings": 1,
+       "level": "role"
+      },
+      {
+       "seniority": "Internship",
+       "n_postings": 1,
+       "level": "role"
+      },
+      {
+       "seniority": "Mid-Senior level",
+       "n_postings": 107,
+       "level": "cell"
+      },
+      {
+       "seniority": "unknown",
+       "n_postings": 60,
+       "level": "cell"
+      }
+     ]
+    },
+    {
+     "role_id": "data-scientist",
+     "role_group": "data scientist",
+     "sector": "AI/Data",
+     "n_postings": 127,
+     "seniority": [
+      {
+       "seniority": "Associate",
+       "n_postings": 7,
+       "level": "role"
+      },
+      {
+       "seniority": "Director",
+       "n_postings": 4,
+       "level": "role"
+      },
+      {
+       "seniority": "Entry level",
+       "n_postings": 27,
+       "level": "role"
+      },
+      {
+       "seniority": "Executive",
+       "n_postings": 2,
+       "level": "role"
+      },
+      {
+       "seniority": "Internship",
+       "n_postings": 6,
+       "level": "role"
+      },
+      {
+       "seniority": "Mid-Senior level",
+       "n_postings": 39,
+       "level": "cell"
+      },
+      {
+       "seniority": "unknown",
+       "n_postings": 42,
+       "level": "cell"
+      }
+     ]
+    },
+    {
+     "role_id": "it-management-dba",
+     "role_group": "IT management / DBA",
+     "sector": "IT",
+     "n_postings": 50,
+     "seniority": [
+      {
+       "seniority": "Associate",
+       "n_postings": 1,
+       "level": "role"
+      },
+      {
+       "seniority": "Director",
+       "n_postings": 3,
+       "level": "role"
+      },
+      {
+       "seniority": "Entry level",
+       "n_postings": 11,
+       "level": "role"
+      },
+      {
+       "seniority": "Mid-Senior level",
+       "n_postings": 24,
+       "level": "role"
+      },
+      {
+       "seniority": "unknown",
+       "n_postings": 11,
+       "level": "role"
+      }
+     ]
+    },
+    {
+     "role_id": "ml-ai-engineer",
+     "role_group": "ML / AI engineer",
+     "sector": "AI/Data",
+     "n_postings": 100,
+     "seniority": [
+      {
+       "seniority": "Associate",
+       "n_postings": 3,
+       "level": "role"
+      },
+      {
+       "seniority": "Director",
+       "n_postings": 2,
+       "level": "role"
+      },
+      {
+       "seniority": "Entry level",
+       "n_postings": 11,
+       "level": "role"
+      },
+      {
+       "seniority": "Executive",
+       "n_postings": 1,
+       "level": "role"
+      },
+      {
+       "seniority": "Internship",
+       "n_postings": 1,
+       "level": "role"
+      },
+      {
+       "seniority": "Mid-Senior level",
+       "n_postings": 41,
+       "level": "cell"
+      },
+      {
+       "seniority": "unknown",
+       "n_postings": 41,
+       "level": "cell"
+      }
+     ]
+    },
+    {
+     "role_id": "paralegal-legal-assistant",
+     "role_group": "paralegal / legal assistant",
+     "sector": "Legal",
+     "n_postings": 207,
+     "seniority": [
+      {
+       "seniority": "Associate",
+       "n_postings": 38,
+       "level": "cell"
+      },
+      {
+       "seniority": "Director",
+       "n_postings": 1,
+       "level": "role"
+      },
+      {
+       "seniority": "Entry level",
+       "n_postings": 49,
+       "level": "cell"
+      },
+      {
+       "seniority": "Mid-Senior level",
+       "n_postings": 35,
+       "level": "cell"
+      },
+      {
+       "seniority": "unknown",
+       "n_postings": 84,
+       "level": "cell"
+      }
+     ]
+    },
+    {
+     "role_id": "security",
+     "role_group": "security",
+     "sector": "IT",
+     "n_postings": 150,
+     "seniority": [
+      {
+       "seniority": "Associate",
+       "n_postings": 10,
+       "level": "role"
+      },
+      {
+       "seniority": "Director",
+       "n_postings": 3,
+       "level": "role"
+      },
+      {
+       "seniority": "Entry level",
+       "n_postings": 34,
+       "level": "cell"
+      },
+      {
+       "seniority": "Internship",
+       "n_postings": 2,
+       "level": "role"
+      },
+      {
+       "seniority": "Mid-Senior level",
+       "n_postings": 65,
+       "level": "cell"
+      },
+      {
+       "seniority": "unknown",
+       "n_postings": 36,
+       "level": "cell"
+      }
+     ]
+    },
+    {
+     "role_id": "support-help-desk",
+     "role_group": "support / help desk",
+     "sector": "IT",
+     "n_postings": 167,
+     "seniority": [
+      {
+       "seniority": "Associate",
+       "n_postings": 33,
+       "level": "cell"
+      },
+      {
+       "seniority": "Entry level",
+       "n_postings": 75,
+       "level": "cell"
+      },
+      {
+       "seniority": "Mid-Senior level",
+       "n_postings": 32,
+       "level": "cell"
+      },
+      {
+       "seniority": "unknown",
+       "n_postings": 27,
+       "level": "role"
+      }
+     ]
+    },
+    {
+     "role_id": "systems-network-admin",
+     "role_group": "systems / network admin",
+     "sector": "IT",
+     "n_postings": 181,
+     "seniority": [
+      {
+       "seniority": "Associate",
+       "n_postings": 17,
+       "level": "role"
+      },
+      {
+       "seniority": "Entry level",
+       "n_postings": 39,
+       "level": "cell"
+      },
+      {
+       "seniority": "Mid-Senior level",
+       "n_postings": 98,
+       "level": "cell"
+      },
+      {
+       "seniority": "unknown",
+       "n_postings": 27,
+       "level": "role"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "step": "2b role page: task groups",
+  "persona": "hm",
+  "method": "GET",
+  "path": "/roles/data-engineer/tasks",
+  "params": {
+   "seniority": "all",
+   "limit": 5
+  },
+  "body": null,
+  "status": 200,
+  "response": {
+   "taxonomy_version": "v1",
+   "provenance": "real_pipeline",
+   "data": {
+    "role_id": "data-engineer",
+    "seniority": "all",
+    "common_share": 0.25,
+    "groups": [
+     {
+      "iwa_id": "4.A.3.b.2.f",
+      "iwa": "Develop operational or technical procedures or standards.",
+      "gwa": "Drafting, Laying Out, and Specifying Technical Devices, Parts, and Equipment",
+      "share": 0.6746,
+      "n_found": 141,
+      "n_postings": 209,
+      "common": true,
+      "borderline": false,
+      "level": "role",
+      "representative_tasks": [
+       {
+        "wording": "<task wording>",
+        "mentions": 15,
+        "postings": 13
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 5,
+        "postings": 5
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 4,
+        "postings": 4
+       }
+      ]
+     },
+     {
+      "iwa_id": "4.A.2.b.2.f",
+      "iwa": "Design databases.",
+      "gwa": "Thinking Creatively",
+      "share": 0.5742,
+      "n_found": 120,
+      "n_postings": 209,
+      "common": true,
+      "borderline": false,
+      "level": "role",
+      "representative_tasks": [
+       {
+        "wording": "<task wording>",
+        "mentions": 23,
+        "postings": 21
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 22,
+        "postings": 21
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 6,
+        "postings": 6
+       }
+      ]
+     },
+     {
+      "iwa_id": "4.A.4.a.2.h",
+      "iwa": "Communicate with others about specifications or project details.",
+      "gwa": "Communicating with Supervisors, Peers, or Subordinates",
+      "share": 0.378,
+      "n_found": 79,
+      "n_postings": 209,
+      "common": true,
+      "borderline": false,
+      "level": "role",
+      "representative_tasks": [
+       {
+        "wording": "<task wording>",
+        "mentions": 11,
+        "postings": 11
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 4,
+        "postings": 4
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 4,
+        "postings": 4
+       }
+      ]
+     },
+     {
+      "iwa_id": "4.A.3.b.1.b",
+      "iwa": "Implement security measures for computer or information systems.",
+      "gwa": "Working with Computers",
+      "share": 0.3349,
+      "n_found": 70,
+      "n_postings": 209,
+      "common": true,
+      "borderline": false,
+      "level": "role",
+      "representative_tasks": [
+       {
+        "wording": "<task wording>",
+        "mentions": 19,
+        "postings": 18
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 10,
+        "postings": 10
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 4,
+        "postings": 4
+       }
+      ]
+     },
+     {
+      "iwa_id": "4.A.2.b.2.b",
+      "iwa": "Design computer or information systems or applications.",
+      "gwa": "Thinking Creatively",
+      "share": 0.3062,
+      "n_found": 64,
+      "n_postings": 209,
+      "common": true,
+      "borderline": false,
+      "level": "role",
+      "representative_tasks": [
+       {
+        "wording": "<task wording>",
+        "mentions": 5,
+        "postings": 5
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 4,
+        "postings": 4
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 2,
+        "postings": 2
+       }
+      ]
+     }
+    ]
+   }
+  }
+ },
+ {
+  "step": "2c skills in sections for the chosen task groups",
+  "persona": "hm",
+  "method": "POST",
+  "path": "/requirements/suggest",
+  "params": null,
+  "body": {
+   "role_id": "data-engineer",
+   "seniority": "all",
+   "iwa_ids": [
+    "4.A.3.b.2.f",
+    "4.A.2.b.2.f",
+    "4.A.4.a.2.h"
+   ]
+  },
+  "status": 200,
+  "response": {
+   "taxonomy_version": "v1",
+   "provenance": "real_pipeline",
+   "data": {
+    "role_id": "data-engineer",
+    "seniority": "all",
+    "level": "role",
+    "needed_for_tasks": [
+     {
+      "skill_id": "SK95bf1454de",
+      "name": "data pipelines",
+      "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
+      "topic_id": "T0266",
+      "topic_membership": "edge",
+      "iwa_id": "4.A.2.b.2.f",
+      "support": 41,
+      "lift": 2.9186,
+      "link_scope": "all_roles"
+     },
+     {
+      "skill_id": "SK2c41d2440c",
+      "name": "data modeling",
+      "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
+      "topic_id": null,
+      "topic_membership": "noise",
+      "iwa_id": "4.A.2.b.2.f",
+      "support": 34,
+      "lift": 1.8194,
+      "link_scope": "all_roles"
+     },
+     {
+      "skill_id": "SK7bfc3c21d7",
+      "name": "SQL Server",
+      "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
+      "topic_id": "T0211",
+      "topic_membership": "edge",
+      "iwa_id": "4.A.2.b.2.f",
+      "support": 15,
+      "lift": 1.6627,
+      "link_scope": "all_roles"
+     },
+     {
+      "skill_id": "SK1d006111f1",
+      "name": "data warehousing",
+      "esco_id": null,
+      "topic_id": "T0164",
+      "topic_membership": "core",
+      "iwa_id": "4.A.2.b.2.f",
+      "support": 15,
+      "lift": 1.5314,
+      "link_scope": "all_roles"
+     },
+     {
+      "skill_id": "SKeb319b0164",
+      "name": "database design",
+      "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
+      "topic_id": "T0248",
+      "topic_membership": "core",
+      "iwa_id": "4.A.2.b.2.f",
+      "support": 12,
+      "lift": 3.1037,
+      "link_scope": "all_roles"
+     },
+     {
+      "skill_id": "SKdd8c454e7b",
+      "name": "performance tuning",
+      "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
+      "topic_id": null,
+      "topic_membership": "noise",
+      "iwa_id": "4.A.2.b.2.f",
+      "support": 11,
+      "lift": 2.0322,
+      "link_scope": "all_roles"
+     },
+     {
+      "skill_id": "SK2ef0ce7930",
+      "name": "Redshift",
+      "esco_id": null,
+      "topic_id": "T0067",
+      "topic_membership": "core",
+      "iwa_id": "4.A.2.b.2.f",
+      "support": 10,
+      "lift": 1.7243,
+      "link_scope": "all_roles"
+     },
+     {
+      "skill_id": "SKe3d32170fe",
+      "name": "database administration",
+      "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
+      "topic_id": "T0211",
+      "topic_membership": "loose",
+      "iwa_id": "4.A.2.b.2.f",
+      "support": 9,
+      "lift": 3.4917,
+      "link_scope": "all_roles"
+     },
+     {
+      "skill_id": "SK2a07432b1b",
+      "name": "DBT",
+      "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
+      "topic_id": "T0205",
+      "topic_membership": "loose",
+      "iwa_id": "4.A.2.b.2.f",
+      "support": 9,
+      "lift": 3.0363,
+      "link_scope": "all_roles"
+     },
+     {
+      "skill_id": "SKe3002c99d2",
+      "name": "data architecture",
+      "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
+      "topic_id": null,
+      "topic_membership": "noise",
+      "iwa_id": "4.A.2.b.2.f",
+      "support": 8,
+      "lift": 2.9559,
+      "link_scope": "all_roles"
+     },
+     {
+      "skill_id": "SK1eba822ba8",
+      "name": "database tuning",
+      "esco_id": null,
+      "topic_id": "T0216",
+      "topic_membership": "core",
+      "iwa_id": "4.A.2.b.2.f",
+      "support": 7,
+      "lift": 5.4315,
+      "link_scope": "all_roles"
+     },
+     {
+      "skill_id": "SK1342730d66",
+      "name": "Data Lake",
+      "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
+      "topic_id": "T0263",
+      "topic_membership": "edge",
+      "iwa_id": "4.A.2.b.2.f",
+      "support": 7,
+      "lift": 3.621,
+      "link_scope": "all_roles"
+     },
+     {
+      "skill_id": "SKdb7e4b6b30",
+      "name": "schema design",
+      "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
+      "topic_id": "T0213",
+      "topic_membership": "edge",
+      "iwa_id": "4.A.2.b.2.f",
+      "support": 6,
+      "lift": 4.6556,
+      "link_scope": "all_roles"
+     },
+     {
+      "skill_id": "SKc6d7df236e",
+      "name": "RDBMS",
+      "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
+      "topic_id": null,
+      "topic_membership": "noise",
+      "iwa_id": "4.A.2.b.2.f",
+      "support": 6,
+      "lift": 3.1037,
+      "link_scope": "all_roles"
+     },
+     {
+      "skill_id": "SK9bf6bed9f8",
+      "name": "data quality",
+      "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
+      "topic_id": "T0128",
+      "topic_membership": "core",
+      "iwa_id": "4.A.2.b.2.f",
+      "support": 6,
+      "lift": 1.7906,
+      "link_scope": "all_roles"
+     },
+     {
+      "skill_id": "SKab54d1d43d",
+      "name": "Azure Data Factory",
+      "esco_id": null,
+      "topic_id": "T0144",
+      "topic_membership": "edge",
+      "iwa_id": "4.A.2.b.2.f",
+      "support": 6,
+      "lift": 1.7243,
+      "link_scope": "all_roles"
+     },
+     {
+      "skill_id": "SK75ad8fdc0b",
+      "name": "data extraction",
+      "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
+      "topic_id": "T0255",
+      "topic_membership": "edge",
+      "iwa_id": "4.A.3.b.2.f",
+      "support": 5,
+      "lift": 1.305,
+      "link_scope": "role"
+     },
+     {
+      "skill_id": "SKf7d0be2d22",
+      "name": "data strategy",
+      "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
+      "topic_id": "T0244",
+      "topic_membership": "loose",
+      "iwa_id": "4.A.3.b.2.f",
+      "support": 7,
+      "lift": 1.6354,
+      "link_scope": "all_roles"
+     },
+     {
+      "skill_id": "SKbe666c746e",
+      "name": "requirements gathering",
+      "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
+      "topic_id": "T0025",
+      "topic_membership": "core",
+      "iwa_id": "4.A.4.a.2.h",
+      "support": 31,
+      "lift": 2.1413,
+      "link_scope": "all_roles"
+     },
+     {
+      "skill_id": "SK28edd54889",
+      "name": "code reviews",
+      "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
+      "topic_id": "T0028",
+      "topic_membership": "edge",
+      "iwa_id": "4.A.4.a.2.h",
+      "support": 12,
+      "lift": 2.0404,
+      "link_scope": "all_roles"
+     },
+     {
+      "skill_id": "SK7f106cfbc2",
+      "name": "unit testing",
+      "esco_id": null,
+      "topic_id": "T0127",
+      "topic_membership": "edge",
+      "iwa_id": "4.A.4.a.2.h",
+      "support": 7,
+      "lift": 2.3209,
+      "link_scope": "all_roles"
+     }
+    ],
+    "common_for_role": [
+     {
+      "skill_id": "SK4235227b51",
+      "name": "Python",
+      "esco_id": null,
+      "topic_id": "T0320",
+      "topic_membership": "core",
+      "share": 0.7321,
+      "n_found": 153,
+      "n_postings": 209,
+      "borderline": false
+     },
+     {
+      "skill_id": "SKdb1dfd45b1",
+      "name": "SQL",
+      "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
+      "topic_id": "T0211",
+      "topic_membership": "edge",
+      "share": 0.6651,
+      "n_found": 139,
+      "n_postings": 209,
+      "borderline": false
+     },
+     {
+      "skill_id": "SKefac6f62c3",
+      "name": "collaboration",
+      "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
+      "topic_id": "T0253",
+      "topic_membership": "edge",
+      "share": 0.512,
+      "n_found": 107,
+      "n_postings": 209,
+      "borderline": false
+     },
+     {
+      "skill_id": "SK55357933a7",
+      "name": "AWS",
+      "esco_id": null,
+      "topic_id": "T0197",
+      "topic_membership": "core",
+      "share": 0.378,
+      "n_found": 79,
+      "n_postings": 209,
+      "borderline": false
+     },
+     {
+      "skill_id": "SK60c58ad2ef",
+      "name": "communication",
+      "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
+      "topic_id": "T0262",
+      "topic_membership": "edge",
+      "share": 0.3254,
+      "n_found": 68,
+      "n_postings": 209,
+      "borderline": false
+     },
+     {
+      "skill_id": "SK7187dadeaa",
+      "name": "Spark",
+      "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
+      "topic_id": null,
+      "topic_membership": "noise",
+      "share": 0.3254,
+      "n_found": 68,
+      "n_postings": 209,
+      "borderline": false
+     },
+     {
+      "skill_id": "SKb0c5516f28",
+      "name": "Snowflake",
+      "esco_id": null,
+      "topic_id": "T0134",
+      "topic_membership": "edge",
+      "share": 0.2919,
+      "n_found": 61,
+      "n_postings": 209,
+      "borderline": false
+     },
+     {
+      "skill_id": "SK23524be9db",
+      "name": "Java",
+      "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
+      "topic_id": "T0320",
+      "topic_membership": "core",
+      "share": 0.2536,
+      "n_found": 53,
+      "n_postings": 209,
+      "borderline": true
+     }
+    ],
+    "company_standard": "Pending",
+    "added_by_user": [],
+    "thresholds": {
+     "common_share": 0.25,
+     "min_postings_cell": 30,
+     "link_min_support": 5,
+     "cross_role_min_role_postings": 3
+    }
+   }
+  }
+ },
+ {
+  "step": "3a create draft",
+  "persona": "hm",
+  "method": "POST",
+  "path": "/requisitions",
+  "params": null,
+  "body": {
+   "title": "Senior Data Engineer",
+   "role_id": "data-engineer",
+   "seniority": "all"
+  },
+  "status": 201,
+  "response": {
+   "taxonomy_version": "v1",
+   "provenance": "app_state",
+   "data": {
+    "req_id": "<uuid>",
+    "title": "Senior Data Engineer",
+    "role_id": "data-engineer",
+    "seniority": "all",
+    "taxonomy_version": "v1",
+    "status": "Draft",
+    "row_version": 1,
+    "owned_by_me": true,
+    "provenance": "user",
+    "created_at": "<time>",
+    "updated_at": "<time>",
+    "items": []
+   }
+  }
+ },
+ {
+  "step": "3b save items",
+  "persona": "hm",
+  "method": "PUT",
+  "path": "/requisitions/<uuid>/items",
+  "params": null,
+  "body": {
+   "row_version": 1,
+   "items": [
+    {
+     "kind": "task",
+     "ref_id": "4.A.3.b.2.f",
+     "source": "posting_data",
+     "reason": "common task group for the role"
+    },
+    {
+     "kind": "task",
+     "ref_id": "4.A.2.b.2.f",
+     "source": "posting_data",
+     "reason": "common task group for the role"
+    },
+    {
+     "kind": "task",
+     "ref_id": "4.A.4.a.2.h",
+     "source": "posting_data",
+     "reason": "common task group for the role"
+    },
+    {
+     "kind": "skill",
+     "ref_id": "SK95bf1454de",
+     "source": "posting_data",
+     "reason": "linked to: Design databases."
+    },
+    {
+     "kind": "skill",
+     "ref_id": "SK2c41d2440c",
+     "source": "posting_data",
+     "reason": "linked to: Design databases."
+    },
+    {
+     "kind": "skill",
+     "ref_id": "SK7bfc3c21d7",
+     "source": "posting_data",
+     "reason": "linked to: Design databases."
+    },
+    {
+     "kind": "skill",
+     "ref_id": "SK1d006111f1",
+     "source": "posting_data",
+     "reason": "linked to: Design databases."
+    },
+    {
+     "kind": "skill",
+     "ref_id": "SK4235227b51",
+     "source": "posting_data",
+     "reason": "common for the role"
+    },
+    {
+     "kind": "skill",
+     "ref_id": "SKdb1dfd45b1",
+     "source": "posting_data",
+     "reason": "common for the role"
+    }
+   ]
+  },
+  "status": 200,
+  "response": {
+   "taxonomy_version": "v1",
+   "provenance": "app_state",
+   "data": {
+    "req_id": "<uuid>",
+    "title": "Senior Data Engineer",
+    "role_id": "data-engineer",
+    "seniority": "all",
+    "taxonomy_version": "v1",
+    "status": "Draft",
+    "row_version": 2,
+    "owned_by_me": true,
+    "provenance": "user",
+    "created_at": "<time>",
+    "updated_at": "<time>",
+    "items": [
+     {
+      "kind": "task",
+      "ref_id": "4.A.3.b.2.f",
+      "name": "Develop operational or technical procedures or standards.",
+      "source": "posting_data",
+      "section": null,
+      "reason": "common task group for the role",
+      "position": 0
+     },
+     {
+      "kind": "task",
+      "ref_id": "4.A.2.b.2.f",
+      "name": "Design databases.",
+      "source": "posting_data",
+      "section": null,
+      "reason": "common task group for the role",
+      "position": 1
+     },
+     {
+      "kind": "task",
+      "ref_id": "4.A.4.a.2.h",
+      "name": "Communicate with others about specifications or project details.",
+      "source": "posting_data",
+      "section": null,
+      "reason": "common task group for the role",
+      "position": 2
+     },
+     {
+      "kind": "skill",
+      "ref_id": "SK95bf1454de",
+      "name": "data pipelines",
+      "source": "posting_data",
+      "section": "needed_for_tasks",
+      "reason": "linked to: Design databases.",
+      "position": 3
+     },
+     {
+      "kind": "skill",
+      "ref_id": "SK2c41d2440c",
+      "name": "data modeling",
+      "source": "posting_data",
+      "section": "needed_for_tasks",
+      "reason": "linked to: Design databases.",
+      "position": 4
+     },
+     {
+      "kind": "skill",
+      "ref_id": "SK7bfc3c21d7",
+      "name": "SQL Server",
+      "source": "posting_data",
+      "section": "needed_for_tasks",
+      "reason": "linked to: Design databases.",
+      "position": 5
+     },
+     {
+      "kind": "skill",
+      "ref_id": "SK1d006111f1",
+      "name": "data warehousing",
+      "source": "posting_data",
+      "section": "needed_for_tasks",
+      "reason": "linked to: Design databases.",
+      "position": 6
+     },
+     {
+      "kind": "skill",
+      "ref_id": "SK4235227b51",
+      "name": "Python",
+      "source": "posting_data",
+      "section": "common_for_role",
+      "reason": "common for the role",
+      "position": 7
+     },
+     {
+      "kind": "skill",
+      "ref_id": "SKdb1dfd45b1",
+      "name": "SQL",
+      "source": "posting_data",
+      "section": "common_for_role",
+      "reason": "common for the role",
+      "position": 8
+     }
+    ]
+   }
+  }
+ },
+ {
+  "step": "4a search a skill to add",
+  "persona": "hm",
+  "method": "GET",
+  "path": "/skills",
+  "params": {
+   "q": "airflow",
+   "limit": 3
+  },
+  "body": null,
+  "status": 200,
+  "response": {
+   "taxonomy_version": "v1",
+   "provenance": "real_pipeline",
+   "data": [
+    {
+     "skill_id": "SKd6e3849969",
+     "name": "Airflow",
+     "esco_id": null,
+     "topic_id": null,
+     "topic_membership": "noise"
+    }
+   ]
+  }
+ },
+ {
+  "step": "4b edit items",
+  "persona": "hm",
+  "method": "PUT",
+  "path": "/requisitions/<uuid>/items",
+  "params": null,
+  "body": {
+   "row_version": 2,
+   "items": [
+    {
+     "kind": "task",
+     "ref_id": "4.A.3.b.2.f",
+     "source": "posting_data",
+     "reason": "common task group for the role"
+    },
+    {
+     "kind": "task",
+     "ref_id": "4.A.2.b.2.f",
+     "source": "posting_data",
+     "reason": "common task group for the role"
+    },
+    {
+     "kind": "task",
+     "ref_id": "4.A.4.a.2.h",
+     "source": "posting_data",
+     "reason": "common task group for the role"
+    },
+    {
+     "kind": "skill",
+     "ref_id": "SK95bf1454de",
+     "source": "posting_data",
+     "reason": "linked to: Design databases."
+    },
+    {
+     "kind": "skill",
+     "ref_id": "SK2c41d2440c",
+     "source": "posting_data",
+     "reason": "linked to: Design databases."
+    },
+    {
+     "kind": "skill",
+     "ref_id": "SK7bfc3c21d7",
+     "source": "posting_data",
+     "reason": "linked to: Design databases."
+    },
+    {
+     "kind": "skill",
+     "ref_id": "SK1d006111f1",
+     "source": "posting_data",
+     "reason": "linked to: Design databases."
+    },
+    {
+     "kind": "skill",
+     "ref_id": "SK4235227b51",
+     "source": "posting_data",
+     "reason": "common for the role"
+    },
+    {
+     "kind": "skill",
+     "ref_id": "SKd6e3849969",
+     "source": "added_by_user",
+     "reason": "team uses it"
+    }
+   ]
+  },
+  "status": 200,
+  "response": {
+   "taxonomy_version": "v1",
+   "provenance": "app_state",
+   "data": {
+    "req_id": "<uuid>",
+    "title": "Senior Data Engineer",
+    "role_id": "data-engineer",
+    "seniority": "all",
+    "taxonomy_version": "v1",
+    "status": "Draft",
+    "row_version": 3,
+    "owned_by_me": true,
+    "provenance": "user",
+    "created_at": "<time>",
+    "updated_at": "<time>",
+    "items": [
+     {
+      "kind": "task",
+      "ref_id": "4.A.3.b.2.f",
+      "name": "Develop operational or technical procedures or standards.",
+      "source": "posting_data",
+      "section": null,
+      "reason": "common task group for the role",
+      "position": 0
+     },
+     {
+      "kind": "task",
+      "ref_id": "4.A.2.b.2.f",
+      "name": "Design databases.",
+      "source": "posting_data",
+      "section": null,
+      "reason": "common task group for the role",
+      "position": 1
+     },
+     {
+      "kind": "task",
+      "ref_id": "4.A.4.a.2.h",
+      "name": "Communicate with others about specifications or project details.",
+      "source": "posting_data",
+      "section": null,
+      "reason": "common task group for the role",
+      "position": 2
+     },
+     {
+      "kind": "skill",
+      "ref_id": "SK95bf1454de",
+      "name": "data pipelines",
+      "source": "posting_data",
+      "section": "needed_for_tasks",
+      "reason": "linked to: Design databases.",
+      "position": 3
+     },
+     {
+      "kind": "skill",
+      "ref_id": "SK2c41d2440c",
+      "name": "data modeling",
+      "source": "posting_data",
+      "section": "needed_for_tasks",
+      "reason": "linked to: Design databases.",
+      "position": 4
+     },
+     {
+      "kind": "skill",
+      "ref_id": "SK7bfc3c21d7",
+      "name": "SQL Server",
+      "source": "posting_data",
+      "section": "needed_for_tasks",
+      "reason": "linked to: Design databases.",
+      "position": 5
+     },
+     {
+      "kind": "skill",
+      "ref_id": "SK1d006111f1",
+      "name": "data warehousing",
+      "source": "posting_data",
+      "section": "needed_for_tasks",
+      "reason": "linked to: Design databases.",
+      "position": 6
+     },
+     {
+      "kind": "skill",
+      "ref_id": "SK4235227b51",
+      "name": "Python",
+      "source": "posting_data",
+      "section": "common_for_role",
+      "reason": "common for the role",
+      "position": 7
+     },
+     {
+      "kind": "skill",
+      "ref_id": "SKd6e3849969",
+      "name": "Airflow",
+      "source": "added_by_user",
+      "section": "added_by_user",
+      "reason": "team uses it",
+      "position": 8
+     }
+    ]
+   }
+  }
+ },
+ {
+  "step": "5a submit to HR",
+  "persona": "hm",
+  "method": "POST",
+  "path": "/requisitions/<uuid>/transitions",
+  "params": null,
+  "body": {
+   "to": "With HR",
+   "row_version": 3
+  },
+  "status": 200,
+  "response": {
+   "taxonomy_version": "v1",
+   "provenance": "app_state",
+   "data": {
+    "req_id": "<uuid>",
+    "title": "Senior Data Engineer",
+    "role_id": "data-engineer",
+    "seniority": "all",
+    "taxonomy_version": "v1",
+    "status": "With HR",
+    "row_version": 4,
+    "owned_by_me": true,
+    "provenance": "user",
+    "created_at": "<time>",
+    "updated_at": "<time>"
+   }
+  }
+ },
+ {
+  "step": "5b HR opens it",
+  "persona": "hr",
+  "method": "GET",
+  "path": "/requisitions/<uuid>",
+  "params": null,
+  "body": null,
+  "status": 200,
+  "response": {
+   "taxonomy_version": "v1",
+   "provenance": "app_state",
+   "data": {
+    "req_id": "<uuid>",
+    "title": "Senior Data Engineer",
+    "role_id": "data-engineer",
+    "seniority": "all",
+    "taxonomy_version": "v1",
+    "status": "With HR",
+    "row_version": 4,
+    "owned_by_me": false,
+    "provenance": "user",
+    "created_at": "<time>",
+    "updated_at": "<time>",
+    "items": [
+     {
+      "kind": "task",
+      "ref_id": "4.A.3.b.2.f",
+      "name": "Develop operational or technical procedures or standards.",
+      "source": "posting_data",
+      "section": null,
+      "reason": "common task group for the role",
+      "position": 0
+     },
+     {
+      "kind": "task",
+      "ref_id": "4.A.2.b.2.f",
+      "name": "Design databases.",
+      "source": "posting_data",
+      "section": null,
+      "reason": "common task group for the role",
+      "position": 1
+     },
+     {
+      "kind": "task",
+      "ref_id": "4.A.4.a.2.h",
+      "name": "Communicate with others about specifications or project details.",
+      "source": "posting_data",
+      "section": null,
+      "reason": "common task group for the role",
+      "position": 2
+     },
+     {
+      "kind": "skill",
+      "ref_id": "SK95bf1454de",
+      "name": "data pipelines",
+      "source": "posting_data",
+      "section": "needed_for_tasks",
+      "reason": "linked to: Design databases.",
+      "position": 3
+     },
+     {
+      "kind": "skill",
+      "ref_id": "SK2c41d2440c",
+      "name": "data modeling",
+      "source": "posting_data",
+      "section": "needed_for_tasks",
+      "reason": "linked to: Design databases.",
+      "position": 4
+     },
+     {
+      "kind": "skill",
+      "ref_id": "SK7bfc3c21d7",
+      "name": "SQL Server",
+      "source": "posting_data",
+      "section": "needed_for_tasks",
+      "reason": "linked to: Design databases.",
+      "position": 5
+     },
+     {
+      "kind": "skill",
+      "ref_id": "SK1d006111f1",
+      "name": "data warehousing",
+      "source": "posting_data",
+      "section": "needed_for_tasks",
+      "reason": "linked to: Design databases.",
+      "position": 6
+     },
+     {
+      "kind": "skill",
+      "ref_id": "SK4235227b51",
+      "name": "Python",
+      "source": "posting_data",
+      "section": "common_for_role",
+      "reason": "common for the role",
+      "position": 7
+     },
+     {
+      "kind": "skill",
+      "ref_id": "SKd6e3849969",
+      "name": "Airflow",
+      "source": "added_by_user",
+      "section": "added_by_user",
+      "reason": "team uses it",
+      "position": 8
+     }
+    ]
+   }
+  }
+ },
+ {
+  "step": "5c HR sends it back with a note",
+  "persona": "hr",
+  "method": "POST",
+  "path": "/requisitions/<uuid>/transitions",
+  "params": null,
+  "body": {
+   "to": "Draft",
+   "row_version": 4,
+   "note": "Please confirm the cloud skills."
+  },
+  "status": 200,
+  "response": {
+   "taxonomy_version": "v1",
+   "provenance": "app_state",
+   "data": {
+    "req_id": "<uuid>",
+    "title": "Senior Data Engineer",
+    "role_id": "data-engineer",
+    "seniority": "all",
+    "taxonomy_version": "v1",
+    "status": "Draft",
+    "row_version": 5,
+    "owned_by_me": false,
+    "provenance": "user",
+    "created_at": "<time>",
+    "updated_at": "<time>"
+   }
+  }
+ },
+ {
+  "step": "5d HM resubmits",
+  "persona": "hm",
+  "method": "POST",
+  "path": "/requisitions/<uuid>/transitions",
+  "params": null,
+  "body": {
+   "to": "With HR",
+   "row_version": 5
+  },
+  "status": 200,
+  "response": {
+   "taxonomy_version": "v1",
+   "provenance": "app_state",
+   "data": {
+    "req_id": "<uuid>",
+    "title": "Senior Data Engineer",
+    "role_id": "data-engineer",
+    "seniority": "all",
+    "taxonomy_version": "v1",
+    "status": "With HR",
+    "row_version": 6,
+    "owned_by_me": true,
+    "provenance": "user",
+    "created_at": "<time>",
+    "updated_at": "<time>"
+   }
+  }
+ },
+ {
+  "step": "5e HR approves",
+  "persona": "hr",
+  "method": "POST",
+  "path": "/requisitions/<uuid>/transitions",
+  "params": null,
+  "body": {
+   "to": "Approved",
+   "row_version": 6
+  },
+  "status": 200,
+  "response": {
+   "taxonomy_version": "v1",
+   "provenance": "app_state",
+   "data": {
+    "req_id": "<uuid>",
+    "title": "Senior Data Engineer",
+    "role_id": "data-engineer",
+    "seniority": "all",
+    "taxonomy_version": "v1",
+    "status": "Approved",
+    "row_version": 7,
+    "owned_by_me": false,
+    "provenance": "user",
+    "created_at": "<time>",
+    "updated_at": "<time>"
+   }
+  }
+ },
+ {
+  "step": "5f HR sends it to TA",
+  "persona": "hr",
+  "method": "POST",
+  "path": "/requisitions/<uuid>/transitions",
+  "params": null,
+  "body": {
+   "to": "Sent to TA",
+   "row_version": 7
+  },
+  "status": 200,
+  "response": {
+   "taxonomy_version": "v1",
+   "provenance": "app_state",
+   "data": {
+    "req_id": "<uuid>",
+    "title": "Senior Data Engineer",
+    "role_id": "data-engineer",
+    "seniority": "all",
+    "taxonomy_version": "v1",
+    "status": "Sent to TA",
+    "row_version": 8,
+    "owned_by_me": false,
+    "provenance": "user",
+    "created_at": "<time>",
+    "updated_at": "<time>"
+   }
+  }
+ },
+ {
+  "step": "5g HR sees the full history",
+  "persona": "hr",
+  "method": "GET",
+  "path": "/requisitions/<uuid>/history",
+  "params": null,
+  "body": null,
+  "status": 200,
+  "response": {
+   "taxonomy_version": "v1",
+   "provenance": "app_state",
+   "data": [
+    {
+     "from": "Draft",
+     "to": "With HR",
+     "at": "<time>",
+     "by": "Hiring Manager (sample)",
+     "note": null
+    },
+    {
+     "from": "With HR",
+     "to": "Draft",
+     "at": "<time>",
+     "by": "HR Partner (sample)",
+     "note": "Please confirm the cloud skills."
+    },
+    {
+     "from": "Draft",
+     "to": "With HR",
+     "at": "<time>",
+     "by": "Hiring Manager (sample)",
+     "note": null
+    },
+    {
+     "from": "With HR",
+     "to": "Approved",
+     "at": "<time>",
+     "by": "HR Partner (sample)",
+     "note": null
+    },
+    {
+     "from": "Approved",
+     "to": "Sent to TA",
+     "at": "<time>",
+     "by": "HR Partner (sample)",
+     "note": null
+    }
+   ]
+  }
+ },
+ {
+  "step": "6a TA list",
+  "persona": "ta",
+  "method": "GET",
+  "path": "/requisitions",
+  "params": null,
+  "body": null,
+  "status": 200,
+  "response": {
+   "taxonomy_version": "v1",
+   "provenance": "app_state",
+   "data": [
+    {
+     "req_id": "S-REQ-1",
+     "title": "Data Engineer (sample)",
+     "role_id": "data-engineer",
+     "seniority": "all",
+     "taxonomy_version": "v1",
+     "status": "Posted",
+     "row_version": 5,
+     "owned_by_me": false,
+     "provenance": "sample",
+     "created_at": "<time>",
+     "updated_at": "<time>"
+    },
+    {
+     "req_id": "<uuid>",
+     "title": "Senior Data Engineer",
+     "role_id": "data-engineer",
+     "seniority": "all",
+     "taxonomy_version": "v1",
+     "status": "Sent to TA",
+     "row_version": 8,
+     "owned_by_me": false,
+     "provenance": "user",
+     "created_at": "<time>",
+     "updated_at": "<time>"
+    }
+   ]
+  }
+ },
+ {
+  "step": "6b TA status history",
+  "persona": "ta",
+  "method": "GET",
+  "path": "/requisitions/<uuid>/history",
+  "params": null,
+  "body": null,
+  "status": 200,
+  "response": {
+   "taxonomy_version": "v1",
+   "provenance": "app_state",
+   "data": [
+    {
+     "from": "Approved",
+     "to": "Sent to TA",
+     "at": "<time>"
+    }
+   ]
+  }
+ },
+ {
+  "step": "7a recognition summary (sample)",
+  "persona": "hm",
+  "method": "GET",
+  "path": "/recognition/summary",
+  "params": {
+   "req": "<uuid>"
+  },
+  "body": null,
+  "status": 200,
+  "response": {
+   "taxonomy_version": "v1",
+   "provenance": "sample",
+   "data": {
+    "label": "sample data: fictional people and numbers, not measured",
+    "items": [
+     {
+      "kind": "task",
+      "ref_id": "4.A.3.b.2.f",
+      "name": "Develop operational or technical procedures or standards.",
+      "recognitions": 10,
+      "people": 10
+     },
+     {
+      "kind": "task",
+      "ref_id": "4.A.2.b.2.f",
+      "name": "Design databases.",
+      "recognitions": 5,
+      "people": 4
+     },
+     {
+      "kind": "task",
+      "ref_id": "4.A.4.a.2.h",
+      "name": "Communicate with others about specifications or project details.",
+      "recognitions": 4,
+      "people": 3
+     },
+     {
+      "kind": "skill",
+      "ref_id": "SK95bf1454de",
+      "name": "data pipelines",
+      "recognitions": 0,
+      "people": 0
+     },
+     {
+      "kind": "skill",
+      "ref_id": "SK2c41d2440c",
+      "name": "data modeling",
+      "recognitions": 3,
+      "people": 3
+     },
+     {
+      "kind": "skill",
+      "ref_id": "SK7bfc3c21d7",
+      "name": "SQL Server",
+      "recognitions": 0,
+      "people": 0
+     },
+     {
+      "kind": "skill",
+      "ref_id": "SK1d006111f1",
+      "name": "data warehousing",
+      "recognitions": 0,
+      "people": 0
+     },
+     {
+      "kind": "skill",
+      "ref_id": "SK4235227b51",
+      "name": "Python",
+      "recognitions": 9,
+      "people": 9
+     },
+     {
+      "kind": "skill",
+      "ref_id": "SKd6e3849969",
+      "name": "Airflow",
+      "recognitions": 0,
+      "people": 0
+     }
+    ]
+   }
+  }
+ },
+ {
+  "step": "7b internal candidates (sample)",
+  "persona": "hm",
+  "method": "GET",
+  "path": "/candidates",
+  "params": {
+   "req": "<uuid>"
+  },
+  "body": null,
+  "status": 200,
+  "response": {
+   "taxonomy_version": "v1",
+   "provenance": "sample",
+   "data": {
+    "label": "sample data: fictional people and numbers, not measured",
+    "candidates": [
+     {
+      "candidate_label": "Candidate A",
+      "reasons": [
+       "recognised for Design databases., 2 times",
+       "recognised for data modeling, 1 time",
+       "recognised for Python, 1 time"
+      ]
+     },
+     {
+      "candidate_label": "Candidate B",
+      "reasons": [
+       "recognised for Communicate with others about specifications or project details., 2 times",
+       "recognised for Python, 1 time",
+       "recognised for Develop operational or technical procedures or standards., 1 time"
+      ]
+     },
+     {
+      "candidate_label": "Candidate C",
+      "reasons": [
+       "recognised for data modeling, 1 time",
+       "recognised for Design databases., 1 time"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ {
+  "step": "8a HM sends an intro request",
+  "persona": "hm",
+  "method": "POST",
+  "path": "/intro-requests",
+  "params": null,
+  "body": {
+   "req_id": "<uuid>",
+   "candidate_label": "Candidate A"
+  },
+  "status": 201,
+  "response": {
+   "taxonomy_version": "v1",
+   "provenance": "sample",
+   "data": {
+    "intro_id": "<uuid>",
+    "req_id": "<uuid>",
+    "candidate_label": "Candidate A",
+    "status": "requested",
+    "created_at": "<time>",
+    "expires_at": "<time>"
+   }
+  }
+ },
+ {
+  "step": "8b simulated employee: pending requests",
+  "persona": "admin",
+  "method": "GET",
+  "path": "/intro-requests/pending",
+  "params": null,
+  "body": null,
+  "status": 200,
+  "response": {
+   "taxonomy_version": "v1",
+   "provenance": "sample",
+   "data": [
+    {
+     "intro_id": "<uuid>",
+     "person_ref": "P-0019",
+     "req_title": "Senior Data Engineer",
+     "role_id": "data-engineer",
+     "expires_at": "<time>",
+     "simulated": true
+    }
+   ]
+  }
+ },
+ {
+  "step": "8c simulated employee consents",
+  "persona": "admin",
+  "method": "POST",
+  "path": "/intro-requests/<uuid>/respond",
+  "params": null,
+  "body": {
+   "decision": "consent"
+  },
+  "status": 200,
+  "response": {
+   "taxonomy_version": "v1",
+   "provenance": "sample",
+   "data": {
+    "intro_id": "<uuid>",
+    "status": "consented",
+    "simulated": true
+   }
+  }
+ },
+ {
+  "step": "8d HM sees the name on the candidate",
+  "persona": "hm",
+  "method": "GET",
+  "path": "/candidates",
+  "params": {
+   "req": "<uuid>"
+  },
+  "body": null,
+  "status": 200,
+  "response": {
+   "taxonomy_version": "v1",
+   "provenance": "sample",
+   "data": {
+    "label": "sample data: fictional people and numbers, not measured",
+    "candidates": [
+     {
+      "candidate_label": "Candidate A",
+      "reasons": [
+       "recognised for Design databases., 2 times",
+       "recognised for data modeling, 1 time",
+       "recognised for Python, 1 time"
+      ],
+      "name": "Morgan Ashford (sample)"
+     },
+     {
+      "candidate_label": "Candidate B",
+      "reasons": [
+       "recognised for Communicate with others about specifications or project details., 2 times",
+       "recognised for Python, 1 time",
+       "recognised for Develop operational or technical procedures or standards., 1 time"
+      ]
+     },
+     {
+      "candidate_label": "Candidate C",
+      "reasons": [
+       "recognised for data modeling, 1 time",
+       "recognised for Design databases., 1 time"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ {
+  "step": "8e HM sees the intro request with the name",
+  "persona": "hm",
+  "method": "GET",
+  "path": "/intro-requests",
+  "params": {
+   "req": "<uuid>"
+  },
+  "body": null,
+  "status": 200,
+  "response": {
+   "taxonomy_version": "v1",
+   "provenance": "sample",
+   "data": [
+    {
+     "intro_id": "<uuid>",
+     "req_id": "<uuid>",
+     "candidate_label": "Candidate A",
+     "status": "consented",
+     "created_at": "<time>",
+     "expires_at": "<time>",
+     "name": "Morgan Ashford (sample)"
+    }
+   ]
+  }
+ },
+ {
+  "step": "E0 not signed in",
+  "persona": "anon",
+  "method": "GET",
+  "path": "/requisitions",
+  "params": null,
+  "body": null,
+  "status": 401,
+  "response": {
+   "detail": "not signed in: POST /session with a demo persona"
+  }
+ },
+ {
+  "step": "E1 unknown or not visible requisition",
+  "persona": "hm",
+  "method": "GET",
+  "path": "/requisitions/does-not-exist",
+  "params": null,
+  "body": null,
+  "status": 404,
+  "response": {
+   "detail": "unknown requisition does-not-exist"
+  }
+ },
+ {
+  "step": "E2 TA asks for candidates",
+  "persona": "ta",
+  "method": "GET",
+  "path": "/candidates",
+  "params": {
+   "req": "<uuid>"
+  },
+  "body": null,
+  "status": 403,
+  "response": {
+   "detail": "not allowed for this role"
+  }
+ },
+ {
+  "step": "E3 move not allowed",
+  "persona": "hm",
+  "method": "POST",
+  "path": "/requisitions/<uuid>/transitions",
+  "params": null,
+  "body": {
+   "to": "Approved",
+   "row_version": 1
+  },
+  "status": 409,
+  "response": {
+   "detail": "move 'Sent to TA' -> 'Approved' is not allowed"
+  }
+ },
+ {
+  "step": "E3b move for another persona",
+  "persona": "hm",
+  "method": "POST",
+  "path": "/requisitions/<uuid>/transitions",
+  "params": null,
+  "body": {
+   "to": "Posted",
+   "row_version": 1
+  },
+  "status": 403,
+  "response": {
+   "detail": "move 'Sent to TA' -> 'Posted' is for ta"
+  }
+ },
+ {
+  "step": "E4 validation error",
+  "persona": "hm",
+  "method": "POST",
+  "path": "/requisitions",
+  "params": null,
+  "body": {
+   "title": "",
+   "role_id": "data-engineer"
+  },
+  "status": 422,
+  "response": {
+   "detail": [
+    {
+     "type": "string_too_short",
+     "loc": [
+      "body",
+      "title"
+     ],
+     "msg": "String should have at least 1 character",
+     "input": "",
+     "ctx": {
+      "min_length": 1
+     }
+    }
+   ]
+  }
+ },
+ {
+  "step": "E5 business validation",
+  "persona": "hm",
+  "method": "POST",
+  "path": "/requisitions",
+  "params": null,
+  "body": {
+   "title": "X",
+   "role_id": "nope"
+  },
+  "status": 422,
+  "response": {
+   "detail": "unknown role_id nope"
+  }
+ },
+ {
+  "step": "E6 engagement for the seeded Posted requisition (sample)",
+  "persona": "hm",
+  "method": "GET",
+  "path": "/engagement",
+  "params": {
+   "req": "S-REQ-1"
+  },
+  "body": null,
+  "status": 200,
+  "response": {
+   "taxonomy_version": "v1",
+   "provenance": "sample",
+   "data": {
+    "label": "sample data: fictional people and numbers, not measured",
+    "metrics": {
+     "posting_views": [
+      {
+       "period": "2026-11-02",
+       "value": 56
+      },
+      {
+       "period": "2026-11-09",
+       "value": 91
+      },
+      {
+       "period": "2026-11-16",
+       "value": 110
+      },
+      {
+       "period": "2026-11-23",
+       "value": 89
+      }
+     ],
+     "applications_started": [
+      {
+       "period": "2026-11-02",
+       "value": 13
+      },
+      {
+       "period": "2026-11-09",
+       "value": 16
+      },
+      {
+       "period": "2026-11-16",
+       "value": 12
+      },
+      {
+       "period": "2026-11-23",
+       "value": 18
+      }
+     ],
+     "applications_submitted": [
+      {
+       "period": "2026-11-02",
+       "value": 10
+      },
+      {
+       "period": "2026-11-09",
+       "value": 8
+      },
+      {
+       "period": "2026-11-16",
+       "value": 7
+      },
+      {
+       "period": "2026-11-23",
+       "value": 7
+      }
+     ]
+    }
+   }
+  }
+ }
+]
