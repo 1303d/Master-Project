@@ -106,3 +106,6 @@ data/quarantine/
 
 # serving build output (rebuildable; scripts/build_serving_db.py)
 data/serving/
+
+# App state (write side; demo SQLite, sample data only). Never committed.
+data/app_state/

@@ -1,0 +1,64 @@
+"""Write side (app state): migrations, seeder, endpoints, privacy. Free, local; sample data only.
+API tests need the read-side DB (python scripts/build_serving_db.py) and are skipped without it.
+"""
+import re
+import shutil
+import sqlite3
+import sys
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(ROOT), str(ROOT / "src"), str(ROOT / "scripts")]
+from app import state  # noqa: E402
+
+SERVING_DB = ROOT / "data/serving/serving_v1.sqlite"
+needs_db = pytest.mark.skipif(not SERVING_DB.exists(), reason="serving DB not built (python scripts/build_serving_db.py)")
+APP_TABLES = {"orgs", "users", "user_roles", "requisitions", "requisition_items", "requisition_status_log", "people",
+              "recognition_events", "consent", "candidate_labels", "intro_requests", "engagement_metrics"}
+
+
+def tables(p):
+    with sqlite3.connect(p) as c:
+        return {r[0] for r in c.execute("select name from sqlite_master where type = 'table'")}
+
+
+# ---------------------------------------------------------------- migrations
+def test_migrations_apply_in_order_then_noop(tmp_path):
+    p = tmp_path / "a.sqlite"
+    assert state.migrate(p) == ["0001_app_core", "0002_requisitions", "0003_people_sample", "0004_engagement_sample"]
+    assert state.migrate(p) == []
+    assert APP_TABLES | {"schema_migrations"} == tables(p)
+
+
+def test_edited_migration_stops_the_runner(tmp_path):
+    mig = tmp_path / "mig"
+    shutil.copytree(state.MIGRATIONS, mig)
+    p = tmp_path / "a.sqlite"
+    state.migrate(p, mig)
+    f = mig / "0001_app_core.sql"
+    f.write_text(f.read_text(encoding="utf-8") + "\n-- edited\n", encoding="utf-8")
+    with pytest.raises(state.MigrationError):
+        state.migrate(p, mig)
+
+
+def test_failed_migration_rolls_back(tmp_path):
+    mig = tmp_path / "mig"
+    shutil.copytree(state.MIGRATIONS, mig)
+    (mig / "0005_bad.sql").write_text("create table ok_t (a text);\ncreate table broken (;\n", encoding="utf-8")
+    p = tmp_path / "a.sqlite"
+    with pytest.raises(sqlite3.OperationalError):
+        state.migrate(p, mig)
+    assert "ok_t" not in tables(p)
+    with sqlite3.connect(p) as c:
+        assert "0005_bad" not in {r[0] for r in c.execute("select version from schema_migrations")}
+
+
+def test_migrations_stay_postgres_compatible():
+    for f in sorted(state.MIGRATIONS.glob("*.sql")):
+        t = f.read_text(encoding="utf-8").lower()
+        for bad in ("autoincrement", "rowid", "pragma", "without rowid", "datetime(", "strftime", "jsonb", "[]"):
+            assert bad not in t, (f.name, bad)
+        assert not re.search(r"\b(timestamp|timestamptz|datetime)\b", t), f"{f.name}: use {{TS}} for times"
+        assert re.match(r"^\d{4}_[a-z0-9_]+\.sql$", f.name)
