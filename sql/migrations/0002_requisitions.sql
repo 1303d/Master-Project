@@ -30,14 +30,15 @@ create table requisition_items (
     unique (req_id, kind, ref_id)
 );
 
--- Append-only: the API has no update or delete for this table.
+-- Append-only: the API has no update or delete for this table. seq = 1, 2, ... per requisition (order of moves).
 create table requisition_status_log (
     log_id       text primary key,
     req_id       text not null references requisitions,
+    seq          integer not null,
     from_status  text not null,
     to_status    text not null,
     by_user_id   text not null references users,
     note         text check (note is null or length(note) <= 500),
-    at           {TS} not null
+    at           {TS} not null,
+    unique (req_id, seq)
 );
-create index requisition_status_log_req on requisition_status_log (req_id);

@@ -362,8 +362,10 @@ def move(req_id: str, body: MoveIn, u: dict = Depends(me), c: sqlite3.Connection
     t = state.now()
     c.execute("update requisitions set status = ?, row_version = row_version + 1, updated_at = ? where req_id = ?",
               (body.to, t, req_id))
-    c.execute("insert into requisition_status_log values (?,?,?,?,?,?,?)",
-              (str(uuid.uuid4()), req_id, x["status"], body.to, u["user_id"], note, t))
+    seq = c.execute("select coalesce(max(seq), 0) + 1 from requisition_status_log where req_id = ?",
+                    (req_id,)).fetchone()[0]
+    c.execute("insert into requisition_status_log values (?,?,?,?,?,?,?,?)",
+              (str(uuid.uuid4()), req_id, seq, x["status"], body.to, u["user_id"], note, t))
     c.commit()
     return envelope(req_view(c, u, load_req(c, u, req_id), items=False), "app_state")
 
@@ -372,7 +374,7 @@ def move(req_id: str, body: MoveIn, u: dict = Depends(me), c: sqlite3.Connection
 def history(req_id: str, u: dict = Depends(me), c: sqlite3.Connection = Depends(db)):
     load_req(c, u, req_id)
     rows = c.execute("select l.*, u.display_name from requisition_status_log l join users u on u.user_id = l.by_user_id "
-                     "where req_id = ? order by at, log_id", (req_id,)).fetchall()
+                     "where req_id = ? order by seq", (req_id,)).fetchall()
     ta_only = "ta" in u["roles"] and not (u["roles"] & {"hr", "hiring_manager"})
     out = []
     for x in rows:

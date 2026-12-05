@@ -83,8 +83,8 @@ def seed(path=None, repo=None) -> dict:
                 c.execute("insert into requisition_items values (?,?,?,?,?,?,?,?)",
                           (f"{rid_}-I{pos:02d}", rid_, k, ref, src, section, reason, pos))
             for n, (a, b, who) in enumerate(steps):
-                c.execute("insert into requisition_status_log values (?,?,?,?,?,?,?)",
-                          (f"{rid_}-L{n}", rid_, a, b, who, None, f"2026-12-0{n + 1}T09:00:00Z"))
+                c.execute("insert into requisition_status_log values (?,?,?,?,?,?,?,?)",
+                          (f"{rid_}-L{n}", rid_, n + 1, a, b, who, None, f"2026-12-0{n + 1}T09:00:00Z"))
         # sample engagement (aggregate job-posting metrics) for the Posted requisition only
         views = 0
         for w in range(4):
