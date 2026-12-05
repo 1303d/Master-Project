@@ -1,8 +1,8 @@
 """App-state store (write side): a SQLite file of its own, separate from the read-side serving DB, so that
 scripts/build_serving_db.py (which replaces data/serving/serving_v1.sqlite) never touches it.
 
-Migrations: sql/migrations/NNNN_name.sql, applied in order, each in one transaction, recorded with its sha256 in
-schema_migrations. An applied file that was edited later stops the runner. Postgres-compatible SQL; the only dialect
+Migrations: sql/migrations/NNNN_name.sql, applied in order, each in one transaction, recorded with its sha256 (line endings normalised to LF)
+in schema_migrations. An applied file that was edited later stops the runner. Postgres-compatible SQL; the only dialect
 token is {TS} (SQLite: text, ISO-8601 UTC; Postgres: timestamptz).
 """
 from __future__ import annotations
@@ -56,7 +56,7 @@ def migrate(path: Path | str | None = None, folder: Path = MIGRATIONS) -> list[s
         done = dict(c.execute("select version, file_sha256 from schema_migrations").fetchall())
         applied = []
         for f in sorted(folder.glob("[0-9][0-9][0-9][0-9]_*.sql")):
-            sha = hashlib.sha256(f.read_bytes()).hexdigest()
+            sha = hashlib.sha256(f.read_bytes().replace(b"\r\n", b"\n")).hexdigest()  # same on CRLF checkouts
             if f.stem in done:
                 if done[f.stem] != sha:
                     raise MigrationError(f"{f.name} changed after it was applied (sha256 differs); "

@@ -43,6 +43,16 @@ def test_edited_migration_stops_the_runner(tmp_path):
         state.migrate(p, mig)
 
 
+def test_line_endings_do_not_change_the_hash(tmp_path):
+    mig = tmp_path / "mig"
+    shutil.copytree(state.MIGRATIONS, mig)
+    p = tmp_path / "a.sqlite"
+    state.migrate(p, mig)
+    for f in mig.glob("*.sql"):
+        f.write_bytes(f.read_bytes().replace(b"\r\n", b"\n").replace(b"\n", b"\r\n"))
+    assert state.migrate(p, mig) == []
+
+
 def test_failed_migration_rolls_back(tmp_path):
     mig = tmp_path / "mig"
     shutil.copytree(state.MIGRATIONS, mig)
@@ -57,7 +67,7 @@ def test_failed_migration_rolls_back(tmp_path):
 
 def test_migrations_stay_postgres_compatible():
     for f in sorted(state.MIGRATIONS.glob("*.sql")):
-        t = f.read_text(encoding="utf-8").lower()
+        t = "\n".join(l for l in f.read_text(encoding="utf-8").lower().splitlines() if not l.lstrip().startswith("--"))
         for bad in ("autoincrement", "rowid", "pragma", "without rowid", "datetime(", "strftime", "jsonb", "[]"):
             assert bad not in t, (f.name, bad)
         assert not re.search(r"\b(timestamp|timestamptz|datetime)\b", t), f"{f.name}: use {{TS}} for times"
