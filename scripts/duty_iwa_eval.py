@@ -3,6 +3,7 @@
   python scripts/duty_iwa_eval.py split   # -> data/eval/duty_split.json (commit BEFORE scoring anything)
   python scripts/duty_iwa_eval.py dev     # score every candidate rule on dev only -> reports/integration/duty_rules_dev.json
   python scripts/duty_iwa_eval.py test    # frozen rule (config/serving_v1.yaml) once on test -> .../duty_rule_test.json
+  python scripts/duty_iwa_eval.py baseline  # R0 once on test, reporting only (no rule change) -> .../duty_r0_test.json
 
 Pairs: the 200 duty paraphrase pairs of scripts/serving_checks.py (duty_pairs, seed 20261206). The split is 50/50,
 stratified by role group, grouped by the pair's unique task (pairs of one task stay on one side), fixed seed.
@@ -215,5 +216,15 @@ def test():
     print(json.dumps(M, indent=1))
 
 
+def baseline():
+    out_f = ROOT / "reports/integration/duty_r0_test.json"
+    if out_f.exists():
+        sys.exit(f"STOP: {out_f} exists; the test set is run once")
+    m, _ = score(Ctx(), "R0", load("test"))
+    M = {"split": "test", "rule": "R0", "purpose": "reporting only: compare with the frozen rule; no rule change", **m}
+    out_f.write_text(json.dumps(M, indent=1), encoding="utf-8")
+    print(json.dumps(M, indent=1))
+
+
 if __name__ == "__main__":
-    {"split": make_split, "dev": dev, "test": test}[sys.argv[1]]()
+    {"split": make_split, "dev": dev, "test": test, "baseline": baseline}[sys.argv[1]]()
