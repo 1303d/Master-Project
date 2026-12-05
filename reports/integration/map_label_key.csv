@@ -1,0 +1,101 @@
+row_id,kind,link_scope,rank,role_group,iwa_id,skill_id,skill_name
+M001,decoy,,,security,4.A.2.a.4.l,SKb63182cb8d,POA&M writing
+M002,real,role,1,systems / network admin,4.A.1.a.2.j,SK77d8690d4d,network monitoring
+M003,real,role,2,security,4.A.4.b.3.d,SK0a2b9827e5,training
+M004,real,role,1,data analyst,4.A.2.a.2.a,SKe20a8b9d0a,data validation
+M005,real,all_roles,2,cloud / devops / SRE,4.A.1.a.2.j,SK7bbc1a8d0e,system monitoring
+M006,real,all_roles,3,systems / network admin,4.A.1.a.2.j,SK7bbc1a8d0e,system monitoring
+M007,decoy,,,systems / network admin,4.A.1.a.2.j,SK10cc4d233e,Xendesktop
+M008,real,all_roles,2,contracts,4.A.1.a.1.e,SKc6a6621200,contract review
+M009,real,role,2,ML / AI engineer,4.A.4.b.6.g,SK93e77db619,mentorship
+M010,real,all_roles,2,ML / AI engineer,4.A.3.b.2.d,SKdad3b4d79f,machine learning
+M011,real,all_roles,3,paralegal / legal assistant,4.A.3.b.6.b,SK9c2e4b5586,pleading drafting
+M012,real,all_roles,4,attorney / counsel,4.A.4.b.6.h,SK1747236b0c,contract drafting
+M013,real,role,3,systems / network admin,4.A.3.b.6.i,SKbd40c1acbb,technical documentation
+M014,real,all_roles,1,IT management / DBA,4.A.4.b.6.g,SK4dc2ef799b,mentoring
+M015,real,all_roles,3,data scientist,4.A.4.b.6.g,SK29ab05fe1d,coaching
+M016,real,role,3,attorney / counsel,4.A.3.b.6.b,SKbb811f4bf4,deposition taking
+M017,real,all_roles,5,support / help desk,4.A.3.b.1.c,SK644e3a05b4,routers
+M018,real,role,2,data analyst,4.A.2.a.4.g,SK2d1831e7c2,statistical methods
+M019,real,all_roles,4,cloud / devops / SRE,4.A.4.b.6.g,SK28edd54889,code reviews
+M020,real,role,1,security,4.A.3.b.1.d,SKf3e7cf5a7c,troubleshooting
+M021,real,role,1,IT management / DBA,4.A.2.b.2.b,SKa1e2962adb,database backups
+M022,real,role,4,attorney / counsel,4.A.3.b.6.b,SK83a6713b12,deposition defending
+M023,real,role,1,cloud / devops / SRE,4.A.3.b.6.i,SKba2a1650a7,documentation
+M024,real,role,1,data analyst,4.A.3.b.1.f,SKb7f383b151,data cleaning
+M025,real,all_roles,4,ML / AI engineer,4.A.4.b.6.g,SK28edd54889,code reviews
+M026,decoy,,,data engineer,4.A.3.b.2.f,SK431364b645,Oracle
+M027,real,all_roles,4,security,4.A.1.a.1.c,SK47804a4ced,SIEM
+M028,real,all_roles,1,support / help desk,4.A.3.b.6.i,SKba2a1650a7,documentation
+M029,real,all_roles,3,compliance,4.A.4.b.3.d,SK29ab05fe1d,coaching
+M030,real,role,1,support / help desk,4.A.4.b.5.a,SK29ab05fe1d,coaching
+M031,decoy,,,paralegal / legal assistant,4.A.3.b.6.b,SK49197bf04e,Westlaw
+M032,real,all_roles,5,data analyst,4.A.2.a.4.d,SK42b2df8e9c,trend analysis
+M033,real,role,2,systems / network admin,4.A.3.b.6.i,SK401cbbe4ce,network architecture
+M034,real,role,1,paralegal / legal assistant,4.A.4.a.7.b,SK16b576d078,contract negotiation
+M035,real,role,2,systems / network admin,4.A.3.b.1.b,SK829e977414,backup
+M036,real,role,4,paralegal / legal assistant,4.A.2.a.4.h,SK2b793bd28c,exhibit preparation
+M037,real,role,1,attorney / counsel,4.A.2.a.4.h,SK9f6c1ecc6a,motion drafting
+M038,real,role,1,support / help desk,4.A.4.b.4.a,SK4dc2ef799b,mentoring
+M039,real,all_roles,5,IT management / DBA,4.A.2.b.2.f,SKe3d32170fe,database administration
+M040,real,all_roles,5,attorney / counsel,4.A.2.b.4.b,SK9c2e4b5586,pleading drafting
+M041,real,role,1,data engineer,4.A.3.b.2.f,SK75ad8fdc0b,data extraction
+M042,real,role,5,attorney / counsel,4.A.2.a.4.h,SKc138f7db2c,discovery request drafting
+M043,real,all_roles,3,data analyst,4.A.2.a.2.a,SK5806bcf298,data profiling
+M044,real,all_roles,1,systems / network admin,4.A.2.a.4.e,SKbe666c746e,requirements gathering
+M045,real,role,4,attorney / counsel,4.A.2.a.4.h,SK9187deaaf2,motion arguing
+M046,real,all_roles,2,data scientist,4.A.3.b.1.f,SK2ead8a4177,data transformation
+M047,real,all_roles,4,data scientist,4.A.4.b.6.g,SK7f106cfbc2,unit testing
+M048,decoy,,,data scientist,4.A.2.a.4.d,SK7876e7771a,unsupervised ML algorithms
+M049,real,all_roles,2,data analyst,4.A.3.b.2.d,SKb7f383b151,data cleaning
+M050,real,role,1,data scientist,4.A.2.a.4.d,SKcf87eb467c,model evaluation
+M051,real,all_roles,4,support / help desk,4.A.3.b.1.c,SKce997b8ec4,switches
+M052,real,role,3,paralegal / legal assistant,4.A.2.a.4.h,SK3c6c7cd4d5,discovery drafting
+M053,real,all_roles,2,compliance,4.A.4.b.6.g,SK29ab05fe1d,coaching
+M054,real,role,1,data scientist,4.A.4.b.6.g,SK4dc2ef799b,mentoring
+M055,real,all_roles,1,attorney / counsel,4.A.2.a.3.a,SK2b3c4209a2,proofreading
+M056,real,role,1,paralegal / legal assistant,4.A.2.a.3.a,SK2b3c4209a2,proofreading
+M057,real,role,1,data engineer,4.A.2.a.2.a,SK9bf6bed9f8,data quality
+M058,decoy,,,IT management / DBA,4.A.2.b.2.f,SKf14093117a,prioritization
+M059,decoy,,,cloud / devops / SRE,4.A.3.a.2.aq,SKa72e450aa5,Cloud Formation
+M060,decoy,,,support / help desk,4.A.3.b.1.c,SKe3d92827c0,Spanish
+M061,real,all_roles,3,IT management / DBA,4.A.2.b.2.f,SKeb319b0164,database design
+M062,real,role,2,security,4.A.2.a.4.l,SKc7ca27ec7d,penetration testing
+M063,real,role,2,paralegal / legal assistant,4.A.2.a.4.h,SK9c2e4b5586,pleading drafting
+M064,real,all_roles,2,systems / network admin,4.A.3.b.6.l,SK0a2b9827e5,training
+M065,real,all_roles,5,systems / network admin,4.A.1.a.2.j,SK112b186449,capacity planning
+M066,real,all_roles,2,paralegal / legal assistant,4.A.4.a.3.a,SKf5e506ab9a,litigation
+M067,decoy,,,systems / network admin,4.A.3.b.1.b,SK645563ff75,Word
+M068,real,all_roles,2,support / help desk,4.A.3.b.1.d,SK42d9c15974,software installation
+M069,real,all_roles,1,data scientist,4.A.3.b.1.d,SKf3e7cf5a7c,troubleshooting
+M070,real,all_roles,1,cloud / devops / SRE,4.A.3.a.2.aq,SK9d5a4ca3e8,CI/CD pipelines
+M071,decoy,,,ML / AI engineer,4.A.2.a.4.g,SKf8872e194f,causal inference
+M072,decoy,,,paralegal / legal assistant,4.A.2.a.4.h,SKaf5be3894d,clerical skills
+M073,real,role,2,paralegal / legal assistant,4.A.2.b.4.b,SK6c3bce4c80,legal document drafting
+M074,real,all_roles,4,IT management / DBA,4.A.2.b.2.f,SKdd8c454e7b,performance tuning
+M075,real,role,3,systems / network admin,4.A.3.b.1.b,SK09bc663a02,system backups
+M076,real,all_roles,4,systems / network admin,4.A.1.a.2.j,SK25c86ff454,performance monitoring
+M077,real,all_roles,3,contracts,4.A.1.a.1.e,SK1747236b0c,contract drafting
+M078,decoy,,,compliance,4.A.4.b.6.g,SKaea1647009,project management
+M079,real,all_roles,1,data analyst,4.A.3.b.2.f,SKf7d0be2d22,data strategy
+M080,real,role,5,paralegal / legal assistant,4.A.2.a.4.h,SKc138f7db2c,discovery request drafting
+M081,real,role,1,ML / AI engineer,4.A.4.b.1.a,SKefac6f62c3,collaboration
+M082,real,all_roles,1,data engineer,4.A.3.b.1.a,SK4803a48955,debugging
+M083,decoy,,,data analyst,4.A.2.a.4.d,SK2668ebdfdd,data migration
+M084,real,role,4,attorney / counsel,4.A.4.a.7.b,SK1747236b0c,contract drafting
+M085,real,all_roles,5,ML / AI engineer,4.A.2.a.4.g,SKfbcf9d9a88,feature engineering
+M086,real,role,2,support / help desk,4.A.4.b.3.d,SK4dc2ef799b,mentoring
+M087,real,all_roles,5,data scientist,4.A.2.a.4.d,SKaa2feaf390,predictive modeling
+M088,real,role,5,attorney / counsel,4.A.4.a.7.b,SKa561568a9b,master service agreement drafting
+M089,real,all_roles,1,paralegal / legal assistant,4.A.2.b.1.i,SK26ef793445,process improvement
+M090,real,role,1,security,4.A.2.a.4.l,SK24d60a72a6,security assessments
+M091,real,all_roles,3,security,4.A.3.b.1.c,SKce997b8ec4,switches
+M092,decoy,,,ML / AI engineer,4.A.4.b.1.a,SKfa462d88b2,scikit-learn
+M093,decoy,,,cloud / devops / SRE,4.A.3.b.6.i,SKb064342609,incident response
+M094,real,role,5,attorney / counsel,4.A.3.b.6.b,SK3c6c7cd4d5,discovery drafting
+M095,real,role,1,systems / network admin,4.A.4.b.6.g,SK4dc2ef799b,mentoring
+M096,real,all_roles,3,support / help desk,4.A.4.b.3.d,SK29ab05fe1d,coaching
+M097,real,all_roles,5,data engineer,4.A.4.b.6.g,SK28edd54889,code reviews
+M098,real,role,1,attorney / counsel,4.A.4.b.4.a,SKb795b70ae7,supervision
+M099,real,role,2,attorney / counsel,4.A.3.b.6.b,SKfe31b0127a,depositions
+M100,real,role,1,cloud / devops / SRE,4.A.4.b.6.g,SK4dc2ef799b,mentoring
