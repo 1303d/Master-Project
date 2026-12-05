@@ -1,0 +1,21 @@
+{
+  "headline": [
+    "Reproducible: the original seed and settings give exactly the saved 343 topics (identical labels, Ward tree ARI 1.0). Caveat: forcing OpenBLAS/OMP to 1 thread changes the UMAP output (345 topics, ARI 0.89 vs saved; runs kept in `runs_threads1/`), so exact reproduction also needs the same BLAS thread setting.",
+    "Not trivial: on shuffled embeddings the same pipeline gives clusters with mean seed Jaccard 0.13 and none above 0.6; the real topics score 0.69 (AMI 0.94 vs 0.29). The real structure is far above chance.",
+    "Seed-stable, not sample-stable: changing only the seed keeps 166 of 343 topics at >= 0.75. Dropping 20% of skills keeps only 39 at >= 0.75 (median 0.51, matching the earlier 5-subsample check in `canonical_er/stability.csv`, median 0.51). By Hennig's bands, most topics show a pattern but not a fixed membership.",
+    "Two effects drive low subset Jaccard, so it overstates instability: (1) all 82 topics with fewer than 13 skills are 'shaky' by construction, because an 80% subset leaves them below min_cluster_size 10 and they turn into noise (mean J 0.32 vs 0.56 for larger topics; size vs stability Spearman 0.62); (2) 133 of the 304 shaky topics keep >= 75% of their members in one cluster but are merged into a bigger one ('contain_T2_sub' column). Among the 261 topics with >= 13 skills: 14 highly stable, 25 stable, 67 pattern only, 155 don't trust.",
+    "Most sensitive setting: UMAP n_neighbors (mean J 0.54-0.56 at 7 or 30). HDBSCAN settings move little (0.82-0.95). Swapping the embedding model (MiniLM) keeps only 35 topics at >= 0.75: the topics depend strongly on the bge-small embedding.",
+    "Hierarchy: about 54-62% of skills keep the same parent group across seed runs (L3 lowest), 51-58% under 80% subsets. Treat the 80/25/8 levels as a browsing aid, not a fixed structure.",
+    "Noise is not a fixed set: with seed changes only, 521 of the 2,612 noise skills are noise in every run and 105 never; the rest move in and out.",
+    "No sector stands out: AI/Data, IT and Legal topics have similar stability; Legal and Mixed are slightly lower in most tests.",
+    "Stability is not correctness. A stable topic can still be a poor group, and the review of names and members still decides quality."
+  ],
+  "t1": "Seed alone matters little at the run level (AMI 0.93-0.94 for all 10 seeds), but per topic it matters: 101 topics fall below 0.6 because their members are split or merged differently.",
+  "t2": "Hennig's resampling test. Under both schemes most topics fall below 0.6. The subset scheme is the fairer one for HDBSCAN here (see the note above on bootstrap duplicates); the bootstrap row is shown for completeness.",
+  "t3": "HDBSCAN min_cluster_size and min_samples change the number of topics but keep members together (AMI 0.97-0.99). UMAP n_neighbors changes the groups the most; n_components 5 or 15 sits in between.",
+  "t4": "Pairs that share a baseline topic stay together in 58% of seed runs and 58% of 80% subset runs; only 20% of pairs stay together in >= 90% of subset runs. With MiniLM, 29% of pairs stay together.",
+  "t5": "Groups are matched by best Jaccard. All runs give exactly 80 / 25 / 8 groups (the cut forces it), so the question is only whether the same skills land together.",
+  "t6": "Pooled over all 117 main runs no noise skill is noise every time, because the min_cluster_size 8 and min_samples 3 runs change noise a lot. The seed-only row is the clean test. Of the 1,714 tool-layer noise skills, all are inside the 2,612 and they behave the same way.",
+  "t7": "One run with all-MiniLM-L6-v2 on the same text (UMAP seed 42, HDBSCAN 10/1). 385 topics, AMI 0.73 vs baseline. Lower agreement than any knob change: the embedding model is the biggest single choice.",
+  "t8": "Each of the 384 dimensions was permuted independently across skills (seed 7), which keeps the value distribution but removes the meaning. Real topics are far more stable than these null clusters."
+}

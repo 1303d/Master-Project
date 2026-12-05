@@ -1,0 +1,55 @@
+{
+  "python": "3.11.9",
+  "umap": "0.5.12",
+  "sklearn": "1.9.1",
+  "numpy": "2.2.6",
+  "scipy": "1.17.1",
+  "numba": "0.68.0",
+  "pandas": "2.2.3",
+  "sentence_transformers": "6.1.0",
+  "torch": "2.14.1+cu126",
+  "workers": 6,
+  "env": "NUMBA_NUM_THREADS=1, MKL_NUM_THREADS=1; OpenBLAS/OMP default",
+  "wall_clock_phase1_s": 294.5,
+  "seeds": {
+    "baseline_umap": 42,
+    "T1_umap": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "T2_bootstrap_rng": [
+      2026,
+      "b"
+    ],
+    "T2_subset_rng": [
+      2027,
+      "b"
+    ],
+    "T2_umap": 42,
+    "T8_permutation_rng": 7,
+    "T8_umap": [
+      42,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ]
+  },
+  "B_bootstrap": 50,
+  "B_subset": 50,
+  "subset_frac": 0.8
+}

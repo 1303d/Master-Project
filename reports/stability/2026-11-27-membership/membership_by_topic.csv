@@ -1,0 +1,344 @@
+topic_id,name,core,edge,loose,size,core_share,median_strength,subset_J_all,subset_J_core,subset_J_core_vs_full
+T0000,Citrix Virtualization Products,0,10,0,10,0.0,0.521,0.7174,,
+T0001,ETL Pipeline Development,44,4,0,48,0.917,0.871,0.8584,0.9159,0.8695
+T0002,Adobe and PDF Tools,5,6,1,12,0.417,0.681,0.7394,0.7975,0.3478
+T0003,Database Replication and DR,13,0,2,15,0.867,0.801,0.7478,0.8933,0.7989
+T0004,Runbook and Playbook Writing,21,5,0,26,0.808,0.81,0.8164,0.9489,0.7929
+T0005,Backup and Recovery Systems,45,1,0,46,0.978,0.862,0.7896,0.9435,0.7764
+T0006,Disaster Recovery Planning,8,7,1,16,0.5,0.698,0.5822,0.7259,0.4901
+T0007,Data Visualization Tools,9,5,1,15,0.6,0.745,0.8429,1.0,0.6609
+T0008,Fraud Detection and Investigation,11,0,0,11,1.0,0.811,0.8922,0.9294,0.8922
+T0009,Knowledge Base Management,15,0,1,16,0.938,0.932,0.8917,0.9967,0.936
+T0010,Digital Forensics Investigation,13,0,0,13,1.0,0.94,0.7757,0.9164,0.7757
+T0011,Firewall Management,48,6,2,56,0.857,0.874,0.8969,0.9948,0.9069
+T0012,Fault Analysis and Reliability,5,16,1,22,0.227,0.649,0.7513,0.893,0.2256
+T0013,LLM Development and Operations,8,4,0,12,0.667,0.743,0.6354,0.7764,0.4481
+T0014,Ticketing Systems Management,13,0,0,13,1.0,0.948,0.7887,0.9667,0.7887
+T0015,Maintenance Planning and Execution,0,10,0,10,0.0,0.587,0.6354,,
+T0016,Policy Development and Group Policy,0,28,9,37,0.0,0.524,0.5153,,
+T0017,Dashboard Creation and Design,11,1,0,12,0.917,0.848,0.8598,0.935,0.8327
+T0018,Microsoft Power Platform Apps,11,0,0,11,1.0,0.918,0.6748,0.7864,0.6748
+T0019,Power BI and BI Tools,22,4,2,28,0.786,0.772,0.7151,0.8294,0.722
+T0020,Active Directory and Directory Services,13,0,0,13,1.0,0.862,0.8321,0.8875,0.8321
+T0021,Data Privacy and Protection Compliance,39,11,1,51,0.765,0.784,0.7978,0.9298,0.7625
+T0022,Microsoft Exchange Administration,12,1,0,13,0.923,0.868,0.8407,0.928,0.8616
+T0023,File Servers and File Services,0,7,3,10,0.0,0.502,0.3624,,
+T0024,Clinical Science and Outcomes Research,0,11,1,12,0.0,0.609,0.3474,,
+T0025,Requirements Gathering and Analysis,24,6,1,31,0.774,0.82,0.826,0.9438,0.797
+T0026,Corporate Governance and Secretarial,0,0,13,13,0.0,0.29,0.2508,,
+T0027,ServiceNow Platform Administration,0,9,1,10,0.0,0.59,0.5211,,
+T0028,Reviews and Inspections,0,24,3,27,0.0,0.6,0.4678,,
+T0029,Business Entity Formation,7,8,1,16,0.438,0.697,0.5653,0.8556,0.3318
+T0030,Triage Processes,7,5,0,12,0.583,0.728,0.5522,0.7371,0.4135
+T0031,SAP HANA and S/4HANA,22,2,0,24,0.917,0.863,0.8771,0.9742,0.8503
+T0032,Log Management and Analysis,20,7,0,27,0.741,0.801,0.7737,0.869,0.6987
+T0033,Endpoint and SharePoint Administration,13,16,0,29,0.448,0.698,0.6205,0.844,0.4547
+T0034,Alert Management and Alerting,14,1,0,15,0.933,0.852,0.8065,0.9498,0.7966
+T0035,System Monitoring Tools,23,3,3,29,0.793,0.835,0.7815,0.9451,0.7794
+T0036,KPI Development and Reporting,0,8,2,10,0.0,0.448,0.4275,,
+T0037,SSL/TLS Certificate Management,12,2,0,14,0.857,0.778,0.7839,0.9144,0.7385
+T0038,GPU Programming and Infrastructure,10,2,0,12,0.833,0.725,0.8181,0.8944,0.7134
+T0039,SIEM Tools and Monitoring,0,1,9,10,0.0,0.369,0.3981,,
+T0040,Search and Document Indexing,0,22,8,30,0.0,0.509,0.5891,,
+T0041,Intrusion Detection and Prevention,14,1,0,15,0.933,0.939,0.8813,0.9836,0.8632
+T0042,IT and Information Governance,0,8,17,25,0.0,0.337,0.4779,,
+T0043,User Access Management,0,37,6,43,0.0,0.623,0.5916,,
+T0044,Threat Analysis and Intelligence,32,7,1,40,0.8,0.838,0.8724,0.968,0.8459
+T0045,Antivirus Deployment and Troubleshooting,12,1,0,13,0.923,0.884,0.5697,0.6553,0.5502
+T0046,Authentication and Single Sign-On,22,8,3,33,0.667,0.737,0.7224,0.9017,0.6911
+T0047,Identity and Access Management,17,4,3,24,0.708,0.798,0.7886,0.9649,0.8437
+T0048,Vulnerability Scanning and Management,26,2,1,29,0.897,0.885,0.8628,0.9856,0.8979
+T0049,Malware Analysis and Remediation,9,2,0,11,0.818,0.834,0.3692,0.5165,0.3928
+T0050,Investigation Report Writing,0,11,1,12,0.0,0.638,0.3587,,
+T0051,Security Incident Investigation,0,3,15,18,0.0,0.285,0.3844,,
+T0052,Store-Named Tools and Systems,0,0,11,11,0.0,0.253,0.1126,,
+T0053,Deadline Calendaring and Tracking,14,1,0,15,0.933,0.868,0.5842,0.6611,0.5637
+T0054,Timekeeping and Time Management,11,0,1,12,0.917,0.856,0.4979,0.6727,0.5137
+T0055,DoD Security Policies and STIGs,5,14,6,25,0.2,0.612,0.5964,0.6105,0.2177
+T0056,DoD 8570/8140 Directives,10,1,0,11,0.909,0.858,0.4263,0.6546,0.4244
+T0057,Escalation Management Procedures,10,0,1,11,0.909,0.834,0.543,0.7532,0.5713
+T0058,Incident Management and Response,13,24,4,41,0.317,0.661,0.613,0.8423,0.3257
+T0059,Problem Analysis and Root Cause,0,11,6,17,0.0,0.582,0.3995,,
+T0060,Electrical and Energy Systems,0,26,6,32,0.0,0.622,0.5525,,
+T0061,IT Infrastructure Design and Deployment,19,2,0,21,0.905,0.894,0.7965,0.9684,0.8132
+T0062,Security Assessments and Reporting,0,6,7,13,0.0,0.392,0.2424,,
+T0063,Graph Analysis and Databases,12,1,0,13,0.923,0.913,0.784,0.9804,0.7596
+T0064,VPN Technologies,19,1,0,20,0.95,0.904,0.9002,0.9563,0.8893
+T0065,Gateways and Email Services,0,8,7,15,0.0,0.504,0.4765,,
+T0066,MLOps and Azure ML,5,11,6,22,0.227,0.669,0.6895,0.9889,0.2952
+T0067,Red Hat and Redis Products,15,2,0,17,0.882,0.766,0.7698,0.8773,0.7301
+T0068,Printer Installation and Support,6,5,1,12,0.5,0.698,0.8228,0.8729,0.4602
+T0069,DNS and Web Filtering,9,3,0,12,0.75,0.759,0.4411,0.555,0.3563
+T0070,Proxy Servers,12,0,0,12,1.0,0.961,0.6093,0.7109,0.6093
+T0071,Cybersecurity Principles and Controls,22,17,1,40,0.55,0.716,0.7051,0.9428,0.5332
+T0072,ML/Scripting Tool Names,0,10,3,13,0.0,0.447,0.2358,,
+T0073,Compression and Data Transformation,0,0,10,10,0.0,0.22,0.1588,,
+T0074,SOC Reporting and Operations,8,3,0,11,0.727,0.796,0.7627,0.9733,0.6059
+T0075,Data Retention and Cleansing,0,14,0,14,0.0,0.602,0.4156,,
+T0076,Foreign Language Fluency,9,10,2,21,0.429,0.678,0.7192,0.9792,0.503
+T0077,NLP and Semantic Modeling,0,43,21,64,0.0,0.454,0.5856,,
+T0078,Scalable Distributed System Architecture,0,37,6,43,0.0,0.594,0.6359,,
+T0079,TCP/IP Networking Protocols,13,0,0,13,1.0,0.961,0.7212,0.8129,0.7212
+T0080,IP Addressing and Management,17,1,0,18,0.944,0.864,0.644,0.7658,0.636
+T0081,Change Control Management,12,5,0,17,0.706,0.773,0.6218,0.8869,0.6627
+T0082,Encryption and Cryptography,0,23,12,35,0.0,0.643,0.6403,,
+T0083,Audio and Speech Technology,0,25,1,26,0.0,0.603,0.6535,,
+T0084,Network Security Practices,11,0,0,11,1.0,0.87,0.538,0.9638,0.538
+T0085,Security Policies and Controls,0,67,93,160,0.0,0.37,0.4397,,
+T0086,Video Encoding and Signal Processing,0,10,5,15,0.0,0.467,0.4231,,
+T0087,Recommender Systems and Personalization,0,10,3,13,0.0,0.534,0.4643,,
+T0088,Deep Learning and Neural Networks,7,13,7,27,0.259,0.65,0.664,0.9778,0.2838
+T0089,Classification Algorithms,1,11,0,12,0.083,0.674,0.5701,0.858,0.0786
+T0090,Computer Vision and Object Detection,5,10,4,19,0.263,0.671,0.4797,0.719,0.2537
+T0091,Segmentation Techniques,14,0,0,14,1.0,0.851,0.6805,0.8172,0.6805
+T0092,System Image Creation,11,0,0,11,1.0,0.939,0.5197,0.602,0.5197
+T0093,Device Imaging and Deployment,14,0,0,14,1.0,0.959,0.6164,0.7254,0.6164
+T0094,Machine Learning Algorithms,0,19,4,23,0.0,0.602,0.3898,,
+T0095,Machine Learning Infrastructure and Pipelines,13,0,1,14,0.929,0.872,0.5792,0.9585,0.6085
+T0096,Network Traffic Management,11,1,0,12,0.917,0.804,0.9487,0.9538,0.876
+T0097,AI/ML Model Development and Deployment,10,3,0,13,0.769,0.84,0.6385,0.9235,0.5378
+T0098,AI Models and Generative AI,10,30,1,41,0.244,0.67,0.7108,0.941,0.2954
+T0099,Network Troubleshooting and Support,0,13,1,14,0.0,0.592,0.5481,,
+T0100,Layer 2/3 Network Protocols,0,2,14,16,0.0,0.354,0.3426,,
+T0101,Wireless Networking and WLAN,19,35,6,60,0.317,0.651,0.6935,0.9876,0.3441
+T0102,VoIP and Telephony Systems,14,21,4,39,0.359,0.61,0.6494,1.0,0.427
+T0103,Routing and Switching Protocols,14,10,4,28,0.5,0.713,0.6506,0.9848,0.4671
+T0104,Packet Capture and Analysis,10,0,0,10,1.0,0.942,0.4631,0.5944,0.4631
+T0105,Network Assessment and Diagnostics,1,12,0,13,0.077,0.587,0.2841,0.1228,0.0366
+T0106,Network Performance Monitoring,10,0,0,10,1.0,0.85,0.3187,0.5595,0.3187
+T0107,LAN/WAN Networking Systems,0,21,14,35,0.0,0.445,0.4559,,
+T0108,Network Design and Architecture,14,30,4,48,0.292,0.64,0.5988,0.8771,0.2602
+T0109,Network Switch Configuration,0,27,7,34,0.0,0.564,0.6488,,
+T0110,Cisco Networking Products,40,14,2,56,0.714,0.747,0.7246,0.9336,0.6396
+T0111,Virtualization and Vue Tools,0,11,2,13,0.0,0.613,0.4053,,
+T0112,Net-Named Products and .NET,1,14,6,21,0.048,0.658,0.6299,0.9265,0.0646
+T0113,Patent and Trademark Law,0,74,4,78,0.0,0.607,0.6983,,
+T0114,Title and Document Review,0,17,10,27,0.0,0.499,0.4475,,
+T0115,Experimentation and A/B Testing,0,10,3,13,0.0,0.574,0.5114,,
+T0116,DevOps and Terraform Tooling,10,7,6,23,0.435,0.649,0.6161,0.9911,0.6136
+T0117,Web-Prefixed Technologies and Tools,0,4,10,14,0.0,0.378,0.3784,,
+T0118,Service Desk and Helpdesk,0,10,2,12,0.0,0.625,0.4617,,
+T0119,Inventory and Asset Management,18,6,0,24,0.75,0.811,0.7251,0.9589,0.6713
+T0120,Supply Chain and Logistics Operations,10,4,0,14,0.714,0.738,0.5991,0.7846,0.508
+T0121,"Shell Scripting (Bash, PowerShell)",14,0,0,14,1.0,0.959,0.5609,0.7107,0.5609
+T0122,General Scripting and Scripts,20,1,0,21,0.952,0.859,0.6498,0.7752,0.6484
+T0123,Data Integrity Checks,5,6,0,11,0.455,0.685,0.4888,0.7223,0.3152
+T0124,Microsoft Tools and Admin Consoles,0,17,1,18,0.0,0.511,0.344,,
+T0125,Microsoft Office 365,32,12,0,44,0.727,0.759,0.7772,0.9298,0.7079
+T0126,Electronic and Legal Filings,0,20,9,29,0.0,0.62,0.6309,,
+T0127,Software Testing and Validation,0,88,20,108,0.0,0.565,0.6029,,
+T0128,Data Quality Management,21,4,0,25,0.84,0.889,0.7552,0.938,0.7492
+T0129,Linux and Network Operating Systems,0,10,9,19,0.0,0.42,0.3913,,
+T0130,VMware Virtualization Products,13,3,1,17,0.765,0.844,0.7197,0.9024,0.7373
+T0131,Docker and Containerization,0,28,1,29,0.0,0.64,0.6274,,
+T0132,Windows Operating Systems,15,8,0,23,0.652,0.718,0.655,0.8779,0.7355
+T0133,Apple Mac and iOS,19,9,3,31,0.613,0.763,0.7459,0.9365,0.6601
+T0134,Spring and Snowflake Terms,0,9,10,19,0.0,0.341,0.5035,,
+T0135,Remote Access and Support Tools,22,1,0,23,0.957,0.843,0.8283,0.8967,0.8397
+T0136,SAS Software and Acronyms,12,0,0,12,1.0,0.881,0.8137,0.9667,0.8137
+T0137,Salesforce Platform Products,0,11,0,11,0.0,0.617,0.3976,,
+T0138,Report Preparation,9,3,1,13,0.692,0.707,0.5768,0.7656,0.4738
+T0139,Data Storage Systems,32,7,5,44,0.727,0.76,0.7354,0.9491,0.6954
+T0140,Troubleshooting and Repair,12,0,0,12,1.0,0.866,0.6932,0.908,0.6932
+T0141,Briefing Preparation and Delivery,12,2,1,15,0.8,0.807,0.6413,0.7964,0.6098
+T0142,Windows Server Administration,21,2,0,23,0.913,0.896,0.839,0.9428,0.8042
+T0143,Molecular Biology and Genomics,28,8,4,40,0.7,0.783,0.7976,0.9889,0.7693
+T0144,Microsoft Azure Cloud Services,18,11,1,30,0.6,0.726,0.57,0.9571,0.4569
+T0145,Virtualization and Virtual Machines,15,4,1,20,0.75,0.757,0.6591,0.8111,0.647
+T0146,Technical Assessment and Reporting,0,0,19,19,0.0,0.254,0.2084,,
+T0147,Report Writing and Development,0,26,1,27,0.0,0.637,0.5479,,
+T0148,Data and Automated Reporting,8,6,1,15,0.533,0.731,0.5585,0.9413,0.4116
+T0149,Configuration Management and Control,22,4,0,26,0.846,0.802,0.7577,0.9323,0.7318
+T0150,Server Management and Serverless Architecture,17,2,0,19,0.895,0.864,0.5968,0.8432,0.5783
+T0151,Server Operating Systems and Client/Server,3,8,0,11,0.273,0.686,0.2975,0.2514,0.1004
+T0152,Technical and User Support,0,11,4,15,0.0,0.446,0.4732,,
+T0153,Google and Big Tech Products,0,7,3,10,0.0,0.469,0.3126,,
+T0154,Data and Tenant Migration Projects,10,5,0,15,0.667,0.734,0.4759,0.7264,0.3968
+T0155,Software and System Upgrades,11,5,1,17,0.647,0.751,0.5868,0.7618,0.5407
+T0156,Patch Management,28,1,1,30,0.933,0.818,0.7408,0.8761,0.7404
+T0157,Deployment Automation and Pipelines,31,4,0,35,0.886,0.825,0.7723,0.8962,0.7455
+T0158,Release Management and Strategies,8,4,0,12,0.667,0.78,0.5795,0.7301,0.4889
+T0159,Cloud Migration and Cloud-Native,0,12,0,12,0.0,0.606,0.3832,,
+T0160,Cloud Platforms and Services,18,7,1,26,0.692,0.73,0.587,0.9845,0.5083
+T0161,Cloud Infrastructure Architecture,0,57,8,65,0.0,0.592,0.6078,,
+T0162,Metadata Management and Cataloging,8,21,4,33,0.242,0.628,0.6749,1.0,0.2917
+T0163,Document Management Systems,0,2,13,15,0.0,0.316,0.3042,,
+T0164,Data Warehouse Design,20,0,1,21,0.952,0.937,0.9193,0.9647,0.9072
+T0165,Technical Documentation Writing,7,8,2,17,0.412,0.692,0.417,0.7442,0.2767
+T0166,Case Development and Management,17,18,2,37,0.459,0.691,0.7193,0.9657,0.5169
+T0167,Standard Operating Procedure Writing,5,6,1,12,0.417,0.685,0.5624,0.7382,0.3042
+T0168,Hardware and Software Installation,15,35,12,62,0.242,0.634,0.6243,0.9384,0.2894
+T0169,Desktop Support and Virtual Desktops,11,0,0,11,1.0,0.836,0.5455,0.7538,0.5455
+T0170,Specification and Standards Development,0,7,3,10,0.0,0.474,0.2653,,
+T0171,IT Process Documentation,6,18,5,29,0.207,0.634,0.5167,0.6431,0.1973
+T0172,Content and Media Analysis,0,0,19,19,0.0,0.299,0.3813,,
+T0173,Geospatial Analysis and GIS,16,2,0,18,0.889,0.836,0.8454,0.9629,0.7925
+T0174,Analytical Skills,23,0,0,23,1.0,0.897,0.7557,0.8956,0.7557
+T0175,Problem-Solving and Logical Reasoning,14,3,1,18,0.778,0.794,0.6907,0.8578,0.6843
+T0176,Cost and Impact Analysis,0,15,3,18,0.0,0.568,0.4002,,
+T0177,Dispute and Conflict Resolution,18,4,0,22,0.818,0.741,0.6105,0.7336,0.5692
+T0178,Metrics Design and Reporting,12,1,0,13,0.923,0.909,0.6058,0.8675,0.5877
+T0179,Automation Tools and Scripting,16,5,3,24,0.667,0.785,0.6898,0.9735,0.6224
+T0180,Performance Management and Scorecards,15,2,0,17,0.882,0.843,0.5901,0.7799,0.575
+T0181,Performance Monitoring and Benchmarking,9,7,0,16,0.562,0.754,0.5224,0.7483,0.4289
+T0182,Source Code and Package Management,0,10,12,22,0.0,0.375,0.4577,,
+T0183,Programming Paradigms and Compilers,0,14,6,20,0.0,0.515,0.551,,
+T0184,Coding and Programming Languages,0,15,4,19,0.0,0.553,0.4801,,
+T0185,Database Clusters and Cassandra,0,17,17,34,0.0,0.405,0.4939,,
+T0186,Big Data Technologies,12,0,0,12,1.0,0.903,0.7894,0.9337,0.7894
+T0187,Similarly Spelled Tools and Frameworks,0,9,10,19,0.0,0.342,0.3184,,
+T0188,Systems Development Life Cycle,0,0,10,10,0.0,0.281,0.1869,,
+T0189,Research Design and Methods,14,5,2,21,0.667,0.751,0.665,0.9346,0.5392
+T0190,Immigration Law and Case Handling,8,3,0,11,0.727,0.788,0.5317,0.6559,0.4458
+T0191,Visa Types and Petitions,14,1,1,16,0.875,0.878,0.655,0.8212,0.6588
+T0192,Healthcare and Medical Records Data,31,9,1,41,0.756,0.778,0.7336,0.9444,0.6443
+T0193,Fact Finding Investigation,0,10,0,10,0.0,0.54,0.6832,,
+T0194,Time Series Forecasting,14,3,0,17,0.824,0.818,0.7642,0.913,0.728
+T0195,Platform Architecture and Management,9,1,0,10,0.9,0.835,0.6095,0.845,0.5695
+T0196,Serverless Functions and Kafka,0,7,12,19,0.0,0.357,0.4375,,
+T0197,Amazon Web Services Products,27,3,0,30,0.9,0.816,0.6641,0.9294,0.6141
+T0198,Apache Software Projects,11,1,0,12,0.917,0.867,0.7491,0.9057,0.7425
+T0199,Oracle Products and Databases,0,19,5,24,0.0,0.49,0.6227,,
+T0200,Mathematics and Numerical Computing,0,15,6,21,0.0,0.503,0.4483,,
+T0201,Spreadsheet Formulas and Lookups,2,9,0,11,0.182,0.656,0.4534,0.9034,0.1103
+T0202,Workload Prioritization and Management,1,9,1,11,0.091,0.611,0.5212,0.9583,0.0869
+T0203,Systems and Operations Management,0,4,17,21,0.0,0.27,0.3615,,
+T0204,Query Languages and Messaging Acronyms,0,18,4,22,0.0,0.554,0.5816,,
+T0205,NoSQL and Database Platforms,1,19,5,25,0.04,0.585,0.5146,0.9211,0.0601
+T0206,Econometric and Financial Modeling,0,20,4,24,0.0,0.537,0.4912,,
+T0207,Remediation Planning and Actions,0,11,0,11,0.0,0.682,0.5667,,
+T0208,Build Tooling and Design-Build,0,9,3,12,0.0,0.481,0.2804,,
+T0209,Architectural and Design Thinking,15,5,1,21,0.714,0.788,0.587,0.9068,0.6251
+T0210,REST API Development,1,41,10,52,0.019,0.626,0.6088,0.965,0.0427
+T0211,SQL Database Platforms,0,58,14,72,0.0,0.581,0.6284,,
+T0212,Code Testing and Debugging,19,1,0,20,0.95,0.819,0.7839,0.8912,0.76
+T0213,Database Schema Design,0,8,2,10,0.0,0.501,0.2906,,
+T0214,Insurance Coverage Analysis,20,1,0,21,0.952,0.922,0.8824,0.9583,0.8753
+T0215,Acronym-Named Systems and Tools,0,5,5,10,0.0,0.399,0.4046,,
+T0216,SQL Query Writing and Tuning,39,1,0,40,0.975,0.896,0.9201,0.981,0.8998
+T0217,Workflow and Process Analysis,0,28,6,34,0.0,0.627,0.5962,,
+T0218,Advertising and Product Labeling,12,11,0,23,0.522,0.707,0.4879,0.9488,0.5064
+T0219,Database Installation and Maintenance,19,1,0,20,0.95,0.881,0.7516,0.9129,0.7403
+T0220,Project Management Methodologies,20,4,0,24,0.833,0.804,0.7478,0.9544,0.6919
+T0221,Agile and Scrum Practices,16,6,0,22,0.727,0.833,0.8187,0.9707,0.7903
+T0222,Optimization and Algorithm Design,24,8,2,34,0.706,0.78,0.6997,0.9567,0.7104
+T0223,Statistical Analysis and Regression,0,59,35,94,0.0,0.438,0.5551,,
+T0224,Trend Analysis and Forecasting,10,0,0,10,1.0,0.9,0.5205,0.8688,0.5205
+T0225,Software and System Architecture,5,6,2,13,0.385,0.696,0.4553,0.6676,0.2416
+T0226,Dimensional Data Modeling,11,2,0,13,0.846,0.823,0.6492,0.9019,0.6064
+T0227,Net-Suffixed Product Names,6,9,0,15,0.4,0.638,0.5051,0.8758,0.3662
+T0228,Marketing Strategy and Measurement,1,30,10,41,0.024,0.561,0.4832,0.5661,0.0367
+T0229,CPT-Prefixed Acronyms,7,3,0,10,0.7,0.74,0.6286,0.8833,0.47
+T0230,Technology Implementation Strategy,0,12,4,16,0.0,0.558,0.5098,,
+T0231,Roadmap and Capacity Planning,11,14,1,26,0.423,0.684,0.6345,0.9088,0.3514
+T0232,Product Lifecycle Management,9,5,1,15,0.6,0.778,0.6017,0.9311,0.4592
+T0233,Client Relationship Management,19,9,5,33,0.576,0.729,0.7143,0.9606,0.5965
+T0234,Customer Service and Communication,12,0,1,13,0.923,0.826,0.725,0.9142,0.7392
+T0235,Software Engineering Best Practices,10,1,0,11,0.909,0.774,0.4477,0.8071,0.4192
+T0236,Interface and Application Design,0,14,3,17,0.0,0.561,0.3545,,
+T0237,Legal Discovery Drafting,35,3,1,39,0.897,0.857,0.8542,0.959,0.8526
+T0238,Civil Litigation Defense,0,89,31,120,0.0,0.467,0.4973,,
+T0239,Claims Processing and Investigation,8,5,1,14,0.571,0.702,0.6279,0.8471,0.4545
+T0240,Stakeholder Engagement and Influencing,0,11,2,13,0.0,0.547,0.4157,,
+T0241,Model Evaluation and Calibration,17,4,0,21,0.81,0.788,0.4714,0.6464,0.4364
+T0242,Model Deployment and Lifecycle,10,1,0,11,0.909,0.872,0.3139,0.4523,0.2947
+T0243,Insurance Contracts and Underwriting,0,10,3,13,0.0,0.44,0.2811,,
+T0244,Data Analytics,0,33,17,50,0.0,0.581,0.61,,
+T0245,Training Material Development,27,4,1,32,0.844,0.845,0.8232,0.9597,0.8411
+T0246,HR Onboarding and Counseling,0,0,29,29,0.0,0.27,0.3179,,
+T0247,Database Architecture and Optimization,0,11,0,11,0.0,0.537,0.2107,,
+T0248,Relational Database Design,32,11,0,43,0.744,0.778,0.5482,0.9175,0.5145
+T0249,Licensing and License Agreements,22,5,1,28,0.786,0.798,0.8168,0.921,0.7967
+T0250,Regulatory Filings Preparation,0,7,4,11,0.0,0.46,0.2673,,
+T0251,Arbitration and Mediation Support,13,0,0,13,1.0,0.894,0.6049,0.7272,0.6049
+T0252,"Supervision, Facilitation and Mentoring",0,0,20,20,0.0,0.331,0.2913,,
+T0253,Team Collaboration and Leadership,0,38,25,63,0.0,0.5,0.4895,,
+T0254,Motion Practice Drafting,13,6,1,20,0.65,0.807,0.7334,0.9846,0.6779
+T0255,Data Extraction and Transformation,0,38,36,74,0.0,0.414,0.4783,,
+T0256,Trusts and Estates Law,31,7,0,38,0.816,0.813,0.7639,0.8461,0.7532
+T0257,Subpoena Preparation and Response,11,0,1,12,0.917,0.763,0.8384,0.9667,0.8995
+T0258,Master Data Management,11,2,0,13,0.846,0.82,0.4809,0.9533,0.4589
+T0259,Competition and Consumer Law,0,1,11,12,0.0,0.314,0.334,,
+T0260,Presenting Data Results,9,2,0,11,0.818,0.746,0.4709,0.6859,0.445
+T0261,Communication Strategy and Planning,0,8,2,10,0.0,0.522,0.2926,,
+T0262,Verbal and Written Communication,0,45,9,54,0.0,0.593,0.6194,,
+T0263,Data Lake and Platform Building,0,32,2,34,0.0,0.587,0.4345,,
+T0264,Miscellaneous Acronyms and Tools,0,0,17,17,0.0,0.275,0.3351,,
+T0265,"Mergers, Acquisitions and Transactions",0,13,10,23,0.0,0.427,0.5325,,
+T0266,Data Pipeline Development,0,27,5,32,0.0,0.58,0.4937,,
+T0267,Pipeline Building and Architecture,16,2,0,18,0.889,0.863,0.7377,0.9618,0.7102
+T0268,V-Prefixed Network Protocol Acronyms,0,12,4,16,0.0,0.455,0.4762,,
+T0269,Real Estate and Property Law,15,6,0,21,0.714,0.778,0.6483,0.9373,0.6242
+T0270,Tech Names Ending in 3,0,10,1,11,0.0,0.574,0.6263,,
+T0271,Billing and Invoice Reconciliation,22,6,0,28,0.786,0.78,0.7469,0.9451,0.7114
+T0272,Audit Planning and Execution,19,1,0,20,0.95,0.866,0.7976,0.9694,0.7705
+T0273,Purchase Order and Order Processing,0,11,0,11,0.0,0.621,0.5062,,
+T0274,Legal Evidence Analysis,2,8,0,10,0.2,0.691,0.6483,0.7969,0.1399
+T0275,Courtroom Advocacy and Hearings,0,0,10,10,0.0,0.268,0.2044,,
+T0276,Three-Letter X Tech Acronyms,0,25,4,29,0.0,0.557,0.6674,,
+T0277,X-Prefixed Software Names,14,2,0,16,0.875,0.771,0.7096,0.9697,0.6971
+T0278,Regulatory Analysis and Compliance,8,18,4,30,0.267,0.659,0.5489,0.9632,0.2738
+T0279,Compliance Program Development,55,7,1,63,0.873,0.818,0.7663,0.9177,0.7532
+T0280,Deposition Preparation and Handling,12,3,0,15,0.8,0.873,0.785,0.9313,0.7086
+T0281,Healthcare and FDA Regulations,1,21,1,23,0.043,0.562,0.5158,0.885,0.0685
+T0282,Accounting and Financial Management,0,17,11,28,0.0,0.441,0.4215,,
+T0283,Expense and Revenue Reporting,0,9,1,10,0.0,0.543,0.2746,,
+T0284,Federal Regulations and Codes,5,9,0,14,0.357,0.676,0.3672,0.8503,0.2103
+T0285,CFR and Industry Regulations,0,10,0,10,0.0,0.599,0.2798,,
+T0286,Banking and Anti-Money Laundering Laws,0,14,8,22,0.0,0.48,0.4697,,
+T0287,Risk Assessment and Reporting,12,3,1,16,0.75,0.839,0.6342,0.8845,0.5936
+T0288,Enterprise Risk Management Frameworks,17,0,0,17,1.0,0.957,0.6964,0.889,0.6964
+T0289,Discrimination and Harassment Claims,11,3,0,14,0.786,0.815,0.6791,0.8712,0.6274
+T0290,Vendor Management and Risk,12,3,0,15,0.8,0.824,0.7437,0.9419,0.6901
+T0291,Witness Examination and Cross-Examination,1,9,0,10,0.1,0.635,0.2448,0.16,0.0491
+T0292,Securities and Capital Markets Finance,0,28,54,82,0.0,0.364,0.3944,,
+T0293,Securities Regulations and Law,0,28,8,36,0.0,0.602,0.5421,,
+T0294,Trial Representation and Strategy,20,5,0,25,0.8,0.822,0.626,0.8554,0.5964
+T0295,Trial and Witness Preparation Documents,11,9,0,20,0.55,0.704,0.3969,0.7107,0.2983
+T0296,Contract Lifecycle Management Systems,11,1,2,14,0.786,0.767,0.7223,0.9903,0.7235
+T0297,Disability and Accessibility Law,0,10,0,10,0.0,0.487,0.3306,,
+T0298,Commercial Agreement Drafting and Negotiation,0,58,208,266,0.0,0.349,0.2888,,
+T0299,Lease Drafting,11,1,0,12,0.917,0.796,0.7286,0.8416,0.7238
+T0300,Miscellaneous Software Tool Names,0,11,39,50,0.0,0.308,0.3878,,
+T0301,Court Rules and Procedure,0,44,49,93,0.0,0.376,0.4791,,
+T0302,Board Minutes and Resolutions Preparation,0,9,1,10,0.0,0.57,0.4723,,
+T0303,Environmental and Public Interest Law,2,11,2,15,0.133,0.625,0.4834,0.7036,0.1101
+T0304,Labor and Employment Law,14,15,0,29,0.483,0.688,0.5924,0.8621,0.4677
+T0305,Legal Research and Analysis,0,46,4,50,0.0,0.578,0.5667,,
+T0306,Legal Risk and Outside Counsel Management,0,16,4,20,0.0,0.48,0.3638,,
+T0307,Disclosure Document Drafting,0,10,2,12,0.0,0.54,0.4707,,
+T0308,NIST Security Standards,0,16,6,22,0.0,0.476,0.6013,,
+T0309,Closing Preparation and Coordination,10,4,0,14,0.714,0.762,0.5355,0.7966,0.4282
+T0310,Estate and Real Estate Document Preparation,0,10,5,15,0.0,0.42,0.2658,,
+T0311,Legal Document Preparation,0,43,21,64,0.0,0.466,0.4643,,
+T0312,Proposal and RFP Drafting,0,16,0,16,0.0,0.582,0.4418,,
+T0313,Technical Document Drafting,0,20,9,29,0.0,0.489,0.3558,,
+T0314,Regulatory Forms and Standards Codes,4,19,3,26,0.154,0.633,0.5676,0.8115,0.1357
+T0315,Legal Brief Drafting,0,0,11,11,0.0,0.284,0.1766,,
+T0316,CI/CD Pipelines,26,6,0,32,0.812,0.831,0.8805,0.9742,0.8319
+T0317,SLA and SS Acronyms,0,26,18,44,0.0,0.439,0.5464,,
+T0318,Pleadings and Motion Practice,0,21,21,42,0.0,0.396,0.3757,,
+T0319,Short Technical Acronyms,0,7,12,19,0.0,0.303,0.403,,
+T0320,Web Programming Languages and Frameworks,21,10,2,33,0.636,0.735,0.6084,0.867,0.4807
+T0321,J-Prefixed Java Enterprise Tools,11,1,0,12,0.917,0.83,0.5479,0.6367,0.5369
+T0322,Legal Letter Drafting,9,14,0,23,0.391,0.683,0.3357,0.9048,0.2305
+T0323,Legal Document Drafting,0,9,1,10,0.0,0.57,0.1609,,
+T0324,R-Prefixed Acronyms and Systems,0,0,30,30,0.0,0.248,0.3096,,
+T0325,E-Prefixed Acronyms,3,9,1,13,0.231,0.663,0.4029,0.8362,0.1342
+T0326,"Mixed Acronyms (EDR, MDR)",0,7,20,27,0.0,0.287,0.3439,,
+T0327,SCCM and C-Acronyms,0,6,12,18,0.0,0.374,0.4198,,
+T0328,D-Prefixed and NAT Acronyms,0,0,16,16,0.0,0.25,0.2232,,
+T0329,C-Ending Acronyms,1,18,6,25,0.04,0.567,0.5115,0.716,0.0483
+T0330,GRC and GCP Acronyms,5,10,0,15,0.333,0.663,0.4714,0.9461,0.2181
+T0331,GPT and G-Acronym Tools,0,17,4,21,0.0,0.458,0.3829,,
+T0332,IAM Identity Access Management,7,6,2,15,0.467,0.696,0.5647,0.9283,0.3382
+T0333,P-Protocol and ABAP Acronyms,2,20,4,26,0.077,0.595,0.4205,0.9372,0.0566
+T0334,Miscellaneous Tool Names,0,6,4,10,0.0,0.421,0.216,,
+T0335,Short Software Product Names,0,11,25,36,0.0,0.333,0.3246,,
+T0336,D-Acronym Technical Terms,0,6,6,12,0.0,0.367,0.1899,,
+T0337,M-Suffix Management Acronyms,0,27,10,37,0.0,0.562,0.5532,,
+T0338,F5 and ASM Technologies,0,2,9,11,0.0,0.292,0.1963,,
+T0339,Ambiguous Short Tool Names,0,8,7,15,0.0,0.465,0.2617,,
+T0340,Miscellaneous Software Tool Names,0,0,23,23,0.0,0.232,0.2054,,
+T0341,Ambiguous Tool and Framework Names,0,5,20,25,0.0,0.296,0.2821,,
+T0342,Ambiguous Short Product Names,0,0,20,20,0.0,0.161,0.1496,,

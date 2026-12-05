@@ -16,8 +16,14 @@ OUT/sweep.csv collects the metrics of every run, so methods and settings can be 
 import argparse
 import hashlib
 import json
+import os
 from datetime import datetime, timezone
 from pathlib import Path
+
+# Thread pin (2026-12-02): UMAP output depends on the BLAS thread count. These values reproduce the saved 343-topic run
+# (reports/stability/2026-11-27-sweep/summary.md); OPENBLAS/OMP = 1 gave 345 topics. Must be set before numpy loads.
+THREADS = {"OPENBLAS_NUM_THREADS": "28", "OMP_NUM_THREADS": "28", "NUMBA_NUM_THREADS": "1", "MKL_NUM_THREADS": "1"}
+os.environ.update(THREADS)
 
 import numpy as np
 import pandas as pd
@@ -131,6 +137,26 @@ def topics(labels, vectors, index):
     return pd.DataFrame(rows).sort_values("mentions", ascending=False)
 
 
+def write_versions(out_dir):
+    """OUT/versions.json: library versions, the thread pin and the thread counts actually in effect."""
+    import platform, sklearn, scipy
+    v = {"python": platform.python_version(), "numpy": np.__version__, "pandas": pd.__version__,
+         "sklearn": sklearn.__version__, "scipy": scipy.__version__, "threads_env": THREADS,
+         "threads_env_effective": {k: os.environ.get(k) for k in THREADS}}
+    for mod in ("umap", "numba"):
+        try:
+            v[mod] = __import__(mod).__version__
+        except ImportError:
+            v[mod] = None
+    try:
+        from threadpoolctl import threadpool_info
+        v["threadpools"] = [{k: t.get(k) for k in ("internal_api", "num_threads")} for t in threadpool_info()]
+    except ImportError:
+        pass
+    (out_dir / "versions.json").write_text(json.dumps(v, indent=2))
+    return v
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--emb-dir", required=True, help="folder with vectors.npy + skill_index.csv")
@@ -146,6 +172,7 @@ def main():
 
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
+    write_versions(out_dir)
     vectors, index, vec_sha = load(args.emb_dir)
     reduced = reduce(vectors, vec_sha, out_dir, args.umap_dim) if args.method == "hdbscan" else None
 
@@ -174,7 +201,7 @@ def main():
                **({"knn": args.knn, "mutual": args.mutual, "partition": args.partition}
                   if args.method == "leiden" else {}),
                "created_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-               "vectors_sha256": vec_sha, "metrics": m}
+               "vectors_sha256": vec_sha, "threads_env": THREADS, "metrics": m}
         (run_dir / "run.json").write_text(json.dumps(run, indent=2))
 
         row = pd.DataFrame([{"run_id": run_id, "method": args.method, "param": param, **m}])
