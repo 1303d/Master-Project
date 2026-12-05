@@ -27,7 +27,7 @@ def test_reset_reseeds_and_leaves_the_serving_db_alone(tmp_path):
     out = reset_demo.reset(p, repo())
     assert out["seeded"] and out["people"] == 30
     c = sqlite3.connect(p)
-    assert c.execute("select count(*) from requisitions").fetchone()[0] == 2         # rehearsal rows gone
+    assert c.execute("select count(*) from requisitions").fetchone()[0] == 3         # rehearsal rows gone
     c.close()
     assert hashlib.sha256(SERVING.read_bytes()).hexdigest() == before
 

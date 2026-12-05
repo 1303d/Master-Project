@@ -85,7 +85,7 @@ Keep the `row_version` from the latest response.
    | `borderline: true` | tag "borderline" |
    | the string `"Pending"` | show "Pending" (not measured or not set yet) |
 2. **No percentages and no raw scores on screen.** Section 6 lists every numeric field. Counts may appear only inside a
-   reason sentence, for example "found in 141 of 209 postings".
+   reason sentence, for example "found in 131 of 181 postings".
 3. **Reasons, not numbers.** Item reasons come from the `reason` field (saved items) or from these templates (read side):
    - task group: "found in {n_found} of {n_postings} postings"
    - common skill: "found in {n_found} of {n_postings} postings for this role"
@@ -118,39 +118,47 @@ Personas: `u-hm` Hiring Manager (sample), `u-hr` HR Partner (sample), `u-ta` Tal
 
 ### Step 2: role page (task groups and skills in their sections) [HM; no session needed]
 - `GET /roles` → roles with `role_id`, `role_group`, `sector`, `n_postings` and seniority cells. Use `role_id` from here.
-- `GET /roles/data-engineer/tasks?seniority=all&limit=5` → task groups (O*NET IWAs):
+  It lists all 13 roles. The demo uses three: `systems-network-admin` (the main story), `paralegal-legal-assistant`
+  and `data-scientist`. Keep contracts, compliance and security out of demo examples (thin or unstable pages; checklist E18).
+- `GET /roles/systems-network-admin/tasks?seniority=all&limit=5` → task groups (O*NET IWAs):
   ```json
-  {"provenance": "real_pipeline", "data": {"role_id": "data-engineer", "seniority": "all", "common_share": 0.25,
-   "groups": [{"iwa_id": "4.A.3.b.2.f", "iwa": "Develop operational or technical procedures or standards.",
-     "gwa": "Drafting, Laying Out, and Specifying Technical Devices, Parts, and Equipment",
-     "share": 0.6746, "n_found": 141, "n_postings": 209, "common": true, "borderline": false, "level": "role",
-     "representative_tasks": [{"wording": "<task wording>", "mentions": 15, "postings": 13}, "..."]}, "..."]}}
+  {"provenance": "real_pipeline", "data": {"role_id": "systems-network-admin", "seniority": "all", "common_share": 0.25,
+   "groups": [{"iwa_id": "4.A.3.b.1.c", "iwa": "Set up computer systems, networks, or other information systems.",
+     "gwa": "Working with Computers",
+     "share": 0.7238, "n_found": 131, "n_postings": 181, "common": true, "borderline": false, "level": "role",
+     "representative_tasks": [{"wording": "<task wording>", "mentions": 14, "postings": 12}, "..."]}, "..."]}}
   ```
   Show `iwa` as the group name. Show up to 3 `representative_tasks[].wording` under it. Add the "common" tag and a
-  reason ("found in 141 of 209 postings"). Do not show `share`.
+  reason ("found in 131 of 181 postings"). Do not show `share`.
 - The HM ticks task groups. Then `POST /requirements/suggest`
-  body `{"role_id": "data-engineer", "seniority": "all", "iwa_ids": ["4.A.3.b.2.f", "4.A.2.b.2.f", "4.A.4.a.2.h"]}` →
+  body `{"role_id": "systems-network-admin", "seniority": "all", "iwa_ids": ["4.A.3.b.1.c", "4.A.4.b.6.d", "4.A.3.b.1.d"]}` →
   ```json
-  {"provenance": "real_pipeline", "data": {"role_id": "data-engineer", "seniority": "all", "level": "role",
-   "needed_for_tasks": [{"skill_id": "SK95bf1454de", "name": "data pipelines", "topic_membership": "edge",
-       "iwa_id": "4.A.2.b.2.f", "support": 41, "lift": 2.9186, "link_scope": "all_roles"}, "..."],
-   "common_for_role": [{"skill_id": "SK4235227b51", "name": "Python", "share": 0.7321, "n_found": 153,
-       "n_postings": 209, "borderline": false}, "..."],
+  {"provenance": "real_pipeline", "data": {"role_id": "systems-network-admin", "seniority": "all", "level": "role",
+   "needed_for_tasks": [{"skill_id": "SKe037d2f03d", "name": "network design", "topic_membership": "core",
+       "iwa_id": "4.A.3.b.1.c", "support": 17, "lift": 4.06, "link_scope": "all_roles"}, "..."],
+   "common_for_role": [{"skill_id": "SKefac6f62c3", "name": "collaboration", "share": 0.3094, "n_found": 56,
+       "n_postings": 181, "borderline": false}, "..."],
    "company_standard": "Pending", "added_by_user": [],
    "thresholds": {"common_share": 0.25, "min_postings_cell": 30, "link_min_support": 5, "cross_role_min_role_postings": 3}}}
   ```
   Show the four sections in this order, with the labels from section 4. `company_standard` is `"Pending"` in the demo.
+- The other two demo roles (transcript steps 2d and 2e), for a second and third role page:
+  - `paralegal-legal-assistant` (207 postings), groups "Discuss legal matters with clients, ..." and "Research laws,
+    precedents, or other legal data.": needed "trial preparation" (seen in 23 postings, `link_scope: "role"`, no
+    "across roles" tag); common "organization" (found in 117 of 207 postings).
+  - `data-scientist` (127 postings), groups "Analyze data to improve operations." and "Develop operational or technical
+    procedures or standards.": needed "data analysis" (36 postings, "across roles"); common "Python" (105 of 127).
 - Errors: 404 `unknown role_id`, 404 `no statistics for seniority '...'`.
 
 ### Step 3: create the draft [HM]
-- `POST /requisitions` body `{"title": "Senior Data Engineer", "role_id": "data-engineer", "seniority": "all"}` → **201**
+- `POST /requisitions` body `{"title": "Senior Systems Administrator", "role_id": "systems-network-admin", "seniority": "all"}` → **201**
   ```json
-  {"provenance": "app_state", "data": {"req_id": "<uuid>", "title": "Senior Data Engineer", "role_id": "data-engineer",
+  {"provenance": "app_state", "data": {"req_id": "<uuid>", "title": "Senior Systems Administrator", "role_id": "systems-network-admin",
    "seniority": "all", "taxonomy_version": "v1", "status": "Draft", "row_version": 1, "owned_by_me": true,
    "provenance": "user", "created_at": "<time>", "updated_at": "<time>", "items": []}}
   ```
 - Save the ticked items: `PUT /requisitions/{req_id}/items` with body
-  `{"row_version": 1, "items": [{"kind": "task", "ref_id": "4.A.3.b.2.f", "source": "posting_data", "reason": "common task group for the role"}, {"kind": "skill", "ref_id": "SK95bf1454de", "source": "posting_data", "reason": "linked to: Design databases."}, "..."]}`
+  `{"row_version": 1, "items": [{"kind": "task", "ref_id": "4.A.3.b.1.c", "source": "posting_data", "reason": "common task group for the role"}, {"kind": "skill", "ref_id": "SKe037d2f03d", "source": "posting_data", "reason": "linked to: Set up computer systems, networks, or other information systems."}, "..."]}`
   → the requisition with `row_version: 2` and `items[]`. Each item has `kind`, `ref_id`, `name`, `source`, `section`,
   `reason` and `position`. The API sets `section`.
 - Rules: `source: "posting_data"` only for items the API suggested (step 2). Anything else uses `"added_by_user"`.
@@ -164,10 +172,10 @@ Personas: `u-hm` Hiring Manager (sample), `u-hr` HR Partner (sample), `u-ta` Tal
   - "no company standard list is set for this org (Pending)".
 
 ### Step 4: HM edits the items [HM]
-- Search: `GET /skills?q=airflow&limit=3` →
-  `{"data": [{"skill_id": "SKd6e3849969", "name": "Airflow", "esco_id": null, "topic_id": null, "topic_membership": "noise"}]}`
+- Search: `GET /skills?q=ansible&limit=3` →
+  `{"data": [{"skill_id": "SKbef45157a4", "name": "Ansible", "esco_id": "http://data.europa.eu/esco/skill/<uuid>", "topic_id": null, "topic_membership": "noise"}, {"skill_id": "SK5e2a42b0e3", "name": "Ansible Tower", "...": "..."}]}`
 - `PUT /requisitions/{req_id}/items` with `row_version: 2` and the new full list. The example drops one skill and adds
-  `{"kind": "skill", "ref_id": "SKd6e3849969", "source": "added_by_user", "reason": "team uses it"}`.
+  `{"kind": "skill", "ref_id": "SKbef45157a4", "source": "added_by_user", "reason": "team uses it"}`.
   → `row_version: 3`. The new item has `"section": "added_by_user"`.
 - Title or seniority: `PATCH /requisitions/{req_id}` `{"row_version": n, "title": "...", "seniority": "..."}`. Seniority
   changes only while the requisition has no items (422 otherwise).
@@ -185,9 +193,9 @@ Personas: `u-hm` Hiring Manager (sample), `u-hr` HR Partner (sample), `u-ta` Tal
   | Sent to TA → Posted | TA | no |
   | Draft / With HR / Approved → Filled internally | HR | **required** |
 - The example order is: HM submits (`row_version 3→4`). HR opens it (`GET /requisitions/{id}`, `owned_by_me: false`).
-  HR sends it back with `"note": "Please confirm the cloud skills."`. HM resubmits. HR approves, then sends it to TA.
+  HR sends it back with `"note": "Please confirm the network skills."`. HM resubmits. HR approves, then sends it to TA.
 - HR's full history: `GET /requisitions/{req_id}/history` →
-  `{"data": [{"from": "Draft", "to": "With HR", "at": "<time>", "by": "Hiring Manager (sample)", "note": null}, {"from": "With HR", "to": "Draft", "at": "<time>", "by": "HR Partner (sample)", "note": "Please confirm the cloud skills."}, "..."]}`
+  `{"data": [{"from": "Draft", "to": "With HR", "at": "<time>", "by": "Hiring Manager (sample)", "note": null}, {"from": "With HR", "to": "Draft", "at": "<time>", "by": "HR Partner (sample)", "note": "Please confirm the network skills."}, "..."]}`
 - Errors: 409 `move 'X' -> 'Y' is not allowed`; 403 `move 'X' -> 'Y' is for hr` (wrong persona); 422 `... needs a
   note`; 409 stale `row_version`; 422 `to` is not one of the 6 statuses.
 - Items can change only in `Draft`. After a send-back, the HM can edit again.
@@ -206,7 +214,7 @@ Personas: `u-hm` Hiring Manager (sample), `u-hr` HR Partner (sample), `u-ta` Tal
   ```json
   {"provenance": "sample", "data": {"label": "sample data: fictional people and numbers, not measured",
    "candidates": [{"candidate_label": "Candidate A",
-                   "reasons": ["recognised for Design databases., 2 times", "recognised for data modeling, 1 time", "recognised for Python, 1 time"]},
+                   "reasons": ["recognised for Advise others on the design or use of technologies., 2 times", "recognised for Set up computer systems, networks, or other information systems., 1 time", "recognised for Resolve computer problems., 1 time"]},
                   {"candidate_label": "Candidate B", "reasons": ["..."]}, "..."]}}
   ```
   There are up to 3 candidates. A label stays fixed per requisition and person. There is no `name` before consent.
@@ -218,13 +226,13 @@ Personas: `u-hm` Hiring Manager (sample), `u-hr` HR Partner (sample), `u-ta` Tal
   `{"data": {"intro_id": "<uuid>", "req_id": "<uuid>", "candidate_label": "Candidate A", "status": "requested", "created_at": "<time>", "expires_at": "<time>"}}`
   (it expires after 7 days).
 - Admin (simulates the employee): `GET /intro-requests/pending` →
-  `{"data": [{"intro_id": "<uuid>", "person_ref": "P-0019", "req_title": "Senior Data Engineer", "role_id": "data-engineer", "expires_at": "<time>", "simulated": true}]}`
+  `{"data": [{"intro_id": "<uuid>", "person_ref": "P-0029", "req_title": "Senior Systems Administrator", "role_id": "systems-network-admin", "expires_at": "<time>", "simulated": true}]}`
 - Admin: `POST /intro-requests/{intro_id}/respond` `{"decision": "consent"}` (or `"decline"`) →
   `{"data": {"intro_id": "<uuid>", "status": "consented", "simulated": true}}`
-- HM: `GET /candidates?req=...` → Candidate A now has `"name": "Morgan Ashford (sample)"`. The others still have no name.
-- HM: `GET /intro-requests?req=...` → `[{"candidate_label": "Candidate A", "status": "consented", "name": "Morgan Ashford (sample)", "...": "..."}]`
+- HM: `GET /candidates?req=...` → Candidate A now has `"name": "Casey Everly (sample)"`. The others still have no name.
+- HM: `GET /intro-requests?req=...` → `[{"candidate_label": "Candidate A", "status": "consented", "name": "Casey Everly (sample)", "...": "..."}]`
 - Optional, to show a withdrawal: admin `POST /consent/withdraw`
-  `{"person_ref": "P-0019", "scope": "name_visible_to_hm", "req_id": "<uuid>"}`. The name disappears from the next
+  `{"person_ref": "P-0029", "scope": "name_visible_to_hm", "req_id": "<uuid>"}`. The name disappears from the next
   response. The HM may then send a new intro request.
 - Rules: consent covers **this requisition only**. Only the owning HM sends and sees intro requests (not HR, not TA).
   At most 3 open requests per requisition, and one open request per person. Requests are refused once the requisition
@@ -239,7 +247,7 @@ Personas: `u-hm` Hiring Manager (sample), `u-hr` HR Partner (sample), `u-ta` Tal
   422 for an unknown `candidate_label`: open `/candidates` first. That call assigns the labels.
 
 ### Extra: engagement panel (sample) [HM, HR]
-- `GET /engagement?req=S-REQ-1` (the seeded Posted requisition) →
+- `GET /engagement?req=S-REQ-1` (the seeded Posted requisition, "Systems Administrator (sample)") →
   `{"provenance": "sample", "data": {"label": "...", "metrics": {"posting_views": [{"period": "2026-11-02", "value": 56}, "..."], "applications_started": [...], "applications_submitted": [...]}}}`
 - For any other requisition, each metric is `"Pending"`. TA gets 403.
 

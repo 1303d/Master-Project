@@ -38,7 +38,7 @@ def test_demo_story_outcomes(runs):
                                                                      "added_by_user"}
     hist = s["5g HR sees the full history"]["data"]
     assert [h["to"] for h in hist] == ["With HR", "Draft", "With HR", "Approved", "Sent to TA"]
-    assert hist[1]["note"] == "Please confirm the cloud skills."
+    assert hist[1]["note"] == "Please confirm the network skills."
     assert s["6b TA status history"]["data"] == [{"from": "Approved", "to": "Sent to TA", "at": "<time>"}]
     before = s["7b internal candidates (sample)"]["data"]["candidates"]
     assert [c["candidate_label"] for c in before] == ["Candidate A", "Candidate B", "Candidate C"]

@@ -5,7 +5,10 @@ Free, local, deterministic (fixed seed, fixed timestamps, fixed IDs). Refuses to
 
 Everything written here has provenance 'sample': 1 org, 4 personas (HM, HR, TA, admin), 30 people (names end in
 "(sample)"), 300 recognition events on real skills / IWA groups of each person's role, HR opt-in consent for every
-third person, 2 sample requisitions (one Posted with its status history, one Draft), and engagement for the Posted one.
+third person, 3 sample requisitions in the demo roles (systems / network admin: Posted with its status history;
+paralegal / legal assistant: Draft; data scientist: With HR), and engagement for the Posted one.
+The demo avoids contracts, compliance and security (thin or unstable role pages; checklist E18): no sample person or
+requisition uses them.
 """
 from __future__ import annotations
 
@@ -19,6 +22,7 @@ from app import state  # noqa: E402
 
 SEED = 20261211
 T0 = "2026-12-05T00:00:00Z"
+AVOID_ROLES = {"contracts", "compliance", "security"}       # checklist E18
 ORG = "org-sample"
 USERS = [("u-hm", "Hiring Manager (sample)", "hiring_manager"), ("u-hr", "HR Partner (sample)", "hr"),
          ("u-ta", "Talent Acquisition (sample)", "ta"), ("u-admin", "Demo Admin (sample)", "admin")]
@@ -41,7 +45,7 @@ def seed(path=None, repo=None) -> dict:
         for uid, name, role in USERS:
             c.execute("insert into users values (?,?,?,?,?,?)", (uid, ORG, name, None, "sample", T0))
             c.execute("insert into user_roles values (?,?)", (uid, role))
-        roles = sorted(r.roles().role_id)
+        roles = sorted(x for x in r.roles().role_id if x not in AVOID_ROLES)
         rgs = dict(zip(r.roles().role_id, r.roles().role_group))
         names = [f"{f} {l} (sample)" for f in FIRST for l in LAST]
         rng.shuffle(names)
@@ -63,16 +67,17 @@ def seed(path=None, repo=None) -> dict:
                 c.execute("insert into consent values (?,?,?,?,?,?,?)", (f"C-{pref}-hr", pref,
                           "recognition_visible_to_hr", None, T0, None, "sample_seed"))
         # sample requisitions
-        reqs = [("S-REQ-1", "Data Engineer (sample)", "data-engineer", "Posted"),
-                ("S-REQ-2", "Data Analyst (sample)", "data-analyst", "Draft")]
+        reqs = [("S-REQ-1", "Systems Administrator (sample)", "systems-network-admin", "Posted"),
+                ("S-REQ-2", "Litigation Paralegal (sample)", "paralegal-legal-assistant", "Draft"),
+                ("S-REQ-3", "Data Scientist (sample)", "data-scientist", "With HR")]
         flow = [("Draft", "With HR", "u-hm"), ("With HR", "Approved", "u-hr"), ("Approved", "Sent to TA", "u-hr"),
                 ("Sent to TA", "Posted", "u-ta")]
         for rid_, title, role_id, status in reqs:
-            steps = flow if status == "Posted" else []
+            steps = flow[:{"Posted": 4, "With HR": 1, "Draft": 0}[status]]
             c.execute("insert into requisitions values (?,?,?,?,?,?,?,?,?,?,?,?)",
                       (rid_, ORG, "u-hm", title, role_id, "all", version, status, 1 + len(steps), "sample", T0, T0))
             iw = r.role_group_stats(rgs[role_id], "all").sort_values(["share", "iwa_id"], ascending=[False, True])
-            tasks = list(iw.iwa_id.head(3 if status == "Posted" else 2))
+            tasks = list(iw.iwa_id.head(2 if status == "Draft" else 3))
             sec = requirements_suggest(SuggestIn(role_id=role_id, seniority="all", iwa_ids=tasks), r)["data"]
             items = [("task", t, "posting_data", None, "common task group for the role") for t in tasks]
             items += [("skill", s["skill_id"], "posting_data", "needed_for_tasks", "linked to the chosen tasks")

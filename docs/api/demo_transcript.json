@@ -610,7 +610,7 @@
   "step": "2b role page: task groups",
   "persona": "hm",
   "method": "GET",
-  "path": "/roles/data-engineer/tasks",
+  "path": "/roles/systems-network-admin/tasks",
   "params": {
    "seniority": "all",
    "limit": 5
@@ -621,30 +621,30 @@
    "taxonomy_version": "v1",
    "provenance": "real_pipeline",
    "data": {
-    "role_id": "data-engineer",
+    "role_id": "systems-network-admin",
     "seniority": "all",
     "common_share": 0.25,
     "groups": [
      {
-      "iwa_id": "4.A.3.b.2.f",
-      "iwa": "Develop operational or technical procedures or standards.",
-      "gwa": "Drafting, Laying Out, and Specifying Technical Devices, Parts, and Equipment",
-      "share": 0.6746,
-      "n_found": 141,
-      "n_postings": 209,
+      "iwa_id": "4.A.3.b.1.c",
+      "iwa": "Set up computer systems, networks, or other information systems.",
+      "gwa": "Working with Computers",
+      "share": 0.7238,
+      "n_found": 131,
+      "n_postings": 181,
       "common": true,
       "borderline": false,
       "level": "role",
       "representative_tasks": [
        {
         "wording": "<task wording>",
-        "mentions": 15,
-        "postings": 13
+        "mentions": 14,
+        "postings": 12
        },
        {
         "wording": "<task wording>",
-        "mentions": 5,
-        "postings": 5
+        "mentions": 6,
+        "postings": 6
        },
        {
         "wording": "<task wording>",
@@ -654,25 +654,25 @@
       ]
      },
      {
-      "iwa_id": "4.A.2.b.2.f",
-      "iwa": "Design databases.",
-      "gwa": "Thinking Creatively",
-      "share": 0.5742,
-      "n_found": 120,
-      "n_postings": 209,
+      "iwa_id": "4.A.4.b.6.d",
+      "iwa": "Advise others on the design or use of technologies.",
+      "gwa": "Providing Consultation and Advice to Others",
+      "share": 0.6188,
+      "n_found": 112,
+      "n_postings": 181,
       "common": true,
       "borderline": false,
       "level": "role",
       "representative_tasks": [
        {
         "wording": "<task wording>",
-        "mentions": 23,
-        "postings": 21
+        "mentions": 20,
+        "postings": 18
        },
        {
         "wording": "<task wording>",
-        "mentions": 22,
-        "postings": 21
+        "mentions": 12,
+        "postings": 10
        },
        {
         "wording": "<task wording>",
@@ -682,68 +682,68 @@
       ]
      },
      {
-      "iwa_id": "4.A.4.a.2.h",
-      "iwa": "Communicate with others about specifications or project details.",
-      "gwa": "Communicating with Supervisors, Peers, or Subordinates",
-      "share": 0.378,
-      "n_found": 79,
-      "n_postings": 209,
-      "common": true,
-      "borderline": false,
-      "level": "role",
-      "representative_tasks": [
-       {
-        "wording": "<task wording>",
-        "mentions": 11,
-        "postings": 11
-       },
-       {
-        "wording": "<task wording>",
-        "mentions": 4,
-        "postings": 4
-       },
-       {
-        "wording": "<task wording>",
-        "mentions": 4,
-        "postings": 4
-       }
-      ]
-     },
-     {
-      "iwa_id": "4.A.3.b.1.b",
-      "iwa": "Implement security measures for computer or information systems.",
+      "iwa_id": "4.A.3.b.1.d",
+      "iwa": "Resolve computer problems.",
       "gwa": "Working with Computers",
-      "share": 0.3349,
-      "n_found": 70,
-      "n_postings": 209,
+      "share": 0.5249,
+      "n_found": 95,
+      "n_postings": 181,
       "common": true,
       "borderline": false,
       "level": "role",
       "representative_tasks": [
        {
         "wording": "<task wording>",
-        "mentions": 19,
-        "postings": 18
+        "mentions": 8,
+        "postings": 8
        },
        {
         "wording": "<task wording>",
-        "mentions": 10,
-        "postings": 10
+        "mentions": 8,
+        "postings": 6
        },
        {
         "wording": "<task wording>",
-        "mentions": 4,
-        "postings": 4
+        "mentions": 6,
+        "postings": 6
        }
       ]
      },
      {
-      "iwa_id": "4.A.2.b.2.b",
-      "iwa": "Design computer or information systems or applications.",
-      "gwa": "Thinking Creatively",
-      "share": 0.3062,
-      "n_found": 64,
-      "n_postings": 209,
+      "iwa_id": "4.A.3.b.5.c",
+      "iwa": "Maintain electronic, computer, or other technical equipment.",
+      "gwa": "Repairing and Maintaining Electronic Equipment",
+      "share": 0.4696,
+      "n_found": 85,
+      "n_postings": 181,
+      "common": true,
+      "borderline": false,
+      "level": "role",
+      "representative_tasks": [
+       {
+        "wording": "<task wording>",
+        "mentions": 7,
+        "postings": 2
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 4,
+        "postings": 3
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 3,
+        "postings": 3
+       }
+      ]
+     },
+     {
+      "iwa_id": "4.A.3.b.2.f",
+      "iwa": "Develop operational or technical procedures or standards.",
+      "gwa": "Drafting, Laying Out, and Specifying Technical Devices, Parts, and Equipment",
+      "share": 0.442,
+      "n_found": 80,
+      "n_postings": 181,
       "common": true,
       "borderline": false,
       "level": "role",
@@ -755,13 +755,13 @@
        },
        {
         "wording": "<task wording>",
-        "mentions": 4,
-        "postings": 4
+        "mentions": 5,
+        "postings": 5
        },
        {
         "wording": "<task wording>",
-        "mentions": 2,
-        "postings": 2
+        "mentions": 4,
+        "postings": 4
        }
       ]
      }
@@ -776,12 +776,12 @@
   "path": "/requirements/suggest",
   "params": null,
   "body": {
-   "role_id": "data-engineer",
+   "role_id": "systems-network-admin",
    "seniority": "all",
    "iwa_ids": [
-    "4.A.3.b.2.f",
-    "4.A.2.b.2.f",
-    "4.A.4.a.2.h"
+    "4.A.3.b.1.c",
+    "4.A.4.b.6.d",
+    "4.A.3.b.1.d"
    ]
   },
   "status": 200,
@@ -789,239 +789,923 @@
    "taxonomy_version": "v1",
    "provenance": "real_pipeline",
    "data": {
-    "role_id": "data-engineer",
+    "role_id": "systems-network-admin",
     "seniority": "all",
     "level": "role",
     "needed_for_tasks": [
      {
-      "skill_id": "SK95bf1454de",
-      "name": "data pipelines",
+      "skill_id": "SKe037d2f03d",
+      "name": "network design",
       "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
-      "topic_id": "T0266",
-      "topic_membership": "edge",
-      "iwa_id": "4.A.2.b.2.f",
-      "support": 41,
-      "lift": 2.9186,
+      "topic_id": "T0108",
+      "topic_membership": "core",
+      "iwa_id": "4.A.3.b.1.c",
+      "support": 17,
+      "lift": 4.06,
       "link_scope": "all_roles"
      },
      {
-      "skill_id": "SK2c41d2440c",
-      "name": "data modeling",
+      "skill_id": "SK3fe17355b4",
+      "name": "VPN",
+      "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
+      "topic_id": "T0064",
+      "topic_membership": "core",
+      "iwa_id": "4.A.3.b.1.c",
+      "support": 15,
+      "lift": 1.9239,
+      "link_scope": "all_roles"
+     },
+     {
+      "skill_id": "SK3ed79aa6d5",
+      "name": "LAN",
+      "esco_id": null,
+      "topic_id": "T0107",
+      "topic_membership": "edge",
+      "iwa_id": "4.A.3.b.1.c",
+      "support": 14,
+      "lift": 2.9383,
+      "link_scope": "all_roles"
+     },
+     {
+      "skill_id": "SK273798b0e5",
+      "name": "VMware",
+      "esco_id": null,
+      "topic_id": "T0130",
+      "topic_membership": "core",
+      "iwa_id": "4.A.3.b.1.c",
+      "support": 14,
+      "lift": 1.7956,
+      "link_scope": "all_roles"
+     },
+     {
+      "skill_id": "SK622054d395",
+      "name": "WAN",
+      "esco_id": null,
+      "topic_id": "T0107",
+      "topic_membership": "edge",
+      "iwa_id": "4.A.3.b.1.c",
+      "support": 13,
+      "lift": 3.6015,
+      "link_scope": "all_roles"
+     },
+     {
+      "skill_id": "SKce997b8ec4",
+      "name": "switches",
       "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
       "topic_id": null,
       "topic_membership": "noise",
-      "iwa_id": "4.A.2.b.2.f",
-      "support": 34,
-      "lift": 1.8194,
-      "link_scope": "all_roles"
-     },
-     {
-      "skill_id": "SK7bfc3c21d7",
-      "name": "SQL Server",
-      "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
-      "topic_id": "T0211",
-      "topic_membership": "edge",
-      "iwa_id": "4.A.2.b.2.f",
-      "support": 15,
-      "lift": 1.6627,
-      "link_scope": "all_roles"
-     },
-     {
-      "skill_id": "SK1d006111f1",
-      "name": "data warehousing",
-      "esco_id": null,
-      "topic_id": "T0164",
-      "topic_membership": "core",
-      "iwa_id": "4.A.2.b.2.f",
-      "support": 15,
-      "lift": 1.5314,
-      "link_scope": "all_roles"
-     },
-     {
-      "skill_id": "SKeb319b0164",
-      "name": "database design",
-      "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
-      "topic_id": "T0248",
-      "topic_membership": "core",
-      "iwa_id": "4.A.2.b.2.f",
+      "iwa_id": "4.A.3.b.1.c",
       "support": 12,
-      "lift": 3.1037,
+      "lift": 2.3086,
       "link_scope": "all_roles"
      },
      {
-      "skill_id": "SKdd8c454e7b",
-      "name": "performance tuning",
-      "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
+      "skill_id": "SK644e3a05b4",
+      "name": "routers",
+      "esco_id": null,
       "topic_id": null,
       "topic_membership": "noise",
-      "iwa_id": "4.A.2.b.2.f",
-      "support": 11,
-      "lift": 2.0322,
+      "iwa_id": "4.A.3.b.1.c",
+      "support": 12,
+      "lift": 2.2462,
       "link_scope": "all_roles"
      },
      {
-      "skill_id": "SK2ef0ce7930",
-      "name": "Redshift",
-      "esco_id": null,
-      "topic_id": "T0067",
+      "skill_id": "SKfe50f7b65b",
+      "name": "firewall configuration",
+      "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
+      "topic_id": "T0011",
       "topic_membership": "core",
-      "iwa_id": "4.A.2.b.2.f",
-      "support": 10,
-      "lift": 1.7243,
-      "link_scope": "all_roles"
-     },
-     {
-      "skill_id": "SKe3d32170fe",
-      "name": "database administration",
-      "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
-      "topic_id": "T0211",
-      "topic_membership": "loose",
-      "iwa_id": "4.A.2.b.2.f",
-      "support": 9,
-      "lift": 3.4917,
-      "link_scope": "all_roles"
-     },
-     {
-      "skill_id": "SK2a07432b1b",
-      "name": "DBT",
-      "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
-      "topic_id": "T0205",
-      "topic_membership": "loose",
-      "iwa_id": "4.A.2.b.2.f",
-      "support": 9,
-      "lift": 3.0363,
-      "link_scope": "all_roles"
-     },
-     {
-      "skill_id": "SKe3002c99d2",
-      "name": "data architecture",
-      "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
-      "topic_id": null,
-      "topic_membership": "noise",
-      "iwa_id": "4.A.2.b.2.f",
-      "support": 8,
-      "lift": 2.9559,
-      "link_scope": "all_roles"
-     },
-     {
-      "skill_id": "SK1eba822ba8",
-      "name": "database tuning",
-      "esco_id": null,
-      "topic_id": "T0216",
-      "topic_membership": "core",
-      "iwa_id": "4.A.2.b.2.f",
+      "iwa_id": "4.A.3.b.1.c",
       "support": 7,
-      "lift": 5.4315,
+      "lift": 3.463,
       "link_scope": "all_roles"
      },
      {
-      "skill_id": "SK1342730d66",
-      "name": "Data Lake",
-      "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
-      "topic_id": "T0263",
-      "topic_membership": "edge",
-      "iwa_id": "4.A.2.b.2.f",
-      "support": 7,
-      "lift": 3.621,
-      "link_scope": "all_roles"
-     },
-     {
-      "skill_id": "SKdb7e4b6b30",
-      "name": "schema design",
-      "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
-      "topic_id": "T0213",
-      "topic_membership": "edge",
-      "iwa_id": "4.A.2.b.2.f",
-      "support": 6,
-      "lift": 4.6556,
-      "link_scope": "all_roles"
-     },
-     {
-      "skill_id": "SKc6d7df236e",
-      "name": "RDBMS",
+      "skill_id": "SKa652fa531b",
+      "name": "network configuration",
       "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
       "topic_id": null,
       "topic_membership": "noise",
-      "iwa_id": "4.A.2.b.2.f",
-      "support": 6,
-      "lift": 3.1037,
+      "iwa_id": "4.A.3.b.1.c",
+      "support": 7,
+      "lift": 3.0301,
       "link_scope": "all_roles"
      },
      {
-      "skill_id": "SK9bf6bed9f8",
-      "name": "data quality",
+      "skill_id": "SKf9589c34c6",
+      "name": "network equipment configuration",
       "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
-      "topic_id": "T0128",
-      "topic_membership": "core",
-      "iwa_id": "4.A.2.b.2.f",
-      "support": 6,
-      "lift": 1.7906,
-      "link_scope": "all_roles"
-     },
-     {
-      "skill_id": "SKab54d1d43d",
-      "name": "Azure Data Factory",
-      "esco_id": null,
-      "topic_id": "T0144",
-      "topic_membership": "edge",
-      "iwa_id": "4.A.2.b.2.f",
-      "support": 6,
-      "lift": 1.7243,
-      "link_scope": "all_roles"
-     },
-     {
-      "skill_id": "SK75ad8fdc0b",
-      "name": "data extraction",
-      "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
-      "topic_id": "T0255",
-      "topic_membership": "edge",
-      "iwa_id": "4.A.3.b.2.f",
+      "topic_id": null,
+      "topic_membership": "noise",
+      "iwa_id": "4.A.3.b.1.c",
       "support": 5,
-      "lift": 1.305,
+      "lift": 6.9259,
+      "link_scope": "all_roles"
+     },
+     {
+      "skill_id": "SK3bf875b6cc",
+      "name": "load balancers",
+      "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
+      "topic_id": "T0078",
+      "topic_membership": "loose",
+      "iwa_id": "4.A.3.b.1.c",
+      "support": 5,
+      "lift": 2.3086,
+      "link_scope": "all_roles"
+     },
+     {
+      "skill_id": "SKf3e7cf5a7c",
+      "name": "troubleshooting",
+      "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
+      "topic_id": "T0140",
+      "topic_membership": "core",
+      "iwa_id": "4.A.3.b.1.d",
+      "support": 220,
+      "lift": 2.9599,
+      "link_scope": "all_roles"
+     }
+    ],
+    "common_for_role": [
+     {
+      "skill_id": "SKefac6f62c3",
+      "name": "collaboration",
+      "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
+      "topic_id": "T0253",
+      "topic_membership": "edge",
+      "share": 0.3094,
+      "n_found": 56,
+      "n_postings": 181,
+      "borderline": false
+     },
+     {
+      "skill_id": "SK60c58ad2ef",
+      "name": "communication",
+      "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
+      "topic_id": "T0262",
+      "topic_membership": "edge",
+      "share": 0.2983,
+      "n_found": 54,
+      "n_postings": 181,
+      "borderline": false
+     },
+     {
+      "skill_id": "SK19e24920b0",
+      "name": "firewalls",
+      "esco_id": null,
+      "topic_id": "T0011",
+      "topic_membership": "core",
+      "share": 0.2597,
+      "n_found": 47,
+      "n_postings": 181,
+      "borderline": true
+     }
+    ],
+    "company_standard": "Pending",
+    "added_by_user": [],
+    "thresholds": {
+     "common_share": 0.25,
+     "min_postings_cell": 30,
+     "link_min_support": 5,
+     "cross_role_min_role_postings": 3
+    }
+   }
+  }
+ },
+ {
+  "step": "2d role page: paralegal-legal-assistant",
+  "persona": "hm",
+  "method": "GET",
+  "path": "/roles/paralegal-legal-assistant/tasks",
+  "params": {
+   "seniority": "all",
+   "limit": 3
+  },
+  "body": null,
+  "status": 200,
+  "response": {
+   "taxonomy_version": "v1",
+   "provenance": "real_pipeline",
+   "data": {
+    "role_id": "paralegal-legal-assistant",
+    "seniority": "all",
+    "common_share": 0.25,
+    "groups": [
+     {
+      "iwa_id": "4.A.3.b.6.n",
+      "iwa": "Prepare legal or regulatory documents.",
+      "gwa": "Documenting/Recording Information",
+      "share": 0.5121,
+      "n_found": 106,
+      "n_postings": 207,
+      "common": true,
+      "borderline": false,
+      "level": "role",
+      "representative_tasks": [
+       {
+        "wording": "<task wording>",
+        "mentions": 24,
+        "postings": 20
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 5,
+        "postings": 5
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 5,
+        "postings": 5
+       }
+      ]
+     },
+     {
+      "iwa_id": "4.A.4.a.2.i",
+      "iwa": "Discuss legal matters with clients, disputants, or legal professionals or staff.",
+      "gwa": "Communicating with Supervisors, Peers, or Subordinates",
+      "share": 0.4976,
+      "n_found": 103,
+      "n_postings": 207,
+      "common": true,
+      "borderline": false,
+      "level": "role",
+      "representative_tasks": [
+       {
+        "wording": "<task wording>",
+        "mentions": 4,
+        "postings": 4
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 4,
+        "postings": 1
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 3,
+        "postings": 3
+       }
+      ]
+     },
+     {
+      "iwa_id": "4.A.2.a.4.h",
+      "iwa": "Research laws, precedents, or other legal data.",
+      "gwa": "Analyzing Data or Information",
+      "share": 0.4928,
+      "n_found": 102,
+      "n_postings": 207,
+      "common": true,
+      "borderline": false,
+      "level": "role",
+      "representative_tasks": [
+       {
+        "wording": "<task wording>",
+        "mentions": 14,
+        "postings": 12
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 13,
+        "postings": 13
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 10,
+        "postings": 10
+       }
+      ]
+     }
+    ]
+   }
+  }
+ },
+ {
+  "step": "2d skills in sections: paralegal-legal-assistant",
+  "persona": "hm",
+  "method": "POST",
+  "path": "/requirements/suggest",
+  "params": null,
+  "body": {
+   "role_id": "paralegal-legal-assistant",
+   "seniority": "all",
+   "iwa_ids": [
+    "4.A.4.a.2.i",
+    "4.A.2.a.4.h"
+   ]
+  },
+  "status": 200,
+  "response": {
+   "taxonomy_version": "v1",
+   "provenance": "real_pipeline",
+   "data": {
+    "role_id": "paralegal-legal-assistant",
+    "seniority": "all",
+    "level": "role",
+    "needed_for_tasks": [
+     {
+      "skill_id": "SK84c01ea729",
+      "name": "trial preparation",
+      "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
+      "topic_id": "T0294",
+      "topic_membership": "edge",
+      "iwa_id": "4.A.2.a.4.h",
+      "support": 23,
+      "lift": 1.3014,
       "link_scope": "role"
      },
      {
-      "skill_id": "SKf7d0be2d22",
-      "name": "data strategy",
+      "skill_id": "SK9c2e4b5586",
+      "name": "pleading drafting",
       "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
-      "topic_id": "T0244",
-      "topic_membership": "loose",
-      "iwa_id": "4.A.3.b.2.f",
-      "support": 7,
-      "lift": 1.6354,
-      "link_scope": "all_roles"
+      "topic_id": "T0318",
+      "topic_membership": "edge",
+      "iwa_id": "4.A.2.a.4.h",
+      "support": 22,
+      "lift": 1.2448,
+      "link_scope": "role"
      },
      {
-      "skill_id": "SKbe666c746e",
-      "name": "requirements gathering",
+      "skill_id": "SK3c6c7cd4d5",
+      "name": "discovery drafting",
       "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
-      "topic_id": "T0025",
+      "topic_id": "T0237",
       "topic_membership": "core",
-      "iwa_id": "4.A.4.a.2.h",
-      "support": 31,
-      "lift": 2.1413,
-      "link_scope": "all_roles"
-     },
-     {
-      "skill_id": "SK28edd54889",
-      "name": "code reviews",
-      "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
-      "topic_id": "T0028",
-      "topic_membership": "edge",
-      "iwa_id": "4.A.4.a.2.h",
+      "iwa_id": "4.A.2.a.4.h",
       "support": 12,
-      "lift": 2.0404,
+      "lift": 1.4853,
+      "link_scope": "role"
+     },
+     {
+      "skill_id": "SK2b793bd28c",
+      "name": "exhibit preparation",
+      "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
+      "topic_id": null,
+      "topic_membership": "noise",
+      "iwa_id": "4.A.2.a.4.h",
+      "support": 11,
+      "lift": 1.556,
+      "link_scope": "role"
+     },
+     {
+      "skill_id": "SKc138f7db2c",
+      "name": "discovery request drafting",
+      "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
+      "topic_id": "T0237",
+      "topic_membership": "core",
+      "iwa_id": "4.A.2.a.4.h",
+      "support": 8,
+      "lift": 1.4403,
+      "link_scope": "role"
+     },
+     {
+      "skill_id": "SK0597ee01c6",
+      "name": "witness list preparation",
+      "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
+      "topic_id": "T0295",
+      "topic_membership": "core",
+      "iwa_id": "4.A.2.a.4.h",
+      "support": 5,
+      "lift": 1.9804,
+      "link_scope": "role"
+     },
+     {
+      "skill_id": "SK9da1362ac6",
+      "name": "trial exhibit preparation",
+      "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
+      "topic_id": "T0295",
+      "topic_membership": "core",
+      "iwa_id": "4.A.2.a.4.h",
+      "support": 5,
+      "lift": 1.9804,
+      "link_scope": "role"
+     },
+     {
+      "skill_id": "SKf4389a1f8f",
+      "name": "trial binder preparation",
+      "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
+      "topic_id": "T0295",
+      "topic_membership": "edge",
+      "iwa_id": "4.A.2.a.4.h",
+      "support": 5,
+      "lift": 1.6503,
+      "link_scope": "role"
+     },
+     {
+      "skill_id": "SK9f6c1ecc6a",
+      "name": "motion drafting",
+      "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
+      "topic_id": "T0254",
+      "topic_membership": "core",
+      "iwa_id": "4.A.2.a.4.h",
+      "support": 54,
+      "lift": 4.6824,
       "link_scope": "all_roles"
      },
      {
-      "skill_id": "SK7f106cfbc2",
-      "name": "unit testing",
-      "esco_id": null,
-      "topic_id": "T0127",
+      "skill_id": "SK4b573888bf",
+      "name": "legal research",
+      "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
+      "topic_id": "T0305",
       "topic_membership": "edge",
-      "iwa_id": "4.A.4.a.2.h",
+      "iwa_id": "4.A.2.a.4.h",
+      "support": 42,
+      "lift": 1.5801,
+      "link_scope": "all_roles"
+     },
+     {
+      "skill_id": "SKc2c45258cc",
+      "name": "discovery",
+      "esco_id": null,
+      "topic_id": "T0237",
+      "topic_membership": "core",
+      "iwa_id": "4.A.2.a.4.h",
+      "support": 22,
+      "lift": 3.0672,
+      "link_scope": "all_roles"
+     },
+     {
+      "skill_id": "SK39617f38cb",
+      "name": "pleading preparation",
+      "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
+      "topic_id": "T0318",
+      "topic_membership": "edge",
+      "iwa_id": "4.A.2.a.4.h",
+      "support": 16,
+      "lift": 4.7402,
+      "link_scope": "all_roles"
+     },
+     {
+      "skill_id": "SKf5e506ab9a",
+      "name": "litigation",
+      "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
+      "topic_id": "T0238",
+      "topic_membership": "edge",
+      "iwa_id": "4.A.2.a.4.h",
+      "support": 16,
+      "lift": 1.9282,
+      "link_scope": "all_roles"
+     },
+     {
+      "skill_id": "SK4d525f04fb",
+      "name": "brief drafting",
+      "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
+      "topic_id": "T0315",
+      "topic_membership": "loose",
+      "iwa_id": "4.A.2.a.4.h",
+      "support": 15,
+      "lift": 3.1369,
+      "link_scope": "all_roles"
+     },
+     {
+      "skill_id": "SKcdaea0d384",
+      "name": "e-filing",
+      "esco_id": null,
+      "topic_id": "T0126",
+      "topic_membership": "edge",
+      "iwa_id": "4.A.2.a.4.h",
+      "support": 10,
+      "lift": 2.7347,
+      "link_scope": "all_roles"
+     },
+     {
+      "skill_id": "SKd190bcbc81",
+      "name": "correspondence drafting",
+      "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
+      "topic_id": null,
+      "topic_membership": "noise",
+      "iwa_id": "4.A.2.a.4.h",
+      "support": 10,
+      "lift": 2.2936,
+      "link_scope": "all_roles"
+     },
+     {
+      "skill_id": "SK905a393bfc",
+      "name": "case management",
+      "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
+      "topic_id": "T0166",
+      "topic_membership": "core",
+      "iwa_id": "4.A.2.a.4.h",
+      "support": 10,
+      "lift": 1.5457,
+      "link_scope": "all_roles"
+     },
+     {
+      "skill_id": "SK0bf4da0255",
+      "name": "settlement negotiation",
+      "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
+      "topic_id": "T0298",
+      "topic_membership": "loose",
+      "iwa_id": "4.A.2.a.4.h",
+      "support": 8,
+      "lift": 1.9615,
+      "link_scope": "all_roles"
+     },
+     {
+      "skill_id": "SK08c2b3f1b5",
+      "name": "discovery response drafting",
+      "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
+      "topic_id": "T0237",
+      "topic_membership": "core",
+      "iwa_id": "4.A.2.a.4.h",
       "support": 7,
-      "lift": 2.3209,
+      "lift": 4.1477,
+      "link_scope": "all_roles"
+     },
+     {
+      "skill_id": "SK89b1fd589f",
+      "name": "deposition preparation",
+      "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
+      "topic_id": "T0280",
+      "topic_membership": "core",
+      "iwa_id": "4.A.2.a.4.h",
+      "support": 7,
+      "lift": 3.8286,
+      "link_scope": "all_roles"
+     },
+     {
+      "skill_id": "SKfb50cd6f8b",
+      "name": "motion preparation",
+      "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
+      "topic_id": "T0254",
+      "topic_membership": "core",
+      "iwa_id": "4.A.2.a.4.h",
+      "support": 7,
+      "lift": 3.1107,
+      "link_scope": "all_roles"
+     },
+     {
+      "skill_id": "SKb7404d3573",
+      "name": "affidavit drafting",
+      "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
+      "topic_id": null,
+      "topic_membership": "noise",
+      "iwa_id": "4.A.2.a.4.h",
+      "support": 6,
+      "lift": 3.8783,
+      "link_scope": "all_roles"
+     },
+     {
+      "skill_id": "SK9c2e4b5586",
+      "name": "pleading drafting",
+      "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
+      "topic_id": "T0318",
+      "topic_membership": "edge",
+      "iwa_id": "4.A.4.a.2.i",
+      "support": 19,
+      "lift": 1.5126,
+      "link_scope": "all_roles"
+     },
+     {
+      "skill_id": "SKf5e506ab9a",
+      "name": "litigation",
+      "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
+      "topic_id": "T0238",
+      "topic_membership": "edge",
+      "iwa_id": "4.A.4.a.2.i",
+      "support": 13,
+      "lift": 1.4208,
+      "link_scope": "all_roles"
+     },
+     {
+      "skill_id": "SK0bf4da0255",
+      "name": "settlement negotiation",
+      "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
+      "topic_id": "T0298",
+      "topic_membership": "loose",
+      "iwa_id": "4.A.4.a.2.i",
+      "support": 10,
+      "lift": 2.2235,
+      "link_scope": "all_roles"
+     },
+     {
+      "skill_id": "SK676e5cdd69",
+      "name": "client communication",
+      "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
+      "topic_id": "T0233",
+      "topic_membership": "core",
+      "iwa_id": "4.A.4.a.2.i",
+      "support": 8,
+      "lift": 3.0345,
+      "link_scope": "all_roles"
+     },
+     {
+      "skill_id": "SK51b876503f",
+      "name": "mediation",
+      "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
+      "topic_id": "T0251",
+      "topic_membership": "core",
+      "iwa_id": "4.A.4.a.2.i",
+      "support": 8,
+      "lift": 1.8424,
+      "link_scope": "all_roles"
+     }
+    ],
+    "common_for_role": [
+     {
+      "skill_id": "SK7cb06027e8",
+      "name": "organization",
+      "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
+      "topic_id": "T0253",
+      "topic_membership": "loose",
+      "share": 0.5652,
+      "n_found": 117,
+      "n_postings": 207,
+      "borderline": false
+     },
+     {
+      "skill_id": "SKebe0b74928",
+      "name": "written communication",
+      "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
+      "topic_id": "T0262",
+      "topic_membership": "edge",
+      "share": 0.4203,
+      "n_found": 87,
+      "n_postings": 207,
+      "borderline": false
+     },
+     {
+      "skill_id": "SKbc7c7e9c9a",
+      "name": "Microsoft Office",
+      "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
+      "topic_id": "T0125",
+      "topic_membership": "core",
+      "share": 0.3285,
+      "n_found": 68,
+      "n_postings": 207,
+      "borderline": false
+     },
+     {
+      "skill_id": "SK11a8825d67",
+      "name": "verbal communication",
+      "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
+      "topic_id": "T0262",
+      "topic_membership": "edge",
+      "share": 0.3188,
+      "n_found": 66,
+      "n_postings": 207,
+      "borderline": false
+     },
+     {
+      "skill_id": "SK645563ff75",
+      "name": "Word",
+      "esco_id": null,
+      "topic_id": "T0125",
+      "topic_membership": "edge",
+      "share": 0.314,
+      "n_found": 65,
+      "n_postings": 207,
+      "borderline": false
+     },
+     {
+      "skill_id": "SK60c58ad2ef",
+      "name": "communication",
+      "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
+      "topic_id": "T0262",
+      "topic_membership": "edge",
+      "share": 0.2947,
+      "n_found": 61,
+      "n_postings": 207,
+      "borderline": false
+     },
+     {
+      "skill_id": "SKe244534b22",
+      "name": "Excel",
+      "esco_id": null,
+      "topic_id": null,
+      "topic_membership": "noise",
+      "share": 0.2899,
+      "n_found": 60,
+      "n_postings": 207,
+      "borderline": true
+     },
+     {
+      "skill_id": "SKf14093117a",
+      "name": "prioritization",
+      "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
+      "topic_id": "T0202",
+      "topic_membership": "edge",
+      "share": 0.285,
+      "n_found": 59,
+      "n_postings": 207,
+      "borderline": true
+     },
+     {
+      "skill_id": "SKbe582e5d5f",
+      "name": "multitasking",
+      "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
+      "topic_id": "T0179",
+      "topic_membership": "edge",
+      "share": 0.2754,
+      "n_found": 57,
+      "n_postings": 207,
+      "borderline": true
+     }
+    ],
+    "company_standard": "Pending",
+    "added_by_user": [],
+    "thresholds": {
+     "common_share": 0.25,
+     "min_postings_cell": 30,
+     "link_min_support": 5,
+     "cross_role_min_role_postings": 3
+    }
+   }
+  }
+ },
+ {
+  "step": "2e role page: data-scientist",
+  "persona": "hm",
+  "method": "GET",
+  "path": "/roles/data-scientist/tasks",
+  "params": {
+   "seniority": "all",
+   "limit": 3
+  },
+  "body": null,
+  "status": 200,
+  "response": {
+   "taxonomy_version": "v1",
+   "provenance": "real_pipeline",
+   "data": {
+    "role_id": "data-scientist",
+    "seniority": "all",
+    "common_share": 0.25,
+    "groups": [
+     {
+      "iwa_id": "4.A.2.a.4.g",
+      "iwa": "Analyze data to improve operations.",
+      "gwa": "Analyzing Data or Information",
+      "share": 0.685,
+      "n_found": 87,
+      "n_postings": 127,
+      "common": true,
+      "borderline": false,
+      "level": "role",
+      "representative_tasks": [
+       {
+        "wording": "<task wording>",
+        "mentions": 10,
+        "postings": 10
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 8,
+        "postings": 8
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 7,
+        "postings": 7
+       }
+      ]
+     },
+     {
+      "iwa_id": "4.A.3.b.2.f",
+      "iwa": "Develop operational or technical procedures or standards.",
+      "gwa": "Drafting, Laying Out, and Specifying Technical Devices, Parts, and Equipment",
+      "share": 0.5354,
+      "n_found": 68,
+      "n_postings": 127,
+      "common": true,
+      "borderline": false,
+      "level": "role",
+      "representative_tasks": [
+       {
+        "wording": "<task wording>",
+        "mentions": 2,
+        "postings": 2
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 2,
+        "postings": 2
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 2,
+        "postings": 2
+       }
+      ]
+     },
+     {
+      "iwa_id": "4.A.2.a.4.d",
+      "iwa": "Analyze scientific or applied data using mathematical principles.",
+      "gwa": "Analyzing Data or Information",
+      "share": 0.5276,
+      "n_found": 67,
+      "n_postings": 127,
+      "common": true,
+      "borderline": false,
+      "level": "role",
+      "representative_tasks": [
+       {
+        "wording": "<task wording>",
+        "mentions": 4,
+        "postings": 4
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 3,
+        "postings": 3
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 3,
+        "postings": 3
+       }
+      ]
+     }
+    ]
+   }
+  }
+ },
+ {
+  "step": "2e skills in sections: data-scientist",
+  "persona": "hm",
+  "method": "POST",
+  "path": "/requirements/suggest",
+  "params": null,
+  "body": {
+   "role_id": "data-scientist",
+   "seniority": "all",
+   "iwa_ids": [
+    "4.A.2.a.4.g",
+    "4.A.3.b.2.f"
+   ]
+  },
+  "status": 200,
+  "response": {
+   "taxonomy_version": "v1",
+   "provenance": "real_pipeline",
+   "data": {
+    "role_id": "data-scientist",
+    "seniority": "all",
+    "level": "role",
+    "needed_for_tasks": [
+     {
+      "skill_id": "SK13cae7a51a",
+      "name": "data analysis",
+      "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
+      "topic_id": "T0223",
+      "topic_membership": "loose",
+      "iwa_id": "4.A.2.a.4.g",
+      "support": 36,
+      "lift": 1.6372,
+      "link_scope": "all_roles"
+     },
+     {
+      "skill_id": "SKdad3b4d79f",
+      "name": "machine learning",
+      "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
+      "topic_id": "T0094",
+      "topic_membership": "edge",
+      "iwa_id": "4.A.2.a.4.g",
+      "support": 27,
+      "lift": 1.3317,
+      "link_scope": "all_roles"
+     },
+     {
+      "skill_id": "SK05f109ba0c",
+      "name": "machine learning models",
+      "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
+      "topic_id": "T0094",
+      "topic_membership": "edge",
+      "iwa_id": "4.A.2.a.4.g",
+      "support": 12,
+      "lift": 4.0021,
+      "link_scope": "all_roles"
+     },
+     {
+      "skill_id": "SKaa2feaf390",
+      "name": "predictive modeling",
+      "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
+      "topic_id": "T0223",
+      "topic_membership": "loose",
+      "iwa_id": "4.A.2.a.4.g",
+      "support": 11,
+      "lift": 1.8343,
+      "link_scope": "all_roles"
+     },
+     {
+      "skill_id": "SK2d1831e7c2",
+      "name": "statistical methods",
+      "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
+      "topic_id": "T0223",
+      "topic_membership": "edge",
+      "iwa_id": "4.A.2.a.4.g",
+      "support": 7,
+      "lift": 2.1316,
+      "link_scope": "all_roles"
+     },
+     {
+      "skill_id": "SKfbcf9d9a88",
+      "name": "feature engineering",
+      "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
+      "topic_id": "T0087",
+      "topic_membership": "loose",
+      "iwa_id": "4.A.2.a.4.g",
+      "support": 5,
+      "lift": 1.9455,
       "link_scope": "all_roles"
      }
     ],
@@ -1032,9 +1716,9 @@
       "esco_id": null,
       "topic_id": "T0320",
       "topic_membership": "core",
-      "share": 0.7321,
-      "n_found": 153,
-      "n_postings": 209,
+      "share": 0.8268,
+      "n_found": 105,
+      "n_postings": 127,
       "borderline": false
      },
      {
@@ -1043,9 +1727,9 @@
       "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
       "topic_id": "T0211",
       "topic_membership": "edge",
-      "share": 0.6651,
-      "n_found": 139,
-      "n_postings": 209,
+      "share": 0.5669,
+      "n_found": 72,
+      "n_postings": 127,
       "borderline": false
      },
      {
@@ -1054,20 +1738,20 @@
       "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
       "topic_id": "T0253",
       "topic_membership": "edge",
-      "share": 0.512,
-      "n_found": 107,
-      "n_postings": 209,
+      "share": 0.5669,
+      "n_found": 72,
+      "n_postings": 127,
       "borderline": false
      },
      {
-      "skill_id": "SK55357933a7",
-      "name": "AWS",
-      "esco_id": null,
-      "topic_id": "T0197",
-      "topic_membership": "core",
-      "share": 0.378,
-      "n_found": 79,
-      "n_postings": 209,
+      "skill_id": "SK4dc7c9ec43",
+      "name": "R",
+      "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
+      "topic_id": null,
+      "topic_membership": "noise",
+      "share": 0.5433,
+      "n_found": 69,
+      "n_postings": 127,
       "borderline": false
      },
      {
@@ -1076,42 +1760,20 @@
       "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
       "topic_id": "T0262",
       "topic_membership": "edge",
-      "share": 0.3254,
-      "n_found": 68,
-      "n_postings": 209,
+      "share": 0.4488,
+      "n_found": 57,
+      "n_postings": 127,
       "borderline": false
      },
      {
-      "skill_id": "SK7187dadeaa",
-      "name": "Spark",
+      "skill_id": "SK0e09645951",
+      "name": "problem-solving",
       "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
-      "topic_id": null,
-      "topic_membership": "noise",
-      "share": 0.3254,
-      "n_found": 68,
-      "n_postings": 209,
-      "borderline": false
-     },
-     {
-      "skill_id": "SKb0c5516f28",
-      "name": "Snowflake",
-      "esco_id": null,
-      "topic_id": "T0134",
-      "topic_membership": "edge",
-      "share": 0.2919,
-      "n_found": 61,
-      "n_postings": 209,
-      "borderline": false
-     },
-     {
-      "skill_id": "SK23524be9db",
-      "name": "Java",
-      "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
-      "topic_id": "T0320",
+      "topic_id": "T0175",
       "topic_membership": "core",
-      "share": 0.2536,
-      "n_found": 53,
-      "n_postings": 209,
+      "share": 0.2598,
+      "n_found": 33,
+      "n_postings": 127,
       "borderline": true
      }
     ],
@@ -1133,8 +1795,8 @@
   "path": "/requisitions",
   "params": null,
   "body": {
-   "title": "Senior Data Engineer",
-   "role_id": "data-engineer",
+   "title": "Senior Systems Administrator",
+   "role_id": "systems-network-admin",
    "seniority": "all"
   },
   "status": 201,
@@ -1143,8 +1805,8 @@
    "provenance": "app_state",
    "data": {
     "req_id": "<uuid>",
-    "title": "Senior Data Engineer",
-    "role_id": "data-engineer",
+    "title": "Senior Systems Administrator",
+    "role_id": "systems-network-admin",
     "seniority": "all",
     "taxonomy_version": "v1",
     "status": "Draft",
@@ -1168,55 +1830,55 @@
    "items": [
     {
      "kind": "task",
-     "ref_id": "4.A.3.b.2.f",
+     "ref_id": "4.A.3.b.1.c",
      "source": "posting_data",
      "reason": "common task group for the role"
     },
     {
      "kind": "task",
-     "ref_id": "4.A.2.b.2.f",
+     "ref_id": "4.A.4.b.6.d",
      "source": "posting_data",
      "reason": "common task group for the role"
     },
     {
      "kind": "task",
-     "ref_id": "4.A.4.a.2.h",
+     "ref_id": "4.A.3.b.1.d",
      "source": "posting_data",
      "reason": "common task group for the role"
     },
     {
      "kind": "skill",
-     "ref_id": "SK95bf1454de",
+     "ref_id": "SKe037d2f03d",
      "source": "posting_data",
-     "reason": "linked to: Design databases."
+     "reason": "linked to: Set up computer systems, networks, or other information systems."
     },
     {
      "kind": "skill",
-     "ref_id": "SK2c41d2440c",
+     "ref_id": "SK3fe17355b4",
      "source": "posting_data",
-     "reason": "linked to: Design databases."
+     "reason": "linked to: Set up computer systems, networks, or other information systems."
     },
     {
      "kind": "skill",
-     "ref_id": "SK7bfc3c21d7",
+     "ref_id": "SK3ed79aa6d5",
      "source": "posting_data",
-     "reason": "linked to: Design databases."
+     "reason": "linked to: Set up computer systems, networks, or other information systems."
     },
     {
      "kind": "skill",
-     "ref_id": "SK1d006111f1",
+     "ref_id": "SK273798b0e5",
      "source": "posting_data",
-     "reason": "linked to: Design databases."
+     "reason": "linked to: Set up computer systems, networks, or other information systems."
     },
     {
      "kind": "skill",
-     "ref_id": "SK4235227b51",
+     "ref_id": "SKefac6f62c3",
      "source": "posting_data",
      "reason": "common for the role"
     },
     {
      "kind": "skill",
-     "ref_id": "SKdb1dfd45b1",
+     "ref_id": "SK60c58ad2ef",
      "source": "posting_data",
      "reason": "common for the role"
     }
@@ -1228,8 +1890,8 @@
    "provenance": "app_state",
    "data": {
     "req_id": "<uuid>",
-    "title": "Senior Data Engineer",
-    "role_id": "data-engineer",
+    "title": "Senior Systems Administrator",
+    "role_id": "systems-network-admin",
     "seniority": "all",
     "taxonomy_version": "v1",
     "status": "Draft",
@@ -1241,8 +1903,8 @@
     "items": [
      {
       "kind": "task",
-      "ref_id": "4.A.3.b.2.f",
-      "name": "Develop operational or technical procedures or standards.",
+      "ref_id": "4.A.3.b.1.c",
+      "name": "Set up computer systems, networks, or other information systems.",
       "source": "posting_data",
       "section": null,
       "reason": "common task group for the role",
@@ -1250,8 +1912,8 @@
      },
      {
       "kind": "task",
-      "ref_id": "4.A.2.b.2.f",
-      "name": "Design databases.",
+      "ref_id": "4.A.4.b.6.d",
+      "name": "Advise others on the design or use of technologies.",
       "source": "posting_data",
       "section": null,
       "reason": "common task group for the role",
@@ -1259,8 +1921,8 @@
      },
      {
       "kind": "task",
-      "ref_id": "4.A.4.a.2.h",
-      "name": "Communicate with others about specifications or project details.",
+      "ref_id": "4.A.3.b.1.d",
+      "name": "Resolve computer problems.",
       "source": "posting_data",
       "section": null,
       "reason": "common task group for the role",
@@ -1268,44 +1930,44 @@
      },
      {
       "kind": "skill",
-      "ref_id": "SK95bf1454de",
-      "name": "data pipelines",
+      "ref_id": "SKe037d2f03d",
+      "name": "network design",
       "source": "posting_data",
       "section": "needed_for_tasks",
-      "reason": "linked to: Design databases.",
+      "reason": "linked to: Set up computer systems, networks, or other information systems.",
       "position": 3
      },
      {
       "kind": "skill",
-      "ref_id": "SK2c41d2440c",
-      "name": "data modeling",
+      "ref_id": "SK3fe17355b4",
+      "name": "VPN",
       "source": "posting_data",
       "section": "needed_for_tasks",
-      "reason": "linked to: Design databases.",
+      "reason": "linked to: Set up computer systems, networks, or other information systems.",
       "position": 4
      },
      {
       "kind": "skill",
-      "ref_id": "SK7bfc3c21d7",
-      "name": "SQL Server",
+      "ref_id": "SK3ed79aa6d5",
+      "name": "LAN",
       "source": "posting_data",
       "section": "needed_for_tasks",
-      "reason": "linked to: Design databases.",
+      "reason": "linked to: Set up computer systems, networks, or other information systems.",
       "position": 5
      },
      {
       "kind": "skill",
-      "ref_id": "SK1d006111f1",
-      "name": "data warehousing",
+      "ref_id": "SK273798b0e5",
+      "name": "VMware",
       "source": "posting_data",
       "section": "needed_for_tasks",
-      "reason": "linked to: Design databases.",
+      "reason": "linked to: Set up computer systems, networks, or other information systems.",
       "position": 6
      },
      {
       "kind": "skill",
-      "ref_id": "SK4235227b51",
-      "name": "Python",
+      "ref_id": "SKefac6f62c3",
+      "name": "collaboration",
       "source": "posting_data",
       "section": "common_for_role",
       "reason": "common for the role",
@@ -1313,8 +1975,8 @@
      },
      {
       "kind": "skill",
-      "ref_id": "SKdb1dfd45b1",
-      "name": "SQL",
+      "ref_id": "SK60c58ad2ef",
+      "name": "communication",
       "source": "posting_data",
       "section": "common_for_role",
       "reason": "common for the role",
@@ -1330,7 +1992,7 @@
   "method": "GET",
   "path": "/skills",
   "params": {
-   "q": "airflow",
+   "q": "ansible",
    "limit": 3
   },
   "body": null,
@@ -1340,9 +2002,16 @@
    "provenance": "real_pipeline",
    "data": [
     {
-     "skill_id": "SKd6e3849969",
-     "name": "Airflow",
-     "esco_id": null,
+     "skill_id": "SKbef45157a4",
+     "name": "Ansible",
+     "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
+     "topic_id": null,
+     "topic_membership": "noise"
+    },
+    {
+     "skill_id": "SK5e2a42b0e3",
+     "name": "Ansible Tower",
+     "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
      "topic_id": null,
      "topic_membership": "noise"
     }
@@ -1360,55 +2029,55 @@
    "items": [
     {
      "kind": "task",
-     "ref_id": "4.A.3.b.2.f",
+     "ref_id": "4.A.3.b.1.c",
      "source": "posting_data",
      "reason": "common task group for the role"
     },
     {
      "kind": "task",
-     "ref_id": "4.A.2.b.2.f",
+     "ref_id": "4.A.4.b.6.d",
      "source": "posting_data",
      "reason": "common task group for the role"
     },
     {
      "kind": "task",
-     "ref_id": "4.A.4.a.2.h",
+     "ref_id": "4.A.3.b.1.d",
      "source": "posting_data",
      "reason": "common task group for the role"
     },
     {
      "kind": "skill",
-     "ref_id": "SK95bf1454de",
+     "ref_id": "SKe037d2f03d",
      "source": "posting_data",
-     "reason": "linked to: Design databases."
+     "reason": "linked to: Set up computer systems, networks, or other information systems."
     },
     {
      "kind": "skill",
-     "ref_id": "SK2c41d2440c",
+     "ref_id": "SK3fe17355b4",
      "source": "posting_data",
-     "reason": "linked to: Design databases."
+     "reason": "linked to: Set up computer systems, networks, or other information systems."
     },
     {
      "kind": "skill",
-     "ref_id": "SK7bfc3c21d7",
+     "ref_id": "SK3ed79aa6d5",
      "source": "posting_data",
-     "reason": "linked to: Design databases."
+     "reason": "linked to: Set up computer systems, networks, or other information systems."
     },
     {
      "kind": "skill",
-     "ref_id": "SK1d006111f1",
+     "ref_id": "SK273798b0e5",
      "source": "posting_data",
-     "reason": "linked to: Design databases."
+     "reason": "linked to: Set up computer systems, networks, or other information systems."
     },
     {
      "kind": "skill",
-     "ref_id": "SK4235227b51",
+     "ref_id": "SKefac6f62c3",
      "source": "posting_data",
      "reason": "common for the role"
     },
     {
      "kind": "skill",
-     "ref_id": "SKd6e3849969",
+     "ref_id": "SKbef45157a4",
      "source": "added_by_user",
      "reason": "team uses it"
     }
@@ -1420,8 +2089,8 @@
    "provenance": "app_state",
    "data": {
     "req_id": "<uuid>",
-    "title": "Senior Data Engineer",
-    "role_id": "data-engineer",
+    "title": "Senior Systems Administrator",
+    "role_id": "systems-network-admin",
     "seniority": "all",
     "taxonomy_version": "v1",
     "status": "Draft",
@@ -1433,8 +2102,8 @@
     "items": [
      {
       "kind": "task",
-      "ref_id": "4.A.3.b.2.f",
-      "name": "Develop operational or technical procedures or standards.",
+      "ref_id": "4.A.3.b.1.c",
+      "name": "Set up computer systems, networks, or other information systems.",
       "source": "posting_data",
       "section": null,
       "reason": "common task group for the role",
@@ -1442,8 +2111,8 @@
      },
      {
       "kind": "task",
-      "ref_id": "4.A.2.b.2.f",
-      "name": "Design databases.",
+      "ref_id": "4.A.4.b.6.d",
+      "name": "Advise others on the design or use of technologies.",
       "source": "posting_data",
       "section": null,
       "reason": "common task group for the role",
@@ -1451,8 +2120,8 @@
      },
      {
       "kind": "task",
-      "ref_id": "4.A.4.a.2.h",
-      "name": "Communicate with others about specifications or project details.",
+      "ref_id": "4.A.3.b.1.d",
+      "name": "Resolve computer problems.",
       "source": "posting_data",
       "section": null,
       "reason": "common task group for the role",
@@ -1460,44 +2129,44 @@
      },
      {
       "kind": "skill",
-      "ref_id": "SK95bf1454de",
-      "name": "data pipelines",
+      "ref_id": "SKe037d2f03d",
+      "name": "network design",
       "source": "posting_data",
       "section": "needed_for_tasks",
-      "reason": "linked to: Design databases.",
+      "reason": "linked to: Set up computer systems, networks, or other information systems.",
       "position": 3
      },
      {
       "kind": "skill",
-      "ref_id": "SK2c41d2440c",
-      "name": "data modeling",
+      "ref_id": "SK3fe17355b4",
+      "name": "VPN",
       "source": "posting_data",
       "section": "needed_for_tasks",
-      "reason": "linked to: Design databases.",
+      "reason": "linked to: Set up computer systems, networks, or other information systems.",
       "position": 4
      },
      {
       "kind": "skill",
-      "ref_id": "SK7bfc3c21d7",
-      "name": "SQL Server",
+      "ref_id": "SK3ed79aa6d5",
+      "name": "LAN",
       "source": "posting_data",
       "section": "needed_for_tasks",
-      "reason": "linked to: Design databases.",
+      "reason": "linked to: Set up computer systems, networks, or other information systems.",
       "position": 5
      },
      {
       "kind": "skill",
-      "ref_id": "SK1d006111f1",
-      "name": "data warehousing",
+      "ref_id": "SK273798b0e5",
+      "name": "VMware",
       "source": "posting_data",
       "section": "needed_for_tasks",
-      "reason": "linked to: Design databases.",
+      "reason": "linked to: Set up computer systems, networks, or other information systems.",
       "position": 6
      },
      {
       "kind": "skill",
-      "ref_id": "SK4235227b51",
-      "name": "Python",
+      "ref_id": "SKefac6f62c3",
+      "name": "collaboration",
       "source": "posting_data",
       "section": "common_for_role",
       "reason": "common for the role",
@@ -1505,8 +2174,8 @@
      },
      {
       "kind": "skill",
-      "ref_id": "SKd6e3849969",
-      "name": "Airflow",
+      "ref_id": "SKbef45157a4",
+      "name": "Ansible",
       "source": "added_by_user",
       "section": "added_by_user",
       "reason": "team uses it",
@@ -1532,8 +2201,8 @@
    "provenance": "app_state",
    "data": {
     "req_id": "<uuid>",
-    "title": "Senior Data Engineer",
-    "role_id": "data-engineer",
+    "title": "Senior Systems Administrator",
+    "role_id": "systems-network-admin",
     "seniority": "all",
     "taxonomy_version": "v1",
     "status": "With HR",
@@ -1558,8 +2227,8 @@
    "provenance": "app_state",
    "data": {
     "req_id": "<uuid>",
-    "title": "Senior Data Engineer",
-    "role_id": "data-engineer",
+    "title": "Senior Systems Administrator",
+    "role_id": "systems-network-admin",
     "seniority": "all",
     "taxonomy_version": "v1",
     "status": "With HR",
@@ -1571,8 +2240,8 @@
     "items": [
      {
       "kind": "task",
-      "ref_id": "4.A.3.b.2.f",
-      "name": "Develop operational or technical procedures or standards.",
+      "ref_id": "4.A.3.b.1.c",
+      "name": "Set up computer systems, networks, or other information systems.",
       "source": "posting_data",
       "section": null,
       "reason": "common task group for the role",
@@ -1580,8 +2249,8 @@
      },
      {
       "kind": "task",
-      "ref_id": "4.A.2.b.2.f",
-      "name": "Design databases.",
+      "ref_id": "4.A.4.b.6.d",
+      "name": "Advise others on the design or use of technologies.",
       "source": "posting_data",
       "section": null,
       "reason": "common task group for the role",
@@ -1589,8 +2258,8 @@
      },
      {
       "kind": "task",
-      "ref_id": "4.A.4.a.2.h",
-      "name": "Communicate with others about specifications or project details.",
+      "ref_id": "4.A.3.b.1.d",
+      "name": "Resolve computer problems.",
       "source": "posting_data",
       "section": null,
       "reason": "common task group for the role",
@@ -1598,44 +2267,44 @@
      },
      {
       "kind": "skill",
-      "ref_id": "SK95bf1454de",
-      "name": "data pipelines",
+      "ref_id": "SKe037d2f03d",
+      "name": "network design",
       "source": "posting_data",
       "section": "needed_for_tasks",
-      "reason": "linked to: Design databases.",
+      "reason": "linked to: Set up computer systems, networks, or other information systems.",
       "position": 3
      },
      {
       "kind": "skill",
-      "ref_id": "SK2c41d2440c",
-      "name": "data modeling",
+      "ref_id": "SK3fe17355b4",
+      "name": "VPN",
       "source": "posting_data",
       "section": "needed_for_tasks",
-      "reason": "linked to: Design databases.",
+      "reason": "linked to: Set up computer systems, networks, or other information systems.",
       "position": 4
      },
      {
       "kind": "skill",
-      "ref_id": "SK7bfc3c21d7",
-      "name": "SQL Server",
+      "ref_id": "SK3ed79aa6d5",
+      "name": "LAN",
       "source": "posting_data",
       "section": "needed_for_tasks",
-      "reason": "linked to: Design databases.",
+      "reason": "linked to: Set up computer systems, networks, or other information systems.",
       "position": 5
      },
      {
       "kind": "skill",
-      "ref_id": "SK1d006111f1",
-      "name": "data warehousing",
+      "ref_id": "SK273798b0e5",
+      "name": "VMware",
       "source": "posting_data",
       "section": "needed_for_tasks",
-      "reason": "linked to: Design databases.",
+      "reason": "linked to: Set up computer systems, networks, or other information systems.",
       "position": 6
      },
      {
       "kind": "skill",
-      "ref_id": "SK4235227b51",
-      "name": "Python",
+      "ref_id": "SKefac6f62c3",
+      "name": "collaboration",
       "source": "posting_data",
       "section": "common_for_role",
       "reason": "common for the role",
@@ -1643,8 +2312,8 @@
      },
      {
       "kind": "skill",
-      "ref_id": "SKd6e3849969",
-      "name": "Airflow",
+      "ref_id": "SKbef45157a4",
+      "name": "Ansible",
       "source": "added_by_user",
       "section": "added_by_user",
       "reason": "team uses it",
@@ -1663,7 +2332,7 @@
   "body": {
    "to": "Draft",
    "row_version": 4,
-   "note": "Please confirm the cloud skills."
+   "note": "Please confirm the network skills."
   },
   "status": 200,
   "response": {
@@ -1671,8 +2340,8 @@
    "provenance": "app_state",
    "data": {
     "req_id": "<uuid>",
-    "title": "Senior Data Engineer",
-    "role_id": "data-engineer",
+    "title": "Senior Systems Administrator",
+    "role_id": "systems-network-admin",
     "seniority": "all",
     "taxonomy_version": "v1",
     "status": "Draft",
@@ -1700,8 +2369,8 @@
    "provenance": "app_state",
    "data": {
     "req_id": "<uuid>",
-    "title": "Senior Data Engineer",
-    "role_id": "data-engineer",
+    "title": "Senior Systems Administrator",
+    "role_id": "systems-network-admin",
     "seniority": "all",
     "taxonomy_version": "v1",
     "status": "With HR",
@@ -1729,8 +2398,8 @@
    "provenance": "app_state",
    "data": {
     "req_id": "<uuid>",
-    "title": "Senior Data Engineer",
-    "role_id": "data-engineer",
+    "title": "Senior Systems Administrator",
+    "role_id": "systems-network-admin",
     "seniority": "all",
     "taxonomy_version": "v1",
     "status": "Approved",
@@ -1758,8 +2427,8 @@
    "provenance": "app_state",
    "data": {
     "req_id": "<uuid>",
-    "title": "Senior Data Engineer",
-    "role_id": "data-engineer",
+    "title": "Senior Systems Administrator",
+    "role_id": "systems-network-admin",
     "seniority": "all",
     "taxonomy_version": "v1",
     "status": "Sent to TA",
@@ -1795,7 +2464,7 @@
      "to": "Draft",
      "at": "<time>",
      "by": "HR Partner (sample)",
-     "note": "Please confirm the cloud skills."
+     "note": "Please confirm the network skills."
     },
     {
      "from": "Draft",
@@ -1835,8 +2504,8 @@
    "data": [
     {
      "req_id": "S-REQ-1",
-     "title": "Data Engineer (sample)",
-     "role_id": "data-engineer",
+     "title": "Systems Administrator (sample)",
+     "role_id": "systems-network-admin",
      "seniority": "all",
      "taxonomy_version": "v1",
      "status": "Posted",
@@ -1848,8 +2517,8 @@
     },
     {
      "req_id": "<uuid>",
-     "title": "Senior Data Engineer",
-     "role_id": "data-engineer",
+     "title": "Senior Systems Administrator",
+     "role_id": "systems-network-admin",
      "seniority": "all",
      "taxonomy_version": "v1",
      "status": "Sent to TA",
@@ -1900,64 +2569,64 @@
     "items": [
      {
       "kind": "task",
-      "ref_id": "4.A.3.b.2.f",
-      "name": "Develop operational or technical procedures or standards.",
-      "recognitions": 10,
-      "people": 10
-     },
-     {
-      "kind": "task",
-      "ref_id": "4.A.2.b.2.f",
-      "name": "Design databases.",
-      "recognitions": 5,
-      "people": 4
-     },
-     {
-      "kind": "task",
-      "ref_id": "4.A.4.a.2.h",
-      "name": "Communicate with others about specifications or project details.",
-      "recognitions": 4,
-      "people": 3
-     },
-     {
-      "kind": "skill",
-      "ref_id": "SK95bf1454de",
-      "name": "data pipelines",
-      "recognitions": 0,
-      "people": 0
-     },
-     {
-      "kind": "skill",
-      "ref_id": "SK2c41d2440c",
-      "name": "data modeling",
+      "ref_id": "4.A.3.b.1.c",
+      "name": "Set up computer systems, networks, or other information systems.",
       "recognitions": 3,
       "people": 3
      },
      {
+      "kind": "task",
+      "ref_id": "4.A.4.b.6.d",
+      "name": "Advise others on the design or use of technologies.",
+      "recognitions": 7,
+      "people": 6
+     },
+     {
+      "kind": "task",
+      "ref_id": "4.A.3.b.1.d",
+      "name": "Resolve computer problems.",
+      "recognitions": 12,
+      "people": 7
+     },
+     {
       "kind": "skill",
-      "ref_id": "SK7bfc3c21d7",
-      "name": "SQL Server",
+      "ref_id": "SKe037d2f03d",
+      "name": "network design",
       "recognitions": 0,
       "people": 0
      },
      {
       "kind": "skill",
-      "ref_id": "SK1d006111f1",
-      "name": "data warehousing",
+      "ref_id": "SK3fe17355b4",
+      "name": "VPN",
       "recognitions": 0,
       "people": 0
      },
      {
       "kind": "skill",
-      "ref_id": "SK4235227b51",
-      "name": "Python",
-      "recognitions": 9,
-      "people": 9
+      "ref_id": "SK3ed79aa6d5",
+      "name": "LAN",
+      "recognitions": 0,
+      "people": 0
      },
      {
       "kind": "skill",
-      "ref_id": "SKd6e3849969",
-      "name": "Airflow",
+      "ref_id": "SK273798b0e5",
+      "name": "VMware",
+      "recognitions": 0,
+      "people": 0
+     },
+     {
+      "kind": "skill",
+      "ref_id": "SKefac6f62c3",
+      "name": "collaboration",
+      "recognitions": 11,
+      "people": 10
+     },
+     {
+      "kind": "skill",
+      "ref_id": "SKbef45157a4",
+      "name": "Ansible",
       "recognitions": 0,
       "people": 0
      }
@@ -1984,24 +2653,22 @@
      {
       "candidate_label": "Candidate A",
       "reasons": [
-       "recognised for Design databases., 2 times",
-       "recognised for data modeling, 1 time",
-       "recognised for Python, 1 time"
+       "recognised for Advise others on the design or use of technologies., 2 times",
+       "recognised for Set up computer systems, networks, or other information systems., 1 time",
+       "recognised for Resolve computer problems., 1 time"
       ]
      },
      {
       "candidate_label": "Candidate B",
       "reasons": [
-       "recognised for Communicate with others about specifications or project details., 2 times",
-       "recognised for Python, 1 time",
-       "recognised for Develop operational or technical procedures or standards., 1 time"
+       "recognised for Resolve computer problems., 3 times"
       ]
      },
      {
       "candidate_label": "Candidate C",
       "reasons": [
-       "recognised for data modeling, 1 time",
-       "recognised for Design databases., 1 time"
+       "recognised for Resolve computer problems., 2 times",
+       "recognised for Advise others on the design or use of technologies., 1 time"
       ]
      }
     ]
@@ -2046,9 +2713,9 @@
    "data": [
     {
      "intro_id": "<uuid>",
-     "person_ref": "P-0019",
-     "req_title": "Senior Data Engineer",
-     "role_id": "data-engineer",
+     "person_ref": "P-0029",
+     "req_title": "Senior Systems Administrator",
+     "role_id": "systems-network-admin",
      "expires_at": "<time>",
      "simulated": true
     }
@@ -2094,25 +2761,23 @@
      {
       "candidate_label": "Candidate A",
       "reasons": [
-       "recognised for Design databases., 2 times",
-       "recognised for data modeling, 1 time",
-       "recognised for Python, 1 time"
+       "recognised for Advise others on the design or use of technologies., 2 times",
+       "recognised for Set up computer systems, networks, or other information systems., 1 time",
+       "recognised for Resolve computer problems., 1 time"
       ],
-      "name": "Morgan Ashford (sample)"
+      "name": "Casey Everly (sample)"
      },
      {
       "candidate_label": "Candidate B",
       "reasons": [
-       "recognised for Communicate with others about specifications or project details., 2 times",
-       "recognised for Python, 1 time",
-       "recognised for Develop operational or technical procedures or standards., 1 time"
+       "recognised for Resolve computer problems., 3 times"
       ]
      },
      {
       "candidate_label": "Candidate C",
       "reasons": [
-       "recognised for data modeling, 1 time",
-       "recognised for Design databases., 1 time"
+       "recognised for Resolve computer problems., 2 times",
+       "recognised for Advise others on the design or use of technologies., 1 time"
       ]
      }
     ]
@@ -2140,7 +2805,7 @@
      "status": "consented",
      "created_at": "<time>",
      "expires_at": "<time>",
-     "name": "Morgan Ashford (sample)"
+     "name": "Casey Everly (sample)"
     }
    ]
   }
@@ -2221,7 +2886,7 @@
   "params": null,
   "body": {
    "title": "",
-   "role_id": "data-engineer"
+   "role_id": "systems-network-admin"
   },
   "status": 422,
   "response": {

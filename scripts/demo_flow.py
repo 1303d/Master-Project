@@ -61,14 +61,20 @@ def run() -> list[dict]:
     f.call("1c who am I", "hm", "GET", "/users/me")
     # 2. role page: task groups and skills in their sections
     f.call("2a roles", "hm", "GET", "/roles")
-    tasks = f.call("2b role page: task groups", "hm", "GET", "/roles/data-engineer/tasks",
+    tasks = f.call("2b role page: task groups", "hm", "GET", "/roles/systems-network-admin/tasks",
                    params={"seniority": "all", "limit": 5})["data"]["groups"]
     iwa_ids = [t["iwa_id"] for t in tasks[:3]]
     sec = f.call("2c skills in sections for the chosen task groups", "hm", "POST", "/requirements/suggest",
-                 body={"role_id": "data-engineer", "seniority": "all", "iwa_ids": iwa_ids})["data"]
+                 body={"role_id": "systems-network-admin", "seniority": "all", "iwa_ids": iwa_ids})["data"]
+    # the other demo roles; paralegal uses groups 2-3 (group 1 lists contract skills; demo avoids contracts, E18)
+    for k, other, pick in (("2d", "paralegal-legal-assistant", slice(1, 3)), ("2e", "data-scientist", slice(0, 2))):
+        g = f.call(f"{k} role page: {other}", "hm", "GET", f"/roles/{other}/tasks",
+                   params={"seniority": "all", "limit": 3})["data"]["groups"]
+        f.call(f"{k} skills in sections: {other}", "hm", "POST", "/requirements/suggest",
+               body={"role_id": other, "seniority": "all", "iwa_ids": [x["iwa_id"] for x in g[pick]]})
     # 3. create the draft and save its items
     q = f.call("3a create draft", "hm", "POST", "/requisitions",
-               body={"title": "Senior Data Engineer", "role_id": "data-engineer", "seniority": "all"}, expect=201)["data"]
+               body={"title": "Senior Systems Administrator", "role_id": "systems-network-admin", "seniority": "all"}, expect=201)["data"]
     rid = q["req_id"]
     names = {t["iwa_id"]: t["iwa"] for t in tasks}
     items = [{"kind": "task", "ref_id": t, "source": "posting_data", "reason": "common task group for the role"}
@@ -80,7 +86,7 @@ def run() -> list[dict]:
     q = f.call("3b save items", "hm", "PUT", f"/requisitions/{rid}/items",
                body={"row_version": q["row_version"], "items": items})["data"]
     # 4. HM edits the items: drop one skill, add one of their own
-    found = f.call("4a search a skill to add", "hm", "GET", "/skills", params={"q": "airflow", "limit": 3})["data"]
+    found = f.call("4a search a skill to add", "hm", "GET", "/skills", params={"q": "ansible", "limit": 3})["data"]
     have = {i["ref_id"] for i in items}
     add = next(s["skill_id"] for s in found if s["skill_id"] not in have)
     items2 = items[:-1] + [{"kind": "skill", "ref_id": add, "source": "added_by_user", "reason": "team uses it"}]
@@ -91,7 +97,7 @@ def run() -> list[dict]:
                body={"to": "With HR", "row_version": q["row_version"]})["data"]
     f.call("5b HR opens it", "hr", "GET", f"/requisitions/{rid}")
     q = f.call("5c HR sends it back with a note", "hr", "POST", f"/requisitions/{rid}/transitions",
-               body={"to": "Draft", "row_version": q["row_version"], "note": "Please confirm the cloud skills."})["data"]
+               body={"to": "Draft", "row_version": q["row_version"], "note": "Please confirm the network skills."})["data"]
     q = f.call("5d HM resubmits", "hm", "POST", f"/requisitions/{rid}/transitions",
                body={"to": "With HR", "row_version": q["row_version"]})["data"]
     q = f.call("5e HR approves", "hr", "POST", f"/requisitions/{rid}/transitions",
@@ -121,7 +127,7 @@ def run() -> list[dict]:
            body={"to": "Approved", "row_version": 1}, expect=409)
     f.call("E3b move for another persona", "hm", "POST", f"/requisitions/{rid}/transitions",
            body={"to": "Posted", "row_version": 1}, expect=403)
-    f.call("E4 validation error", "hm", "POST", "/requisitions", body={"title": "", "role_id": "data-engineer"},
+    f.call("E4 validation error", "hm", "POST", "/requisitions", body={"title": "", "role_id": "systems-network-admin"},
            expect=422)
     f.call("E5 business validation", "hm", "POST", "/requisitions", body={"title": "X", "role_id": "nope"}, expect=422)
     f.call("E6 engagement for the seeded Posted requisition (sample)", "hm", "GET", "/engagement",
