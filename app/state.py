@@ -8,6 +8,7 @@ token is {TS} (SQLite: text, ISO-8601 UTC; Postgres: timestamptz).
 from __future__ import annotations
 
 import hashlib
+import json
 import os
 import sqlite3
 from datetime import datetime, timezone
@@ -44,8 +45,28 @@ def render(sql: str, dialect: str = "sqlite") -> str:
     return sql
 
 
+def file_sha(f: Path) -> str:
+    return hashlib.sha256(f.read_bytes().replace(b"\r\n", b"\n")).hexdigest()  # same on CRLF checkouts
+
+
+def check_frozen(folder: Path = MIGRATIONS) -> None:
+    """FROZEN.json lists pushed migrations with their sha256. Any edit (or a missing file) stops the runner, on every
+    database, fresh or not: a change after freezing must be a new NNNN_*.sql file."""
+    fz = folder / "FROZEN.json"
+    if not fz.exists():
+        return
+    for stem, sha in json.loads(fz.read_text(encoding="utf-8"))["frozen"].items():
+        f = folder / f"{stem}.sql"
+        if not f.exists():
+            raise MigrationError(f"frozen migration {f.name} is missing")
+        if file_sha(f) != sha:
+            raise MigrationError(f"frozen migration {f.name} was edited (sha256 differs from FROZEN.json); "
+                                 "revert it and add a new migration instead")
+
+
 def migrate(path: Path | str | None = None, folder: Path = MIGRATIONS) -> list[str]:
     """Apply missing migrations; return the versions applied now."""
+    check_frozen(folder)
     path = Path(path or db_path())
     path.parent.mkdir(parents=True, exist_ok=True)
     c = connect(path)
@@ -56,7 +77,7 @@ def migrate(path: Path | str | None = None, folder: Path = MIGRATIONS) -> list[s
         done = dict(c.execute("select version, file_sha256 from schema_migrations").fetchall())
         applied = []
         for f in sorted(folder.glob("[0-9][0-9][0-9][0-9]_*.sql")):
-            sha = hashlib.sha256(f.read_bytes().replace(b"\r\n", b"\n")).hexdigest()  # same on CRLF checkouts
+            sha = file_sha(f)
             if f.stem in done:
                 if done[f.stem] != sha:
                     raise MigrationError(f"{f.name} changed after it was applied (sha256 differs); "

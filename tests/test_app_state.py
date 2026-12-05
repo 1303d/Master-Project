@@ -72,3 +72,39 @@ def test_migrations_stay_postgres_compatible():
             assert bad not in t, (f.name, bad)
         assert not re.search(r"\b(timestamp|timestamptz|datetime)\b", t), f"{f.name}: use {{TS}} for times"
         assert re.match(r"^\d{4}_[a-z0-9_]+\.sql$", f.name)
+
+
+# ---------------------------------------------------------------- frozen migrations (pushed 2026-12-05)
+def test_frozen_manifest_covers_0001_to_0004_and_matches_the_files():
+    import json
+    fz = json.loads((state.MIGRATIONS / "FROZEN.json").read_text(encoding="utf-8"))["frozen"]
+    assert set(fz) >= {"0001_app_core", "0002_requisitions", "0003_people_sample", "0004_engagement_sample"}
+    state.check_frozen()                                     # the committed files are unchanged
+
+
+def test_edited_frozen_migration_refused_even_on_a_fresh_database(tmp_path):
+    mig = tmp_path / "mig"
+    shutil.copytree(state.MIGRATIONS, mig)
+    f = mig / "0002_requisitions.sql"
+    f.write_text(f.read_text(encoding="utf-8").replace("length(title) between 1 and 200",
+                                                       "length(title) between 1 and 300"), encoding="utf-8")
+    with pytest.raises(state.MigrationError, match="frozen"):
+        state.migrate(tmp_path / "fresh.sqlite", mig)
+    assert not (tmp_path / "fresh.sqlite").exists()
+
+
+def test_missing_frozen_migration_refused(tmp_path):
+    mig = tmp_path / "mig"
+    shutil.copytree(state.MIGRATIONS, mig)
+    (mig / "0003_people_sample.sql").unlink()
+    with pytest.raises(state.MigrationError, match="missing"):
+        state.migrate(tmp_path / "fresh.sqlite", mig)
+
+
+def test_change_after_freeze_goes_in_a_new_migration(tmp_path):
+    mig = tmp_path / "mig"
+    shutil.copytree(state.MIGRATIONS, mig)
+    p = tmp_path / "a.sqlite"
+    state.migrate(p, mig)
+    (mig / "0005_example.sql").write_text("alter table people add column team text;\n", encoding="utf-8")
+    assert state.migrate(p, mig) == ["0005_example"]
