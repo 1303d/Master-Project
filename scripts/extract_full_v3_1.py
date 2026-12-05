@@ -43,6 +43,15 @@ MANIFEST = ROOT / "data/task_extraction/extraction_v3_1_manifest.json"
 FROZEN_FILES = ("prompts/task_extraction_v3_1.txt", "src/task_extraction_v3.py", "src/task_completeness.py",
                 "src/task_extraction.py", "src/batch_runner.py", "scripts/extract_tasks_v3.py")
 FROZEN_NOTE = "completeness thresholds set while round-1 results were visible; validated on the stability subset"
+# v3.1.1 (2026-12-05) = v3.1 with the completeness retry switched off; the completeness flag is kept as a review label.
+# Why: the retry fixed 1 of 102 flagged postings in the full run (and 1 of 8 in the stability subset), and the
+# 20-posting diagnosis found 18/20 counter_overcount (reports/task_taxonomy/tasks_v1/completeness_diag_result.json).
+MANIFEST_3_1_1 = ROOT / "data/task_extraction/extraction_v3_1_1_manifest.json"
+NOTE_3_1_1 = ("v3.1 with the completeness retry off; the flag (needs_review) is kept as a review label only. "
+              "Diagnosis 2026-12-05: 18/20 sampled needs_review postings = counter_overcount. " + FROZEN_NOTE)
+VERSIONS = {"v3.1": {"manifest": MANIFEST, "note": FROZEN_NOTE, "retry": True},
+            "v3.1.1": {"manifest": MANIFEST_3_1_1, "note": NOTE_3_1_1, "retry": False}}
+ACTIVE = "v3.1.1"                    # the config any future live step uses (nothing is re-run on 2026-12-05)
 MODEL = V.MODELS["sonnet"]
 KEY = "key2"
 JOB_CAP = 30.0
@@ -68,7 +77,15 @@ def sha(p: Path) -> str:
     return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 
 
-def frozen_values() -> dict:
+def frozen_values(version: str = "v3.1") -> dict:
+    v = _values_3_1()
+    if version == "v3.1.1":
+        v = {"config_version": "v3.1.1", "based_on": "v3.1", **v, "retry_enabled": False,
+             "retry": "off: an incomplete posting is not re-sent; it is marked needs_review (a review label only)"}
+    return v
+
+
+def _values_3_1() -> dict:
     return {"prompt_version": TE3.PROMPT_VERSION_3_1, "gate_version": TE3.GATE_VERSION_3_1, "model": MODEL,
             "max_tokens": V.MAX_TOKENS, "effort": V.EFFORT, "schema_sha256": BR.schema_sha256(TE3.SCHEMA),
             "settings_rep1": V.settings2(1), "settings_rep1_retry": V.settings2(1, 2), "settings_rep2": V.settings2(2),
@@ -82,26 +99,27 @@ def frozen_values() -> dict:
                         "(adaptive)", "temperature": "not sent", "structured_output": "json_schema strict"}}
 
 
-def freeze(manifest: Path = MANIFEST, root: Path = ROOT) -> dict:
+def freeze(manifest: Path = MANIFEST, root: Path = ROOT, version: str = "v3.1") -> dict:
     if manifest.exists():
         sys.exit(f"STOP: {manifest} exists; a frozen manifest is never overwritten (new version = new file)")
-    m = {"frozen": dt.date.today().isoformat(), "note": FROZEN_NOTE,
-         "files_sha256": {f: sha(root / f) for f in FROZEN_FILES}, **frozen_values()}
+    m = {"frozen": dt.date.today().isoformat(), "note": VERSIONS[version]["note"],
+         "files_sha256": {f: sha(root / f) for f in FROZEN_FILES}, **frozen_values(version)}
     manifest.write_bytes((json.dumps(m, indent=2) + "\n").encode("utf-8"))
     return m
 
 
-def verify(manifest: Path = MANIFEST, root: Path = ROOT) -> list[str]:
+def verify(manifest: Path = MANIFEST, root: Path = ROOT, version: str = "v3.1") -> list[str]:
     if not manifest.exists():
-        return [f"no manifest {manifest}: extraction v3.1 is not frozen"]
+        return [f"no manifest {manifest}: extraction {version} is not frozen"]
     m = json.loads(manifest.read_text(encoding="utf-8"))
     bad = [f"{f}: sha256 differs from the manifest" for f, h in m["files_sha256"].items() if sha(root / f) != h]
-    bad += [f"frozen value {k} differs" for k, v in frozen_values().items() if m.get(k) != json.loads(json.dumps(v))]
+    bad += [f"frozen value {k} differs" for k, v in frozen_values(version).items()
+            if m.get(k) != json.loads(json.dumps(v))]
     return bad
 
 
 def require_frozen():
-    bad = verify()
+    bad = verify(VERSIONS[ACTIVE]["manifest"], ROOT, ACTIVE)
     if bad:
         sys.exit("STOP: frozen config check failed: " + "; ".join(bad))
 
@@ -243,7 +261,7 @@ def step(client, rep: int, ids: list[str], p: pd.DataFrame, live: bool, chunk: i
         if live:
             collect(client, R1, req, rep, 1)
             collect(client, R2, req, rep, 2)
-            retry = V.retry_ids(R2, V.attempts(R1, R2, sub), req)
+            retry = V.retry_ids(R2, V.attempts(R1, R2, sub), req) if VERSIONS[ACTIVE]["retry"] else []
             if retry:
                 print(f"retry ({len(retry)} incomplete first answers)")
                 submit(client, R2, req, retry, limit=len(retry))
@@ -302,13 +320,13 @@ def assemble(rep: int, ids: list[str], p: pd.DataFrame) -> tuple[pd.DataFrame, p
 
 
 # ---------------------------------------------------------------- commands
-def cmd_freeze(_a):
-    print(json.dumps(freeze(), indent=1))
+def cmd_freeze(a):
+    print(json.dumps(freeze(VERSIONS[a.version]["manifest"], ROOT, a.version), indent=1))
 
 
-def cmd_verify(_a):
-    bad = verify()
-    print("extraction v3.1 frozen config: " + ("OK" if not bad else "PROBLEMS: " + "; ".join(bad)))
+def cmd_verify(a):
+    bad = verify(VERSIONS[a.version]["manifest"], ROOT, a.version)
+    print(f"extraction {a.version} frozen config: " + ("OK" if not bad else "PROBLEMS: " + "; ".join(bad)))
     sys.exit(1 if bad else 0)
 
 
@@ -435,7 +453,9 @@ def main():
     sys.stdout.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
-    for n in ("freeze", "verify", "dry-run", "report"):
+    for n in ("freeze", "verify"):
+        sub.add_parser(n).add_argument("--version", choices=tuple(VERSIONS), default=ACTIVE)
+    for n in ("dry-run", "report"):
         sub.add_parser(n)
     for n in ("run", "stability"):
         sub.add_parser(n).add_argument("--live", action="store_true")

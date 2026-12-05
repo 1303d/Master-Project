@@ -149,3 +149,32 @@ def test_held_out_go_to_quarantine_runner_and_are_sealed(fr, monkeypatch, tmp_pa
 def test_key2_has_no_team_cap_job_cap_stands():
     assert K.KEYS["key2"]["budget_usd"] == float("inf") and not K.KEYS["key2"]["provisional"]
     assert F.JOB_CAP == 30.0
+
+
+def test_v3_1_1_manifest_retry_off_and_v3_1_values_unchanged(tmp_path):
+    for f in F.FROZEN_FILES:
+        (tmp_path / f).parent.mkdir(parents=True, exist_ok=True)
+        (tmp_path / f).write_bytes((ROOT / f).read_bytes())
+    m = F.freeze(tmp_path / "m311.json", tmp_path, "v3.1.1")
+    assert m["config_version"] == "v3.1.1" and m["retry_enabled"] is False and F.verify(tmp_path / "m311.json",
+                                                                                        tmp_path, "v3.1.1") == []
+    assert "retry_enabled" not in F.frozen_values("v3.1") and F.ACTIVE == "v3.1.1"
+    assert F.verify(F.MANIFEST, ROOT, "v3.1") == [] and F.verify(F.MANIFEST_3_1_1, ROOT, "v3.1.1") == []
+
+
+def test_active_v3_1_1_sends_no_retry(fr, monkeypatch):
+    monkeypatch.setattr(F, "held_ids", lambda: set())
+    p = pd.DataFrame({"posting_id": ["li_few"], "sector": ["IT"], "description": [
+        "KEY RESPONSIBILITIESPrepares monthly reports.Reconciles bank accounts.Reviews invoices for accuracy."
+        "Maintains vendor records.Processes payments weekly."]})
+    one = json.dumps({"no_tasks": False, "tasks": [{"task": "Prepare monthly reports", "evidence": "Prepares monthly "
+                      "reports", "section": "duties", "responsibility": "perform", "unsure": False, "notes": "",
+                      "rules_applied": []}]})
+    fb = FakeBatches({"li_few": ("succeeded", ("end_turn", one))})
+    cl = FakeClient(fb)
+    F.step(cl, 1, ["li_few"], p, live=True)
+    fb.end()
+    F.step(cl, 1, ["li_few"], p, live=True)
+    assert fb.created == [["li_few"]]                       # first answer only; the incomplete one is not re-sent
+    _, sd = F.assemble(1, ["li_few"], p)
+    assert sd.status.tolist() == ["retry_pending"] or sd.status.tolist() == ["needs_review"]
