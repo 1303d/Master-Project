@@ -58,3 +58,17 @@ Status: OPEN, IN PROGRESS, BLOCKED, DONE (date)
 | D4 | Member status table: nothing deleted; statuses for Sprint 5 | DONE (2026-11-06): 3,859 rows, also in Supabase |
 | D5 | 22 look-alike clusters: member review and acronym expansion | OPEN (Sprint 5) |
 | D6 | Possible new topics seen in the review: IBM enterprise programming (AS400, RPG, REXX), Java (JPA, EJB), game development, prior authorization, software-development process | OPEN (Sprint 5) |
+
+## E. Task taxonomy, integration and serving (added 2026-12-05; see docs/HANDOFF_2026-12-05.md)
+
+| # | Item | Why it matters | Owner | Status |
+|---|---|---|---|---|
+| E1 | **Workhuman demo, Friday 2026-12-11** | Demo date | Team | OPEN |
+| E2 | Duty → IWA check: dev/test split committed first, rules scored on dev only, one frozen rule, tested once (bar 0.70 stays) | Top-1 agreement 0.515 < 0.70 (reports/integration/serving_checks.json) | Claude Code | OPEN, next |
+| E3 | Write-side plan `docs/write_side_plan.md`: drafts, statuses, intro requests, sample recognition and engagement data, privacy rules (plan only) | Demo needs the write side | Claude Code | OPEN (after E2) |
+| E4 | Supabase: restore the paused project ("tenant/user not found"), then load serving tables; implement `SupabaseRepository` | SQLite is demo-only | Dhanush + Claude Code | BLOCKED (project paused) |
+| E5 | Task test set E14–E25: relabel under R1–R20, then the one-time test run | Every task score so far is dev | Team | OPEN |
+| E6 | Team confirms the 0.25 "also common" cut-off (skills and task groups) | Provisional value | Team | OPEN |
+| E7 | Pop the `C:\master` stash "pre-integration 2026-12-05" | Main still uses the old secrets path | Dhanush | OPEN |
+| E8 | Task-linked (needed-for-tasks) Jaccard 0.4959: reported only, no bar | Honest task → skill stability number | Team | NOTE |
+| E9 | Untracked folder `Group-2 task team progres/` in `C:\master`: decide what it is and where it goes | Not in git | Dhanush | OPEN |
