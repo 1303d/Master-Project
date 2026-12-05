@@ -13,3 +13,8 @@ representatives: 3
 match_model: bge              # BAAI/bge-small-en-v1.5 @ 5c38ec7c (src/task_taxonomy/embed.py)
 match_title_neighbours: 25
 match_task_neighbours: 20
+# /tasks/match rule, frozen 2026-12-05 on the dev split only (data/eval/duty_split.json; reports/integration/duty_rules_dev.json):
+# simplest rule within 0.02 of the best dev score. Not tuned on test.
+task_match_rule: R1_k10       # cosine-weighted IWA vote over the k nearest unique tasks (score = sum of similarities)
+task_match_k: 10
+task_match_version: duty-rule-v1
