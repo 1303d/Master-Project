@@ -1,0 +1,176 @@
+{
+ "plan": "reports/integration/map_eval_plan.md (committed before this run)",
+ "resamples": 20,
+ "fraction": 0.8,
+ "seeds": "20261210..20261229",
+ "postings": 1988,
+ "top": 5,
+ "bar_median_jaccard": 0.7,
+ "sanity_full_rebuild_vs_serving": {
+  "role_level_pairs_serving": 112,
+  "role_level_pairs_rebuilt": 112,
+  "role_level_equal": true,
+  "cross_role_pairs_file": 300,
+  "cross_role_pairs_rebuilt": 300,
+  "cross_role_equal": true
+ },
+ "b_role_level": {
+  "units": 72,
+  "median": 0.7292,
+  "mean": 0.6625,
+  "p25": 0.4375,
+  "share_units_ge_0_70": 0.5139,
+  "pass": true
+ },
+ "c_cross_role": {
+  "units": 339,
+  "median": 0.7375,
+  "mean": 0.7129,
+  "p25": 0.55,
+  "share_units_ge_0_70": 0.5605,
+  "pass": true
+ },
+ "a_combined_role_page": {
+  "units": 343,
+  "median": 0.725,
+  "mean": 0.7065,
+  "p25": 0.55,
+  "share_units_ge_0_70": 0.5452,
+  "pass": true
+ },
+ "a_per_role_median": {
+  "IT management / DBA": 0.6875,
+  "ML / AI engineer": 0.8125,
+  "attorney / counsel": 0.694,
+  "cloud / devops / SRE": 0.7875,
+  "compliance": 0.6917,
+  "contracts": 0.4917,
+  "data analyst": 0.75,
+  "data engineer": 0.7375,
+  "data scientist": 0.725,
+  "paralegal / legal assistant": 0.7014,
+  "security": 0.6562,
+  "support / help desk": 0.8458,
+  "systems / network admin": 0.825
+ },
+ "least_stable_10_combined": [
+  {
+   "role_group": "paralegal / legal assistant",
+   "iwa_id": "4.A.2.b.4.a",
+   "iwa": "Develop organizational policies, systems, or processes.",
+   "mean_jaccard": 0.0,
+   "group_postings": 6,
+   "full_top5": [
+    "compliance"
+   ]
+  },
+  {
+   "role_group": "ML / AI engineer",
+   "iwa_id": "4.A.2.a.2.a",
+   "iwa": "Evaluate the quality or accuracy of data.",
+   "mean_jaccard": 0.1,
+   "group_postings": 5,
+   "full_top5": [
+    "data profiling"
+   ]
+  },
+  {
+   "role_group": "compliance",
+   "iwa_id": "4.A.2.b.4.a",
+   "iwa": "Develop organizational policies, systems, or processes.",
+   "mean_jaccard": 0.2,
+   "group_postings": 36,
+   "full_top5": [
+    "audits"
+   ]
+  },
+  {
+   "role_group": "cloud / devops / SRE",
+   "iwa_id": "4.A.2.b.2.b",
+   "iwa": "Design computer or information systems or applications.",
+   "mean_jaccard": 0.225,
+   "group_postings": 69,
+   "full_top5": [
+    "system design"
+   ]
+  },
+  {
+   "role_group": "contracts",
+   "iwa_id": "4.A.4.b.6.h",
+   "iwa": "Advise others on legal or regulatory matters.",
+   "mean_jaccard": 0.25,
+   "group_postings": 1,
+   "full_top5": [
+    "contract drafting"
+   ]
+  },
+  {
+   "role_group": "support / help desk",
+   "iwa_id": "4.A.2.a.4.h",
+   "iwa": "Research laws, precedents, or other legal data.",
+   "mean_jaccard": 0.25,
+   "group_postings": 1,
+   "full_top5": [
+    "case management"
+   ]
+  },
+  {
+   "role_group": "systems / network admin",
+   "iwa_id": "4.A.3.a.2.aq",
+   "iwa": "Install plumbing or piping equipment or systems.",
+   "mean_jaccard": 0.25,
+   "group_postings": 2,
+   "full_top5": [
+    "infrastructure as code"
+   ]
+  },
+  {
+   "role_group": "paralegal / legal assistant",
+   "iwa_id": "4.A.4.a.7.a",
+   "iwa": "Mediate disputes.",
+   "mean_jaccard": 0.25,
+   "group_postings": 7,
+   "full_top5": [
+    "mediation"
+   ]
+  },
+  {
+   "role_group": "compliance",
+   "iwa_id": "4.A.4.a.8.c",
+   "iwa": "Respond to customer problems or inquiries.",
+   "mean_jaccard": 0.25,
+   "group_postings": 9,
+   "full_top5": [
+    "customer service"
+   ]
+  },
+  {
+   "role_group": "data analyst",
+   "iwa_id": "4.A.1.b.2.h",
+   "iwa": "Test performance of computer or information systems.",
+   "mean_jaccard": 0.25,
+   "group_postings": 10,
+   "full_top5": [
+    "integration testing"
+   ]
+  }
+ ],
+ "skill_stays_in_top5": {
+  "skills": 643,
+  "median_share": 0.8,
+  "share_ge_0_80": 0.5474,
+  "share_le_0_50": 0.2737,
+  "by_scope_median": {
+   "all_roles": 0.8,
+   "role": 1.0
+  },
+  "by_rank_median": {
+   "1": 0.95,
+   "2": 0.775,
+   "3": 0.8,
+   "4": 0.65,
+   "5": 0.6
+  }
+ },
+ "seconds": 29
+}
