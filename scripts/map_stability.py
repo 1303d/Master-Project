@@ -149,6 +149,10 @@ def main():
     least = sorted(units["a"], key=lambda u: (u["mean_jaccard"], u["group_postings"], u["role_group"], u["iwa_id"]))[:10]
     sk = pd.DataFrame(skill_rows)
     sk.to_csv(OUT / "map_stability_skills.csv", index=False)
+    pd.concat([pd.DataFrame(units[k]).assign(list={"a": "combined", "b": "role_level", "c": "cross_role"}[k])
+               for k in "abc"], ignore_index=True).assign(
+        mean_jaccard=lambda d: d.mean_jaccard.round(4), full_top5=lambda d: d.full_top5.str.join("; ")).to_csv(
+        OUT / "map_stability_units.csv", index=False)       # per unit, for reporting (added 2026-12-05)
     M = {"plan": "reports/integration/map_eval_plan.md (committed before this run)",
          "resamples": N_RESAMPLES, "fraction": FRACTION, "seeds": f"{SEED0}..{SEED0 + N_RESAMPLES - 1}",
          "postings": len(pids), "top": TOP, "bar_median_jaccard": BAR,
