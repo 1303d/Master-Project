@@ -38,6 +38,7 @@ PROMPTS = {"v8": ROOT / "prompts" / "skill_extraction_v8.txt", "v9": ROOT / "pro
 TYPES = ["skill", "knowledge", "tool"]
 MAX_TOKENS = 16000
 CACHE = ROOT / "cache" / "anthropic"
+TASK_RUN_PREFIX = "task_extraction"   # ledger run_id prefix of scripts/extract_tasks.py (excluded from est_out)
 EST_OUT_FIRST = 2500  # output tokens per posting guessed for the first block (thinking + JSON); later: measured
 
 
@@ -99,8 +100,10 @@ def params(a, system, text):
 
 
 def est_out(model):
-    """Measured mean output tokens per response for this model (ledger), else the first-block guess."""
-    rs = [r for r in S.rows() if r["model"] == model and r["batch"] == "True" and r["posting_id"].startswith("li_")]
+    """Measured mean output tokens per response for this model (ledger), else the first-block guess.
+    Skill-extraction responses only: task-extraction rows (run_id task_extraction_*) also use li_ posting ids."""
+    rs = [r for r in S.rows() if r["model"] == model and r["batch"] == "True" and r["posting_id"].startswith("li_")
+          and not r["run_id"].startswith(TASK_RUN_PREFIX)]
     return sum(int(r["output_tokens"]) for r in rs) / len(rs) if rs else EST_OUT_FIRST
 
 

@@ -1,0 +1,68 @@
+{
+  "frozen": "2026-12-03",
+  "chosen_variant": "V8",
+  "chosen_config": "ensemble + soft prior, IWA = mean of top-3 DWAs, DWA = best inside the top IWA",
+  "chosen_stability": {
+    "iwa_raw": 0.5946,
+    "iwa_corrected": 0.5934,
+    "dwa_raw": 0.4932,
+    "dwa_corrected": 0.493
+  },
+  "files_sha256": {
+    "src/task_taxonomy/onet_v3.py": "9b84c7e77e88a81a30941c8e73f8ee02646b6c0982c3fac1c95f801eb976bf9f",
+    "src/task_taxonomy/occupation_sets.py": "a6c2fdb88e6348d8bd84364220e7be20d028cb3bb4700b64a4a0a15031b20df7",
+    "src/task_taxonomy/onet_map.py": "d9fed3778f8ebe1596ea658948832cf94f9761d7f1c3e693c4c3037ded89215c",
+    "src/task_taxonomy/embed.py": "9ca3acfbba150c0d78adca800f096dd8275929389f4fbc6ab3ec58a8b73c1ae9",
+    "scripts/task_taxonomy_onet_v3.py": "a0415bc47caaa7218a325faddce3980af3411b731e93c7c9279aa77e6d25ffa7",
+    "config/role_onet_map_v2.csv": "27a9232329dea11266a6be7869561606fcd91c3c954f5440edb695df06f4993c"
+  },
+  "mapping_version": "onet_mapping_v3",
+  "bonus": 0.05,
+  "iwa_top": 3,
+  "eligible": [
+    "V4",
+    "V7",
+    "V8"
+  ],
+  "score_floor": null,
+  "occupation_model": "bge",
+  "min_share": 0.05,
+  "min_occ": 3,
+  "max_occ": 12,
+  "models": {
+    "bge": {
+      "id": "BAAI/bge-small-en-v1.5",
+      "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"
+    },
+    "minilm": {
+      "id": "sentence-transformers/all-MiniLM-L6-v2",
+      "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
+    }
+  },
+  "onet": {
+    "source": "O*NET 31.0 Database (August 2026 release), text format",
+    "url": "https://www.onetcenter.org/dl_files/database/db_31_0_text.zip",
+    "downloaded": "2026-12-03",
+    "zip_sha256": "6883548adf5fde64cf6f801b35d15519c9225f2732c3cab0e281c652d16b23a9",
+    "files_sha256": {
+      "Task Statements.txt": "aee1788c7ce2ebf19c1700bc4a1d7aa69a59965736d56a521945256df3f68d08",
+      "Tasks to DWAs.txt": "8667a918008973103390072da720a09db02812faf93610df659f653750e2769d",
+      "GWAs to IWAs to DWAs.txt": "46c7ac496ba796a2f51b5519c8c4821cc82660d87d8b940df6cbfa15860ba55d",
+      "GWAs to IWAs.txt": "3949054fdcb904fa3cfc5af9f4ebc52b39b30f0e6417c49a205ebaf857dcadee",
+      "Work Activities.txt": "7e308154c3d138b19f4b74956c6f5f20037abc2d441355ae13e1f6070a12ff7f",
+      "Occupation Data.txt": "63e6029d3d30ff5c7cf39b5304a733b77a409e01c65ae7095fe92f6d18d74a66",
+      "Read Me.txt": "e28694f2abd45b983b13e8155e2c4fab784bd6bab4e013ad53627d22746abb2e",
+      "Job Titles.txt": "95e4b2ca0be4b37d0dcf79588c5c039500cd6ffbf1b0bb5e85b02cdb53c8b1b8"
+    },
+    "license": "CC BY 4.0 (https://www.onetcenter.org/license_db.html); attribution in docs/onet_attribution.md",
+    "note": "31.0 has no 'DWA Reference.txt' / 'IWA Reference.txt'; their content (DWA and IWA IDs and titles) is in 'GWAs to IWAs to DWAs.txt' and 'GWAs to IWAs.txt'. GWA titles: 'Work Activities.txt' (Element ID / Element Name).",
+    "note_job_titles": "31.0 has no 'Alternate Titles.txt'; 'Job Titles.txt' holds the same data (O*NET-SOC Code, Job Title, Short Title, Source(s)). Added 2026-12-04 from the same zip (zip_sha256 unchanged)."
+  },
+  "libraries": {
+    "python": "3.11.9",
+    "numpy": "2.2.6",
+    "pandas": "2.2.3",
+    "openpyxl": "3.1.5",
+    "scipy": "1.17.1"
+  }
+}

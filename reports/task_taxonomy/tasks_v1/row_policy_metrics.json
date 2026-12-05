@@ -1,0 +1,211 @@
+{
+ "policy": "task_row_policy_v1",
+ "source": "data/batch/runs/tasks_v3_1_claude-sonnet-5-5_full2000_rep1/task_statements.csv",
+ "rows": 24756,
+ "categories": {
+  "accepted": 13676,
+  "informational": 6823,
+  "blocked": 2419,
+  "auto_fixed": 1838
+ },
+ "usable": 22337,
+ "blocked": 2419,
+ "per_sector": {
+  "AI/Data": {
+   "rows": 8101,
+   "usable": 7249,
+   "blocked": 852,
+   "usable_share": 0.8948
+  },
+  "IT": {
+   "rows": 9573,
+   "usable": 8617,
+   "blocked": 956,
+   "usable_share": 0.9001
+  },
+  "Legal": {
+   "rows": 7082,
+   "usable": 6471,
+   "blocked": 611,
+   "usable_share": 0.9137
+  }
+ },
+ "auto_fixed_rows": 1838,
+ "auto_fix_changed_label": 895,
+ "auto_fix_changes": {
+  "lead->perform": 311,
+  "perform->lead": 273,
+  "assist->perform": 227,
+  "perform->assist": 47,
+  "assist->lead": 37
+ },
+ "blocked_by_reason": {
+  "coordinated_verbs": 1420,
+  "r3_two_main_verbs": 1420,
+  "qualification_evidence": 638,
+  "verb_not_in_evidence": 357,
+  "lead_not_in_evidence": 57,
+  "rejected_duplicate": 16,
+  "r11_evidence_not_exact": 11,
+  "evidence_not_exact": 11,
+  "reads_like_qualification": 3,
+  "rejected_evidence_not_found": 3
+ },
+ "postings_with_no_usable_row": 28,
+ "postings_all_rows_blocked": [
+  {
+   "posting_id": "li_3885102764",
+   "sector": "AI/Data"
+  },
+  {
+   "posting_id": "li_3888975633",
+   "sector": "Legal"
+  },
+  {
+   "posting_id": "li_3889709873",
+   "sector": "Legal"
+  },
+  {
+   "posting_id": "li_3894293332",
+   "sector": "Legal"
+  },
+  {
+   "posting_id": "li_3894408090",
+   "sector": "Legal"
+  },
+  {
+   "posting_id": "li_3894881363",
+   "sector": "IT"
+  },
+  {
+   "posting_id": "li_3898157763",
+   "sector": "IT"
+  },
+  {
+   "posting_id": "li_3898168602",
+   "sector": "AI/Data"
+  },
+  {
+   "posting_id": "li_3898168867",
+   "sector": "Legal"
+  },
+  {
+   "posting_id": "li_3899526417",
+   "sector": "IT"
+  },
+  {
+   "posting_id": "li_3899540515",
+   "sector": "AI/Data"
+  },
+  {
+   "posting_id": "li_3900064561",
+   "sector": "IT"
+  },
+  {
+   "posting_id": "li_3900965129",
+   "sector": "IT"
+  },
+  {
+   "posting_id": "li_3900983635",
+   "sector": "Legal"
+  },
+  {
+   "posting_id": "li_3902819252",
+   "sector": "Legal"
+  },
+  {
+   "posting_id": "li_3902864551",
+   "sector": "IT"
+  },
+  {
+   "posting_id": "li_3902876601",
+   "sector": "Legal"
+  },
+  {
+   "posting_id": "li_3903476700",
+   "sector": "Legal"
+  },
+  {
+   "posting_id": "li_3904092471",
+   "sector": "AI/Data"
+  },
+  {
+   "posting_id": "li_3904571442",
+   "sector": "Legal"
+  },
+  {
+   "posting_id": "li_3904720344",
+   "sector": "Legal"
+  },
+  {
+   "posting_id": "li_3904924486",
+   "sector": "Legal"
+  },
+  {
+   "posting_id": "li_3904964632",
+   "sector": "IT"
+  },
+  {
+   "posting_id": "li_3905245308",
+   "sector": "AI/Data"
+  },
+  {
+   "posting_id": "li_3905329280",
+   "sector": "Legal"
+  },
+  {
+   "posting_id": "li_3905852463",
+   "sector": "AI/Data"
+  },
+  {
+   "posting_id": "li_3905882812",
+   "sector": "Legal"
+  },
+  {
+   "posting_id": "li_3905891129",
+   "sector": "Legal"
+  }
+ ],
+ "postings_all_rows_blocked_by_sector": {
+  "Legal": 15,
+  "IT": 7,
+  "AI/Data": 6
+ },
+ "auto_fix_sample": {
+  "n": 30,
+  "seed": 20261205,
+  "from": "rows whose label the auto-fix changed",
+  "ids": [
+   "li_3904396402:task:4",
+   "li_3899521932:task:33",
+   "li_3906255525:task:27",
+   "li_3887577243:task:4",
+   "li_3901945572:task:3",
+   "li_3889708425:task:1",
+   "li_3901394265:task:9",
+   "li_3901934857:task:1",
+   "li_3903452887:task:20",
+   "li_3905333548:task:4",
+   "li_3895807207:task:9",
+   "li_3904706834:task:20",
+   "li_3901948361:task:5",
+   "li_3886829003:task:10",
+   "li_3906230319:task:1",
+   "li_3906098418:task:7",
+   "li_3905670305:task:1",
+   "li_3901486363:task:5",
+   "li_3905341028:task:4",
+   "li_3906098111:task:3",
+   "li_3903830747:task:10",
+   "li_3897780880:task:5",
+   "li_3902943283:task:6",
+   "li_3905664532:task:16",
+   "li_3890897150:task:4",
+   "li_3901652222:task:11",
+   "li_3885856673:task:9",
+   "li_3899516744:task:18",
+   "li_3904927387:task:15",
+   "li_3904514148:task:1"
+  ]
+ }
+}

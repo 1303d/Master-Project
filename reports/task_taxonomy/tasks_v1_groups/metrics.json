@@ -1,0 +1,316 @@
+{
+ "unique_tasks": 16777,
+ "task_mentions": 22337,
+ "open_postings": 1988,
+ "reproduce_families": {
+  "full_labels_identical": true,
+  "subset_jaccard_median": 0.3903,
+  "families_value": 0.3903
+ },
+ "option_B": {
+  "pairs_co_clustered": 1606234,
+  "edges_ge_threshold": 138740,
+  "groups": 268,
+  "singletons": 6865,
+  "tasks_in_groups": 9912,
+  "size_quantiles_0_25_50_75_100": [
+   5,
+   11,
+   22,
+   45,
+   414
+  ],
+  "new_subset_test": {
+   "seed": 20261206,
+   "runs": 20,
+   "jaccard_median": 0.4629,
+   "bands": {
+    "stable": 0.1418,
+    "pattern": 0.1828,
+    "weak": 0.1306,
+    "dissolved": 0.5448
+   }
+  },
+  "minilm_consensus": {
+   "pairs_co_clustered": 1396854,
+   "edges_ge_threshold": 163207,
+   "groups": 307,
+   "singletons": 5953
+  }
+ },
+ "option_A": {
+  "rerun_matches_saved_top1": 1.0
+ },
+ "comparison": {
+  "A": {
+   "top10_overlap_median": 0.8702,
+   "top10_overlap_per_role": {
+    "IT management / DBA": 0.7588,
+    "ML / AI engineer": 0.8632,
+    "attorney / counsel": 0.9738,
+    "cloud / devops / SRE": 0.8836,
+    "compliance": 0.7853,
+    "contracts": 0.6507,
+    "data analyst": 0.8802,
+    "data engineer": 0.7709,
+    "data scientist": 0.7919,
+    "paralegal / legal assistant": 0.8702,
+    "security": 0.9664,
+    "support / help desk": 0.8791,
+    "systems / network admin": 0.9083
+   },
+   "swap_keep_mentions": {
+    "per_swap": {
+     "minilm_only": 0.7621,
+     "bge_only": 0.6486
+    },
+    "lower": 0.6486
+   },
+   "coverage_mentions_in_groups_ge_5_postings": 0.9919,
+   "usefulness": 19.0,
+   "groups_ge_10pct_per_role": {
+    "IT management / DBA": 29,
+    "ML / AI engineer": 19,
+    "attorney / counsel": 15,
+    "cloud / devops / SRE": 19,
+    "compliance": 19,
+    "contracts": 34,
+    "data analyst": 24,
+    "data engineer": 18,
+    "data scientist": 14,
+    "paralegal / legal assistant": 21,
+    "security": 25,
+    "support / help desk": 18,
+    "systems / network admin": 18
+   },
+   "groups": 255
+  },
+  "B": {
+   "top10_overlap_median": 0.7353,
+   "top10_overlap_per_role": {
+    "IT management / DBA": 0.5841,
+    "ML / AI engineer": 0.5449,
+    "attorney / counsel": 0.834,
+    "cloud / devops / SRE": 0.7353,
+    "compliance": 0.5681,
+    "contracts": 0.4406,
+    "data analyst": 0.8688,
+    "data engineer": 0.714,
+    "data scientist": 0.6997,
+    "paralegal / legal assistant": 0.8342,
+    "security": 0.8027,
+    "support / help desk": 0.8209,
+    "systems / network admin": 0.7985
+   },
+   "swap_keep_mentions": {
+    "all_mentions": 0.7634,
+    "mentions_in_groups_only": 0.6251,
+    "lower": 0.7634
+   },
+   "coverage_mentions_in_groups_ge_5_postings": 0.622,
+   "usefulness": 12.0,
+   "groups_ge_10pct_per_role": {
+    "IT management / DBA": 18,
+    "ML / AI engineer": 3,
+    "attorney / counsel": 9,
+    "cloud / devops / SRE": 11,
+    "compliance": 9,
+    "contracts": 27,
+    "data analyst": 12,
+    "data engineer": 10,
+    "data scientist": 8,
+    "paralegal / legal assistant": 16,
+    "security": 13,
+    "support / help desk": 16,
+    "systems / network admin": 12
+   },
+   "groups": 268
+  },
+  "chosen": "A",
+  "rule": "higher median role top-10 overlap among options with usefulness >= 10; tie within 0.02 -> A; none -> STOP"
+ },
+ "cutoff": {
+  "candidates": [
+   {
+    "cutoff": 0.1,
+    "median_families": 19.0,
+    "median_borderline_share": 0.2124,
+    "above_per_role": {
+     "IT management / DBA": 29,
+     "ML / AI engineer": 19,
+     "attorney / counsel": 15,
+     "cloud / devops / SRE": 19,
+     "compliance": 19,
+     "data analyst": 24,
+     "data engineer": 18,
+     "data scientist": 14,
+     "paralegal / legal assistant": 21,
+     "security": 25,
+     "support / help desk": 18,
+     "systems / network admin": 18
+    },
+    "borderline_per_role": {
+     "IT management / DBA": 15,
+     "ML / AI engineer": 4,
+     "attorney / counsel": 3,
+     "cloud / devops / SRE": 4,
+     "compliance": 6,
+     "data analyst": 7,
+     "data engineer": 3,
+     "data scientist": 3,
+     "paralegal / legal assistant": 4,
+     "security": 8,
+     "support / help desk": 5,
+     "systems / network admin": 3
+    }
+   },
+   {
+    "cutoff": 0.15,
+    "median_families": 14.0,
+    "median_borderline_share": 0.2517,
+    "above_per_role": {
+     "IT management / DBA": 14,
+     "ML / AI engineer": 14,
+     "attorney / counsel": 10,
+     "cloud / devops / SRE": 14,
+     "compliance": 13,
+     "data analyst": 15,
+     "data engineer": 14,
+     "data scientist": 10,
+     "paralegal / legal assistant": 17,
+     "security": 13,
+     "support / help desk": 11,
+     "systems / network admin": 14
+    },
+    "borderline_per_role": {
+     "IT management / DBA": 6,
+     "ML / AI engineer": 4,
+     "attorney / counsel": 1,
+     "cloud / devops / SRE": 3,
+     "compliance": 5,
+     "data analyst": 1,
+     "data engineer": 6,
+     "data scientist": 3,
+     "paralegal / legal assistant": 3,
+     "security": 3,
+     "support / help desk": 3,
+     "systems / network admin": 2
+    }
+   },
+   {
+    "cutoff": 0.25,
+    "median_families": 8.0,
+    "median_borderline_share": 0.1111,
+    "above_per_role": {
+     "IT management / DBA": 7,
+     "ML / AI engineer": 8,
+     "attorney / counsel": 6,
+     "cloud / devops / SRE": 10,
+     "compliance": 8,
+     "data analyst": 9,
+     "data engineer": 6,
+     "data scientist": 4,
+     "paralegal / legal assistant": 9,
+     "security": 9,
+     "support / help desk": 7,
+     "systems / network admin": 9
+    },
+    "borderline_per_role": {
+     "IT management / DBA": 1,
+     "ML / AI engineer": 2,
+     "attorney / counsel": 0,
+     "cloud / devops / SRE": 3,
+     "compliance": 2,
+     "data analyst": 0,
+     "data engineer": 0,
+     "data scientist": 0,
+     "paralegal / legal assistant": 1,
+     "security": 1,
+     "support / help desk": 2,
+     "systems / network admin": 1
+    }
+   }
+  ],
+  "chosen": 0.25,
+  "status": "provisional, pending the user's confirmation",
+  "rule": "lowest median borderline share among cut-offs with a median of >= 5 groups per role group (role groups with >= 30 postings); tie -> higher"
+ },
+ "group_skill": {
+  "pairs": 28505,
+  "support_ge_5": 950,
+  "shown": 300,
+  "groups": 255,
+  "groups_with_shown_skill": 65,
+  "groups_with_shown_skill_share": 0.2549,
+  "reference": {
+   "task_level_pairs_shown": 118,
+   "families_pairs_shown": 296,
+   "families_share_with_shown": 0.3294
+  }
+ },
+ "groups_chosen": {
+  "option": "A",
+  "groups": 255,
+  "groups_ge_5_postings": 171,
+  "representative_rows": 3214,
+  "top10_by_postings": {
+   "4.A.3.b.2.f Develop operational or technical procedures or standards.": 667,
+   "4.A.3.b.6.h Maintain operational records.": 633,
+   "4.A.4.b.6.d Advise others on the design or use of technologies.": 498,
+   "4.A.2.b.2.b Design computer or information systems or applications.": 362,
+   "4.A.4.b.4.j Direct organizational operations, activities, or procedures.": 356,
+   "4.A.3.b.6.c Present research or technical information.": 340,
+   "4.A.3.b.1.d Resolve computer problems.": 321,
+   "4.A.2.b.3.a Maintain current knowledge in area of expertise.": 314,
+   "4.A.4.a.2.i Discuss legal matters with clients, disputants, or legal professionals or staff.": 290,
+   "4.A.3.b.1.b Implement security measures for computer or information systems.": 283
+  }
+ },
+ "settings": {
+  "coassoc": 0.7,
+  "min_members": 5,
+  "boot": 200,
+  "boot_seed": 20261206,
+  "top": 10,
+  "mcs": 10,
+  "min_samples": 1,
+  "subsets": 20,
+  "numba_threads": "1",
+  "models": {
+   "bge": {
+    "id": "BAAI/bge-small-en-v1.5",
+    "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"
+   },
+   "minilm": {
+    "id": "sentence-transformers/all-MiniLM-L6-v2",
+    "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
+   }
+  }
+ },
+ "inputs": {
+  "tasks.csv": {
+   "path": "data/processed/tasks_v1/tasks.csv",
+   "sha256": "0eeaec8e7b66fc1fa1b13172cbdde20ecbf6d29afb76519aea8854aa044a034a"
+  },
+  "task_mentions.csv": {
+   "path": "data/processed/tasks_v1/task_mentions.csv",
+   "sha256": "051f79b652ea4c65cd97614b81fb9984251e3b10e86bb0517588d19cb1d1c54f"
+  },
+  "postings.csv": {
+   "path": "data/processed/tasks_v1/postings.csv",
+   "sha256": "8694816151a46f542e98472b23e8167e3c03320a191f4c4fed0d966c92770e4a"
+  },
+  "task_onet_map.csv": {
+   "path": "data/processed/tasks_v1/task_onet_map.csv",
+   "sha256": "49ae83e4043e1f1d26224f18638612e181273c9ee9ad4a2dbaef018223619ca6"
+  },
+  "task_family_map.csv": {
+   "path": "data/processed/tasks_v1/task_family_map.csv",
+   "sha256": "5a95efe8c4e9144848f580a7473e314a3256080636b5ab6b90b055cb61aff137"
+  },
+  "task_skill_links.csv": {
+   "path": "data/processed/tasks_v1/task_skill_links.csv",
+   "sha256": "ebed1b052fe4660cf11d505d6e89bd4dabb913e05ffb88ccf613ec5f7c1387bc"
+  }
+ }
+}

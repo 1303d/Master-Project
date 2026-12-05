@@ -1,0 +1,31 @@
+{
+ "batch3s": {
+  "rows": 2000,
+  "unique": 2000,
+  "id_prefix": {
+   "li_": 2000
+  },
+  "whitespace": 0
+ },
+ "eval25_in_batch3s": "25/25",
+ "E01_E13_in_batch3s": "13/13",
+ "E14_E25_in_batch3s": "12/12",
+ "gold_sheet_ids_equal_label_order": true,
+ "skill_mentions": {
+  "rows": 39821,
+  "rows_with_id_in_batch3s": 39821,
+  "postings": 1995,
+  "id_prefix": {
+   "li_": 39821
+  },
+  "whitespace": 0
+ },
+ "surprise30": {
+  "rows": 30,
+  "in_batch3s": 0,
+  "id_prefix": {
+   "li_": 30
+  }
+ },
+ "format_mismatch": false
+}

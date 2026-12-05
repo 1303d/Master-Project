@@ -1,0 +1,37 @@
+# Task row status policy, version 1.1 (2026-12-05, Dhanush). v1 is kept for the record (task_row_policy_v1.yaml).
+# Change from v1: the four responsibility flags moved from AUTO-FIX to INFORMATIONAL. responsibility = the model's
+# label; the R13 code label is kept in responsibility_rule_v1 for later analysis only.
+# Why: the R13 code rule failed its validation (8/30 wrong in the v1 auto-fix sample). See docs/task_row_policy.md.
+# Flags are matched on their name before any ':'. Category, first match wins: blocked > informational > accepted.
+version: task_row_policy_v1_1
+
+informational:
+  - coordinated_objects
+  - coordinated_activities
+  - long_task_text
+  - requirement_section     # R12 allows duties stated in a requirements section
+  - activity_in_clause
+  - ambiguous_location
+  - fuzzy_location
+  - weak_support
+  - low_support
+  - r13_responsibility_disagrees
+  - responsibility_mismatch
+  - responsibility_ambiguous
+  - assist_wording_dropped
+
+auto_fix:
+  flags: []
+  keep_rule_label_in: responsibility_rule_v1   # = r13_computed (src/task_extraction_v3.responsibility_r13)
+
+blocking:
+  flags:
+    - r3_two_main_verbs
+    - coordinated_verbs
+    - verb_not_in_evidence
+    - lead_not_in_evidence
+    - qualification_evidence
+    - reads_like_qualification
+    - evidence_not_exact
+    - r11_evidence_not_exact
+  statuses_prefix: rejected_

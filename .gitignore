@@ -57,6 +57,7 @@ data/eval/*
 !data/eval/LOG.md
 !data/eval/SPEND.md
 !data/eval/spend_ledger.csv
+!data/eval/spend_ledger_key2.csv
 
 # Sprint 5 production batch: posting text local only; ID list in git
 data/batch/*
@@ -79,3 +80,25 @@ old/reports/noise_review/reviewed_lochan.xlsx
 # Cleanup 2026-11-18: no zip bundles in git; the gold audit sheet lives only in data/gold/audit/
 *.zip
 data/gold/gold_audit_dev_v3_proposed.xlsx
+
+# 2026-12-02 task taxonomy: run outputs, caches, private review material can never be committed
+.env.*
+!.env.example
+data/batch/runs/
+data/batch/task_skill/
+data/eval/task_gold/
+data/eval/task_scoring/
+data/eval/runs/
+*.zip
+reports/**/workbook_*.csv
+reports/it_ai_data_validation/
+/ review_inputs/
+review_inputs/
+
+# 2026-12-03: external reference downloads (O*NET database text files; CC BY 4.0, see docs/onet_attribution.md)
+data/external/
+# 2026-12-03: review workbooks hold task text and evidence quotes (posting text); local + Downloads only
+reports/task_taxonomy/**/*.xlsx
+# 2026-12-03: task extraction v3 (task text / evidence in xlsx; held-out outputs sealed locally)
+reports/task_extraction_v3/**/*.xlsx
+data/quarantine/

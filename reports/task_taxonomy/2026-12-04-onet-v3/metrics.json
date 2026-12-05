@@ -1,0 +1,92 @@
+{
+  "n_tasks": 148,
+  "n_dwas": 2087,
+  "n_iwas": 332,
+  "occupation_set_sizes": {
+    "IT management / DBA": 4,
+    "ML / AI engineer": 4,
+    "attorney / counsel": 3,
+    "cloud / devops / SRE": 5,
+    "compliance": 4,
+    "contracts": 5,
+    "data analyst": 4,
+    "data engineer": 4,
+    "data scientist": 3,
+    "paralegal / legal assistant": 3,
+    "security": 4,
+    "support / help desk": 3,
+    "systems / network admin": 5
+  },
+  "dwas_with_bonus_per_role_group": {
+    "ML / AI engineer": 59,
+    "attorney / counsel": 51,
+    "contracts": 80,
+    "data analyst": 61,
+    "data scientist": 36,
+    "paralegal / legal assistant": 39,
+    "security": 65,
+    "support / help desk": 53,
+    "systems / network admin": 72
+  },
+  "chosen": "V8",
+  "rule": "highest chance-corrected IWA stability among V4, V7, V8; tie = the simpler",
+  "review_rows": 40,
+  "review_same_ids_as_v1": true,
+  "review_contracts_task_ids": [
+    "E06:B10"
+  ],
+  "frozen_values": {
+    "mapping_version": "onet_mapping_v3",
+    "bonus": 0.05,
+    "iwa_top": 3,
+    "eligible": [
+      "V4",
+      "V7",
+      "V8"
+    ],
+    "score_floor": null,
+    "occupation_model": "bge",
+    "min_share": 0.05,
+    "min_occ": 3,
+    "max_occ": 12
+  },
+  "models": {
+    "bge": {
+      "id": "BAAI/bge-small-en-v1.5",
+      "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"
+    },
+    "minilm": {
+      "id": "sentence-transformers/all-MiniLM-L6-v2",
+      "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
+    }
+  },
+  "inputs": {
+    "role_onet_map": {
+      "path": "config/role_onet_map.csv",
+      "sha256": "51d8c60a24f8d2d5a45c5eaac61b197b48241d76125517eb218592a409b96580"
+    },
+    "role_onet_map_v2": {
+      "path": "config/role_onet_map_v2.csv",
+      "sha256": "27a9232329dea11266a6be7869561606fcd91c3c954f5440edb695df06f4993c"
+    },
+    "onet": {
+      "source": "O*NET 31.0 Database (August 2026 release), text format",
+      "url": "https://www.onetcenter.org/dl_files/database/db_31_0_text.zip",
+      "downloaded": "2026-12-03",
+      "zip_sha256": "6883548adf5fde64cf6f801b35d15519c9225f2732c3cab0e281c652d16b23a9",
+      "files_sha256": {
+        "Task Statements.txt": "aee1788c7ce2ebf19c1700bc4a1d7aa69a59965736d56a521945256df3f68d08",
+        "Tasks to DWAs.txt": "8667a918008973103390072da720a09db02812faf93610df659f653750e2769d",
+        "GWAs to IWAs to DWAs.txt": "46c7ac496ba796a2f51b5519c8c4821cc82660d87d8b940df6cbfa15860ba55d",
+        "GWAs to IWAs.txt": "3949054fdcb904fa3cfc5af9f4ebc52b39b30f0e6417c49a205ebaf857dcadee",
+        "Work Activities.txt": "7e308154c3d138b19f4b74956c6f5f20037abc2d441355ae13e1f6070a12ff7f",
+        "Occupation Data.txt": "63e6029d3d30ff5c7cf39b5304a733b77a409e01c65ae7095fe92f6d18d74a66",
+        "Read Me.txt": "e28694f2abd45b983b13e8155e2c4fab784bd6bab4e013ad53627d22746abb2e",
+        "Job Titles.txt": "95e4b2ca0be4b37d0dcf79588c5c039500cd6ffbf1b0bb5e85b02cdb53c8b1b8"
+      },
+      "license": "CC BY 4.0 (https://www.onetcenter.org/license_db.html); attribution in docs/onet_attribution.md",
+      "note": "31.0 has no 'DWA Reference.txt' / 'IWA Reference.txt'; their content (DWA and IWA IDs and titles) is in 'GWAs to IWAs to DWAs.txt' and 'GWAs to IWAs.txt'. GWA titles: 'Work Activities.txt' (Element ID / Element Name).",
+      "note_job_titles": "31.0 has no 'Alternate Titles.txt'; 'Job Titles.txt' holds the same data (O*NET-SOC Code, Job Title, Short Title, Source(s)). Added 2026-12-04 from the same zip (zip_sha256 unchanged)."
+    }
+  }
+}

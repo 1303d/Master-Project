@@ -1,0 +1,52 @@
+sector,role_group,soc,occupation,source,top1_count,top1_share,rank,n_postings
+IT,IT management / DBA,15-1242.00,Database Administrators,both,40,0.7843,1,51
+IT,IT management / DBA,11-1021.00,General and Operations Managers,data,3,0.0588,2,51
+IT,IT management / DBA,15-1243.00,Database Architects,data,2,0.0392,3,51
+IT,IT management / DBA,11-3021.00,Computer and Information Systems Managers,manual,0,0.0,11,51
+AI/Data,ML / AI engineer,15-1221.00,Computer and Information Research Scientists,both,74,0.7327,1,101
+AI/Data,ML / AI engineer,17-2061.00,Computer Hardware Engineers,data,5,0.0495,2,101
+AI/Data,ML / AI engineer,15-1252.00,Software Developers,data,4,0.0396,3,101
+AI/Data,ML / AI engineer,15-2051.00,Data Scientists,manual,1,0.0099,6,101
+Legal,attorney / counsel,23-1011.00,Lawyers,both,273,0.6842,1,399
+Legal,attorney / counsel,23-1012.00,Judicial Law Clerks,data,63,0.1579,2,399
+Legal,attorney / counsel,13-1031.00,"Claims Adjusters, Examiners, and Investigators",data,9,0.0226,3,399
+IT,cloud / devops / SRE,15-1252.00,Software Developers,both,50,0.431,1,116
+IT,cloud / devops / SRE,15-1231.00,Computer Network Support Specialists,data,24,0.2069,2,116
+IT,cloud / devops / SRE,15-1221.00,Computer and Information Research Scientists,data,21,0.181,3,116
+IT,cloud / devops / SRE,15-1299.08,Computer Systems Engineers/Architects,data,9,0.0776,4,116
+IT,cloud / devops / SRE,15-1241.00,Computer Network Architects,manual,0,0.0,16,116
+Legal,compliance,13-1041.00,Compliance Officers,both,24,0.48,1,50
+Legal,compliance,11-9199.02,Compliance Managers,data,8,0.16,2,50
+Legal,compliance,11-9199.01,Regulatory Affairs Managers,data,8,0.16,3,50
+Legal,compliance,13-1041.07,Regulatory Affairs Specialists,data,4,0.08,4,50
+Legal,contracts,13-1023.00,"Purchasing Agents, Except Wholesale, Retail, and Farm Products",data,4,0.4,1,10
+Legal,contracts,11-3061.00,Purchasing Managers,data,3,0.3,2,10
+Legal,contracts,23-2011.00,Paralegals and Legal Assistants,data,2,0.2,3,10
+Legal,contracts,23-1022.00,"Arbitrators, Mediators, and Conciliators",data,1,0.1,4,10
+Legal,contracts,13-1041.00,Compliance Officers,manual,0,0.0,126,10
+AI/Data,data analyst,13-2099.01,Financial Quantitative Analysts,data,100,0.4386,1,228
+AI/Data,data analyst,15-2051.01,Business Intelligence Analysts,both,58,0.2544,2,228
+AI/Data,data analyst,13-1071.00,Human Resources Specialists,data,11,0.0482,3,228
+AI/Data,data analyst,15-2041.00,Statisticians,manual,5,0.0219,5,228
+AI/Data,data engineer,15-1242.00,Database Administrators,data,125,0.5952,1,210
+AI/Data,data engineer,15-2041.00,Statisticians,data,37,0.1762,2,210
+AI/Data,data engineer,15-1243.01,Data Warehousing Specialists,both,10,0.0476,3,210
+AI/Data,data engineer,15-1243.00,Database Architects,manual,5,0.0238,6,210
+AI/Data,data scientist,15-2051.00,Data Scientists,both,96,0.7559,1,127
+AI/Data,data scientist,15-2041.00,Statisticians,data,4,0.0315,2,127
+AI/Data,data scientist,13-2099.01,Financial Quantitative Analysts,data,3,0.0236,3,127
+Legal,paralegal / legal assistant,23-2011.00,Paralegals and Legal Assistants,both,178,0.8558,1,208
+Legal,paralegal / legal assistant,43-6012.00,Legal Secretaries and Administrative Assistants,both,19,0.0913,2,208
+Legal,paralegal / legal assistant,23-1011.00,Lawyers,data,6,0.0288,3,208
+IT,security,15-1212.00,Information Security Analysts,both,48,0.3179,1,151
+IT,security,15-1299.05,Information Security Engineers,both,35,0.2318,2,151
+IT,security,13-1199.07,Security Management Specialists,data,31,0.2053,3,151
+IT,security,15-1299.04,Penetration Testers,data,13,0.0861,4,151
+IT,support / help desk,15-1232.00,Computer User Support Specialists,both,104,0.619,1,168
+IT,support / help desk,15-1231.00,Computer Network Support Specialists,both,32,0.1905,2,168
+IT,support / help desk,49-2098.00,Security and Fire Alarm Systems Installers,data,5,0.0298,3,168
+IT,systems / network admin,15-1241.01,Telecommunications Engineering Specialists,data,72,0.3978,1,181
+IT,systems / network admin,15-1242.00,Database Administrators,data,38,0.2099,2,181
+IT,systems / network admin,15-1244.00,Network and Computer Systems Administrators,both,32,0.1768,3,181
+IT,systems / network admin,15-1241.00,Computer Network Architects,both,16,0.0884,4,181
+IT,systems / network admin,15-1299.08,Computer Systems Engineers/Architects,data,10,0.0552,5,181

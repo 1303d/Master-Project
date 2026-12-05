@@ -1,0 +1,54 @@
+{
+  "frozen": "2026-12-03",
+  "files_sha256": {
+    "src/task_scoring_v3.py": "2ab51508fc7a6797cd22bc6fd1b363db3283f8023f98d985572207869bc96a84",
+    "scripts/score_tasks_v3.py": "4644eb7ece2b8c84d7c1b274c78e52e774a403b49064790336f00a186cec657d",
+    "docs/task_scoring_rules_v3.md": "ac116f52a06f5e5d8e4312790ce0c77739602b1529bc9090a0a77b88097cc306"
+  },
+  "scoring_version": "task_scoring_v3",
+  "overlap_min": 0.5,
+  "locate_types": [
+    "exact",
+    "case_insensitive",
+    "normalized"
+  ],
+  "bootstrap_n": 2000,
+  "bootstrap_seed": 20261202,
+  "ci": 0.95,
+  "counted_statuses": [
+    "complete_with_tasks",
+    "complete_no_tasks"
+  ],
+  "tuning_statuses": [
+    "complete_with_tasks",
+    "complete_no_tasks",
+    "in_progress"
+  ],
+  "test_sheets": [
+    "E14",
+    "E15",
+    "E16",
+    "E17",
+    "E18",
+    "E19",
+    "E20",
+    "E21",
+    "E22",
+    "E23",
+    "E24",
+    "E25"
+  ],
+  "kept_statuses": [
+    "accepted",
+    "review"
+  ],
+  "lemmatiser": "rule (no spaCy): irregular table + strip -ies/-ied/-ing/-ed/-s, undouble, drop final e",
+  "assignment": "Hungarian (scipy.optimize.linear_sum_assignment); greedy fallback without scipy",
+  "libraries": {
+    "python": "3.11.9",
+    "numpy": "2.2.6",
+    "pandas": "2.2.3",
+    "openpyxl": "3.1.5",
+    "scipy": "1.17.1"
+  }
+}

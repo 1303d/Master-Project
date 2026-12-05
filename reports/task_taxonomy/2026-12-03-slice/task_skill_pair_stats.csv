@@ -1,0 +1,376 @@
+group_id,skill_id,support,lift,stable
+access|user's computer,SK6db1379b97,1,Pending,Pending
+address|user needs,SK4dc2ef799b,1,Pending,Pending
+aggregat|data from multiple sources,SKe1ad43da3d,1,Pending,Pending
+analyz|data,SK13cae7a51a,1,Pending,Pending
+architect|backend apis,SK09670cd2ad,1,Pending,Pending
+architect|backend apis,SK0c6a52fd59,1,Pending,Pending
+architect|backend apis,SK0cd901e41f,1,Pending,Pending
+architect|backend apis,SK392a33529e,1,Pending,Pending
+architect|backend apis,SK6f7c4115c6,1,Pending,Pending
+architect|backend apis,SKb2fb65d759,1,Pending,Pending
+architect|backend apis,SKb4ff7168e7,1,Pending,Pending
+architect|backend apis,SKdf11d1f467,1,Pending,Pending
+assist|end-users/customers in resolving it issues accurately and promptly,SK6db1379b97,1,Pending,Pending
+assist|in data discovery,SK3ed0732cd3,1,Pending,Pending
+assist|in formal assessments or audits of cloud and network infrastructure,SKd347d83aff,1,Pending,Pending
+assist|systems programmers in design and management of acf2 racf,SK10fd38f427,1,Pending,Pending
+assist|systems programmers in design and management of acf2 racf,SK5c9231e797,1,Pending,Pending
+assist|systems programmers in design and management of acf2 racf,SK5e2faabfc2,1,Pending,Pending
+assist|systems programmers in design and management of acf2 racf,SK7876153ada,1,Pending,Pending
+assist|systems programmers in design and management of acf2 racf,SK7f568ecbe0,1,Pending,Pending
+assist|systems programmers in design and management of acf2 racf,SK92d06b235f,1,Pending,Pending
+assist|systems programmers in design and management of acf2 racf,SK9f943e5e78,1,Pending,Pending
+assist|systems programmers in design and management of acf2 racf,SK9fb9691a6e,1,Pending,Pending
+assist|systems programmers in design and management of acf2 racf,SKc668056541,1,Pending,Pending
+build|machine-learning models,SKdad3b4d79f,1,Pending,Pending
+collaborat|,SK29c2498498,1,Pending,Pending
+collaborat|,SK49e6b557c9,1,Pending,Pending
+collaborat|,SK5374833d66,1,Pending,Pending
+collaborat|,SK5fd8715b98,1,Pending,Pending
+collaborat|,SK90a3fd2585,1,Pending,Pending
+collaborat|,SK95bf1454de,1,Pending,Pending
+collaborat|,SKefac6f62c3,1,Pending,Pending
+conduct|in-depth analysis of go-,SK13cae7a51a,1,Pending,Pending
+configur|various network devices and services e.g,SK19e24920b0,1,Pending,Pending
+configur|various network devices and services e.g,SK3bf875b6cc,1,Pending,Pending
+configur|various network devices and services e.g,SK3fe17355b4,1,Pending,Pending
+configur|various network devices and services e.g,SK644e3a05b4,1,Pending,Pending
+configur|various network devices and services e.g,SKce997b8ec4,1,Pending,Pending
+configur|various network devices and services e.g,SKcf57801b33,1,Pending,Pending
+creat|metrics,SKcf0ad562f0,1,Pending,Pending
+defend|clients,SKccbf36ed64,1,Pending,Pending
+deliver|actionable insights drive strategic decision-making,SKefac6f62c3,1,Pending,Pending
+deliver|live sessions on various topics are relevant,SK0a2b9827e5,1,Pending,Pending
+deliver|live sessions on various topics are relevant,SK1f21316c7c,1,Pending,Pending
+deliver|live sessions on various topics are relevant,SK1f63a701a4,1,Pending,Pending
+deliver|live sessions on various topics are relevant,SK9c57929d24,1,Pending,Pending
+deliver|live sessions on various topics are relevant,SKefac6f62c3,1,Pending,Pending
+demonstrat|technical leadership,SK29c2498498,1,Pending,Pending
+demonstrat|technical leadership,SK49e6b557c9,1,Pending,Pending
+demonstrat|technical leadership,SK5374833d66,1,Pending,Pending
+demonstrat|technical leadership,SK5fd8715b98,1,Pending,Pending
+demonstrat|technical leadership,SK90a3fd2585,1,Pending,Pending
+demonstrat|technical leadership,SK95bf1454de,1,Pending,Pending
+demonstrat|technical leadership,SKefac6f62c3,1,Pending,Pending
+design|metrics measure various aspects of search experience,SK09670cd2ad,1,Pending,Pending
+design|metrics measure various aspects of search experience,SK0c6a52fd59,1,Pending,Pending
+design|metrics measure various aspects of search experience,SK0cd901e41f,1,Pending,Pending
+design|metrics measure various aspects of search experience,SK392a33529e,1,Pending,Pending
+design|metrics measure various aspects of search experience,SK6f7c4115c6,1,Pending,Pending
+design|metrics measure various aspects of search experience,SKb2fb65d759,1,Pending,Pending
+design|metrics measure various aspects of search experience,SKb4ff7168e7,1,Pending,Pending
+design|metrics measure various aspects of search experience,SKdf11d1f467,1,Pending,Pending
+determin|steps they can take,SK6db1379b97,1,Pending,Pending
+develop|actionable recommendations,SKcf0ad562f0,1,Pending,Pending
+develop|disaster recovery procedures,SKc2c6d394cc,1,Pending,Pending
+develop|dynamic dashboards in salesforce and other bi tools,SK0dafb907b3,1,Pending,Pending
+develop|dynamic dashboards in salesforce and other bi tools,SKd77b13fada,1,Pending,Pending
+develop|next generation of federated search systems,SK09670cd2ad,1,Pending,Pending
+develop|next generation of federated search systems,SK0c6a52fd59,1,Pending,Pending
+develop|next generation of federated search systems,SK0cd901e41f,1,Pending,Pending
+develop|next generation of federated search systems,SK392a33529e,1,Pending,Pending
+develop|next generation of federated search systems,SK6f7c4115c6,1,Pending,Pending
+develop|next generation of federated search systems,SKb2fb65d759,1,Pending,Pending
+develop|next generation of federated search systems,SKb4ff7168e7,1,Pending,Pending
+develop|next generation of federated search systems,SKdf11d1f467,1,Pending,Pending
+develop|productive customer relationship,SK091acb7e08,1,Pending,Pending
+develop|productive customer relationship,SK24aaa8e99e,1,Pending,Pending
+develop|productive customer relationship,SK4e376cac8e,1,Pending,Pending
+develop|productive customer relationship,SKc32ce31985,1,Pending,Pending
+develop|productive customer relationship,SKf3e7cf5a7c,1,Pending,Pending
+devis|effective litigation strategies,SKb8a0bc35b7,1,Pending,Pending
+devis|effective litigation strategies,SKefac6f62c3,1,Pending,Pending
+distribut|client board and committee materials,SK23b21faba9,1,Pending,Pending
+distribut|client board and committee materials,SK50099c937e,1,Pending,Pending
+distribut|client board and committee materials,SKa6f5dd01f2,1,Pending,Pending
+engag|in full contract lifecycle planning stage,SK0e47c4d82d,1,Pending,Pending
+engag|in full contract lifecycle planning stage,SK16b576d078,1,Pending,Pending
+engag|in full contract lifecycle planning stage,SK5f1d7702f5,1,Pending,Pending
+engag|in full contract lifecycle planning stage,SKc6a6621200,1,Pending,Pending
+engag|in full contract lifecycle planning stage,SKd84e91b07d,1,Pending,Pending
+engag|in full contract lifecycle planning stage,SKefac6f62c3,1,Pending,Pending
+enhanc|client experience,SK09670cd2ad,1,Pending,Pending
+enhanc|client experience,SK0c6a52fd59,1,Pending,Pending
+enhanc|client experience,SK0cd901e41f,1,Pending,Pending
+enhanc|client experience,SK392a33529e,1,Pending,Pending
+enhanc|client experience,SK6f7c4115c6,1,Pending,Pending
+enhanc|client experience,SKb2fb65d759,1,Pending,Pending
+enhanc|client experience,SKb4ff7168e7,1,Pending,Pending
+enhanc|client experience,SKdf11d1f467,1,Pending,Pending
+ensur|data integrity and compliance,SKb026169e53,1,Pending,Pending
+ensur|hardening of systems and devices and patches are applied as necessary,SKdd66b7bfda,1,Pending,Pending
+ensur|hardening of systems and devices and patches are applied as necessary,SKe81686737a,1,Pending,Pending
+escalat|complex problems,SK091acb7e08,1,Pending,Pending
+escalat|complex problems,SK24aaa8e99e,1,Pending,Pending
+escalat|complex problems,SK4e376cac8e,1,Pending,Pending
+escalat|complex problems,SKc32ce31985,1,Pending,Pending
+escalat|complex problems,SKf3e7cf5a7c,1,Pending,Pending
+evaluat|search models and architectures,SK29c2498498,1,Pending,Pending
+evaluat|search models and architectures,SK49e6b557c9,1,Pending,Pending
+evaluat|search models and architectures,SK5374833d66,1,Pending,Pending
+evaluat|search models and architectures,SK5fd8715b98,1,Pending,Pending
+evaluat|search models and architectures,SK90a3fd2585,1,Pending,Pending
+evaluat|search models and architectures,SK95bf1454de,1,Pending,Pending
+evaluat|search models and architectures,SKefac6f62c3,1,Pending,Pending
+execut|regulatory and operational control activities related,SK10fd38f427,1,Pending,Pending
+execut|regulatory and operational control activities related,SK5e2faabfc2,1,Pending,Pending
+execut|regulatory and operational control activities related,SK7876153ada,1,Pending,Pending
+execut|regulatory and operational control activities related,SK92d06b235f,1,Pending,Pending
+execut|regulatory and operational control activities related,SK9f943e5e78,1,Pending,Pending
+execut|regulatory and operational control activities related,SK9fb9691a6e,1,Pending,Pending
+execut|regulatory and operational control activities related,SKc668056541,1,Pending,Pending
+explain|complex topics in engaging manner,SK0a2b9827e5,1,Pending,Pending
+explain|complex topics in engaging manner,SK1f21316c7c,1,Pending,Pending
+explain|complex topics in engaging manner,SK1f63a701a4,1,Pending,Pending
+explain|complex topics in engaging manner,SK9c57929d24,1,Pending,Pending
+explain|complex topics in engaging manner,SKefac6f62c3,1,Pending,Pending
+format|data,SK13cae7a51a,1,Pending,Pending
+handl|millions of queries daily,SK09670cd2ad,1,Pending,Pending
+handl|millions of queries daily,SK0c6a52fd59,1,Pending,Pending
+handl|millions of queries daily,SK0cd901e41f,1,Pending,Pending
+handl|millions of queries daily,SK392a33529e,1,Pending,Pending
+handl|millions of queries daily,SK6f7c4115c6,1,Pending,Pending
+handl|millions of queries daily,SKb2fb65d759,1,Pending,Pending
+handl|millions of queries daily,SKb4ff7168e7,1,Pending,Pending
+handl|millions of queries daily,SKdf11d1f467,1,Pending,Pending
+handl|negotiation collaboration,SK0e47c4d82d,1,Pending,Pending
+handl|negotiation collaboration,SK16b576d078,1,Pending,Pending
+handl|negotiation collaboration,SK5f1d7702f5,1,Pending,Pending
+handl|negotiation collaboration,SKc6a6621200,1,Pending,Pending
+handl|negotiation collaboration,SKd84e91b07d,1,Pending,Pending
+handl|negotiation collaboration,SKefac6f62c3,1,Pending,Pending
+hav|regular discussions,SK0a2b9827e5,1,Pending,Pending
+hav|regular discussions,SK1f21316c7c,1,Pending,Pending
+hav|regular discussions,SK1f63a701a4,1,Pending,Pending
+hav|regular discussions,SK9c57929d24,1,Pending,Pending
+hav|regular discussions,SKefac6f62c3,1,Pending,Pending
+help|in onboarding and training other instructors and coaches,SK0a2b9827e5,1,Pending,Pending
+help|in onboarding and training other instructors and coaches,SK1f21316c7c,1,Pending,Pending
+help|in onboarding and training other instructors and coaches,SK1f63a701a4,1,Pending,Pending
+help|in onboarding and training other instructors and coaches,SK9c57929d24,1,Pending,Pending
+help|in onboarding and training other instructors and coaches,SKefac6f62c3,1,Pending,Pending
+identify|process improvements related,SK26ef793445,1,Pending,Pending
+identify|reporting needs,SKefac6f62c3,1,Pending,Pending
+implement|metrics measure various aspects of search experience,SK09670cd2ad,1,Pending,Pending
+implement|metrics measure various aspects of search experience,SK0c6a52fd59,1,Pending,Pending
+implement|metrics measure various aspects of search experience,SK0cd901e41f,1,Pending,Pending
+implement|metrics measure various aspects of search experience,SK392a33529e,1,Pending,Pending
+implement|metrics measure various aspects of search experience,SK6f7c4115c6,1,Pending,Pending
+implement|metrics measure various aspects of search experience,SKb2fb65d759,1,Pending,Pending
+implement|metrics measure various aspects of search experience,SKb4ff7168e7,1,Pending,Pending
+implement|metrics measure various aspects of search experience,SKdf11d1f467,1,Pending,Pending
+implement|process improvements related,SK26ef793445,1,Pending,Pending
+improv|data pipelines,SK29c2498498,1,Pending,Pending
+improv|data pipelines,SK49e6b557c9,1,Pending,Pending
+improv|data pipelines,SK5374833d66,1,Pending,Pending
+improv|data pipelines,SK5fd8715b98,1,Pending,Pending
+improv|data pipelines,SK90a3fd2585,1,Pending,Pending
+improv|data pipelines,SK95bf1454de,1,Pending,Pending
+improv|data pipelines,SKefac6f62c3,1,Pending,Pending
+improv|performance and maintainability of codebase,SK29c2498498,1,Pending,Pending
+improv|performance and maintainability of codebase,SK49e6b557c9,1,Pending,Pending
+improv|performance and maintainability of codebase,SK5374833d66,1,Pending,Pending
+improv|performance and maintainability of codebase,SK5fd8715b98,1,Pending,Pending
+improv|performance and maintainability of codebase,SK90a3fd2585,1,Pending,Pending
+improv|performance and maintainability of codebase,SK95bf1454de,1,Pending,Pending
+improv|performance and maintainability of codebase,SKefac6f62c3,1,Pending,Pending
+improv|session flow and delivery,SK0a2b9827e5,1,Pending,Pending
+improv|session flow and delivery,SK1f21316c7c,1,Pending,Pending
+improv|session flow and delivery,SK1f63a701a4,1,Pending,Pending
+improv|session flow and delivery,SK9c57929d24,1,Pending,Pending
+improv|session flow and delivery,SKefac6f62c3,1,Pending,Pending
+improv|way we understand user needs,SK09670cd2ad,1,Pending,Pending
+improv|way we understand user needs,SK0c6a52fd59,1,Pending,Pending
+improv|way we understand user needs,SK0cd901e41f,1,Pending,Pending
+improv|way we understand user needs,SK392a33529e,1,Pending,Pending
+improv|way we understand user needs,SK6f7c4115c6,1,Pending,Pending
+improv|way we understand user needs,SKb2fb65d759,1,Pending,Pending
+improv|way we understand user needs,SKb4ff7168e7,1,Pending,Pending
+improv|way we understand user needs,SKdf11d1f467,1,Pending,Pending
+install|various network devices and services e.g,SK19e24920b0,1,Pending,Pending
+install|various network devices and services e.g,SK3bf875b6cc,1,Pending,Pending
+install|various network devices and services e.g,SK3fe17355b4,1,Pending,Pending
+install|various network devices and services e.g,SK644e3a05b4,1,Pending,Pending
+install|various network devices and services e.g,SKce997b8ec4,1,Pending,Pending
+install|various network devices and services e.g,SKcf57801b33,1,Pending,Pending
+learn|,SK09670cd2ad,1,Pending,Pending
+learn|,SK0c6a52fd59,1,Pending,Pending
+learn|,SK0cd901e41f,1,Pending,Pending
+learn|,SK392a33529e,1,Pending,Pending
+learn|,SK6f7c4115c6,1,Pending,Pending
+learn|,SKb2fb65d759,1,Pending,Pending
+learn|,SKb4ff7168e7,1,Pending,Pending
+learn|,SKdf11d1f467,1,Pending,Pending
+maintain|disaster recovery procedures,SKc2c6d394cc,1,Pending,Pending
+maintain|dynamic dashboards in salesforce and other bi tools,SK0dafb907b3,1,Pending,Pending
+maintain|dynamic dashboards in salesforce and other bi tools,SKd77b13fada,1,Pending,Pending
+maintain|production quality code,SK29c2498498,1,Pending,Pending
+maintain|production quality code,SK49e6b557c9,1,Pending,Pending
+maintain|production quality code,SK5374833d66,1,Pending,Pending
+maintain|production quality code,SK5fd8715b98,1,Pending,Pending
+maintain|production quality code,SK90a3fd2585,1,Pending,Pending
+maintain|production quality code,SK95bf1454de,1,Pending,Pending
+maintain|production quality code,SKefac6f62c3,1,Pending,Pending
+maintain|up-,SKccbf36ed64,1,Pending,Pending
+mak|changes,SK6db1379b97,1,Pending,Pending
+manag|flow of incoming support requests,SK6db1379b97,1,Pending,Pending
+manag|process improvements related,SK26ef793445,1,Pending,Pending
+manag|regulatory calendars,SK54bd35c7e5,1,Pending,Pending
+manag|stages of litigation,SKc2b78ae451,1,Pending,Pending
+manag|stages of litigation,SKc2c45258cc,1,Pending,Pending
+manag|stages of litigation,SKd2f4f0aa8d,1,Pending,Pending
+manag|stages of litigation,SKe67fe90985,1,Pending,Pending
+manag|stages of litigation,SKfa2d0e613d,1,Pending,Pending
+mentor|team members,SK4dc2ef799b,1,Pending,Pending
+monitor|system resource utilization,SK112b186449,1,Pending,Pending
+negotiat|contracts,SK0e47c4d82d,1,Pending,Pending
+negotiat|contracts,SK16b576d078,1,Pending,Pending
+negotiat|contracts,SK5f1d7702f5,1,Pending,Pending
+negotiat|contracts,SKc6a6621200,1,Pending,Pending
+negotiat|contracts,SKd84e91b07d,1,Pending,Pending
+negotiat|contracts,SKefac6f62c3,1,Pending,Pending
+negotiat|settlements on behalf of clients,SK0bf4da0255,1,Pending,Pending
+optimiz|indexing time and query latency of search systems,SK29c2498498,1,Pending,Pending
+optimiz|indexing time and query latency of search systems,SK49e6b557c9,1,Pending,Pending
+optimiz|indexing time and query latency of search systems,SK5374833d66,1,Pending,Pending
+optimiz|indexing time and query latency of search systems,SK5fd8715b98,1,Pending,Pending
+optimiz|indexing time and query latency of search systems,SK90a3fd2585,1,Pending,Pending
+optimiz|indexing time and query latency of search systems,SK95bf1454de,1,Pending,Pending
+optimiz|indexing time and query latency of search systems,SKefac6f62c3,1,Pending,Pending
+oversee|stages of litigation,SKc2b78ae451,1,Pending,Pending
+oversee|stages of litigation,SKc2c45258cc,1,Pending,Pending
+oversee|stages of litigation,SKd2f4f0aa8d,1,Pending,Pending
+oversee|stages of litigation,SKe67fe90985,1,Pending,Pending
+oversee|stages of litigation,SKfa2d0e613d,1,Pending,Pending
+perform|formal assessments or audits of cloud and network infrastructure,SKd347d83aff,1,Pending,Pending
+perform|network maintenance and system upgrades,SK19e24920b0,1,Pending,Pending
+perform|network maintenance and system upgrades,SK3bf875b6cc,1,Pending,Pending
+perform|network maintenance and system upgrades,SK3fe17355b4,1,Pending,Pending
+perform|network maintenance and system upgrades,SK644e3a05b4,1,Pending,Pending
+perform|network maintenance and system upgrades,SKce997b8ec4,1,Pending,Pending
+perform|network maintenance and system upgrades,SKcf57801b33,1,Pending,Pending
+perform|system tests and updates after troubleshooting and necessary repairs,SK091acb7e08,1,Pending,Pending
+perform|system tests and updates after troubleshooting and necessary repairs,SK24aaa8e99e,1,Pending,Pending
+perform|system tests and updates after troubleshooting and necessary repairs,SK4e376cac8e,1,Pending,Pending
+perform|system tests and updates after troubleshooting and necessary repairs,SKc32ce31985,1,Pending,Pending
+perform|system tests and updates after troubleshooting and necessary repairs,SKf3e7cf5a7c,1,Pending,Pending
+prepar|client registration statement updates,SK50099c937e,1,Pending,Pending
+prepar|client registration statement updates,SKa6f5dd01f2,1,Pending,Pending
+prepar|contracts,SK0e47c4d82d,1,Pending,Pending
+prepar|contracts,SK16b576d078,1,Pending,Pending
+prepar|contracts,SK5f1d7702f5,1,Pending,Pending
+prepar|contracts,SKc6a6621200,1,Pending,Pending
+prepar|contracts,SKd84e91b07d,1,Pending,Pending
+prepar|contracts,SKefac6f62c3,1,Pending,Pending
+prepar|minutes of client board and committee meetings,SK23b21faba9,1,Pending,Pending
+produc|reusable,SK09670cd2ad,1,Pending,Pending
+produc|reusable,SK0c6a52fd59,1,Pending,Pending
+produc|reusable,SK0cd901e41f,1,Pending,Pending
+produc|reusable,SK392a33529e,1,Pending,Pending
+produc|reusable,SK6f7c4115c6,1,Pending,Pending
+produc|reusable,SKb2fb65d759,1,Pending,Pending
+produc|reusable,SKb4ff7168e7,1,Pending,Pending
+produc|reusable,SKdf11d1f467,1,Pending,Pending
+prosecut|defendants in real estate litigation,SKccbf36ed64,1,Pending,Pending
+provid|expert legal advice,SK49ffde93b1,1,Pending,Pending
+provid|expert legal advice,SKccbf36ed64,1,Pending,Pending
+provid|supervisors or specialists,SK091acb7e08,1,Pending,Pending
+provid|supervisors or specialists,SK24aaa8e99e,1,Pending,Pending
+provid|supervisors or specialists,SK4e376cac8e,1,Pending,Pending
+provid|supervisors or specialists,SKc32ce31985,1,Pending,Pending
+provid|supervisors or specialists,SKf3e7cf5a7c,1,Pending,Pending
+provid|technical expertise in network topology development,SK00caafa133,1,Pending,Pending
+provid|technical expertise in network topology development,SK79c769b514,1,Pending,Pending
+provid|technical support of hardware,SK6db1379b97,1,Pending,Pending
+query|databases efficiently,SKdb1dfd45b1,1,Pending,Pending
+recommend|improvements,SK0dafb907b3,1,Pending,Pending
+remot|into customer's computer,SK6db1379b97,1,Pending,Pending
+represent|bloomberg at conferences and open-source communities,SK29c2498498,1,Pending,Pending
+represent|bloomberg at conferences and open-source communities,SK49e6b557c9,1,Pending,Pending
+represent|bloomberg at conferences and open-source communities,SK5374833d66,1,Pending,Pending
+represent|bloomberg at conferences and open-source communities,SK5fd8715b98,1,Pending,Pending
+represent|bloomberg at conferences and open-source communities,SK90a3fd2585,1,Pending,Pending
+represent|bloomberg at conferences and open-source communities,SK95bf1454de,1,Pending,Pending
+represent|bloomberg at conferences and open-source communities,SKefac6f62c3,1,Pending,Pending
+represent|clients in court or before government agencies,SKccbf36ed64,1,Pending,Pending
+resolv|issues tiers of support have escalated,SK4dc2ef799b,1,Pending,Pending
+resolv|user's technical issues,SK6db1379b97,1,Pending,Pending
+responsibl|,SKd448acf3f7,1,Pending,Pending
+review|contracts,SK0e47c4d82d,1,Pending,Pending
+review|contracts,SK16b576d078,1,Pending,Pending
+review|contracts,SK5f1d7702f5,1,Pending,Pending
+review|contracts,SKc6a6621200,1,Pending,Pending
+review|contracts,SKd84e91b07d,1,Pending,Pending
+review|contracts,SKefac6f62c3,1,Pending,Pending
+review|data,SK13cae7a51a,1,Pending,Pending
+revis|data,SK13cae7a51a,1,Pending,Pending
+simplify|complex topics,SK0a2b9827e5,1,Pending,Pending
+simplify|complex topics,SK1f21316c7c,1,Pending,Pending
+simplify|complex topics,SK1f63a701a4,1,Pending,Pending
+simplify|complex topics,SK9c57929d24,1,Pending,Pending
+simplify|complex topics,SKefac6f62c3,1,Pending,Pending
+solv|critical and highly visible business problems,SKdad3b4d79f,1,Pending,Pending
+solv|critical and highly visible business problems,SKefac6f62c3,1,Pending,Pending
+sourc|results from multiple collections securities,SK09670cd2ad,1,Pending,Pending
+sourc|results from multiple collections securities,SK0c6a52fd59,1,Pending,Pending
+sourc|results from multiple collections securities,SK0cd901e41f,1,Pending,Pending
+sourc|results from multiple collections securities,SK392a33529e,1,Pending,Pending
+sourc|results from multiple collections securities,SK6f7c4115c6,1,Pending,Pending
+sourc|results from multiple collections securities,SKb2fb65d759,1,Pending,Pending
+sourc|results from multiple collections securities,SKb4ff7168e7,1,Pending,Pending
+sourc|results from multiple collections securities,SKdf11d1f467,1,Pending,Pending
+stay|abreast of industry trends and advancements in data analytics and bi tools,SK0dafb907b3,1,Pending,Pending
+support|creation,SK091acb7e08,1,Pending,Pending
+support|creation,SK24aaa8e99e,1,Pending,Pending
+support|creation,SK4e376cac8e,1,Pending,Pending
+support|creation,SKc32ce31985,1,Pending,Pending
+support|creation,SKf3e7cf5a7c,1,Pending,Pending
+support|end-,SK6161771b83,1,Pending,Pending
+support|security evolution and compliance auditing,SK4dc2ef799b,1,Pending,Pending
+sustain|productive customer relationship,SK091acb7e08,1,Pending,Pending
+sustain|productive customer relationship,SK24aaa8e99e,1,Pending,Pending
+sustain|productive customer relationship,SK4e376cac8e,1,Pending,Pending
+sustain|productive customer relationship,SKc32ce31985,1,Pending,Pending
+sustain|productive customer relationship,SKf3e7cf5a7c,1,Pending,Pending
+tak|detailed notes of problem user is experiencing,SK6db1379b97,1,Pending,Pending
+teach|data science,SK411b089d29,1,Pending,Pending
+teach|data science,SK9c57929d24,1,Pending,Pending
+test|production quality code,SK29c2498498,1,Pending,Pending
+test|production quality code,SK49e6b557c9,1,Pending,Pending
+test|production quality code,SK5374833d66,1,Pending,Pending
+test|production quality code,SK5fd8715b98,1,Pending,Pending
+test|production quality code,SK90a3fd2585,1,Pending,Pending
+test|production quality code,SK95bf1454de,1,Pending,Pending
+test|production quality code,SKefac6f62c3,1,Pending,Pending
+train|new and existing staff on query development and usage,SK0a2b9827e5,1,Pending,Pending
+train|new and existing staff on query development and usage,SK6ea0f34c61,1,Pending,Pending
+train|new and existing staff on query development and usage,SKbe0b0655a1,1,Pending,Pending
+train|search models and architectures,SK29c2498498,1,Pending,Pending
+train|search models and architectures,SK49e6b557c9,1,Pending,Pending
+train|search models and architectures,SK5374833d66,1,Pending,Pending
+train|search models and architectures,SK5fd8715b98,1,Pending,Pending
+train|search models and architectures,SK90a3fd2585,1,Pending,Pending
+train|search models and architectures,SK95bf1454de,1,Pending,Pending
+train|search models and architectures,SKefac6f62c3,1,Pending,Pending
+troubleshoot|network connectivity issues,SK091acb7e08,1,Pending,Pending
+troubleshoot|network connectivity issues,SK24aaa8e99e,1,Pending,Pending
+troubleshoot|network connectivity issues,SK4e376cac8e,1,Pending,Pending
+troubleshoot|network connectivity issues,SKc32ce31985,1,Pending,Pending
+troubleshoot|network connectivity issues,SKf3e7cf5a7c,1,Pending,Pending
+troubleshoot|user access issues,SKf3e7cf5a7c,1,Pending,Pending
+walk|user through steps they can take,SK091acb7e08,1,Pending,Pending
+walk|user through steps they can take,SK24aaa8e99e,1,Pending,Pending
+walk|user through steps they can take,SK4e376cac8e,1,Pending,Pending
+walk|user through steps they can take,SKc32ce31985,1,Pending,Pending
+walk|user through steps they can take,SKf3e7cf5a7c,1,Pending,Pending
+work|,SK0d97a42e4c,1,Pending,Pending
+work|,SK112b186449,1,Pending,Pending
+work|,SKba2a1650a7,1,Pending,Pending
+writ|production quality code,SK29c2498498,1,Pending,Pending
+writ|production quality code,SK49e6b557c9,1,Pending,Pending
+writ|production quality code,SK5374833d66,1,Pending,Pending
+writ|production quality code,SK5fd8715b98,1,Pending,Pending
+writ|production quality code,SK90a3fd2585,1,Pending,Pending
+writ|production quality code,SK95bf1454de,1,Pending,Pending
+writ|production quality code,SKefac6f62c3,1,Pending,Pending

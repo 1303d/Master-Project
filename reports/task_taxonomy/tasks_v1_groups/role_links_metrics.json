@@ -1,0 +1,116 @@
+{
+ "rule": "explicit links inside the role's postings; support >= 5, lift > 1, stable (>= 90% of 200 bootstraps of the role's postings), group >= 5 postings in the role",
+ "rows": 127697,
+ "role_level": {
+  "pairs": 32569,
+  "shown": 112,
+  "shown_per_role": {
+   "attorney / counsel": 43,
+   "paralegal / legal assistant": 16,
+   "systems / network admin": 10,
+   "data engineer": 9,
+   "ML / AI engineer": 7,
+   "security": 7,
+   "data analyst": 7,
+   "support / help desk": 6,
+   "cloud / devops / SRE": 4,
+   "data scientist": 2,
+   "IT management / DBA": 1
+  }
+ },
+ "cell_level": {
+  "cells_own_stats": 28,
+  "shown": 63
+ },
+ "top10_coverage": {
+  "role_specific_median": 0.2,
+  "cross_role_same_top10_median": 0.8,
+  "cross_role_all_groups_reference": 0.2549,
+  "per_role_role_specific": {
+   "IT management / DBA": 0.1,
+   "ML / AI engineer": 0.3,
+   "attorney / counsel": 0.9,
+   "cloud / devops / SRE": 0.1,
+   "compliance": 0.0,
+   "contracts": 0.0,
+   "data analyst": 0.3,
+   "data engineer": 0.2,
+   "data scientist": 0.1,
+   "paralegal / legal assistant": 0.3,
+   "security": 0.2,
+   "support / help desk": 0.0,
+   "systems / network admin": 0.3
+  },
+  "per_role_cross_role": {
+   "IT management / DBA": 0.8,
+   "ML / AI engineer": 0.9,
+   "attorney / counsel": 0.9,
+   "cloud / devops / SRE": 0.8,
+   "compliance": 0.6,
+   "contracts": 0.6,
+   "data analyst": 0.9,
+   "data engineer": 0.9,
+   "data scientist": 0.7,
+   "paralegal / legal assistant": 0.8,
+   "security": 0.9,
+   "support / help desk": 0.6,
+   "systems / network admin": 0.9
+  }
+ },
+ "examples": [
+  {
+   "role_group": "attorney / counsel",
+   "groups": [
+    {
+     "iwa": "4.A.4.a.2.i Discuss legal matters with clients, disputants, or legal professionals or staff.",
+     "skills": [
+      "case strategy development (support 5, lift 2.05)"
+     ]
+    },
+    {
+     "iwa": "4.A.2.a.4.h Research laws, precedents, or other legal data.",
+     "skills": [
+      "motion drafting (support 43, lift 1.66)",
+      "pleading drafting (support 38, lift 1.85)",
+      "discovery drafting (support 10, lift 1.60)"
+     ]
+    }
+   ]
+  },
+  {
+   "role_group": "data analyst",
+   "groups": [
+    {
+     "iwa": "4.A.2.a.2.a Evaluate the quality or accuracy of data.",
+     "skills": [
+      "data validation (support 17, lift 2.34)"
+     ]
+    },
+    {
+     "iwa": "4.A.2.a.4.g Analyze data to improve operations.",
+     "skills": [
+      "root cause analysis (support 7, lift 1.79)",
+      "statistical methods (support 6, lift 1.67)"
+     ]
+    }
+   ]
+  },
+  {
+   "role_group": "data engineer",
+   "groups": [
+    {
+     "iwa": "4.A.3.b.2.f Develop operational or technical procedures or standards.",
+     "skills": [
+      "data extraction (support 5, lift 1.30)"
+     ]
+    },
+    {
+     "iwa": "4.A.1.b.2.h Test performance of computer or information systems.",
+     "skills": [
+      "unit testing (support 10, lift 4.51)"
+     ]
+    }
+   ]
+  }
+ ]
+}

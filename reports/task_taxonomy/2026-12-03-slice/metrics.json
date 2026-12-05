@@ -1,0 +1,206 @@
+{
+  "n_tasks": 148,
+  "n_postings_scored": 13,
+  "none_sheets": [
+    "E09"
+  ],
+  "skipped_sheets": 12,
+  "lemmatiser_run_twice_identical": true,
+  "verbs": {
+    "distinct": 80,
+    "top20": {
+      "provid": 8,
+      "develop": 7,
+      "maintain": 6,
+      "assist": 6,
+      "manag": 6,
+      "support": 5,
+      "perform": 4,
+      "implement": 4,
+      "prepar": 4,
+      "improv": 4,
+      "work": 4,
+      "handl": 3,
+      "distribut": 2,
+      "configur": 2,
+      "document": 2,
+      "resolv": 2,
+      "contact": 2,
+      "deliver": 2,
+      "oversee": 2,
+      "review": 2
+    },
+    "empty_verb": 0,
+    "task_share_verb_in_onet_first_words": 0.8986,
+    "distinct_share_in_onet_first_words": 0.8125,
+    "not_in_onet": [
+      "aggregat",
+      "architect",
+      "defend",
+      "escalat",
+      "format",
+      "hav",
+      "liais",
+      "prosecut",
+      "query",
+      "remot",
+      "responsibl",
+      "simplify",
+      "sit",
+      "sourc",
+      "sustain"
+    ]
+  },
+  "dedup": {
+    "tasks": 148,
+    "distinct_keys": 146,
+    "groups": 145,
+    "exact_duplicate_rows": 2,
+    "near_merges": 1,
+    "examples_exact": {
+      "work|": [
+        "E01:B33",
+        "E01:B34",
+        "E02:B8"
+      ]
+    }
+  },
+  "onet": {
+    "dwas": 2087,
+    "linked_statements": 18838,
+    "matched": 33,
+    "coverage": 0.223,
+    "unmatched_low_score": 0,
+    "unmatched_small_margin": 115,
+    "score_quartiles": [
+      0.6743,
+      0.7712,
+      0.7976,
+      0.8296,
+      0.9392
+    ],
+    "margin_quartiles": [
+      0.0,
+      0.0022,
+      0.0074,
+      0.0181,
+      0.1035
+    ],
+    "coverage_by_sector": {
+      "AI/Data": 0.15,
+      "IT": 0.3276,
+      "Legal": 0.1667
+    },
+    "distinct_dwas": 26,
+    "distinct_iwas": 24,
+    "distinct_gwas": 15,
+    "occupation_consistent": 14,
+    "occupation_inconsistent": 19,
+    "no_role_mapping": 0,
+    "role_groups_without_mapping": []
+  },
+  "stability": {
+    "minilm_same_top1_share": 0.3041,
+    "minilm_top5_overlap_mean": 0.4014,
+    "minilm_coverage": 0.2838,
+    "minilm_same_assignment_share": 0.6824,
+    "lemmatiser_run_twice_identical": true
+  },
+  "task_skill": {
+    "mentions_in_postings": 208,
+    "links": 3076,
+    "explicit": 375,
+    "posting": 2701,
+    "share_tasks_with_explicit": 0.7162,
+    "explicit_per_task_mean": 2.53,
+    "explicit_per_task_median": 1.0,
+    "posting_per_task_mean": 18.25,
+    "explicit_why": {
+      "sentence": 306,
+      "sentence+name": 65,
+      "name": 4
+    },
+    "explicit_with_esco_id_share": 0.7173,
+    "links_leaving_posting": 0,
+    "pairs": 375,
+    "pairs_pending": 375,
+    "max_support": 1
+  },
+  "review": {
+    "onet_review_rows": 40,
+    "task_skill_review_rows": 40,
+    "task_skill_review_explicit": 20,
+    "task_skill_review_posting": 20,
+    "contact_like_cells": 0,
+    "seed": 20261203
+  },
+  "inputs": {
+    "gold": {
+      "path": "data/eval/task_gold/task_gold_E01_E13_R1_R20_template.xlsx",
+      "sha256": "3cb10470b0ae0d97e9843c1a6891f21eb65eb7fbdc7137938c256ed05b01ab5b"
+    },
+    "postings": "C:\\master\\data\\batch\\batch3s_2000.csv",
+    "skill_pipeline_read_only": {
+      "mentions": {
+        "path": "C:\\master\\data\\processed\\sprint3_batch3s_2026-11-18\\prepared_mentions.csv",
+        "sha256": "ea17ca0ee363ab3e90d04ee58ba5d4eccadf834d3999545eb278dda86a57dc98"
+      },
+      "aliases": {
+        "path": "C:\\master\\data\\processed\\sprint3_batch3s_2026-11-18\\canonical_er\\aliases.csv",
+        "sha256": "7a309099cf8424482f3a9d9a55cf66dc1e71b28544cb3597e449fe6d7491825e"
+      },
+      "entity_resolution": {
+        "path": "C:\\master\\data\\processed\\sprint3_batch3s_2026-11-18\\canonical_er\\entity_resolution.csv",
+        "sha256": "d99fff96c3eed6c89a40ae531b9114d5e1dd80528b7905374f2ff50dc14d9395"
+      },
+      "unique_skills": {
+        "path": "C:\\master\\data\\processed\\sprint3_batch3s_2026-11-18\\canonical_er\\unique_skills.csv",
+        "sha256": "f36318c1f8c761c5e552655a5c32735c90b8daf98a4dbeda331c398e020389b6"
+      },
+      "skill_links_esco": {
+        "path": "C:\\master\\data\\processed\\sprint3_batch3s_2026-11-18\\canonical_er\\skill_links.csv",
+        "sha256": "569191079affc595356f88268ec17d9ef5fbb19ff34d3f5f86c67aca18e5cca9"
+      }
+    },
+    "role_onet_map": {
+      "path": "config/role_onet_map.csv",
+      "sha256": "51d8c60a24f8d2d5a45c5eaac61b197b48241d76125517eb218592a409b96580"
+    },
+    "onet": {
+      "source": "O*NET 31.0 Database (August 2026 release), text format",
+      "url": "https://www.onetcenter.org/dl_files/database/db_31_0_text.zip",
+      "downloaded": "2026-12-03",
+      "zip_sha256": "6883548adf5fde64cf6f801b35d15519c9225f2732c3cab0e281c652d16b23a9",
+      "files_sha256": {
+        "Task Statements.txt": "aee1788c7ce2ebf19c1700bc4a1d7aa69a59965736d56a521945256df3f68d08",
+        "Tasks to DWAs.txt": "8667a918008973103390072da720a09db02812faf93610df659f653750e2769d",
+        "GWAs to IWAs to DWAs.txt": "46c7ac496ba796a2f51b5519c8c4821cc82660d87d8b940df6cbfa15860ba55d",
+        "GWAs to IWAs.txt": "3949054fdcb904fa3cfc5af9f4ebc52b39b30f0e6417c49a205ebaf857dcadee",
+        "Work Activities.txt": "7e308154c3d138b19f4b74956c6f5f20037abc2d441355ae13e1f6070a12ff7f",
+        "Occupation Data.txt": "63e6029d3d30ff5c7cf39b5304a733b77a409e01c65ae7095fe92f6d18d74a66",
+        "Read Me.txt": "e28694f2abd45b983b13e8155e2c4fab784bd6bab4e013ad53627d22746abb2e"
+      },
+      "license": "CC BY 4.0 (https://www.onetcenter.org/license_db.html); attribution in docs/onet_attribution.md",
+      "note": "31.0 has no 'DWA Reference.txt' / 'IWA Reference.txt'; their content (DWA and IWA IDs and titles) is in 'GWAs to IWAs to DWAs.txt' and 'GWAs to IWAs.txt'. GWA titles: 'Work Activities.txt' (Element ID / Element Name)."
+    },
+    "models": {
+      "bge": {
+        "id": "BAAI/bge-small-en-v1.5",
+        "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"
+      },
+      "minilm": {
+        "id": "sentence-transformers/all-MiniLM-L6-v2",
+        "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
+      }
+    },
+    "thresholds": {
+      "dedup_object_cosine": 0.9,
+      "onet_min_score": 0.6,
+      "onet_min_margin": 0.02,
+      "onet_top_k": 10,
+      "min_support": 5,
+      "stable_share": 0.9,
+      "seed": 20261203
+    }
+  }
+}

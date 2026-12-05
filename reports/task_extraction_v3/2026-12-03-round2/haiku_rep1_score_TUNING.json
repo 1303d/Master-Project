@@ -1,0 +1,1583 @@
+{
+  "scoring_version": "task_scoring_v3",
+  "overlap_min": 0.5,
+  "n_postings": 13,
+  "micro": {
+    "n_gold": 148,
+    "n_pred": 119,
+    "tp_strict": 105,
+    "tp_lenient": 108,
+    "n_gold_sure": 99,
+    "tp_strict_sure": 77,
+    "tp_lenient_sure": 77,
+    "n_gold_unsure_blank": 0,
+    "resp_agree": 102,
+    "section_agree": 104,
+    "gold_unlocatable": 0,
+    "pred_unlocatable": 0,
+    "gold_duplicates": 0,
+    "pred_duplicates": 0,
+    "strict": {
+      "precision": 0.8824,
+      "recall": 0.7095,
+      "f1": 0.7865
+    },
+    "lenient": {
+      "precision": 0.9076,
+      "recall": 0.7297,
+      "f1": 0.809
+    },
+    "recall_sure_strict": 0.7778,
+    "recall_sure_lenient": 0.7778,
+    "responsibility_accuracy": 0.9714,
+    "section_accuracy": 0.9905
+  },
+  "ci95": {
+    "strict_precision": [
+      0.8056,
+      0.9421
+    ],
+    "strict_recall": [
+      0.416,
+      0.9484
+    ],
+    "strict_f1": [
+      0.556,
+      0.9255
+    ],
+    "lenient_precision": [
+      0.8306,
+      0.9681
+    ],
+    "lenient_recall": [
+      0.4322,
+      0.973
+    ],
+    "lenient_f1": [
+      0.5802,
+      0.9505
+    ]
+  },
+  "per_sector": {
+    "AI/Data": {
+      "n_gold": 60,
+      "n_pred": 60,
+      "tp_strict": 56,
+      "tp_lenient": 56,
+      "n_gold_sure": 47,
+      "tp_strict_sure": 44,
+      "tp_lenient_sure": 44,
+      "n_gold_unsure_blank": 0,
+      "resp_agree": 54,
+      "section_agree": 55,
+      "gold_unlocatable": 0,
+      "pred_unlocatable": 0,
+      "gold_duplicates": 0,
+      "pred_duplicates": 0,
+      "strict": {
+        "precision": 0.9333,
+        "recall": 0.9333,
+        "f1": 0.9333
+      },
+      "lenient": {
+        "precision": 0.9333,
+        "recall": 0.9333,
+        "f1": 0.9333
+      },
+      "recall_sure_strict": 0.9362,
+      "recall_sure_lenient": 0.9362,
+      "responsibility_accuracy": 0.9643,
+      "section_accuracy": 0.9821
+    },
+    "IT": {
+      "n_gold": 58,
+      "n_pred": 24,
+      "tp_strict": 21,
+      "tp_lenient": 24,
+      "n_gold_sure": 34,
+      "tp_strict_sure": 17,
+      "tp_lenient_sure": 17,
+      "n_gold_unsure_blank": 0,
+      "resp_agree": 21,
+      "section_agree": 21,
+      "gold_unlocatable": 0,
+      "pred_unlocatable": 0,
+      "gold_duplicates": 0,
+      "pred_duplicates": 0,
+      "strict": {
+        "precision": 0.875,
+        "recall": 0.3621,
+        "f1": 0.5122
+      },
+      "lenient": {
+        "precision": 1.0,
+        "recall": 0.4138,
+        "f1": 0.5854
+      },
+      "recall_sure_strict": 0.5,
+      "recall_sure_lenient": 0.5,
+      "responsibility_accuracy": 1.0,
+      "section_accuracy": 1.0
+    },
+    "Legal": {
+      "n_gold": 30,
+      "n_pred": 35,
+      "tp_strict": 28,
+      "tp_lenient": 28,
+      "n_gold_sure": 18,
+      "tp_strict_sure": 16,
+      "tp_lenient_sure": 16,
+      "n_gold_unsure_blank": 0,
+      "resp_agree": 27,
+      "section_agree": 28,
+      "gold_unlocatable": 0,
+      "pred_unlocatable": 0,
+      "gold_duplicates": 0,
+      "pred_duplicates": 0,
+      "strict": {
+        "precision": 0.8,
+        "recall": 0.9333,
+        "f1": 0.8615
+      },
+      "lenient": {
+        "precision": 0.8,
+        "recall": 0.9333,
+        "f1": 0.8615
+      },
+      "recall_sure_strict": 0.8889,
+      "recall_sure_lenient": 0.8889,
+      "responsibility_accuracy": 0.9643,
+      "section_accuracy": 1.0
+    }
+  },
+  "none_postings": {
+    "n": 1,
+    "extractor_tasks_on_them": 0,
+    "sheets": [
+      "E09"
+    ]
+  },
+  "per_posting": [
+    {
+      "posting_id": "li_3889761039",
+      "sheet": "E01",
+      "sector": "IT",
+      "gold_status": "in_progress",
+      "n_gold": 33,
+      "n_pred": 0,
+      "tp_strict": 0,
+      "tp_lenient": 0,
+      "n_gold_sure": 16,
+      "tp_strict_sure": 0,
+      "tp_lenient_sure": 0,
+      "n_gold_unsure_blank": 0,
+      "resp_agree": 0,
+      "section_agree": 0,
+      "gold_unlocatable": 0,
+      "pred_unlocatable": 0,
+      "gold_duplicates": 0,
+      "pred_duplicates": 0,
+      "strict_pairs": [],
+      "lenient_pairs": [],
+      "strict": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "lenient": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    },
+    {
+      "posting_id": "li_3884832569",
+      "sheet": "E02",
+      "sector": "IT",
+      "gold_status": "in_progress",
+      "n_gold": 3,
+      "n_pred": 3,
+      "tp_strict": 2,
+      "tp_lenient": 3,
+      "n_gold_sure": 2,
+      "tp_strict_sure": 2,
+      "tp_lenient_sure": 2,
+      "n_gold_unsure_blank": 0,
+      "resp_agree": 2,
+      "section_agree": 2,
+      "gold_unlocatable": 0,
+      "pred_unlocatable": 0,
+      "gold_duplicates": 0,
+      "pred_duplicates": 0,
+      "strict_pairs": [
+        [
+          "E02:B9",
+          "li_3884832569:task:2"
+        ],
+        [
+          "E02:B10",
+          "li_3884832569:task:3"
+        ]
+      ],
+      "lenient_pairs": [
+        [
+          "E02:B8",
+          "li_3884832569:task:1"
+        ],
+        [
+          "E02:B9",
+          "li_3884832569:task:2"
+        ],
+        [
+          "E02:B10",
+          "li_3884832569:task:3"
+        ]
+      ],
+      "strict": {
+        "precision": 0.6667,
+        "recall": 0.6667,
+        "f1": 0.6667
+      },
+      "lenient": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    },
+    {
+      "posting_id": "li_3905855257",
+      "sheet": "E03",
+      "sector": "AI/Data",
+      "gold_status": "in_progress",
+      "n_gold": 22,
+      "n_pred": 20,
+      "tp_strict": 20,
+      "tp_lenient": 20,
+      "n_gold_sure": 15,
+      "tp_strict_sure": 14,
+      "tp_lenient_sure": 14,
+      "n_gold_unsure_blank": 0,
+      "resp_agree": 20,
+      "section_agree": 20,
+      "gold_unlocatable": 0,
+      "pred_unlocatable": 0,
+      "gold_duplicates": 0,
+      "pred_duplicates": 0,
+      "strict_pairs": [
+        [
+          "E03:B8",
+          "li_3905855257:task:1"
+        ],
+        [
+          "E03:B9",
+          "li_3905855257:task:2"
+        ],
+        [
+          "E03:B10",
+          "li_3905855257:task:3"
+        ],
+        [
+          "E03:B11",
+          "li_3905855257:task:4"
+        ],
+        [
+          "E03:B12",
+          "li_3905855257:task:5"
+        ],
+        [
+          "E03:B15",
+          "li_3905855257:task:6"
+        ],
+        [
+          "E03:B16",
+          "li_3905855257:task:7"
+        ],
+        [
+          "E03:B17",
+          "li_3905855257:task:8"
+        ],
+        [
+          "E03:B18",
+          "li_3905855257:task:9"
+        ],
+        [
+          "E03:B19",
+          "li_3905855257:task:10"
+        ],
+        [
+          "E03:B20",
+          "li_3905855257:task:11"
+        ],
+        [
+          "E03:B21",
+          "li_3905855257:task:12"
+        ],
+        [
+          "E03:B22",
+          "li_3905855257:task:13"
+        ],
+        [
+          "E03:B23",
+          "li_3905855257:task:14"
+        ],
+        [
+          "E03:B24",
+          "li_3905855257:task:15"
+        ],
+        [
+          "E03:B25",
+          "li_3905855257:task:16"
+        ],
+        [
+          "E03:B26",
+          "li_3905855257:task:17"
+        ],
+        [
+          "E03:B27",
+          "li_3905855257:task:18"
+        ],
+        [
+          "E03:B28",
+          "li_3905855257:task:19"
+        ],
+        [
+          "E03:B29",
+          "li_3905855257:task:20"
+        ]
+      ],
+      "lenient_pairs": [
+        [
+          "E03:B8",
+          "li_3905855257:task:1"
+        ],
+        [
+          "E03:B9",
+          "li_3905855257:task:2"
+        ],
+        [
+          "E03:B10",
+          "li_3905855257:task:3"
+        ],
+        [
+          "E03:B11",
+          "li_3905855257:task:4"
+        ],
+        [
+          "E03:B12",
+          "li_3905855257:task:5"
+        ],
+        [
+          "E03:B15",
+          "li_3905855257:task:6"
+        ],
+        [
+          "E03:B16",
+          "li_3905855257:task:7"
+        ],
+        [
+          "E03:B17",
+          "li_3905855257:task:8"
+        ],
+        [
+          "E03:B18",
+          "li_3905855257:task:9"
+        ],
+        [
+          "E03:B19",
+          "li_3905855257:task:10"
+        ],
+        [
+          "E03:B20",
+          "li_3905855257:task:11"
+        ],
+        [
+          "E03:B21",
+          "li_3905855257:task:12"
+        ],
+        [
+          "E03:B22",
+          "li_3905855257:task:13"
+        ],
+        [
+          "E03:B23",
+          "li_3905855257:task:14"
+        ],
+        [
+          "E03:B24",
+          "li_3905855257:task:15"
+        ],
+        [
+          "E03:B25",
+          "li_3905855257:task:16"
+        ],
+        [
+          "E03:B26",
+          "li_3905855257:task:17"
+        ],
+        [
+          "E03:B27",
+          "li_3905855257:task:18"
+        ],
+        [
+          "E03:B28",
+          "li_3905855257:task:19"
+        ],
+        [
+          "E03:B29",
+          "li_3905855257:task:20"
+        ]
+      ],
+      "strict": {
+        "precision": 1.0,
+        "recall": 0.9091,
+        "f1": 0.9524
+      },
+      "lenient": {
+        "precision": 1.0,
+        "recall": 0.9091,
+        "f1": 0.9524
+      }
+    },
+    {
+      "posting_id": "li_3905842941",
+      "sheet": "E04",
+      "sector": "AI/Data",
+      "gold_status": "in_progress",
+      "n_gold": 17,
+      "n_pred": 17,
+      "tp_strict": 17,
+      "tp_lenient": 17,
+      "n_gold_sure": 15,
+      "tp_strict_sure": 15,
+      "tp_lenient_sure": 15,
+      "n_gold_unsure_blank": 0,
+      "resp_agree": 17,
+      "section_agree": 17,
+      "gold_unlocatable": 0,
+      "pred_unlocatable": 0,
+      "gold_duplicates": 0,
+      "pred_duplicates": 0,
+      "strict_pairs": [
+        [
+          "E04:B8",
+          "li_3905842941:task:1"
+        ],
+        [
+          "E04:B9",
+          "li_3905842941:task:2"
+        ],
+        [
+          "E04:B10",
+          "li_3905842941:task:3"
+        ],
+        [
+          "E04:B11",
+          "li_3905842941:task:4"
+        ],
+        [
+          "E04:B12",
+          "li_3905842941:task:5"
+        ],
+        [
+          "E04:B13",
+          "li_3905842941:task:6"
+        ],
+        [
+          "E04:B14",
+          "li_3905842941:task:7"
+        ],
+        [
+          "E04:B15",
+          "li_3905842941:task:8"
+        ],
+        [
+          "E04:B16",
+          "li_3905842941:task:9"
+        ],
+        [
+          "E04:B17",
+          "li_3905842941:task:10"
+        ],
+        [
+          "E04:B18",
+          "li_3905842941:task:11"
+        ],
+        [
+          "E04:B19",
+          "li_3905842941:task:12"
+        ],
+        [
+          "E04:B20",
+          "li_3905842941:task:13"
+        ],
+        [
+          "E04:B21",
+          "li_3905842941:task:14"
+        ],
+        [
+          "E04:B22",
+          "li_3905842941:task:15"
+        ],
+        [
+          "E04:B23",
+          "li_3905842941:task:16"
+        ],
+        [
+          "E04:B24",
+          "li_3905842941:task:17"
+        ]
+      ],
+      "lenient_pairs": [
+        [
+          "E04:B8",
+          "li_3905842941:task:1"
+        ],
+        [
+          "E04:B9",
+          "li_3905842941:task:2"
+        ],
+        [
+          "E04:B10",
+          "li_3905842941:task:3"
+        ],
+        [
+          "E04:B11",
+          "li_3905842941:task:4"
+        ],
+        [
+          "E04:B12",
+          "li_3905842941:task:5"
+        ],
+        [
+          "E04:B13",
+          "li_3905842941:task:6"
+        ],
+        [
+          "E04:B14",
+          "li_3905842941:task:7"
+        ],
+        [
+          "E04:B15",
+          "li_3905842941:task:8"
+        ],
+        [
+          "E04:B16",
+          "li_3905842941:task:9"
+        ],
+        [
+          "E04:B17",
+          "li_3905842941:task:10"
+        ],
+        [
+          "E04:B18",
+          "li_3905842941:task:11"
+        ],
+        [
+          "E04:B19",
+          "li_3905842941:task:12"
+        ],
+        [
+          "E04:B20",
+          "li_3905842941:task:13"
+        ],
+        [
+          "E04:B21",
+          "li_3905842941:task:14"
+        ],
+        [
+          "E04:B22",
+          "li_3905842941:task:15"
+        ],
+        [
+          "E04:B23",
+          "li_3905842941:task:16"
+        ],
+        [
+          "E04:B24",
+          "li_3905842941:task:17"
+        ]
+      ],
+      "strict": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "lenient": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    },
+    {
+      "posting_id": "li_3906200102",
+      "sheet": "E05",
+      "sector": "IT",
+      "gold_status": "in_progress",
+      "n_gold": 5,
+      "n_pred": 5,
+      "tp_strict": 4,
+      "tp_lenient": 5,
+      "n_gold_sure": 2,
+      "tp_strict_sure": 2,
+      "tp_lenient_sure": 2,
+      "n_gold_unsure_blank": 0,
+      "resp_agree": 4,
+      "section_agree": 4,
+      "gold_unlocatable": 0,
+      "pred_unlocatable": 0,
+      "gold_duplicates": 0,
+      "pred_duplicates": 0,
+      "strict_pairs": [
+        [
+          "E05:B9",
+          "li_3906200102:task:2"
+        ],
+        [
+          "E05:B10",
+          "li_3906200102:task:3"
+        ],
+        [
+          "E05:B11",
+          "li_3906200102:task:4"
+        ],
+        [
+          "E05:B12",
+          "li_3906200102:task:5"
+        ]
+      ],
+      "lenient_pairs": [
+        [
+          "E05:B8",
+          "li_3906200102:task:1"
+        ],
+        [
+          "E05:B9",
+          "li_3906200102:task:2"
+        ],
+        [
+          "E05:B10",
+          "li_3906200102:task:3"
+        ],
+        [
+          "E05:B11",
+          "li_3906200102:task:4"
+        ],
+        [
+          "E05:B12",
+          "li_3906200102:task:5"
+        ]
+      ],
+      "strict": {
+        "precision": 0.8,
+        "recall": 0.8,
+        "f1": 0.8
+      },
+      "lenient": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    },
+    {
+      "posting_id": "li_3901947061",
+      "sheet": "E06",
+      "sector": "Legal",
+      "gold_status": "in_progress",
+      "n_gold": 5,
+      "n_pred": 7,
+      "tp_strict": 5,
+      "tp_lenient": 5,
+      "n_gold_sure": 3,
+      "tp_strict_sure": 3,
+      "tp_lenient_sure": 3,
+      "n_gold_unsure_blank": 0,
+      "resp_agree": 5,
+      "section_agree": 5,
+      "gold_unlocatable": 0,
+      "pred_unlocatable": 0,
+      "gold_duplicates": 0,
+      "pred_duplicates": 0,
+      "strict_pairs": [
+        [
+          "E06:B8",
+          "li_3901947061:task:1"
+        ],
+        [
+          "E06:B9",
+          "li_3901947061:task:2"
+        ],
+        [
+          "E06:B10",
+          "li_3901947061:task:3"
+        ],
+        [
+          "E06:B11",
+          "li_3901947061:task:6"
+        ],
+        [
+          "E06:B12",
+          "li_3901947061:task:7"
+        ]
+      ],
+      "lenient_pairs": [
+        [
+          "E06:B8",
+          "li_3901947061:task:1"
+        ],
+        [
+          "E06:B9",
+          "li_3901947061:task:2"
+        ],
+        [
+          "E06:B10",
+          "li_3901947061:task:3"
+        ],
+        [
+          "E06:B11",
+          "li_3901947061:task:6"
+        ],
+        [
+          "E06:B12",
+          "li_3901947061:task:7"
+        ]
+      ],
+      "strict": {
+        "precision": 0.7143,
+        "recall": 1.0,
+        "f1": 0.8333
+      },
+      "lenient": {
+        "precision": 0.7143,
+        "recall": 1.0,
+        "f1": 0.8333
+      }
+    },
+    {
+      "posting_id": "li_3894401392",
+      "sheet": "E07",
+      "sector": "Legal",
+      "gold_status": "in_progress",
+      "n_gold": 15,
+      "n_pred": 19,
+      "tp_strict": 15,
+      "tp_lenient": 15,
+      "n_gold_sure": 8,
+      "tp_strict_sure": 8,
+      "tp_lenient_sure": 8,
+      "n_gold_unsure_blank": 0,
+      "resp_agree": 14,
+      "section_agree": 15,
+      "gold_unlocatable": 0,
+      "pred_unlocatable": 0,
+      "gold_duplicates": 0,
+      "pred_duplicates": 0,
+      "strict_pairs": [
+        [
+          "E07:B8",
+          "li_3894401392:task:1"
+        ],
+        [
+          "E07:B9",
+          "li_3894401392:task:2"
+        ],
+        [
+          "E07:B10",
+          "li_3894401392:task:4"
+        ],
+        [
+          "E07:B11",
+          "li_3894401392:task:5"
+        ],
+        [
+          "E07:B12",
+          "li_3894401392:task:6"
+        ],
+        [
+          "E07:B13",
+          "li_3894401392:task:7"
+        ],
+        [
+          "E07:B14",
+          "li_3894401392:task:9"
+        ],
+        [
+          "E07:B15",
+          "li_3894401392:task:10"
+        ],
+        [
+          "E07:B16",
+          "li_3894401392:task:11"
+        ],
+        [
+          "E07:B17",
+          "li_3894401392:task:13"
+        ],
+        [
+          "E07:B18",
+          "li_3894401392:task:14"
+        ],
+        [
+          "E07:B19",
+          "li_3894401392:task:15"
+        ],
+        [
+          "E07:B20",
+          "li_3894401392:task:17"
+        ],
+        [
+          "E07:B21",
+          "li_3894401392:task:18"
+        ],
+        [
+          "E07:B22",
+          "li_3894401392:task:19"
+        ]
+      ],
+      "lenient_pairs": [
+        [
+          "E07:B8",
+          "li_3894401392:task:1"
+        ],
+        [
+          "E07:B9",
+          "li_3894401392:task:2"
+        ],
+        [
+          "E07:B10",
+          "li_3894401392:task:4"
+        ],
+        [
+          "E07:B11",
+          "li_3894401392:task:5"
+        ],
+        [
+          "E07:B12",
+          "li_3894401392:task:6"
+        ],
+        [
+          "E07:B13",
+          "li_3894401392:task:7"
+        ],
+        [
+          "E07:B14",
+          "li_3894401392:task:9"
+        ],
+        [
+          "E07:B15",
+          "li_3894401392:task:10"
+        ],
+        [
+          "E07:B16",
+          "li_3894401392:task:11"
+        ],
+        [
+          "E07:B17",
+          "li_3894401392:task:13"
+        ],
+        [
+          "E07:B18",
+          "li_3894401392:task:14"
+        ],
+        [
+          "E07:B19",
+          "li_3894401392:task:15"
+        ],
+        [
+          "E07:B20",
+          "li_3894401392:task:17"
+        ],
+        [
+          "E07:B21",
+          "li_3894401392:task:18"
+        ],
+        [
+          "E07:B22",
+          "li_3894401392:task:19"
+        ]
+      ],
+      "strict": {
+        "precision": 0.7895,
+        "recall": 1.0,
+        "f1": 0.8824
+      },
+      "lenient": {
+        "precision": 0.7895,
+        "recall": 1.0,
+        "f1": 0.8824
+      }
+    },
+    {
+      "posting_id": "li_3895827947",
+      "sheet": "E08",
+      "sector": "AI/Data",
+      "gold_status": "in_progress",
+      "n_gold": 7,
+      "n_pred": 8,
+      "tp_strict": 7,
+      "tp_lenient": 7,
+      "n_gold_sure": 7,
+      "tp_strict_sure": 7,
+      "tp_lenient_sure": 7,
+      "n_gold_unsure_blank": 0,
+      "resp_agree": 7,
+      "section_agree": 7,
+      "gold_unlocatable": 0,
+      "pred_unlocatable": 0,
+      "gold_duplicates": 0,
+      "pred_duplicates": 0,
+      "strict_pairs": [
+        [
+          "E08:B8",
+          "li_3895827947:task:1"
+        ],
+        [
+          "E08:B9",
+          "li_3895827947:task:2"
+        ],
+        [
+          "E08:B10",
+          "li_3895827947:task:3"
+        ],
+        [
+          "E08:B11",
+          "li_3895827947:task:4"
+        ],
+        [
+          "E08:B12",
+          "li_3895827947:task:5"
+        ],
+        [
+          "E08:B13",
+          "li_3895827947:task:6"
+        ],
+        [
+          "E08:B14",
+          "li_3895827947:task:7"
+        ]
+      ],
+      "lenient_pairs": [
+        [
+          "E08:B8",
+          "li_3895827947:task:1"
+        ],
+        [
+          "E08:B9",
+          "li_3895827947:task:2"
+        ],
+        [
+          "E08:B10",
+          "li_3895827947:task:3"
+        ],
+        [
+          "E08:B11",
+          "li_3895827947:task:4"
+        ],
+        [
+          "E08:B12",
+          "li_3895827947:task:5"
+        ],
+        [
+          "E08:B13",
+          "li_3895827947:task:6"
+        ],
+        [
+          "E08:B14",
+          "li_3895827947:task:7"
+        ]
+      ],
+      "strict": {
+        "precision": 0.875,
+        "recall": 1.0,
+        "f1": 0.9333
+      },
+      "lenient": {
+        "precision": 0.875,
+        "recall": 1.0,
+        "f1": 0.9333
+      }
+    },
+    {
+      "posting_id": "li_3903482570",
+      "sheet": "E09",
+      "sector": "AI/Data",
+      "gold_status": "NONE",
+      "n_gold": 0,
+      "n_pred": 0,
+      "tp_strict": 0,
+      "tp_lenient": 0,
+      "n_gold_sure": 0,
+      "tp_strict_sure": 0,
+      "tp_lenient_sure": 0,
+      "n_gold_unsure_blank": 0,
+      "resp_agree": 0,
+      "section_agree": 0,
+      "gold_unlocatable": 0,
+      "pred_unlocatable": 0,
+      "gold_duplicates": 0,
+      "pred_duplicates": 0,
+      "strict_pairs": [],
+      "lenient_pairs": [],
+      "strict": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "lenient": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    },
+    {
+      "posting_id": "li_3905332247",
+      "sheet": "E10",
+      "sector": "IT",
+      "gold_status": "in_progress",
+      "n_gold": 17,
+      "n_pred": 16,
+      "tp_strict": 15,
+      "tp_lenient": 16,
+      "n_gold_sure": 14,
+      "tp_strict_sure": 13,
+      "tp_lenient_sure": 13,
+      "n_gold_unsure_blank": 0,
+      "resp_agree": 15,
+      "section_agree": 15,
+      "gold_unlocatable": 0,
+      "pred_unlocatable": 0,
+      "gold_duplicates": 0,
+      "pred_duplicates": 0,
+      "strict_pairs": [
+        [
+          "E10:B8",
+          "li_3905332247:task:1"
+        ],
+        [
+          "E10:B9",
+          "li_3905332247:task:2"
+        ],
+        [
+          "E10:B10",
+          "li_3905332247:task:3"
+        ],
+        [
+          "E10:B11",
+          "li_3905332247:task:4"
+        ],
+        [
+          "E10:B12",
+          "li_3905332247:task:5"
+        ],
+        [
+          "E10:B13",
+          "li_3905332247:task:6"
+        ],
+        [
+          "E10:B14",
+          "li_3905332247:task:7"
+        ],
+        [
+          "E10:B15",
+          "li_3905332247:task:8"
+        ],
+        [
+          "E10:B17",
+          "li_3905332247:task:9"
+        ],
+        [
+          "E10:B18",
+          "li_3905332247:task:10"
+        ],
+        [
+          "E10:B19",
+          "li_3905332247:task:11"
+        ],
+        [
+          "E10:B20",
+          "li_3905332247:task:12"
+        ],
+        [
+          "E10:B21",
+          "li_3905332247:task:13"
+        ],
+        [
+          "E10:B22",
+          "li_3905332247:task:14"
+        ],
+        [
+          "E10:B24",
+          "li_3905332247:task:16"
+        ]
+      ],
+      "lenient_pairs": [
+        [
+          "E10:B8",
+          "li_3905332247:task:1"
+        ],
+        [
+          "E10:B9",
+          "li_3905332247:task:2"
+        ],
+        [
+          "E10:B10",
+          "li_3905332247:task:3"
+        ],
+        [
+          "E10:B11",
+          "li_3905332247:task:4"
+        ],
+        [
+          "E10:B12",
+          "li_3905332247:task:5"
+        ],
+        [
+          "E10:B13",
+          "li_3905332247:task:6"
+        ],
+        [
+          "E10:B14",
+          "li_3905332247:task:7"
+        ],
+        [
+          "E10:B15",
+          "li_3905332247:task:8"
+        ],
+        [
+          "E10:B17",
+          "li_3905332247:task:9"
+        ],
+        [
+          "E10:B18",
+          "li_3905332247:task:10"
+        ],
+        [
+          "E10:B19",
+          "li_3905332247:task:11"
+        ],
+        [
+          "E10:B20",
+          "li_3905332247:task:12"
+        ],
+        [
+          "E10:B21",
+          "li_3905332247:task:13"
+        ],
+        [
+          "E10:B22",
+          "li_3905332247:task:14"
+        ],
+        [
+          "E10:B23",
+          "li_3905332247:task:15"
+        ],
+        [
+          "E10:B24",
+          "li_3905332247:task:16"
+        ]
+      ],
+      "strict": {
+        "precision": 0.9375,
+        "recall": 0.8824,
+        "f1": 0.9091
+      },
+      "lenient": {
+        "precision": 1.0,
+        "recall": 0.9412,
+        "f1": 0.9697
+      }
+    },
+    {
+      "posting_id": "li_3903452778",
+      "sheet": "E11",
+      "sector": "Legal",
+      "gold_status": "in_progress",
+      "n_gold": 10,
+      "n_pred": 9,
+      "tp_strict": 8,
+      "tp_lenient": 8,
+      "n_gold_sure": 7,
+      "tp_strict_sure": 5,
+      "tp_lenient_sure": 5,
+      "n_gold_unsure_blank": 0,
+      "resp_agree": 8,
+      "section_agree": 8,
+      "gold_unlocatable": 0,
+      "pred_unlocatable": 0,
+      "gold_duplicates": 0,
+      "pred_duplicates": 0,
+      "strict_pairs": [
+        [
+          "E11:B8",
+          "li_3903452778:task:1"
+        ],
+        [
+          "E11:B9",
+          "li_3903452778:task:2"
+        ],
+        [
+          "E11:B10",
+          "li_3903452778:task:3"
+        ],
+        [
+          "E11:B11",
+          "li_3903452778:task:4"
+        ],
+        [
+          "E11:B12",
+          "li_3903452778:task:5"
+        ],
+        [
+          "E11:B15",
+          "li_3903452778:task:6"
+        ],
+        [
+          "E11:B16",
+          "li_3903452778:task:7"
+        ],
+        [
+          "E11:B17",
+          "li_3903452778:task:8"
+        ]
+      ],
+      "lenient_pairs": [
+        [
+          "E11:B8",
+          "li_3903452778:task:1"
+        ],
+        [
+          "E11:B9",
+          "li_3903452778:task:2"
+        ],
+        [
+          "E11:B10",
+          "li_3903452778:task:3"
+        ],
+        [
+          "E11:B11",
+          "li_3903452778:task:4"
+        ],
+        [
+          "E11:B12",
+          "li_3903452778:task:5"
+        ],
+        [
+          "E11:B15",
+          "li_3903452778:task:6"
+        ],
+        [
+          "E11:B16",
+          "li_3903452778:task:7"
+        ],
+        [
+          "E11:B17",
+          "li_3903452778:task:8"
+        ]
+      ],
+      "strict": {
+        "precision": 0.8889,
+        "recall": 0.8,
+        "f1": 0.8421
+      },
+      "lenient": {
+        "precision": 0.8889,
+        "recall": 0.8,
+        "f1": 0.8421
+      }
+    },
+    {
+      "posting_id": "li_3899540393",
+      "sheet": "E12",
+      "sector": "AI/Data",
+      "gold_status": "in_progress",
+      "n_gold": 4,
+      "n_pred": 6,
+      "tp_strict": 4,
+      "tp_lenient": 4,
+      "n_gold_sure": 2,
+      "tp_strict_sure": 2,
+      "tp_lenient_sure": 2,
+      "n_gold_unsure_blank": 0,
+      "resp_agree": 2,
+      "section_agree": 3,
+      "gold_unlocatable": 0,
+      "pred_unlocatable": 0,
+      "gold_duplicates": 0,
+      "pred_duplicates": 0,
+      "strict_pairs": [
+        [
+          "E12:B8",
+          "li_3899540393:task:1"
+        ],
+        [
+          "E12:B9",
+          "li_3899540393:task:2"
+        ],
+        [
+          "E12:B10",
+          "li_3899540393:task:3"
+        ],
+        [
+          "E12:B11",
+          "li_3899540393:task:6"
+        ]
+      ],
+      "lenient_pairs": [
+        [
+          "E12:B8",
+          "li_3899540393:task:1"
+        ],
+        [
+          "E12:B9",
+          "li_3899540393:task:2"
+        ],
+        [
+          "E12:B10",
+          "li_3899540393:task:3"
+        ],
+        [
+          "E12:B11",
+          "li_3899540393:task:6"
+        ]
+      ],
+      "strict": {
+        "precision": 0.6667,
+        "recall": 1.0,
+        "f1": 0.8
+      },
+      "lenient": {
+        "precision": 0.6667,
+        "recall": 1.0,
+        "f1": 0.8
+      }
+    },
+    {
+      "posting_id": "li_3891093340",
+      "sheet": "E13",
+      "sector": "AI/Data",
+      "gold_status": "in_progress",
+      "n_gold": 10,
+      "n_pred": 9,
+      "tp_strict": 8,
+      "tp_lenient": 8,
+      "n_gold_sure": 8,
+      "tp_strict_sure": 6,
+      "tp_lenient_sure": 6,
+      "n_gold_unsure_blank": 0,
+      "resp_agree": 8,
+      "section_agree": 8,
+      "gold_unlocatable": 0,
+      "pred_unlocatable": 0,
+      "gold_duplicates": 0,
+      "pred_duplicates": 0,
+      "strict_pairs": [
+        [
+          "E13:B8",
+          "li_3891093340:task:1"
+        ],
+        [
+          "E13:B9",
+          "li_3891093340:task:2"
+        ],
+        [
+          "E13:B10",
+          "li_3891093340:task:3"
+        ],
+        [
+          "E13:B11",
+          "li_3891093340:task:4"
+        ],
+        [
+          "E13:B12",
+          "li_3891093340:task:5"
+        ],
+        [
+          "E13:B13",
+          "li_3891093340:task:6"
+        ],
+        [
+          "E13:B14",
+          "li_3891093340:task:7"
+        ],
+        [
+          "E13:B15",
+          "li_3891093340:task:8"
+        ]
+      ],
+      "lenient_pairs": [
+        [
+          "E13:B8",
+          "li_3891093340:task:1"
+        ],
+        [
+          "E13:B9",
+          "li_3891093340:task:2"
+        ],
+        [
+          "E13:B10",
+          "li_3891093340:task:3"
+        ],
+        [
+          "E13:B11",
+          "li_3891093340:task:4"
+        ],
+        [
+          "E13:B12",
+          "li_3891093340:task:5"
+        ],
+        [
+          "E13:B13",
+          "li_3891093340:task:6"
+        ],
+        [
+          "E13:B14",
+          "li_3891093340:task:7"
+        ],
+        [
+          "E13:B15",
+          "li_3891093340:task:8"
+        ]
+      ],
+      "strict": {
+        "precision": 0.8889,
+        "recall": 0.8,
+        "f1": 0.8421
+      },
+      "lenient": {
+        "precision": 0.8889,
+        "recall": 0.8,
+        "f1": 0.8421
+      }
+    }
+  ],
+  "label": "TUNING - not a test score",
+  "gold_file": "task_gold_E01_E13_R1_R20_template.xlsx",
+  "gold_sha256": "3cb10470b0ae0d97e9843c1a6891f21eb65eb7fbdc7137938c256ed05b01ab5b",
+  "skipped_sheets": [
+    [
+      "E14",
+      "not_started"
+    ],
+    [
+      "E15",
+      "not_started"
+    ],
+    [
+      "E16",
+      "not_started"
+    ],
+    [
+      "E17",
+      "not_started"
+    ],
+    [
+      "E18",
+      "not_started"
+    ],
+    [
+      "E19",
+      "not_started"
+    ],
+    [
+      "E20",
+      "not_started"
+    ],
+    [
+      "E21",
+      "not_started"
+    ],
+    [
+      "E22",
+      "not_started"
+    ],
+    [
+      "E23",
+      "not_started"
+    ],
+    [
+      "E24",
+      "not_started"
+    ],
+    [
+      "E25",
+      "not_started"
+    ]
+  ],
+  "pred_info": {
+    "rows": 120,
+    "not_kept": {
+      "rejected_duplicate": 1
+    }
+  },
+  "pred_file": "task_statements.csv",
+  "pred_sha256": "6b1e8212b70ff8162ccd621e4a737c8f4539a90951a483142ed239158273dcfd",
+  "preds_outside_scored_postings": 0,
+  "v3_1": {
+    "label": "TUNING - not a test score",
+    "model": "claude-haiku-5-5",
+    "rep": 1,
+    "gate": "gate_v3.1",
+    "statuses": {
+      "accepted": 79,
+      "review": 40,
+      "rejected_duplicate": 1
+    },
+    "gate_flags_by_type (all rows)": {
+      "coordinated_objects": 19,
+      "coordinated_verbs": 6,
+      "r3_two_main_verbs": 6,
+      "r13_responsibility_disagrees": 5,
+      "long_task_text": 4,
+      "qualification_evidence": 4,
+      "requirement_section": 2,
+      "activity_in_clause": 2,
+      "coordinated_activities": 2,
+      "assist_wording_dropped": 1,
+      "verb_not_in_evidence": 1
+    },
+    "gate_flags_by_type (kept rows)": {
+      "coordinated_objects": 19,
+      "coordinated_verbs": 6,
+      "r3_two_main_verbs": 6,
+      "r13_responsibility_disagrees": 5,
+      "long_task_text": 4,
+      "qualification_evidence": 4,
+      "requirement_section": 2,
+      "activity_in_clause": 2,
+      "coordinated_activities": 2,
+      "assist_wording_dropped": 1,
+      "verb_not_in_evidence": 1
+    },
+    "completeness": {
+      "complete": 12,
+      "needs_review": 1
+    },
+    "retries": [
+      {
+        "posting_id": "li_3889761039",
+        "first_reasons": "stop_reason:max_tokens;json_cut_off;too_few_tasks",
+        "first_n_tasks": "0",
+        "duty_sentences": "22",
+        "retry_n_tasks": "0.0",
+        "retry_reasons": "stop_reason:max_tokens;json_cut_off;too_few_tasks",
+        "status": "needs_review"
+      }
+    ],
+    "E09": {
+      "posting_id": "li_3903482570",
+      "gold": "NONE",
+      "model_no_tasks": "True",
+      "model_rows": 0,
+      "model_kept_rows": 0
+    },
+    "actual_cost_usd": 0.01371,
+    "actual_cost_first_attempts_usd": 0.011618,
+    "responses": 14,
+    "postings": 13,
+    "tokens": {
+      "input_tokens": 13805,
+      "cache_write_5m": 0,
+      "cache_read": 43428,
+      "output_tokens": 51211
+    }
+  }
+}
