@@ -1,6 +1,16 @@
 # Write-side plan (draft, 2026-12-05)
 
-Status: **plan only, no code.** Builds on `docs/backend_serving_design.md` sections 5 (app state), 7 (endpoints) and
+Status: **MUST items built 2026-12-05** (`app/write.py`, `app/state.py`, `sql/migrations/0001-0004`,
+`scripts/migrate_app.py`, `scripts/seed_sample_app.py`, tests `tests/test_app_state.py`, `tests/test_write_api.py`).
+Differences from the plan below, all decided while building:
+- `requisition_status_log` has `seq` (1, 2, ... per requisition): 1-second timestamps tied and reordered history.
+- New table `candidate_labels` (req_id, label, person_ref): keeps "Candidate X" stable per requisition and person.
+- `consent` has `consent_id` + nullable `req_id` (name consent is per requisition, Q3) instead of the (person_ref, scope) key.
+- Sample engagement (`0004`, `GET /engagement`) was built for the demo at the user's request (2026-12-05).
+- Extra demo endpoints: `GET /personas`, `POST/DELETE /session`, `GET /intro-requests/pending`, `POST /consent/withdraw`.
+- Open questions use the most restrictive option, marked `TODO(privacy-Qn)` in the code.
+
+Original plan text follows (plan only, no code at the time). Builds on `docs/backend_serving_design.md` sections 5 (app state), 7 (endpoints) and
 8 (privacy). Read side (facts, statistics, `/roles`, `/tasks/match`, `/requirements/suggest`, `/skills`) is **unchanged**.
 
 Tags: **[MUST]** = needed for the Workhuman demo on Friday 2026-12-11. **[LATER]** = can wait.
