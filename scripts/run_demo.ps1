@@ -1,7 +1,7 @@
 # One-command demo start (Windows PowerShell 5.1+). Free, local, no paid calls.
 #   powershell -ExecutionPolicy Bypass -File scripts\run_demo.ps1            # API on http://localhost:8000
 #   powershell -ExecutionPolicy Bypass -File scripts\run_demo.ps1 -Port 8001
-# Steps: build the read-side serving DB if missing -> apply app-state migrations -> seed the sample data (skipped when
+# Steps: session secret (created once, reused) -> build the read-side serving DB if missing -> apply app-state migrations -> seed the sample data (skipped when
 # already seeded) -> start the API. Stop it with Ctrl+C. Reset app state between rehearsals: scripts\reset_demo.ps1.
 param([int]$Port = 8000)
 $ErrorActionPreference = "Stop"
@@ -16,6 +16,11 @@ if (-not (Test-Path $Py)) { throw "Python 3.11 not found at $Py (set TAXONOMY_PY
 Remove-Item Env:ANTHROPIC_API_KEY -ErrorAction SilentlyContinue
 $env:HF_HUB_OFFLINE = "1"          # the small local embedding model must already be cached
 if (-not $env:CORS_ORIGINS) { $env:CORS_ORIGINS = "http://localhost:5173,http://localhost:3000" }
+# sessions survive an API restart: one secret, created once in datapp_state\session_secret.txt (untracked), reused
+if (-not $env:APP_SESSION_SECRET) {
+    $env:APP_SESSION_SECRET = (& $Py scripts\session_secret.py)
+    if ($LASTEXITCODE -ne 0) { throw "session_secret.py failed" }
+}
 
 if (-not (Test-Path "data\serving\serving_v1.sqlite")) {
     Write-Host "Serving DB missing: building it (about 30 s)..."
