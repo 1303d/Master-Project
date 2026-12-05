@@ -1,0 +1,1757 @@
+{
+ "inputs": {
+  "task_rows": {
+   "path": "data/processed/tasks_v1/task_rows_policy.csv",
+   "sha256": "4ca43c598b14a6b84e7a4f093787298daeb1234714286d9cd2f5f606db1ce421"
+  },
+  "posting_status": {
+   "path": "data/batch/runs/tasks_v3_1_claude-sonnet-5-5_full2000_rep1/posting_status.csv",
+   "sha256": "c99284269d83bef98580a6be536374e25003102239dc825b0c6c91828476c5a0"
+  },
+  "postings_batch": {
+   "path": "C:\\master\\data\\batch\\batch3s_2000.csv",
+   "sha256": "c8712fa5af769a39a23de638519f8ebd71274e0e10ba49ca5c4dad98e7ccb828"
+  },
+  "seniority": "C:\\master\\data\\raw\\linkedin\\postings.csv formatted_experience_level (empty -> unknown)",
+  "skill_pipeline_read_only": {
+   "mentions": {
+    "path": "C:\\master\\data\\processed\\sprint3_batch3s_2026-11-18\\prepared_mentions.csv",
+    "sha256": "ea17ca0ee363ab3e90d04ee58ba5d4eccadf834d3999545eb278dda86a57dc98"
+   },
+   "aliases": {
+    "path": "C:\\master\\data\\processed\\sprint3_batch3s_2026-11-18\\canonical_er\\aliases.csv",
+    "sha256": "7a309099cf8424482f3a9d9a55cf66dc1e71b28544cb3597e449fe6d7491825e"
+   },
+   "entity_resolution": {
+    "path": "C:\\master\\data\\processed\\sprint3_batch3s_2026-11-18\\canonical_er\\entity_resolution.csv",
+    "sha256": "d99fff96c3eed6c89a40ae531b9114d5e1dd80528b7905374f2ff50dc14d9395"
+   },
+   "unique_skills": {
+    "path": "C:\\master\\data\\processed\\sprint3_batch3s_2026-11-18\\canonical_er\\unique_skills.csv",
+    "sha256": "f36318c1f8c761c5e552655a5c32735c90b8daf98a4dbeda331c398e020389b6"
+   },
+   "skill_links_esco": {
+    "path": "C:\\master\\data\\processed\\sprint3_batch3s_2026-11-18\\canonical_er\\skill_links.csv",
+    "sha256": "569191079affc595356f88268ec17d9ef5fbb19ff34d3f5f86c67aca18e5cca9"
+   }
+  },
+  "role_onet_map_v2": {
+   "path": "config/role_onet_map_v2.csv",
+   "sha256": "27a9232329dea11266a6be7869561606fcd91c3c954f5440edb695df06f4993c"
+  },
+  "onet_manifest": {
+   "path": "data/task_extraction/onet_mapping_v3_manifest.json",
+   "verify": "OK"
+  },
+  "extraction_manifest": {
+   "path": "data/task_extraction/extraction_v3_1_1_manifest.json",
+   "verify": "OK"
+  },
+  "models": {
+   "bge": {
+    "id": "BAAI/bge-small-en-v1.5",
+    "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"
+   },
+   "minilm": {
+    "id": "sentence-transformers/all-MiniLM-L6-v2",
+    "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
+   }
+  }
+ },
+ "postings": {
+  "open": 1988,
+  "needs_review": 101,
+  "with_no_usable_task": 118,
+  "seniority": {
+   "Mid-Senior level": 768,
+   "unknown": 558,
+   "Entry level": 358,
+   "Associate": 237,
+   "Director": 40,
+   "Internship": 14,
+   "Executive": 13
+  },
+  "role_group": {
+   "attorney / counsel": 398,
+   "data analyst": 228,
+   "data engineer": 209,
+   "paralegal / legal assistant": 207,
+   "systems / network admin": 181,
+   "support / help desk": 167,
+   "security": 150,
+   "data scientist": 127,
+   "cloud / devops / SRE": 115,
+   "ML / AI engineer": 100,
+   "IT management / DBA": 50,
+   "compliance": 47,
+   "contracts": 9
+  }
+ },
+ "rows": {
+  "all": 24756,
+  "usable": 22337,
+  "blocked": 2419
+ },
+ "dedup": {
+  "usable_rows": 22337,
+  "unique_tasks": 16777,
+  "distinct_canonical_keys": 18692,
+  "exact_duplicate_rows": 3645,
+  "near_merge_pairs": 2498,
+  "keys_merged_by_near": 2905,
+  "rows_by_merge_step": {
+   "none": 14497,
+   "near": 4344,
+   "exact": 3496
+  },
+  "unique_tasks_seen_in_2plus_postings": 2198,
+  "canonical_status_rows": {
+   "ok": 20793,
+   "from_evidence": 1526,
+   "frame_only": 18
+  },
+  "frame_only_rows": 18,
+  "frame_only_unique_tasks": 13,
+  "distinct_verbs": 713,
+  "top_verbs": {
+   "provid": 1199,
+   "maintain": 1004,
+   "develop": 939,
+   "assist": 715,
+   "manag": 712,
+   "implement": 677,
+   "support": 546,
+   "design": 491,
+   "work": 451,
+   "perform": 439,
+   "conduct": 434,
+   "ensur": 413,
+   "review": 404,
+   "prepar": 401,
+   "identify": 398,
+   "creat": 372,
+   "monitor": 366,
+   "build": 330,
+   "analyz": 323,
+   "draft": 317
+  },
+  "empty_verb_rows": 0,
+  "object_cosine": 0.9
+ },
+ "onet": {
+  "config": "frozen O*NET mapping v3 V8 (data/task_extraction/onet_mapping_v3_manifest.json)",
+  "unique_tasks": 16777,
+  "task_role_group_rows": 18235,
+  "unique_tasks_in_2plus_role_groups": 912,
+  "top1_iwa_score_quantiles_0_10_25_50_75_90_100": [
+   0.4207,
+   0.5763,
+   0.6157,
+   0.6586,
+   0.7018,
+   0.7423,
+   1.0269
+  ],
+  "top1_iwa_score_mean": 0.6595,
+  "distinct_top1_iwas": 255,
+  "distinct_top1_dwas": 1035,
+  "distinct_top1_gwas": 41,
+  "gwa_share_unique_tasks": {
+   "4.A.3.b.6 Documenting/Recording Information": 0.1447,
+   "4.A.3.b.1 Working with Computers": 0.0982,
+   "4.A.3.b.2 Drafting, Laying Out, and Specifying Technical Devices, Parts, and Equipment": 0.0826,
+   "4.A.2.a.4 Analyzing Data or Information": 0.082,
+   "4.A.2.b.2 Thinking Creatively": 0.0759,
+   "4.A.4.a.2 Communicating with Supervisors, Peers, or Subordinates": 0.0636,
+   "4.A.4.b.6 Providing Consultation and Advice to Others": 0.0629,
+   "4.A.4.b.4 Guiding, Directing, and Motivating Subordinates": 0.0495,
+   "4.A.1.a.1 Getting Information": 0.0428,
+   "4.A.2.b.4 Developing Objectives and Strategies": 0.0344,
+   "4.A.1.a.2 Monitoring Processes, Materials, or Surroundings": 0.0337,
+   "4.A.4.b.1 Coordinating the Work and Activities of Others": 0.0212,
+   "4.A.4.a.3 Communicating with People Outside the Organization": 0.0189,
+   "4.A.4.a.7 Resolving Conflicts and Negotiating with Others": 0.0185,
+   "4.A.1.b.2 Inspecting Equipment, Structures, or Materials": 0.0173,
+   "4.A.2.a.1 Judging the Qualities of Objects, Services, or People": 0.0161,
+   "4.A.4.b.3 Training and Teaching Others": 0.0138,
+   "4.A.2.b.3 Updating and Using Relevant Knowledge": 0.0126,
+   "4.A.3.b.5 Repairing and Maintaining Electronic Equipment": 0.0124,
+   "4.A.4.c.1 Performing Administrative Activities": 0.0111,
+   "4.A.2.a.2 Processing Information": 0.0111,
+   "4.A.2.a.3 Evaluating Information to Determine Compliance with Standards": 0.0093,
+   "4.A.4.a.8 Performing for or Working Directly with the Public": 0.0091,
+   "4.A.2.b.1 Making Decisions and Solving Problems": 0.0086,
+   "4.A.4.a.4 Establishing and Maintaining Interpersonal Relationships": 0.0058,
+   "4.A.3.a.3 Controlling Machines and Processes": 0.0055,
+   "4.A.3.a.2 Handling and Moving Objects": 0.0052,
+   "4.A.4.a.5 Assisting and Caring for Others": 0.0049,
+   "4.A.2.b.5 Scheduling Work and Activities": 0.0041,
+   "4.A.4.a.6 Selling or Influencing Others": 0.0034,
+   "4.A.4.c.3 Monitoring and Controlling Resources": 0.0034,
+   "4.A.3.a.1 Performing General Physical Activities": 0.003,
+   "4.A.4.a.1 Interpreting the Meaning of Information for Others": 0.0027,
+   "4.A.4.c.2 Staffing Organizational Units": 0.0027,
+   "4.A.2.b.6 Organizing, Planning, and Prioritizing Work": 0.0023,
+   "4.A.4.b.5 Coaching and Developing Others": 0.002,
+   "4.A.1.b.3 Estimating the Quantifiable Characteristics of Products, Events, or Information": 0.0019,
+   "4.A.1.b.1 Identifying Objects, Actions, and Events": 0.0014,
+   "4.A.3.b.4 Repairing and Maintaining Mechanical Equipment": 0.0008,
+   "4.A.3.a.4 Operating Vehicles, Mechanized Devices, or Equipment": 0.0005,
+   "4.A.4.b.2 Developing and Building Teams": 0.0001
+  },
+  "gwa_share_task_mentions": {
+   "4.A.3.b.6 Documenting/Recording Information": 0.1399,
+   "4.A.3.b.1 Working with Computers": 0.0989,
+   "4.A.2.a.4 Analyzing Data or Information": 0.089,
+   "4.A.3.b.2 Drafting, Laying Out, and Specifying Technical Devices, Parts, and Equipment": 0.0774,
+   "4.A.4.b.6 Providing Consultation and Advice to Others": 0.076,
+   "4.A.2.b.2 Thinking Creatively": 0.0741,
+   "4.A.4.a.2 Communicating with Supervisors, Peers, or Subordinates": 0.0619,
+   "4.A.4.b.4 Guiding, Directing, and Motivating Subordinates": 0.0458,
+   "4.A.1.a.1 Getting Information": 0.0432,
+   "4.A.1.a.2 Monitoring Processes, Materials, or Surroundings": 0.0336,
+   "4.A.2.b.4 Developing Objectives and Strategies": 0.0334,
+   "4.A.4.b.1 Coordinating the Work and Activities of Others": 0.0205,
+   "4.A.4.a.7 Resolving Conflicts and Negotiating with Others": 0.0197,
+   "4.A.4.a.3 Communicating with People Outside the Organization": 0.0194,
+   "4.A.2.b.3 Updating and Using Relevant Knowledge": 0.0166,
+   "4.A.1.b.2 Inspecting Equipment, Structures, or Materials": 0.0161,
+   "4.A.2.a.1 Judging the Qualities of Objects, Services, or People": 0.0147,
+   "4.A.4.b.3 Training and Teaching Others": 0.013,
+   "4.A.2.a.2 Processing Information": 0.0122,
+   "4.A.3.b.5 Repairing and Maintaining Electronic Equipment": 0.0116,
+   "4.A.4.c.1 Performing Administrative Activities": 0.0102,
+   "4.A.2.a.3 Evaluating Information to Determine Compliance with Standards": 0.009,
+   "4.A.2.b.1 Making Decisions and Solving Problems": 0.0088,
+   "4.A.4.a.8 Performing for or Working Directly with the Public": 0.0083,
+   "4.A.4.a.4 Establishing and Maintaining Interpersonal Relationships": 0.0069,
+   "4.A.3.a.3 Controlling Machines and Processes": 0.005,
+   "4.A.2.b.5 Scheduling Work and Activities": 0.0048,
+   "4.A.3.a.2 Handling and Moving Objects": 0.0047,
+   "4.A.4.a.5 Assisting and Caring for Others": 0.0045,
+   "4.A.4.a.6 Selling or Influencing Others": 0.0032,
+   "4.A.4.c.3 Monitoring and Controlling Resources": 0.0029,
+   "4.A.3.a.1 Performing General Physical Activities": 0.0026,
+   "4.A.4.a.1 Interpreting the Meaning of Information for Others": 0.0024,
+   "4.A.4.c.2 Staffing Organizational Units": 0.0021,
+   "4.A.2.b.6 Organizing, Planning, and Prioritizing Work": 0.002,
+   "4.A.1.b.3 Estimating the Quantifiable Characteristics of Products, Events, or Information": 0.0018,
+   "4.A.4.b.5 Coaching and Developing Others": 0.0017,
+   "4.A.1.b.1 Identifying Objects, Actions, and Events": 0.0011,
+   "4.A.3.b.4 Repairing and Maintaining Mechanical Equipment": 0.0007,
+   "4.A.3.a.4 Operating Vehicles, Mechanized Devices, or Equipment": 0.0005,
+   "4.A.4.b.2 Developing and Building Teams": 0.0
+  }
+ },
+ "stability_onet": {
+  "rows": "all task x role-group rows",
+  "iwa": {
+   "raw": 0.6326,
+   "expected": 0.003012,
+   "corrected": 0.6315
+  },
+  "dwa": {
+   "raw": 0.5116,
+   "expected": 0.000479,
+   "corrected": 0.5114
+  },
+  "each_swap_iwa_raw": {
+   "minilm_only": 0.7548,
+   "bge_only": 0.6326
+  },
+  "primary_rows_iwa_raw": 0.6254,
+  "eval148_reference": {
+   "iwa_raw": 0.5946,
+   "iwa_corrected": 0.5934,
+   "dwa_raw": 0.4932,
+   "dwa_corrected": 0.493
+  }
+ },
+ "emerging": {
+  "rule": "bottom 10% of top-1 IWA scores over unique tasks (primary role group); exploratory, not in the product",
+  "cut_off_score": 0.5763,
+  "candidates": 1684,
+  "clusters": 68,
+  "noise": 325,
+  "noise_share": 0.193,
+  "settings": {
+   "umap_dim": 10,
+   "neighbours": 15,
+   "seed": 42,
+   "min_cluster_size": 10,
+   "min_samples": 1,
+   "model": "bge"
+  },
+  "cluster_list": [
+   {
+    "cluster": 0,
+    "size": 12,
+    "mentions": 15,
+    "top_verbs": {
+     "implement": 2,
+     "analyz": 2,
+     "mentor": 2
+    },
+    "top_gwa": "4.A.3.b.2",
+    "median_score": 0.5582,
+    "examples": [
+     "analyz|okta integrations",
+     "configur|okta",
+     "contribut|support repeatable processes",
+     "implement|okta integrations",
+     "implement|okta solutions throughout lifecycle"
+    ]
+   },
+   {
+    "cluster": 1,
+    "size": 15,
+    "mentions": 15,
+    "top_verbs": {
+     "implement": 2,
+     "manag": 2,
+     "design": 1
+    },
+    "top_gwa": "4.A.2.b.2",
+    "median_score": 0.5305,
+    "examples": [
+     "configur|cassandra clusters across multiple environments dev/staging/prod",
+     "creat|functions in java or other cassandra-supported language",
+     "install|cassandra clusters across multiple environments dev/staging/prod",
+     "manag|cassandra cluster scaling adding/removing nodes",
+     "manag|cassandra clusters and data distribution on different nodes"
+    ]
+   },
+   {
+    "cluster": 2,
+    "size": 13,
+    "mentions": 13,
+    "top_verbs": {
+     "model": 2,
+     "promot": 2,
+     "follow": 2
+    },
+    "top_gwa": "4.A.2.b.2",
+    "median_score": 0.5534,
+    "examples": [
+     "adher|loose version of agile project management",
+     "administer|jira instances",
+     "develop|backlog",
+     "follow|sdlc agile and change management",
+     "follow|values and principles in agile manifesto"
+    ]
+   },
+   {
+    "cluster": 3,
+    "size": 13,
+    "mentions": 13,
+    "top_verbs": {
+     "creat": 2,
+     "writ": 2,
+     "debug": 2
+    },
+    "top_gwa": "4.A.3.b.1",
+    "median_score": 0.5032,
+    "examples": [
+     "creat|job entry subsystem jes2 parameters and statements",
+     "debug|jcl scripts",
+     "debug|job entry subsystem jes2 parameters and statements",
+     "document|python scripts",
+     "execut|scripts"
+    ]
+   },
+   {
+    "cluster": 4,
+    "size": 11,
+    "mentions": 19,
+    "top_verbs": {
+     "maintain": 4,
+     "build": 3,
+     "analyz": 2
+    },
+    "top_gwa": "4.A.2.b.2",
+    "median_score": 0.558,
+    "examples": [
+     "analyz|new soar playbooks",
+     "build|new soar playbooks",
+     "deploy|new soar playbooks",
+     "document|new soar playbooks",
+     "maintain|automation scripts/workflows within soar platform"
+    ]
+   },
+   {
+    "cluster": 5,
+    "size": 12,
+    "mentions": 13,
+    "top_verbs": {
+     "contribut": 3,
+     "review": 2,
+     "deploy": 1
+    },
+    "top_gwa": "4.A.2.b.4",
+    "median_score": 0.5511,
+    "examples": [
+     "review|code manually and automatically",
+     "administer|git repositories on github",
+     "contribut|security improvements",
+     "contribut|shared code repositories",
+     "deploy|preventative security measures"
+    ]
+   },
+   {
+    "cluster": 6,
+    "size": 10,
+    "mentions": 11,
+    "top_verbs": {
+     "develop": 4,
+     "driv": 1,
+     "tak": 1
+    },
+    "top_gwa": "4.A.2.b.2",
+    "median_score": 0.5481,
+    "examples": [
+     "develop|generative ai tool",
+     "deploy|state-of-the-art generative ai models on chemical data sets",
+     "design|state-of-the-art generative ai models on chemical data sets",
+     "develop|cutting-edge machine learning/artificial intelligence models particularly generative ai models",
+     "develop|state-of-the-art generative ai models on chemical data sets"
+    ]
+   },
+   {
+    "cluster": 7,
+    "size": 86,
+    "mentions": 101,
+    "top_verbs": {
+     "stay": 9,
+     "build": 8,
+     "develop": 8
+    },
+    "top_gwa": "4.A.2.a.4",
+    "median_score": 0.5588,
+    "examples": [
+     "stay|abreast of advancements in ai",
+     "optimiz|ai/ml models",
+     "design|accurate and scalable prediction algorithms",
+     "finetun|ai/ml models",
+     "research|cutting-edge techniques and tools in machine learning"
+    ]
+   },
+   {
+    "cluster": 8,
+    "size": 30,
+    "mentions": 39,
+    "top_verbs": {
+     "develop": 6,
+     "design": 4,
+     "implement": 4
+    },
+    "top_gwa": "4.A.2.a.4",
+    "median_score": 0.5247,
+    "examples": [
+     "deploy|natural language processing nlp algorithms and models",
+     "develop|natural language processing nlp algorithms and models",
+     "experiment|and prototype novel techniques in language modeling and comprehension",
+     "explor|novel techniques in language modeling and comprehension",
+     "explor|sentiment analysis"
+    ]
+   },
+   {
+    "cluster": 9,
+    "size": 12,
+    "mentions": 14,
+    "top_verbs": {
+     "com": 2,
+     "build": 2,
+     "develop": 2
+    },
+    "top_gwa": "4.A.3.b.1",
+    "median_score": 0.5575,
+    "examples": [
+     "com|up",
+     "develop|next-generation chatbot",
+     "build|sophisticated ai applications understand",
+     "build|strong relationships through deep problem understanding",
+     "conceptualiz|models in thoughtspot empower business"
+    ]
+   },
+   {
+    "cluster": 10,
+    "size": 19,
+    "mentions": 23,
+    "top_verbs": {
+     "maintain": 6,
+     "creat": 5,
+     "updat": 2
+    },
+    "top_gwa": "4.A.3.b.2",
+    "median_score": 0.562,
+    "examples": [
+     "maintain|etl extract",
+     "maintain|existing etl and integration jobs",
+     "creat|etl packages",
+     "creat|etl solutions",
+     "develop|etl code"
+    ]
+   },
+   {
+    "cluster": 11,
+    "size": 23,
+    "mentions": 33,
+    "top_verbs": {
+     "implement": 5,
+     "develop": 4,
+     "lead": 3
+    },
+    "top_gwa": "4.A.3.b.2",
+    "median_score": 0.5475,
+    "examples": [
+     "implement|scalable",
+     "deploy|ai models based on training data sets or",
+     "driv|generative ai vision",
+     "lead|development and implementation of state-of-the-art generative ai models and algorithms",
+     "build|generative ai tools"
+    ]
+   },
+   {
+    "cluster": 12,
+    "size": 22,
+    "mentions": 24,
+    "top_verbs": {
+     "lead": 3,
+     "evaluat": 3,
+     "build": 2
+    },
+    "top_gwa": "4.A.3.b.2",
+    "median_score": 0.5682,
+    "examples": [
+     "evaluat|code quality produced",
+     "help|grow booz allen's dataops capabilities while working",
+     "build|foundational patterns as we ramp up effort",
+     "develop|capability requirements and transition plan",
+     "evaluat|azure ai/ml software programs and applications"
+    ]
+   },
+   {
+    "cluster": 13,
+    "size": 33,
+    "mentions": 39,
+    "top_verbs": {
+     "develop": 7,
+     "automat": 5,
+     "manag": 4
+    },
+    "top_gwa": "4.A.2.b.2",
+    "median_score": 0.5273,
+    "examples": [
+     "driv|automation initiatives",
+     "manag|infrastructure as code",
+     "automat|cloud infrastructure components",
+     "convert|ado pipelines in",
+     "creat|deployment pipelines"
+    ]
+   },
+   {
+    "cluster": 14,
+    "size": 12,
+    "mentions": 12,
+    "top_verbs": {
+     "manag": 2,
+     "streamlin": 2,
+     "support": 1
+    },
+    "top_gwa": "4.A.3.b.2",
+    "median_score": 0.5552,
+    "examples": [
+     "build|tool integrations",
+     "defin|msmp workflows",
+     "dig|through existing workflows",
+     "follow|metasolv/dice workflow processes",
+     "implement|workflow orchestration"
+    ]
+   },
+   {
+    "cluster": 15,
+    "size": 11,
+    "mentions": 11,
+    "top_verbs": {
+     "review": 2,
+     "assist": 1,
+     "condition": 1
+    },
+    "top_gwa": "4.A.3.b.6",
+    "median_score": 0.5685,
+    "examples": [
+     "assist|fcdi and fujifilm scientists in interpreting experimental results",
+     "check|see if current ic",
+     "clos|out network scan findings as identified",
+     "condition|data",
+     "forecast|current capacity"
+    ]
+   },
+   {
+    "cluster": 16,
+    "size": 13,
+    "mentions": 13,
+    "top_verbs": {
+     "support": 4,
+     "execut": 2,
+     "lead": 2
+    },
+    "top_gwa": "4.A.3.b.1",
+    "median_score": 0.5513,
+    "examples": [
+     "complet|migration work",
+     "execut|application migration activities",
+     "execut|m365 migrations",
+     "fight|social justice",
+     "help|drive adoption"
+    ]
+   },
+   {
+    "cluster": 17,
+    "size": 20,
+    "mentions": 20,
+    "top_verbs": {
+     "configur": 4,
+     "troubleshoot": 4,
+     "ensur": 3
+    },
+    "top_gwa": "4.A.3.b.1",
+    "median_score": 0.5474,
+    "examples": [
+     "configur|connection policies",
+     "configur|database always-on availability groups ag and ag-related issues",
+     "configur|replication bsr xdb smr xdb mmr",
+     "monitor|backups on sql server databases",
+     "set|up database transaction replication configurations"
+    ]
+   },
+   {
+    "cluster": 18,
+    "size": 18,
+    "mentions": 21,
+    "top_verbs": {
+     "manag": 5,
+     "implement": 3,
+     "driv": 2
+    },
+    "top_gwa": "4.A.2.b.2",
+    "median_score": 0.5544,
+    "examples": [
+     "implement|azure devops pipelines",
+     "manag|azure devops pipelines",
+     "support|design of f-35 common reprogramming tool in devops environment",
+     "adher|and evangelize full continuous integration and continuous deploy pipeline",
+     "automat|different phases of devops pipeline"
+    ]
+   },
+   {
+    "cluster": 19,
+    "size": 21,
+    "mentions": 39,
+    "top_verbs": {
+     "build": 8,
+     "maintain": 8,
+     "design": 4
+    },
+    "top_gwa": "4.A.2.b.2",
+    "median_score": 0.5408,
+    "examples": [
+     "build|automation of ci/cd pipelines",
+     "design|ci/cd pipelines",
+     "manag|ci/cd pipelines",
+     "adapt|ci/cd",
+     "cod|ci pipelines and other automation"
+    ]
+   },
+   {
+    "cluster": 20,
+    "size": 11,
+    "mentions": 14,
+    "top_verbs": {
+     "creat": 4,
+     "build": 2,
+     "run": 2
+    },
+    "top_gwa": "4.A.2.b.2",
+    "median_score": 0.5463,
+    "examples": [
+     "build|out extract",
+     "creat|pipelines",
+     "creat|sql and pl/sql queries and shell scripts",
+     "evolv|documented run books",
+     "execut|queries and reports in access"
+    ]
+   },
+   {
+    "cluster": 21,
+    "size": 39,
+    "mentions": 56,
+    "top_verbs": {
+     "design": 9,
+     "implement": 8,
+     "optimiz": 6
+    },
+    "top_gwa": "4.A.3.b.1",
+    "median_score": 0.5624,
+    "examples": [
+     "deploy|spark program in databricks environment",
+     "design|spark program in databricks environment",
+     "develop|spark program in databricks environment",
+     "integrat|application",
+     "optimiz|big data solutions"
+    ]
+   },
+   {
+    "cluster": 22,
+    "size": 17,
+    "mentions": 17,
+    "top_verbs": {
+     "review": 2,
+     "identify": 2,
+     "monitor": 2
+    },
+    "top_gwa": "4.A.4.a.8",
+    "median_score": 0.5449,
+    "examples": [
+     "conduct|proof of concept poc stage in developing subaru's next generation infotainment system",
+     "enabl|back-end services across subaru vehicle connected system",
+     "evaluat|proof of concept poc stage in developing subaru's next generation infotainment system",
+     "giv|feedback",
+     "participat|in white hat efforts against sentilink's product and corporate infrastructure"
+    ]
+   },
+   {
+    "cluster": 23,
+    "size": 31,
+    "mentions": 33,
+    "top_verbs": {
+     "deploy": 7,
+     "handl": 4,
+     "support": 3
+    },
+    "top_gwa": "4.A.3.b.1",
+    "median_score": 0.5464,
+    "examples": [
+     "apply|patches",
+     "handl|code deployments in environments",
+     "deploy|codes from version control when approved",
+     "deploy|key services",
+     "deploy|patches and applications"
+    ]
+   },
+   {
+    "cluster": 24,
+    "size": 38,
+    "mentions": 42,
+    "top_verbs": {
+     "troubleshoot": 6,
+     "defin": 3,
+     "resolv": 3
+    },
+    "top_gwa": "4.A.3.b.6",
+    "median_score": 0.559,
+    "examples": [
+     "access|data from diverse sources residing on multiple platforms",
+     "address|source system data not currently present in centralized data repository",
+     "aggregat|data across several platforms",
+     "determin|lineage",
+     "identify|data gaps from downstream and upstream source systems"
+    ]
+   },
+   {
+    "cluster": 25,
+    "size": 12,
+    "mentions": 22,
+    "top_verbs": {
+     "implement": 6,
+     "test": 5,
+     "mov": 2
+    },
+    "top_gwa": "4.A.3.b.6",
+    "median_score": 0.5544,
+    "examples": [
+     "implement|data pipelines",
+     "test|data architectures and data pipelines",
+     "apply|batch updates and data extracts via sql server",
+     "author|software in r",
+     "defin|data pipelines"
+    ]
+   },
+   {
+    "cluster": 26,
+    "size": 17,
+    "mentions": 21,
+    "top_verbs": {
+     "manag": 6,
+     "configur": 3,
+     "install": 2
+    },
+    "top_gwa": "4.A.3.b.6",
+    "median_score": 0.5225,
+    "examples": [
+     "perform|installations of postgresql preferably ppas 9.4+",
+     "analyz|ssis packages",
+     "apply|service packs",
+     "configur|sql server instances 2019/2017/2016/2014/2012 in both prod/dev/test environments",
+     "configur|sql server reporting services ssrs"
+    ]
+   },
+   {
+    "cluster": 27,
+    "size": 17,
+    "mentions": 18,
+    "top_verbs": {
+     "open": 2,
+     "maintain": 2,
+     "set": 2
+    },
+    "top_gwa": "4.A.3.b.6",
+    "median_score": 0.5641,
+    "examples": [
+     "maintain|multitude of open client matters in serengeti",
+     "generat|new files",
+     "open|files as necessary",
+     "open|new client files",
+     "prepar|config files"
+    ]
+   },
+   {
+    "cluster": 28,
+    "size": 27,
+    "mentions": 33,
+    "top_verbs": {
+     "manag": 8,
+     "build": 4,
+     "administer": 4
+    },
+    "top_gwa": "4.A.3.b.1",
+    "median_score": 0.5487,
+    "examples": [
+     "build|cisco ise vmware servers",
+     "manag|cisco ise vmware servers",
+     "manag|servers and workstations",
+     "administer|multiple hyper-v servers and associated vms",
+     "build|windows server vmware virtual machines"
+    ]
+   },
+   {
+    "cluster": 29,
+    "size": 10,
+    "mentions": 10,
+    "top_verbs": {
+     "configur": 2,
+     "support": 2,
+     "maintain": 1
+    },
+    "top_gwa": "4.A.3.b.1",
+    "median_score": 0.5155,
+    "examples": [
+     "configur|ipsec site-",
+     "configur|vpn ipsec connectivity",
+     "decommission|vpn gateway",
+     "effect|restoration of service-impacting issues affecting customer vpn performance",
+     "maintain|globalprotect remote access vpn solutions"
+    ]
+   },
+   {
+    "cluster": 30,
+    "size": 12,
+    "mentions": 14,
+    "top_verbs": {
+     "lead": 3,
+     "integrat": 2,
+     "apply": 2
+    },
+    "top_gwa": "4.A.2.a.4",
+    "median_score": 0.5443,
+    "examples": [
+     "apply|latest trends and advancements in power bi and related technologies",
+     "integrat|power bi",
+     "lead|bi team",
+     "lead|bi teams overarching entire branch",
+     "lead|company's existing extensive power bi efforts"
+    ]
+   },
+   {
+    "cluster": 31,
+    "size": 12,
+    "mentions": 12,
+    "top_verbs": {
+     "maintain": 3,
+     "perform": 2,
+     "creat": 2
+    },
+    "top_gwa": "4.A.3.b.1",
+    "median_score": 0.5525,
+    "examples": [
+     "build|desktops",
+     "configur|new pc's/notebooks via sccm imaging",
+     "creat|desktop images",
+     "creat|thin client images wyse and client thin clients",
+     "maintain|desktop images"
+    ]
+   },
+   {
+    "cluster": 32,
+    "size": 20,
+    "mentions": 20,
+    "top_verbs": {
+     "creat": 4,
+     "set": 3,
+     "manag": 3
+    },
+    "top_gwa": "4.A.3.b.1",
+    "median_score": 0.5522,
+    "examples": [
+     "deploy|mobile devices",
+     "maintain|apple ipad tablets and iphones",
+     "manag|mobile device management software as intune",
+     "manag|mobile device security",
+     "manag|mobile phone and mifi issues and administration as needed"
+    ]
+   },
+   {
+    "cluster": 33,
+    "size": 10,
+    "mentions": 10,
+    "top_verbs": {
+     "manag": 4,
+     "review": 1,
+     "secur": 1
+    },
+    "top_gwa": "4.A.3.b.2",
+    "median_score": 0.5516,
+    "examples": [
+     "architect|solutions utilizing ping identity products",
+     "contribut|design of auth solution making use of iap and bigquery rls",
+     "execut|sap authorizations and security hardening related topics in following sap products sap ecc",
+     "manag|abbott s api security solution",
+     "manag|access controls"
+    ]
+   },
+   {
+    "cluster": 34,
+    "size": 27,
+    "mentions": 27,
+    "top_verbs": {
+     "work": 3,
+     "prosecut": 2,
+     "updat": 2
+    },
+    "top_gwa": "4.A.3.b.6",
+    "median_score": 0.5608,
+    "examples": [
+     "assist|attorneys in aspects of trademark registration",
+     "assist|trademark and ip renewals and maintenance",
+     "fil|patent applications",
+     "generat|intellectual property",
+     "keep|critical intellectual property ip and know-how about content within organization"
+    ]
+   },
+   {
+    "cluster": 35,
+    "size": 20,
+    "mentions": 23,
+    "top_verbs": {
+     "manag": 3,
+     "administer": 3,
+     "configur": 3
+    },
+    "top_gwa": "4.A.3.b.1",
+    "median_score": 0.5526,
+    "examples": [
+     "administer|cisco uc devices",
+     "configur|cisco nexus 9k",
+     "help|transform cisco ucce contact centers environment",
+     "manag|cisco uc devices",
+     "provision|ixc circuits"
+    ]
+   },
+   {
+    "cluster": 36,
+    "size": 25,
+    "mentions": 35,
+    "top_verbs": {
+     "implement": 7,
+     "clos": 5,
+     "coordinat": 2
+    },
+    "top_gwa": "4.A.3.b.6",
+    "median_score": 0.5473,
+    "examples": [
+     "clos|projects",
+     "refin|regular processes",
+     "clos|files as necessary",
+     "clos|out project contract files",
+     "iterat|process as necessary"
+    ]
+   },
+   {
+    "cluster": 37,
+    "size": 16,
+    "mentions": 16,
+    "top_verbs": {
+     "migrat": 2,
+     "develop": 2,
+     "defin": 1
+    },
+    "top_gwa": "4.A.3.b.1",
+    "median_score": 0.5318,
+    "examples": [
+     "act|as lead network engineer in cloud application migration process",
+     "assist|engineering solutions related",
+     "cloud|migration and implementation aws",
+     "contribut|cloud deployment and transition efforts",
+     "defin|roadmap"
+    ]
+   },
+   {
+    "cluster": 38,
+    "size": 15,
+    "mentions": 18,
+    "top_verbs": {
+     "configur": 3,
+     "manag": 2,
+     "creat": 2
+    },
+    "top_gwa": "4.A.3.b.1",
+    "median_score": 0.5585,
+    "examples": [
+     "configur|custom policies",
+     "creat|fit",
+     "operat|imperva web application and database firewalls",
+     "install|new access points",
+     "maintain|next-generation firewall ngfw solutions"
+    ]
+   },
+   {
+    "cluster": 39,
+    "size": 14,
+    "mentions": 14,
+    "top_verbs": {
+     "decommission": 6,
+     "install": 4,
+     "mov": 3
+    },
+    "top_gwa": "4.A.3.b.1",
+    "median_score": 0.5272,
+    "examples": [
+     "decommission|firewall",
+     "decommission|single non-end user devices or device",
+     "decommission|smart edge",
+     "decommission|wap",
+     "install|smart edge"
+    ]
+   },
+   {
+    "cluster": 40,
+    "size": 71,
+    "mentions": 75,
+    "top_verbs": {
+     "resolv": 8,
+     "updat": 7,
+     "creat": 6
+    },
+    "top_gwa": "4.A.4.c.1",
+    "median_score": 0.5562,
+    "examples": [
+     "open|support tickets",
+     "resolv|10-15 tickets throughout day",
+     "address|tickets",
+     "clos|customer tickets in servicenow ticketing portal",
+     "clos|tickets"
+    ]
+   },
+   {
+    "cluster": 41,
+    "size": 25,
+    "mentions": 33,
+    "top_verbs": {
+     "design": 6,
+     "optimiz": 3,
+     "own": 2
+    },
+    "top_gwa": "4.A.3.b.1",
+    "median_score": 0.5599,
+    "examples": [
+     "explor|latest aws technologies",
+     "learn|latest aws technologies",
+     "maintain|highly scalable and fault-tolerant aws",
+     "optimiz|and scale aws-based infrastructure",
+     "be|in-house subject matter expert on aws networking"
+    ]
+   },
+   {
+    "cluster": 42,
+    "size": 17,
+    "mentions": 17,
+    "top_verbs": {
+     "support": 9,
+     "pitch": 1,
+     "develop": 1
+    },
+    "top_gwa": "4.A.4.b.6",
+    "median_score": 0.5406,
+    "examples": [
+     "act|as level i support",
+     "provid|global support",
+     "serv|tier one gaming support team from new jersey campus",
+     "support|and assist other teams within docker",
+     "support|associate partner"
+    ]
+   },
+   {
+    "cluster": 43,
+    "size": 19,
+    "mentions": 19,
+    "top_verbs": {
+     "act": 4,
+     "serv": 3,
+     "visit": 1
+    },
+    "top_gwa": "4.A.3.b.6",
+    "median_score": 0.5473,
+    "examples": [
+     "act|as focal point",
+     "act|as internal reviewer",
+     "act|as liaison between comsec managers at afrc host base and acc comsec office",
+     "address|af comsec requirements iaw afman17-1302-o",
+     "maintain|comsec program oversight"
+    ]
+   },
+   {
+    "cluster": 44,
+    "size": 11,
+    "mentions": 11,
+    "top_verbs": {
+     "support": 1,
+     "serv": 1,
+     "follow": 1
+    },
+    "top_gwa": "4.A.2.b.4",
+    "median_score": 0.5479,
+    "examples": [
+     "advis|on esg-related matters",
+     "assist|in setting esg targets and objectives",
+     "bas|tara on safety goals found in iso 26262 hara",
+     "coordinat|a&a packages in accordance",
+     "develop|enterprise mission assurance support service emass entries and updates in accordance"
+    ]
+   },
+   {
+    "cluster": 45,
+    "size": 10,
+    "mentions": 13,
+    "top_verbs": {
+     "manag": 5,
+     "reset": 3,
+     "provid": 1
+    },
+    "top_gwa": "4.A.3.b.1",
+    "median_score": 0.5604,
+    "examples": [
+     "reset|passwords",
+     "manag|users",
+     "assign|permissions based on level of access user would need",
+     "assist|and maintain privilege logs",
+     "handl|user permissions and authentications"
+    ]
+   },
+   {
+    "cluster": 46,
+    "size": 29,
+    "mentions": 29,
+    "top_verbs": {
+     "support": 6,
+     "assist": 2,
+     "develop": 2
+    },
+    "top_gwa": "4.A.4.b.4",
+    "median_score": 0.5602,
+    "examples": [
+     "advis|regarding 409a and 280g in context of m&a/corporate transactions",
+     "assist|m&a activity as needed",
+     "draft|regarding 409a and 280g in context of m&a/corporate transactions",
+     "evaluat|proposed rules affecting registered mutual funds",
+     "forward|annuity and maintenance fee information"
+    ]
+   },
+   {
+    "cluster": 47,
+    "size": 16,
+    "mentions": 16,
+    "top_verbs": {
+     "address": 3,
+     "meet": 2,
+     "resolv": 2
+    },
+    "top_gwa": "4.A.3.b.1",
+    "median_score": 0.5431,
+    "examples": [
+     "defin|slos slas slis",
+     "escalat|incidents and service requests within agreed slas",
+     "identify|sli's",
+     "implement|sli's",
+     "meet|or exceed slas"
+    ]
+   },
+   {
+    "cluster": 48,
+    "size": 18,
+    "mentions": 18,
+    "top_verbs": {
+     "manag": 5,
+     "maintain": 3,
+     "modify": 2
+    },
+    "top_gwa": "4.A.3.b.1",
+    "median_score": 0.5482,
+    "examples": [
+     "administer|active directory users and groups",
+     "configur|active directory",
+     "creat|active directory accounts",
+     "creat|active directory objects via windows server",
+     "install|active directory"
+    ]
+   },
+   {
+    "cluster": 49,
+    "size": 14,
+    "mentions": 14,
+    "top_verbs": {
+     "support": 2,
+     "configur": 2,
+     "work": 1
+    },
+    "top_gwa": "4.A.3.b.1",
+    "median_score": 0.5595,
+    "examples": [
+     "administer|microsoft 365 environments",
+     "configur|microsoft 365 platform compliance capabilities",
+     "configur|office applications versions",
+     "leverag|native microsoft 365 security capabilities",
+     "maintain|microsoft 365 platform compliance capabilities"
+    ]
+   },
+   {
+    "cluster": 50,
+    "size": 13,
+    "mentions": 14,
+    "top_verbs": {
+     "complet": 2,
+     "resolv": 1,
+     "field": 1
+    },
+    "top_gwa": "4.A.1.a.1",
+    "median_score": 0.5419,
+    "examples": [
+     "complet|ad-hoc requests as needed",
+     "approv|action requests",
+     "escalat|requests outside of scope when necessary",
+     "establish|ag listeners",
+     "execut|monitoring of related request"
+    ]
+   },
+   {
+    "cluster": 51,
+    "size": 15,
+    "mentions": 19,
+    "top_verbs": {
+     "participat": 4,
+     "order": 2,
+     "review": 2
+    },
+    "top_gwa": "4.A.4.a.3",
+    "median_score": 0.5651,
+    "examples": [
+     "participat|in 24x7 on-call rotation approximately 6 weeks",
+     "act|as site business continuity manager bcm representative",
+     "assist|callers",
+     "field|calls directly from 52 different agencies",
+     "lead|weekly regional safety calls"
+    ]
+   },
+   {
+    "cluster": 52,
+    "size": 15,
+    "mentions": 16,
+    "top_verbs": {
+     "driv": 4,
+     "leverag": 2,
+     "transfer": 1
+    },
+    "top_gwa": "4.A.3.b.1",
+    "median_score": 0.5696,
+    "examples": [
+     "leverag|metrics and scorecards",
+     "coordination|collaboration",
+     "driv|digital solutions",
+     "driv|enhancements in streaming services delivery",
+     "implement|high velocity streaming solutions"
+    ]
+   },
+   {
+    "cluster": 53,
+    "size": 11,
+    "mentions": 11,
+    "top_verbs": {
+     "grow": 2,
+     "driv": 1,
+     "conduct": 1
+    },
+    "top_gwa": "4.A.3.b.2",
+    "median_score": 0.548,
+    "examples": [
+     "build|team of sres in azure reliability group",
+     "conduct|rwe studies",
+     "driv|sre community discussions",
+     "engag|broader nni organization in utilization of rwd",
+     "establish|slos"
+    ]
+   },
+   {
+    "cluster": 54,
+    "size": 20,
+    "mentions": 20,
+    "top_verbs": {
+     "work": 2,
+     "support": 2,
+     "adopt": 1
+    },
+    "top_gwa": "4.A.4.a.2",
+    "median_score": 0.5647,
+    "examples": [
+     "adopt|new tools and methodologies",
+     "assess|business impact of location-based access control programs",
+     "assist|change management efforts",
+     "automat|recurring processes",
+     "driv|client discussions and onsite offshore communications as lead"
+    ]
+   },
+   {
+    "cluster": 55,
+    "size": 15,
+    "mentions": 17,
+    "top_verbs": {
+     "design": 2,
+     "develop": 2,
+     "build": 2
+    },
+    "top_gwa": "4.A.2.b.2",
+    "median_score": 0.5535,
+    "examples": [
+     "develop|prediction and optimization engines",
+     "build|long and short term user interest models",
+     "build|optimization algorithm strategies",
+     "contribut|personalized recommendation systems",
+     "creat|personalized segmentation strategies leveraging propensity models"
+    ]
+   },
+   {
+    "cluster": 56,
+    "size": 14,
+    "mentions": 14,
+    "top_verbs": {
+     "lead": 2,
+     "represent": 2,
+     "prepar": 1
+    },
+    "top_gwa": "4.A.2.a.3",
+    "median_score": 0.5428,
+    "examples": [
+     "fil|510 k",
+     "finaliz|ndas",
+     "gain|approval of 510 k",
+     "lead|corporate state registrations",
+     "lead|regulatory efforts"
+    ]
+   },
+   {
+    "cluster": 57,
+    "size": 25,
+    "mentions": 27,
+    "top_verbs": {
+     "handl": 6,
+     "prioritiz": 5,
+     "manag": 3
+    },
+    "top_gwa": "4.A.2.a.4",
+    "median_score": 0.5565,
+    "examples": [
+     "handl|cases of moderate complexity and/or exposure",
+     "handl|appropriately sized caseload of complex or high-exposure matters",
+     "handl|caseload",
+     "handl|complex matters",
+     "handl|reduced"
+    ]
+   },
+   {
+    "cluster": 58,
+    "size": 24,
+    "mentions": 24,
+    "top_verbs": {
+     "manag": 6,
+     "deploy": 3,
+     "configur": 2
+    },
+    "top_gwa": "4.A.3.b.1",
+    "median_score": 0.5312,
+    "examples": [
+     "automat|existing container orchestration platform",
+     "configur|kubernetes clusters",
+     "contribut|management and optimization of kubernetes clusters",
+     "deploy|applications onto kubernetes based environments",
+     "dockerization|microservices architecture"
+    ]
+   },
+   {
+    "cluster": 59,
+    "size": 23,
+    "mentions": 24,
+    "top_verbs": {
+     "develop": 7,
+     "deploy": 4,
+     "design": 3
+    },
+    "top_gwa": "4.A.3.b.1",
+    "median_score": 0.5511,
+    "examples": [
+     "interact|development team",
+     "analyz|high quality cloud deployment methodologies and systems",
+     "build|high quality cloud deployment methodologies and systems",
+     "defin|cloud infrastructure and software products",
+     "deploy|cloud-based software products used in energy storage industry"
+    ]
+   },
+   {
+    "cluster": 60,
+    "size": 25,
+    "mentions": 27,
+    "top_verbs": {
+     "assist": 5,
+     "represent": 3,
+     "handl": 2
+    },
+    "top_gwa": "4.A.3.b.6",
+    "median_score": 0.5498,
+    "examples": [
+     "assist|national interest determination nid packages",
+     "consult|applicant or applicant s cpa on one-on-one basis on matters directly associated",
+     "consult|them where required",
+     "handl|local and national accounts throughout state of california",
+     "handl|local and national accounts throughout state of illinois"
+    ]
+   },
+   {
+    "cluster": 61,
+    "size": 28,
+    "mentions": 33,
+    "top_verbs": {
+     "enter": 6,
+     "updat": 6,
+     "manag": 3
+    },
+    "top_gwa": "4.A.3.b.6",
+    "median_score": 0.5542,
+    "examples": [
+     "assist|admin questions",
+     "calendar|critical dates of contract timelines so none are missed",
+     "enter|billable time daily",
+     "enter|client billing entries in billing software daily or no later than weekly",
+     "enter|daily time entries"
+    ]
+   },
+   {
+    "cluster": 62,
+    "size": 16,
+    "mentions": 16,
+    "top_verbs": {
+     "identify": 4,
+     "determin": 2,
+     "find": 2
+    },
+    "top_gwa": "4.A.2.a.4",
+    "median_score": 0.5434,
+    "examples": [
+     "ask|probing questions",
+     "determin|possible solutions",
+     "determin|user questions",
+     "discuss|solutions",
+     "find|answers"
+    ]
+   },
+   {
+    "cluster": 63,
+    "size": 14,
+    "mentions": 23,
+    "top_verbs": {
+     "argu": 9,
+     "respond": 4,
+     "propound": 3
+    },
+    "top_gwa": "4.A.2.a.4",
+    "median_score": 0.5616,
+    "examples": [
+     "argu|motions",
+     "propound|discovery",
+     "respond|procedural and dispositive motions",
+     "argu|dispositive and discovery motions",
+     "brief|dispositive and discovery motions"
+    ]
+   },
+   {
+    "cluster": 64,
+    "size": 25,
+    "mentions": 27,
+    "top_verbs": {
+     "design": 6,
+     "lead": 3,
+     "oversee": 2
+    },
+    "top_gwa": "4.A.3.b.1",
+    "median_score": 0.5559,
+    "examples": [
+     "design|architecture",
+     "assist|in implementation of cnapp and other cloud security-related tasks",
+     "configur|cloudflare services",
+     "deliver|architectures",
+     "design|complex l1/l2/l3 protocols"
+    ]
+   },
+   {
+    "cluster": 65,
+    "size": 22,
+    "mentions": 28,
+    "top_verbs": {
+     "manag": 11,
+     "maintain": 3,
+     "design": 2
+    },
+    "top_gwa": "4.A.3.b.1",
+    "median_score": 0.535,
+    "examples": [
+     "maintain|cloud environments as aws",
+     "administer|cloud environments as aws",
+     "assist|in infrastructure provisioning",
+     "configur|cloud resources",
+     "creat|modify"
+    ]
+   },
+   {
+    "cluster": 66,
+    "size": 14,
+    "mentions": 24,
+    "top_verbs": {
+     "design": 9,
+     "implement": 4,
+     "support": 3
+    },
+    "top_gwa": "4.A.2.b.2",
+    "median_score": 0.5455,
+    "examples": [
+     "design|cloud infrastructure",
+     "implement|cloud-based services",
+     "collaborat|other mitre teams in pursuit of cross-domain",
+     "driv|adoption of cloud technology",
+     "implement|azure solutions"
+    ]
+   },
+   {
+    "cluster": 67,
+    "size": 14,
+    "mentions": 15,
+    "top_verbs": {
+     "optimiz": 3,
+     "design": 2,
+     "provid": 1
+    },
+    "top_gwa": "4.A.3.b.2",
+    "median_score": 0.53,
+    "examples": [
+     "optimiz|performance",
+     "build|azure network entities",
+     "design|cloud-based network solutions on microsoft azure platform",
+     "design|robust it systems and infrastructure",
+     "develop|scalable and reliable cloud-based infrastructure on azure"
+    ]
+   }
+  ]
+ },
+ "stability_emerging": {
+  "seeds_vs_42_ami": {
+   "1": 0.8998,
+   "2": 0.9326,
+   "3": 0.9066,
+   "4": 0.9395,
+   "5": 0.9386
+  },
+  "mean_ami": 0.9234,
+  "clusters_per_seed": {
+   "1": 65,
+   "2": 73,
+   "3": 61,
+   "4": 69,
+   "5": 63
+  },
+  "noise_share_per_seed": {
+   "1": 0.1829,
+   "2": 0.2013,
+   "3": 0.1781,
+   "4": 0.19,
+   "5": 0.2518
+  },
+  "method": "AMI on points clustered in both runs (src/cluster_stability.py rule)"
+ },
+ "task_skill": {
+  "mentions_in_open_postings": 39579,
+  "postings_with_mentions": 1983,
+  "links": 506185,
+  "explicit": 59313,
+  "posting": 446872,
+  "explicit_why": {
+   "sentence": 47089,
+   "sentence+name": 10524,
+   "name": 1700
+  },
+  "links_leaving_posting": 0,
+  "task_rows_with_explicit": 15518,
+  "task_rows_with_explicit_share": 0.6947,
+  "pairs_explicit": 54088,
+  "pairs_support_ge_5": 133,
+  "pairs_lift_gt_1": 123,
+  "pairs_stable": 118,
+  "pairs_shown": 118,
+  "unique_tasks_with_shown_link": 84,
+  "rule": "stats over explicit links; shown = support >= 5 AND lift > 1 AND stable (lift > 1 in >= 90% of 200 bootstrap resamples of postings, seed 20261203)"
+ },
+ "role_stats": {
+  "all": {
+   "postings": 1988,
+   "cells": 72,
+   "cells_ge_30": 28,
+   "postings_in_cells_ge_30": 1646,
+   "task_rows": 19880,
+   "task_also_common": 0,
+   "task_also_common_line_unstable": 0,
+   "task_below_line_unstable": 6,
+   "skill_rows": 21219,
+   "skill_also_common": 250,
+   "skill_also_common_line_unstable": 117,
+   "skill_below_line_unstable": 162
+  },
+  "excl_needs_review": {
+   "postings": 1887,
+   "cells": 72,
+   "cells_ge_30": 26,
+   "postings_in_cells_ge_30": 1505,
+   "task_rows": 19280,
+   "task_also_common": 0,
+   "task_also_common_line_unstable": 0,
+   "task_below_line_unstable": 5,
+   "skill_rows": 20244,
+   "skill_also_common": 225,
+   "skill_also_common_line_unstable": 96,
+   "skill_below_line_unstable": 153
+  },
+  "task_line_changes_without_needs_review": {
+   "compared": 14797,
+   "changed": 0
+  },
+  "skill_line_changes_without_needs_review": {
+   "compared": 14775,
+   "changed": 18
+  },
+  "cells_all": {
+   "IT management / DBA | Associate": 1,
+   "IT management / DBA | Director": 3,
+   "IT management / DBA | Entry level": 11,
+   "IT management / DBA | Mid-Senior level": 24,
+   "IT management / DBA | unknown": 11,
+   "ML / AI engineer | Associate": 3,
+   "ML / AI engineer | Director": 2,
+   "ML / AI engineer | Entry level": 11,
+   "ML / AI engineer | Executive": 1,
+   "ML / AI engineer | Internship": 1,
+   "ML / AI engineer | Mid-Senior level": 41,
+   "ML / AI engineer | unknown": 41,
+   "attorney / counsel | Associate": 79,
+   "attorney / counsel | Director": 17,
+   "attorney / counsel | Entry level": 25,
+   "attorney / counsel | Executive": 6,
+   "attorney / counsel | Internship": 2,
+   "attorney / counsel | Mid-Senior level": 146,
+   "attorney / counsel | unknown": 123,
+   "cloud / devops / SRE | Associate": 4,
+   "cloud / devops / SRE | Entry level": 13,
+   "cloud / devops / SRE | Mid-Senior level": 57,
+   "cloud / devops / SRE | unknown": 41,
+   "compliance | Associate": 2,
+   "compliance | Director": 6,
+   "compliance | Entry level": 2,
+   "compliance | Executive": 2,
+   "compliance | Mid-Senior level": 21,
+   "compliance | unknown": 14,
+   "contracts | Associate": 2,
+   "contracts | Entry level": 1,
+   "contracts | Mid-Senior level": 6,
+   "data analyst | Associate": 32,
+   "data analyst | Director": 3,
+   "data analyst | Entry level": 41,
+   "data analyst | Executive": 1,
+   "data analyst | Internship": 2,
+   "data analyst | Mid-Senior level": 97,
+   "data analyst | unknown": 52,
+   "data engineer | Associate": 9,
+   "data engineer | Director": 1,
+   "data engineer | Entry level": 30,
+   "data engineer | Executive": 1,
+   "data engineer | Internship": 1,
+   "data engineer | Mid-Senior level": 107,
+   "data engineer | unknown": 60,
+   "data scientist | Associate": 7,
+   "data scientist | Director": 4,
+   "data scientist | Entry level": 27,
+   "data scientist | Executive": 2,
+   "data scientist | Internship": 6,
+   "data scientist | Mid-Senior level": 39,
+   "data scientist | unknown": 42,
+   "paralegal / legal assistant | Associate": 38,
+   "paralegal / legal assistant | Director": 1,
+   "paralegal / legal assistant | Entry level": 49,
+   "paralegal / legal assistant | Mid-Senior level": 35,
+   "paralegal / legal assistant | unknown": 84,
+   "security | Associate": 10,
+   "security | Director": 3,
+   "security | Entry level": 34,
+   "security | Internship": 2,
+   "security | Mid-Senior level": 65,
+   "security | unknown": 36,
+   "support / help desk | Associate": 33,
+   "support / help desk | Entry level": 75,
+   "support / help desk | Mid-Senior level": 32,
+   "support / help desk | unknown": 27,
+   "systems / network admin | Associate": 17,
+   "systems / network admin | Entry level": 39,
+   "systems / network admin | Mid-Senior level": 98,
+   "systems / network admin | unknown": 27
+  },
+  "rule": "also_common = share >= 0.25 when n_postings >= 30; flip test = 1000 bootstrap resamples per cell (seed 20261205); line_stable = same side in >= 90% of resamples"
+ },
+ "outputs_gitignored": [
+  "auto_fix_sample_30.csv",
+  "completeness_diag_sentences.csv",
+  "dedup_near_merges.csv",
+  "emerging_candidates.csv",
+  "postings.csv",
+  "review_queue.csv",
+  "role_skill_stats.csv",
+  "role_task_stats.csv",
+  "task_mentions.csv",
+  "task_onet_map.csv",
+  "task_rows_policy.csv",
+  "task_rows_policy_v1.csv",
+  "task_skill_links.csv",
+  "task_skill_stats.csv",
+  "tasks.csv"
+ ]
+}
