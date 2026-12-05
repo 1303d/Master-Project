@@ -52,6 +52,125 @@
   "rejected_evidence_not_found": 3
  },
  "postings_with_no_usable_row": 28,
+ "postings_all_rows_blocked": [
+  {
+   "posting_id": "li_3885102764",
+   "sector": "AI/Data"
+  },
+  {
+   "posting_id": "li_3888975633",
+   "sector": "Legal"
+  },
+  {
+   "posting_id": "li_3889709873",
+   "sector": "Legal"
+  },
+  {
+   "posting_id": "li_3894293332",
+   "sector": "Legal"
+  },
+  {
+   "posting_id": "li_3894408090",
+   "sector": "Legal"
+  },
+  {
+   "posting_id": "li_3894881363",
+   "sector": "IT"
+  },
+  {
+   "posting_id": "li_3898157763",
+   "sector": "IT"
+  },
+  {
+   "posting_id": "li_3898168602",
+   "sector": "AI/Data"
+  },
+  {
+   "posting_id": "li_3898168867",
+   "sector": "Legal"
+  },
+  {
+   "posting_id": "li_3899526417",
+   "sector": "IT"
+  },
+  {
+   "posting_id": "li_3899540515",
+   "sector": "AI/Data"
+  },
+  {
+   "posting_id": "li_3900064561",
+   "sector": "IT"
+  },
+  {
+   "posting_id": "li_3900965129",
+   "sector": "IT"
+  },
+  {
+   "posting_id": "li_3900983635",
+   "sector": "Legal"
+  },
+  {
+   "posting_id": "li_3902819252",
+   "sector": "Legal"
+  },
+  {
+   "posting_id": "li_3902864551",
+   "sector": "IT"
+  },
+  {
+   "posting_id": "li_3902876601",
+   "sector": "Legal"
+  },
+  {
+   "posting_id": "li_3903476700",
+   "sector": "Legal"
+  },
+  {
+   "posting_id": "li_3904092471",
+   "sector": "AI/Data"
+  },
+  {
+   "posting_id": "li_3904571442",
+   "sector": "Legal"
+  },
+  {
+   "posting_id": "li_3904720344",
+   "sector": "Legal"
+  },
+  {
+   "posting_id": "li_3904924486",
+   "sector": "Legal"
+  },
+  {
+   "posting_id": "li_3904964632",
+   "sector": "IT"
+  },
+  {
+   "posting_id": "li_3905245308",
+   "sector": "AI/Data"
+  },
+  {
+   "posting_id": "li_3905329280",
+   "sector": "Legal"
+  },
+  {
+   "posting_id": "li_3905852463",
+   "sector": "AI/Data"
+  },
+  {
+   "posting_id": "li_3905882812",
+   "sector": "Legal"
+  },
+  {
+   "posting_id": "li_3905891129",
+   "sector": "Legal"
+  }
+ ],
+ "postings_all_rows_blocked_by_sector": {
+  "Legal": 15,
+  "IT": 7,
+  "AI/Data": 6
+ },
  "auto_fix_sample": {
   "n": 30,
   "seed": 20261205,

@@ -9,7 +9,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "src")]
 import task_row_policy as P  # noqa: E402
 
-POL = P.load()
+POL = P.load(P.POLICY_V1)
+POL11 = P.load()
 
 
 def rows():
@@ -60,3 +61,14 @@ def test_deterministic_and_order_independent():
     pd.testing.assert_frame_equal(a, b)
     c = P.apply(rows().iloc[::-1].reset_index(drop=True), POL).set_index("task_statement_id").sort_index()
     pd.testing.assert_frame_equal(a.set_index("task_statement_id").sort_index(), c)
+
+
+def test_v1_1_keeps_model_label_and_moves_r13_flags_to_informational():
+    assert POL11["version"] == "task_row_policy_v1_1" and POL11["auto_fix"] == set()
+    assert POL["auto_fix"] <= POL11["informational"] and POL11["blocking"] == POL["blocking"]
+    out = P.apply(rows(), POL11).set_index("task_statement_id")
+    assert out.policy_category.to_dict() == {"a": "accepted", "b": "informational", "c": "informational",
+                                             "d": "blocked", "e": "blocked", "f": "informational"}
+    assert out.responsibility["c"] == "perform" and out.responsibility_rule_v1["c"] == "lead"
+    assert not out.responsibility_changed.any()
+    pd.testing.assert_frame_equal(P.apply(rows(), POL11), P.apply(rows(), POL11))

@@ -1,4 +1,4 @@
-"""Task row status policy (config/task_row_policy_v1.yaml). Pure and deterministic: no randomness, no I/O but the
+"""Task row status policy (config/task_row_policy_v1_1.yaml = current; v1 kept for the record). Pure and deterministic: no randomness, no I/O but the
 policy file. Adds per row:
   policy_category   accepted | informational | auto_fixed | blocked   (first match: blocked > auto_fixed > ...)
   usable            True for accepted, informational, auto_fixed
@@ -15,7 +15,8 @@ import pandas as pd
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
-POLICY = ROOT / "config/task_row_policy_v1.yaml"
+POLICY = ROOT / "config/task_row_policy_v1_1.yaml"
+POLICY_V1 = ROOT / "config/task_row_policy_v1.yaml"
 
 
 class UnknownFlag(ValueError):
@@ -25,7 +26,8 @@ class UnknownFlag(ValueError):
 def load(path: Path = POLICY) -> dict:
     p = yaml.safe_load(Path(path).read_text(encoding="utf-8"))
     return {"version": p["version"], "informational": set(p["informational"]),
-            "auto_fix": set(p["auto_fix"]["flags"]), "blocking": set(p["blocking"]["flags"]),
+            "auto_fix": set(p["auto_fix"]["flags"] or []), "blocking": set(p["blocking"]["flags"]),
+            "rule_label_column": p["auto_fix"].get("keep_rule_label_in"),
             "rejected_prefix": p["blocking"]["statuses_prefix"]}
 
 
@@ -60,5 +62,7 @@ def apply(rows: pd.DataFrame, pol: dict) -> pd.DataFrame:
     out["responsibility_model"] = out["responsibility"]
     out.loc[fix, "responsibility"] = out.loc[fix, "r13_computed"]
     out["responsibility_changed"] = out["responsibility"] != out["responsibility_model"]
+    if pol.get("rule_label_column"):
+        out[pol["rule_label_column"]] = out["r13_computed"]
     out["policy_version"] = pol["version"]
     return out

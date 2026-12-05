@@ -1,0 +1,167 @@
+{
+ "policy": "task_row_policy_v1_1",
+ "source": "data/batch/runs/tasks_v3_1_claude-sonnet-5-5_full2000_rep1/task_statements.csv",
+ "rows": 24756,
+ "categories": {
+  "accepted": 13676,
+  "informational": 8661,
+  "blocked": 2419
+ },
+ "usable": 22337,
+ "blocked": 2419,
+ "per_sector": {
+  "AI/Data": {
+   "rows": 8101,
+   "usable": 7249,
+   "blocked": 852,
+   "usable_share": 0.8948
+  },
+  "IT": {
+   "rows": 9573,
+   "usable": 8617,
+   "blocked": 956,
+   "usable_share": 0.9001
+  },
+  "Legal": {
+   "rows": 7082,
+   "usable": 6471,
+   "blocked": 611,
+   "usable_share": 0.9137
+  }
+ },
+ "auto_fixed_rows": 0,
+ "auto_fix_changed_label": 0,
+ "auto_fix_changes": {},
+ "blocked_by_reason": {
+  "coordinated_verbs": 1420,
+  "r3_two_main_verbs": 1420,
+  "qualification_evidence": 638,
+  "verb_not_in_evidence": 357,
+  "lead_not_in_evidence": 57,
+  "rejected_duplicate": 16,
+  "r11_evidence_not_exact": 11,
+  "evidence_not_exact": 11,
+  "reads_like_qualification": 3,
+  "rejected_evidence_not_found": 3
+ },
+ "postings_with_no_usable_row": 28,
+ "postings_all_rows_blocked": [
+  {
+   "posting_id": "li_3885102764",
+   "sector": "AI/Data"
+  },
+  {
+   "posting_id": "li_3888975633",
+   "sector": "Legal"
+  },
+  {
+   "posting_id": "li_3889709873",
+   "sector": "Legal"
+  },
+  {
+   "posting_id": "li_3894293332",
+   "sector": "Legal"
+  },
+  {
+   "posting_id": "li_3894408090",
+   "sector": "Legal"
+  },
+  {
+   "posting_id": "li_3894881363",
+   "sector": "IT"
+  },
+  {
+   "posting_id": "li_3898157763",
+   "sector": "IT"
+  },
+  {
+   "posting_id": "li_3898168602",
+   "sector": "AI/Data"
+  },
+  {
+   "posting_id": "li_3898168867",
+   "sector": "Legal"
+  },
+  {
+   "posting_id": "li_3899526417",
+   "sector": "IT"
+  },
+  {
+   "posting_id": "li_3899540515",
+   "sector": "AI/Data"
+  },
+  {
+   "posting_id": "li_3900064561",
+   "sector": "IT"
+  },
+  {
+   "posting_id": "li_3900965129",
+   "sector": "IT"
+  },
+  {
+   "posting_id": "li_3900983635",
+   "sector": "Legal"
+  },
+  {
+   "posting_id": "li_3902819252",
+   "sector": "Legal"
+  },
+  {
+   "posting_id": "li_3902864551",
+   "sector": "IT"
+  },
+  {
+   "posting_id": "li_3902876601",
+   "sector": "Legal"
+  },
+  {
+   "posting_id": "li_3903476700",
+   "sector": "Legal"
+  },
+  {
+   "posting_id": "li_3904092471",
+   "sector": "AI/Data"
+  },
+  {
+   "posting_id": "li_3904571442",
+   "sector": "Legal"
+  },
+  {
+   "posting_id": "li_3904720344",
+   "sector": "Legal"
+  },
+  {
+   "posting_id": "li_3904924486",
+   "sector": "Legal"
+  },
+  {
+   "posting_id": "li_3904964632",
+   "sector": "IT"
+  },
+  {
+   "posting_id": "li_3905245308",
+   "sector": "AI/Data"
+  },
+  {
+   "posting_id": "li_3905329280",
+   "sector": "Legal"
+  },
+  {
+   "posting_id": "li_3905852463",
+   "sector": "AI/Data"
+  },
+  {
+   "posting_id": "li_3905882812",
+   "sector": "Legal"
+  },
+  {
+   "posting_id": "li_3905891129",
+   "sector": "Legal"
+  }
+ ],
+ "postings_all_rows_blocked_by_sector": {
+  "Legal": 15,
+  "IT": 7,
+  "AI/Data": 6
+ }
+}
