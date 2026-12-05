@@ -141,7 +141,7 @@ def duty_pairs():
     mg = mg[mg.a.isin(first.index) & mg.b.isin(first.index)]
     mg = mg[first.task.reindex(mg.a).to_numpy() != first.task.reindex(mg.b).to_numpy()]
     smp = mg.sample(n=min(DUTY_PAIRS, len(mg)), random_state=SEED).reset_index(drop=True)
-    return [{"a": first.task[x.a], "b": first.task[x.b], "role_group": first.role_group[x.a],
+    return [{"a": first.task[x.a], "b": first.task[x.b], "a_key": x.a, "b_key": x.b, "role_group": first.role_group[x.a],
              "group_id": first.group_id[x.a]} for x in smp.itertuples()], len(mg)
 
 

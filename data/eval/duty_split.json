@@ -1,0 +1,1287 @@
+{
+ "created": "2026-12-05",
+ "seed": 20261207,
+ "pairs_seed": 20261206,
+ "pool": 2495,
+ "method": "sklearn 1.9.1 StratifiedGroupKFold(n_splits=2, shuffle=True, random_state=seed); fold 0 = dev, fold 1 = test; y = role group, groups = unique task (group_id)",
+ "counts": {
+  "dev": 100,
+  "test": 100
+ },
+ "by_role": {
+  "IT management / DBA": {
+   "dev": 2,
+   "test": 3
+  },
+  "ML / AI engineer": {
+   "dev": 3,
+   "test": 2
+  },
+  "attorney / counsel": {
+   "dev": 18,
+   "test": 17
+  },
+  "cloud / devops / SRE": {
+   "dev": 4,
+   "test": 5
+  },
+  "compliance": {
+   "dev": 3,
+   "test": 3
+  },
+  "data analyst": {
+   "dev": 11,
+   "test": 11
+  },
+  "data engineer": {
+   "dev": 15,
+   "test": 16
+  },
+  "data scientist": {
+   "dev": 4,
+   "test": 3
+  },
+  "paralegal / legal assistant": {
+   "dev": 10,
+   "test": 10
+  },
+  "security": {
+   "dev": 10,
+   "test": 9
+  },
+  "support / help desk": {
+   "dev": 11,
+   "test": 11
+  },
+  "systems / network admin": {
+   "dev": 9,
+   "test": 10
+  }
+ },
+ "protocol": {
+  "metric": "share of pairs whose two sides get the same top-1 IWA group (bar 0.70, unchanged)",
+  "leave_own_task_out": "both sides query an index without the pair's own unique task (group_id), for every rule",
+  "role": "the pair's role group; a neighbour task votes with its role-specific IWA (task_role_iwa), else its primary IWA (same lookup as the current /tasks/match)",
+  "rules": {
+   "R0": "current rule: IWA of the single nearest task (group score = best task similarity)",
+   "R1_k10": "cosine-weighted IWA vote over the 10 nearest tasks (score = sum of similarities)",
+   "R1_k20": "the same over the 20 nearest tasks",
+   "R2": "skipped: per-run IWA assignments are not stored (only the swap agreement in reports/task_taxonomy/tasks_v1/metrics.json, stability_onet)",
+   "R3": "duty embedded directly against the O*NET IWA statements (bge-small, all IWAs in the serving DB)",
+   "B_k10": "0.5 * R1_k10 vote share + 0.5 * R3 share; R3 share = cosine / sum of cosines over the 10 IWAs most similar to the duty (others 0). Fixed 50/50, no weight search",
+   "B_k20": "the same with k = 20"
+  },
+  "simplicity_order": [
+   "R0",
+   "R1_k10",
+   "R1_k20",
+   "R3",
+   "B_k10",
+   "B_k20"
+  ],
+  "selection": "freeze the first rule in simplicity_order whose dev score is >= best dev score - 0.02",
+  "test": "frozen rule run once on test; also top-3 hit (side a's top-1 IWA in side b's top-3) and the needed_for_tasks-only skill Jaccard, both without a bar. Under 0.70 -> stays xfail, no iteration"
+ },
+ "pairs": [
+  {
+   "pair_id": "c470171beea8340a",
+   "task_id": "9be26497909e5a39",
+   "role_group": "attorney / counsel",
+   "split": "dev"
+  },
+  {
+   "pair_id": "0da916f4e1b95558",
+   "task_id": "b73938bb7fc9ba16",
+   "role_group": "systems / network admin",
+   "split": "test"
+  },
+  {
+   "pair_id": "8407386326f70cf3",
+   "task_id": "d9195a3042792913",
+   "role_group": "data engineer",
+   "split": "test"
+  },
+  {
+   "pair_id": "07900a993e75f6a5",
+   "task_id": "4d12bce87d2290c6",
+   "role_group": "data engineer",
+   "split": "test"
+  },
+  {
+   "pair_id": "8772c886606204f7",
+   "task_id": "d9195a3042792913",
+   "role_group": "security",
+   "split": "test"
+  },
+  {
+   "pair_id": "3db57314c5628f52",
+   "task_id": "100a5cad6968b61f",
+   "role_group": "ML / AI engineer",
+   "split": "dev"
+  },
+  {
+   "pair_id": "f9258cf2571d1d9b",
+   "task_id": "de089a79c510be36",
+   "role_group": "paralegal / legal assistant",
+   "split": "dev"
+  },
+  {
+   "pair_id": "f961049c45fdecef",
+   "task_id": "a6bc06499a6b51dc",
+   "role_group": "paralegal / legal assistant",
+   "split": "test"
+  },
+  {
+   "pair_id": "ff35152d0eba06e0",
+   "task_id": "845186cb27f01448",
+   "role_group": "systems / network admin",
+   "split": "test"
+  },
+  {
+   "pair_id": "694b692ef010e684",
+   "task_id": "d5b8d6ce5b7e405d",
+   "role_group": "data analyst",
+   "split": "test"
+  },
+  {
+   "pair_id": "f93c56609ba83e03",
+   "task_id": "5eb30f5a9c99cb50",
+   "role_group": "attorney / counsel",
+   "split": "dev"
+  },
+  {
+   "pair_id": "24326b3f059656f0",
+   "task_id": "f97a883303c37488",
+   "role_group": "support / help desk",
+   "split": "test"
+  },
+  {
+   "pair_id": "ca313f5aed20239a",
+   "task_id": "ae852b8f62ef42cc",
+   "role_group": "attorney / counsel",
+   "split": "dev"
+  },
+  {
+   "pair_id": "064142bcd65f2595",
+   "task_id": "7168cfda822ff29e",
+   "role_group": "systems / network admin",
+   "split": "test"
+  },
+  {
+   "pair_id": "7112d967a20502eb",
+   "task_id": "9d7c1777fad4ab7e",
+   "role_group": "systems / network admin",
+   "split": "dev"
+  },
+  {
+   "pair_id": "fdbce3e969e59988",
+   "task_id": "b9c35e1b7de3b0e6",
+   "role_group": "support / help desk",
+   "split": "dev"
+  },
+  {
+   "pair_id": "e53dd4f482cc32b2",
+   "task_id": "2de4519b98851bd9",
+   "role_group": "data analyst",
+   "split": "dev"
+  },
+  {
+   "pair_id": "6687daf50905a4c2",
+   "task_id": "8fc02e4398d7f78a",
+   "role_group": "cloud / devops / SRE",
+   "split": "test"
+  },
+  {
+   "pair_id": "24ac38380344a3e2",
+   "task_id": "a38efa3d5c45e98c",
+   "role_group": "paralegal / legal assistant",
+   "split": "dev"
+  },
+  {
+   "pair_id": "68d1fdde72c2d491",
+   "task_id": "8c2b35ebb737ea0a",
+   "role_group": "data analyst",
+   "split": "dev"
+  },
+  {
+   "pair_id": "0c5e312959fb8892",
+   "task_id": "0c19929bbee33ea1",
+   "role_group": "attorney / counsel",
+   "split": "test"
+  },
+  {
+   "pair_id": "6fb3371fc6613683",
+   "task_id": "7ba607e9dfd7c13c",
+   "role_group": "attorney / counsel",
+   "split": "dev"
+  },
+  {
+   "pair_id": "ea536758666b3c7f",
+   "task_id": "b4a43f8619404a4d",
+   "role_group": "cloud / devops / SRE",
+   "split": "dev"
+  },
+  {
+   "pair_id": "7fd7561a4abb1e18",
+   "task_id": "8ecfa45e84ec25b0",
+   "role_group": "data analyst",
+   "split": "test"
+  },
+  {
+   "pair_id": "ab2f0e87307ea7e4",
+   "task_id": "2d3c41bc316f65f6",
+   "role_group": "compliance",
+   "split": "test"
+  },
+  {
+   "pair_id": "d3a396bed7b808b4",
+   "task_id": "43b9dd422a115f20",
+   "role_group": "cloud / devops / SRE",
+   "split": "test"
+  },
+  {
+   "pair_id": "1e452906cc54ffae",
+   "task_id": "a527638359146162",
+   "role_group": "paralegal / legal assistant",
+   "split": "dev"
+  },
+  {
+   "pair_id": "6441019af0df4802",
+   "task_id": "8b5595ceaceb7828",
+   "role_group": "support / help desk",
+   "split": "test"
+  },
+  {
+   "pair_id": "6656362cb4f35a18",
+   "task_id": "a048dff4acd2fc23",
+   "role_group": "attorney / counsel",
+   "split": "dev"
+  },
+  {
+   "pair_id": "bbc1ed44c3232af3",
+   "task_id": "bd02382cc77f0e16",
+   "role_group": "attorney / counsel",
+   "split": "test"
+  },
+  {
+   "pair_id": "cabf35b6a016c4e6",
+   "task_id": "cd489e2c00ac892f",
+   "role_group": "support / help desk",
+   "split": "test"
+  },
+  {
+   "pair_id": "4ccd02584d3016ef",
+   "task_id": "ab1e2e80ad36ce2f",
+   "role_group": "data scientist",
+   "split": "test"
+  },
+  {
+   "pair_id": "8853be642f8cd8e5",
+   "task_id": "f75d191b74bbe5cb",
+   "role_group": "systems / network admin",
+   "split": "dev"
+  },
+  {
+   "pair_id": "0328889d46d7087c",
+   "task_id": "d5fa470106488bbf",
+   "role_group": "data analyst",
+   "split": "dev"
+  },
+  {
+   "pair_id": "c5843b156c2e6b34",
+   "task_id": "a048dff4acd2fc23",
+   "role_group": "attorney / counsel",
+   "split": "dev"
+  },
+  {
+   "pair_id": "ad21dffd8cff8013",
+   "task_id": "b9c35e1b7de3b0e6",
+   "role_group": "support / help desk",
+   "split": "dev"
+  },
+  {
+   "pair_id": "96a9bc8e2b7f1b53",
+   "task_id": "97efd579d37dbac7",
+   "role_group": "data analyst",
+   "split": "test"
+  },
+  {
+   "pair_id": "17b44a99104fdc6a",
+   "task_id": "e87322e68342f5a6",
+   "role_group": "systems / network admin",
+   "split": "test"
+  },
+  {
+   "pair_id": "0c4589953ca2d850",
+   "task_id": "a6bc06499a6b51dc",
+   "role_group": "paralegal / legal assistant",
+   "split": "test"
+  },
+  {
+   "pair_id": "e6d675b32e16f570",
+   "task_id": "ffbaadddf9023030",
+   "role_group": "compliance",
+   "split": "test"
+  },
+  {
+   "pair_id": "be713f1f13a659e0",
+   "task_id": "f46fa311c9ca7b90",
+   "role_group": "data engineer",
+   "split": "dev"
+  },
+  {
+   "pair_id": "9d4c738264da7cac",
+   "task_id": "7c0a6954b1d62b52",
+   "role_group": "systems / network admin",
+   "split": "dev"
+  },
+  {
+   "pair_id": "0836322e88ba7e08",
+   "task_id": "2ce2fbbb14bd86fc",
+   "role_group": "attorney / counsel",
+   "split": "test"
+  },
+  {
+   "pair_id": "4da0def717985342",
+   "task_id": "de89bd82e5c240dd",
+   "role_group": "data engineer",
+   "split": "dev"
+  },
+  {
+   "pair_id": "b903e34f8c979553",
+   "task_id": "a048dff4acd2fc23",
+   "role_group": "attorney / counsel",
+   "split": "dev"
+  },
+  {
+   "pair_id": "6fad69f6ca2c5995",
+   "task_id": "2b5e21006b405152",
+   "role_group": "security",
+   "split": "dev"
+  },
+  {
+   "pair_id": "56be86c0dde8bd13",
+   "task_id": "343597483a900c6b",
+   "role_group": "attorney / counsel",
+   "split": "dev"
+  },
+  {
+   "pair_id": "80fef8dee7bd5c00",
+   "task_id": "f42bc407afb46049",
+   "role_group": "support / help desk",
+   "split": "dev"
+  },
+  {
+   "pair_id": "0dc6b2e926edcbf5",
+   "task_id": "d17b4bd0f3e4f91b",
+   "role_group": "systems / network admin",
+   "split": "test"
+  },
+  {
+   "pair_id": "eb7d2b1acf86972d",
+   "task_id": "2396a9d03e7677d5",
+   "role_group": "data engineer",
+   "split": "dev"
+  },
+  {
+   "pair_id": "1bcd17c08a395125",
+   "task_id": "f987fc8b20bcdedb",
+   "role_group": "support / help desk",
+   "split": "dev"
+  },
+  {
+   "pair_id": "6eac50a57f46d4d7",
+   "task_id": "7355b92e14d16632",
+   "role_group": "paralegal / legal assistant",
+   "split": "dev"
+  },
+  {
+   "pair_id": "670f23917e7ceae7",
+   "task_id": "8416a38a884e1227",
+   "role_group": "compliance",
+   "split": "dev"
+  },
+  {
+   "pair_id": "097a242692901d0d",
+   "task_id": "85234018ff4a8d9b",
+   "role_group": "support / help desk",
+   "split": "dev"
+  },
+  {
+   "pair_id": "4029ea065abf1879",
+   "task_id": "172cc843b03b8733",
+   "role_group": "support / help desk",
+   "split": "test"
+  },
+  {
+   "pair_id": "6c971173838de344",
+   "task_id": "a18f263e931368ee",
+   "role_group": "data engineer",
+   "split": "dev"
+  },
+  {
+   "pair_id": "41de6c5fc03349f5",
+   "task_id": "eff7fef1be1a7f91",
+   "role_group": "compliance",
+   "split": "dev"
+  },
+  {
+   "pair_id": "e77f394804679734",
+   "task_id": "ebab016be32d8809",
+   "role_group": "systems / network admin",
+   "split": "test"
+  },
+  {
+   "pair_id": "6a4c0645c796d007",
+   "task_id": "1e95ec13de041bbe",
+   "role_group": "attorney / counsel",
+   "split": "dev"
+  },
+  {
+   "pair_id": "044591236b253d53",
+   "task_id": "138c7ef8a61b2771",
+   "role_group": "data analyst",
+   "split": "test"
+  },
+  {
+   "pair_id": "70dee787eb5a409c",
+   "task_id": "78abe238d46594c9",
+   "role_group": "data analyst",
+   "split": "dev"
+  },
+  {
+   "pair_id": "3c1c5821584745e7",
+   "task_id": "136416387a043b3a",
+   "role_group": "paralegal / legal assistant",
+   "split": "dev"
+  },
+  {
+   "pair_id": "4f950d60f8780425",
+   "task_id": "1f2f507f02396796",
+   "role_group": "systems / network admin",
+   "split": "dev"
+  },
+  {
+   "pair_id": "5d42060e56ad208b",
+   "task_id": "1ba3f739cd4262d6",
+   "role_group": "data analyst",
+   "split": "dev"
+  },
+  {
+   "pair_id": "096b565c0a70881b",
+   "task_id": "a18f263e931368ee",
+   "role_group": "data engineer",
+   "split": "dev"
+  },
+  {
+   "pair_id": "bb28c5482049c2c5",
+   "task_id": "3836898771420a45",
+   "role_group": "security",
+   "split": "test"
+  },
+  {
+   "pair_id": "261b05c290e2c4ae",
+   "task_id": "3c48e0d5429672e6",
+   "role_group": "data engineer",
+   "split": "dev"
+  },
+  {
+   "pair_id": "0598ee662bb3d89f",
+   "task_id": "153feefd8155f621",
+   "role_group": "attorney / counsel",
+   "split": "dev"
+  },
+  {
+   "pair_id": "0a357d3726673e71",
+   "task_id": "e53097bb4871be5c",
+   "role_group": "security",
+   "split": "dev"
+  },
+  {
+   "pair_id": "5353573d17f88b39",
+   "task_id": "5d03191d3fac7e07",
+   "role_group": "IT management / DBA",
+   "split": "test"
+  },
+  {
+   "pair_id": "0a8f7595e74e5918",
+   "task_id": "b53f20399cf365e9",
+   "role_group": "paralegal / legal assistant",
+   "split": "test"
+  },
+  {
+   "pair_id": "a12e8d2fee0ce4c2",
+   "task_id": "47be6ad303cc3772",
+   "role_group": "security",
+   "split": "test"
+  },
+  {
+   "pair_id": "3ec7d05d0d8785c7",
+   "task_id": "b7d8617ac76cbeaa",
+   "role_group": "security",
+   "split": "dev"
+  },
+  {
+   "pair_id": "9a3d56b9a02d74e8",
+   "task_id": "d4f9dc6edce10635",
+   "role_group": "paralegal / legal assistant",
+   "split": "dev"
+  },
+  {
+   "pair_id": "ed12c1b0c5d46e75",
+   "task_id": "7c0a6954b1d62b52",
+   "role_group": "systems / network admin",
+   "split": "dev"
+  },
+  {
+   "pair_id": "5d9bdd4d2ec11df3",
+   "task_id": "212e6c742fcbf3c3",
+   "role_group": "security",
+   "split": "test"
+  },
+  {
+   "pair_id": "67ef6a3f924e7695",
+   "task_id": "6a1a20d6d4854496",
+   "role_group": "compliance",
+   "split": "test"
+  },
+  {
+   "pair_id": "d96bfa1bb46aca81",
+   "task_id": "f987fc8b20bcdedb",
+   "role_group": "data analyst",
+   "split": "dev"
+  },
+  {
+   "pair_id": "82d5a1da0c86a6cb",
+   "task_id": "40055ebc4c2e4d38",
+   "role_group": "IT management / DBA",
+   "split": "test"
+  },
+  {
+   "pair_id": "74075611ad9349d4",
+   "task_id": "aac16d85f391c66b",
+   "role_group": "attorney / counsel",
+   "split": "dev"
+  },
+  {
+   "pair_id": "e572fcdae478a4ba",
+   "task_id": "97efd579d37dbac7",
+   "role_group": "data analyst",
+   "split": "test"
+  },
+  {
+   "pair_id": "dfa975b12b83147e",
+   "task_id": "a4cd72a01734b546",
+   "role_group": "data analyst",
+   "split": "test"
+  },
+  {
+   "pair_id": "0cd3f4cc49021ffa",
+   "task_id": "eff7fef1be1a7f91",
+   "role_group": "data analyst",
+   "split": "dev"
+  },
+  {
+   "pair_id": "6097412880492401",
+   "task_id": "a925291db2c34961",
+   "role_group": "attorney / counsel",
+   "split": "test"
+  },
+  {
+   "pair_id": "e2f44d668833aead",
+   "task_id": "ef59cca1d35b05e8",
+   "role_group": "paralegal / legal assistant",
+   "split": "test"
+  },
+  {
+   "pair_id": "a0635420f9001f76",
+   "task_id": "30302057e5a11b09",
+   "role_group": "compliance",
+   "split": "dev"
+  },
+  {
+   "pair_id": "f990b89d1c45c98e",
+   "task_id": "8be2189aaca54c36",
+   "role_group": "paralegal / legal assistant",
+   "split": "test"
+  },
+  {
+   "pair_id": "b24c607afc561fbd",
+   "task_id": "b33e178215cf5d2b",
+   "role_group": "cloud / devops / SRE",
+   "split": "test"
+  },
+  {
+   "pair_id": "174e0f0170ddcab8",
+   "task_id": "d3693ce506ff9539",
+   "role_group": "data analyst",
+   "split": "test"
+  },
+  {
+   "pair_id": "cdc8ced096e83673",
+   "task_id": "12475ddfa7c09766",
+   "role_group": "data analyst",
+   "split": "dev"
+  },
+  {
+   "pair_id": "0b09816493ecb3fc",
+   "task_id": "3f98f553b806b0f7",
+   "role_group": "attorney / counsel",
+   "split": "dev"
+  },
+  {
+   "pair_id": "674a6ee01796f976",
+   "task_id": "4d12bce87d2290c6",
+   "role_group": "data engineer",
+   "split": "test"
+  },
+  {
+   "pair_id": "caf624a8ee0e55f7",
+   "task_id": "f7449111c2444495",
+   "role_group": "ML / AI engineer",
+   "split": "dev"
+  },
+  {
+   "pair_id": "ff742e078cf04a5e",
+   "task_id": "013106991624dd59",
+   "role_group": "security",
+   "split": "dev"
+  },
+  {
+   "pair_id": "956da496e843783c",
+   "task_id": "7ed570024c7e03da",
+   "role_group": "paralegal / legal assistant",
+   "split": "dev"
+  },
+  {
+   "pair_id": "eeda6e4f131c9ded",
+   "task_id": "8e63eebf4e5aa1bb",
+   "role_group": "data engineer",
+   "split": "test"
+  },
+  {
+   "pair_id": "095ff21be5422c51",
+   "task_id": "b8f3392baa8603d7",
+   "role_group": "attorney / counsel",
+   "split": "test"
+  },
+  {
+   "pair_id": "82207194f962a8fa",
+   "task_id": "b1f3bc9c5ed9c9ca",
+   "role_group": "security",
+   "split": "dev"
+  },
+  {
+   "pair_id": "e22b1707bb4c68a1",
+   "task_id": "76f61e9652f336db",
+   "role_group": "cloud / devops / SRE",
+   "split": "test"
+  },
+  {
+   "pair_id": "7805f101a1a47b22",
+   "task_id": "8be2189aaca54c36",
+   "role_group": "attorney / counsel",
+   "split": "test"
+  },
+  {
+   "pair_id": "c39b9e52b6976eda",
+   "task_id": "824d3f20e30182fe",
+   "role_group": "security",
+   "split": "test"
+  },
+  {
+   "pair_id": "8985e329a12e4192",
+   "task_id": "d4f9dc6edce10635",
+   "role_group": "paralegal / legal assistant",
+   "split": "dev"
+  },
+  {
+   "pair_id": "374b00a5245028ff",
+   "task_id": "e19e266323c793ef",
+   "role_group": "data analyst",
+   "split": "test"
+  },
+  {
+   "pair_id": "1b4e7affb2413165",
+   "task_id": "fa95f1e39a849e9e",
+   "role_group": "attorney / counsel",
+   "split": "dev"
+  },
+  {
+   "pair_id": "56a03ebda6781502",
+   "task_id": "9c9d53b6ad634663",
+   "role_group": "data engineer",
+   "split": "dev"
+  },
+  {
+   "pair_id": "d94ccc4c360869f6",
+   "task_id": "e7159694808db518",
+   "role_group": "support / help desk",
+   "split": "test"
+  },
+  {
+   "pair_id": "ff73084c0fec83d2",
+   "task_id": "a4f6eb935cd58246",
+   "role_group": "data analyst",
+   "split": "test"
+  },
+  {
+   "pair_id": "d3de7696d0877e90",
+   "task_id": "949d65f29e0bad9d",
+   "role_group": "cloud / devops / SRE",
+   "split": "dev"
+  },
+  {
+   "pair_id": "7d9287bd476406b5",
+   "task_id": "42dff86d961595df",
+   "role_group": "attorney / counsel",
+   "split": "test"
+  },
+  {
+   "pair_id": "f4708ddfcddc4a33",
+   "task_id": "a3f61dd9e829f67b",
+   "role_group": "data scientist",
+   "split": "dev"
+  },
+  {
+   "pair_id": "8df4be90efb04074",
+   "task_id": "4d12bce87d2290c6",
+   "role_group": "data engineer",
+   "split": "test"
+  },
+  {
+   "pair_id": "f2384a3a310af597",
+   "task_id": "2396a9d03e7677d5",
+   "role_group": "data engineer",
+   "split": "dev"
+  },
+  {
+   "pair_id": "91504fd108bc09e9",
+   "task_id": "e2a8021715e418df",
+   "role_group": "data engineer",
+   "split": "test"
+  },
+  {
+   "pair_id": "5727f00336512e5e",
+   "task_id": "d962b0cb4458c7d9",
+   "role_group": "cloud / devops / SRE",
+   "split": "test"
+  },
+  {
+   "pair_id": "42633053265b1d49",
+   "task_id": "8d5fd7b5039fd6b0",
+   "role_group": "attorney / counsel",
+   "split": "test"
+  },
+  {
+   "pair_id": "9440106556132afd",
+   "task_id": "cf9239d98a27be57",
+   "role_group": "data engineer",
+   "split": "dev"
+  },
+  {
+   "pair_id": "7a9f6e2d0a6292e5",
+   "task_id": "4d12bce87d2290c6",
+   "role_group": "data engineer",
+   "split": "test"
+  },
+  {
+   "pair_id": "e9fb7cbdb73b1b66",
+   "task_id": "97efd579d37dbac7",
+   "role_group": "data scientist",
+   "split": "test"
+  },
+  {
+   "pair_id": "7f2609d1ac09c14c",
+   "task_id": "71cd595bb6a00676",
+   "role_group": "data scientist",
+   "split": "dev"
+  },
+  {
+   "pair_id": "c7b9809b09b54df2",
+   "task_id": "f97a883303c37488",
+   "role_group": "support / help desk",
+   "split": "test"
+  },
+  {
+   "pair_id": "aac763a22a61ca90",
+   "task_id": "9328019d30b0116d",
+   "role_group": "security",
+   "split": "test"
+  },
+  {
+   "pair_id": "30e62eb25caa27a8",
+   "task_id": "cf37509b71db01d9",
+   "role_group": "data analyst",
+   "split": "dev"
+  },
+  {
+   "pair_id": "de0a9af61bd5d2a5",
+   "task_id": "de89bd82e5c240dd",
+   "role_group": "support / help desk",
+   "split": "dev"
+  },
+  {
+   "pair_id": "f36eaf16bb67b472",
+   "task_id": "870d3e6b29cd15d2",
+   "role_group": "security",
+   "split": "dev"
+  },
+  {
+   "pair_id": "b2a11c73a96878f2",
+   "task_id": "de89bd82e5c240dd",
+   "role_group": "support / help desk",
+   "split": "dev"
+  },
+  {
+   "pair_id": "1a854d95d231bfa2",
+   "task_id": "fe8dfb975825ff73",
+   "role_group": "ML / AI engineer",
+   "split": "test"
+  },
+  {
+   "pair_id": "5738a80c5cd452aa",
+   "task_id": "8b5595ceaceb7828",
+   "role_group": "systems / network admin",
+   "split": "test"
+  },
+  {
+   "pair_id": "6fa69071c826e8b2",
+   "task_id": "3fba52bbd647860a",
+   "role_group": "security",
+   "split": "test"
+  },
+  {
+   "pair_id": "a8d95b8457b0fac7",
+   "task_id": "03e66c2c6acb99ff",
+   "role_group": "attorney / counsel",
+   "split": "test"
+  },
+  {
+   "pair_id": "a242dfe386cbea94",
+   "task_id": "c5e1dd3df294698d",
+   "role_group": "support / help desk",
+   "split": "dev"
+  },
+  {
+   "pair_id": "a7ee5e8b72d49b31",
+   "task_id": "0342f5bccb4b4cfd",
+   "role_group": "attorney / counsel",
+   "split": "test"
+  },
+  {
+   "pair_id": "dfd5cf1f69c3f8ad",
+   "task_id": "a9e282c92b29370f",
+   "role_group": "ML / AI engineer",
+   "split": "dev"
+  },
+  {
+   "pair_id": "40543f5e0dd65199",
+   "task_id": "f7449111c2444495",
+   "role_group": "security",
+   "split": "dev"
+  },
+  {
+   "pair_id": "d5f18ee8731c562b",
+   "task_id": "b73938bb7fc9ba16",
+   "role_group": "data analyst",
+   "split": "test"
+  },
+  {
+   "pair_id": "46ed3aef2961ec8d",
+   "task_id": "4d12bce87d2290c6",
+   "role_group": "data engineer",
+   "split": "test"
+  },
+  {
+   "pair_id": "932cc11fcf1c4db1",
+   "task_id": "d4f9dc6edce10635",
+   "role_group": "attorney / counsel",
+   "split": "dev"
+  },
+  {
+   "pair_id": "91213e96ecc93fc6",
+   "task_id": "b3bcd5391b943542",
+   "role_group": "IT management / DBA",
+   "split": "dev"
+  },
+  {
+   "pair_id": "e0d5dc5c1356cf45",
+   "task_id": "97fbed60559b77ef",
+   "role_group": "data engineer",
+   "split": "dev"
+  },
+  {
+   "pair_id": "25b8cfb9ca6aa27c",
+   "task_id": "64c453858a6eea95",
+   "role_group": "paralegal / legal assistant",
+   "split": "test"
+  },
+  {
+   "pair_id": "4143607c2fe4bd92",
+   "task_id": "27f0e39032c0103d",
+   "role_group": "attorney / counsel",
+   "split": "test"
+  },
+  {
+   "pair_id": "e30db016a9665e5d",
+   "task_id": "504b05f0e908620e",
+   "role_group": "systems / network admin",
+   "split": "dev"
+  },
+  {
+   "pair_id": "21b9f6254b839314",
+   "task_id": "ea1950105099cf46",
+   "role_group": "data engineer",
+   "split": "dev"
+  },
+  {
+   "pair_id": "731e6515c0aa915d",
+   "task_id": "3f9392f7ef1974e1",
+   "role_group": "systems / network admin",
+   "split": "test"
+  },
+  {
+   "pair_id": "164ed521b3ea9d7f",
+   "task_id": "6930ebce24a7332a",
+   "role_group": "data analyst",
+   "split": "dev"
+  },
+  {
+   "pair_id": "ea9dc94314e0436b",
+   "task_id": "2c6228d582a06f6a",
+   "role_group": "data engineer",
+   "split": "test"
+  },
+  {
+   "pair_id": "91025f87648bfbda",
+   "task_id": "37e788911a140747",
+   "role_group": "paralegal / legal assistant",
+   "split": "test"
+  },
+  {
+   "pair_id": "7f5d31da009ff630",
+   "task_id": "22e742730f560fb1",
+   "role_group": "systems / network admin",
+   "split": "dev"
+  },
+  {
+   "pair_id": "0088bcdeb6f09488",
+   "task_id": "8be2189aaca54c36",
+   "role_group": "paralegal / legal assistant",
+   "split": "test"
+  },
+  {
+   "pair_id": "9dcb7381d23d73d0",
+   "task_id": "fa95f1e39a849e9e",
+   "role_group": "attorney / counsel",
+   "split": "dev"
+  },
+  {
+   "pair_id": "cb37fd00529636f7",
+   "task_id": "1ee3b4f14881f156",
+   "role_group": "cloud / devops / SRE",
+   "split": "dev"
+  },
+  {
+   "pair_id": "60fcdb7aa375ec4f",
+   "task_id": "a6bc06499a6b51dc",
+   "role_group": "paralegal / legal assistant",
+   "split": "test"
+  },
+  {
+   "pair_id": "202abe4b86f69aff",
+   "task_id": "013106991624dd59",
+   "role_group": "security",
+   "split": "dev"
+  },
+  {
+   "pair_id": "afa79215a127b742",
+   "task_id": "c9438e599ac43340",
+   "role_group": "cloud / devops / SRE",
+   "split": "dev"
+  },
+  {
+   "pair_id": "cb3affbb5f270dda",
+   "task_id": "af87f597b3f5d448",
+   "role_group": "data scientist",
+   "split": "test"
+  },
+  {
+   "pair_id": "9406f51d15093e09",
+   "task_id": "ebd9e37f2cffdfb3",
+   "role_group": "paralegal / legal assistant",
+   "split": "test"
+  },
+  {
+   "pair_id": "798e3df4bbe7e438",
+   "task_id": "197f416e683ec247",
+   "role_group": "data engineer",
+   "split": "dev"
+  },
+  {
+   "pair_id": "d148813bd88d0e9b",
+   "task_id": "172cc843b03b8733",
+   "role_group": "support / help desk",
+   "split": "test"
+  },
+  {
+   "pair_id": "9c1590a49f535036",
+   "task_id": "76f4b39518d59483",
+   "role_group": "data analyst",
+   "split": "test"
+  },
+  {
+   "pair_id": "23bb6716bb5745cb",
+   "task_id": "681ba29fc353ce46",
+   "role_group": "support / help desk",
+   "split": "test"
+  },
+  {
+   "pair_id": "543ded1f13909d6f",
+   "task_id": "4d12bce87d2290c6",
+   "role_group": "data engineer",
+   "split": "test"
+  },
+  {
+   "pair_id": "0b4414aad3a38cf8",
+   "task_id": "d9a13a4ed09c5682",
+   "role_group": "attorney / counsel",
+   "split": "test"
+  },
+  {
+   "pair_id": "7f37239e8993ef2b",
+   "task_id": "504b05f0e908620e",
+   "role_group": "IT management / DBA",
+   "split": "dev"
+  },
+  {
+   "pair_id": "f8819d02cf2e2312",
+   "task_id": "4d12bce87d2290c6",
+   "role_group": "data engineer",
+   "split": "test"
+  },
+  {
+   "pair_id": "5ee61a877ae4e088",
+   "task_id": "d9a13a4ed09c5682",
+   "role_group": "attorney / counsel",
+   "split": "test"
+  },
+  {
+   "pair_id": "ab35668b487d8491",
+   "task_id": "2854253318304acc",
+   "role_group": "data scientist",
+   "split": "dev"
+  },
+  {
+   "pair_id": "8f87ec2f38cfc60c",
+   "task_id": "a36af67819e920ea",
+   "role_group": "security",
+   "split": "test"
+  },
+  {
+   "pair_id": "11e37a4f62e4415d",
+   "task_id": "d6d4a46f8e669802",
+   "role_group": "data engineer",
+   "split": "test"
+  },
+  {
+   "pair_id": "99c7a16684a4728f",
+   "task_id": "f75d191b74bbe5cb",
+   "role_group": "systems / network admin",
+   "split": "dev"
+  },
+  {
+   "pair_id": "12001f5c6ccf28d8",
+   "task_id": "8308dd42fe566386",
+   "role_group": "systems / network admin",
+   "split": "dev"
+  },
+  {
+   "pair_id": "04f4d1ccc0d405d1",
+   "task_id": "23f40fe9745a9d8e",
+   "role_group": "attorney / counsel",
+   "split": "test"
+  },
+  {
+   "pair_id": "d6f5f73a063d4ca8",
+   "task_id": "cd489e2c00ac892f",
+   "role_group": "support / help desk",
+   "split": "test"
+  },
+  {
+   "pair_id": "ba0ce4f5bc318559",
+   "task_id": "5e0f079f6d1b348f",
+   "role_group": "support / help desk",
+   "split": "dev"
+  },
+  {
+   "pair_id": "6bb53ff213490aaf",
+   "task_id": "579c9b1af37beb16",
+   "role_group": "data engineer",
+   "split": "test"
+  },
+  {
+   "pair_id": "87a561b5e656d6ab",
+   "task_id": "292b42b77b18677b",
+   "role_group": "IT management / DBA",
+   "split": "test"
+  },
+  {
+   "pair_id": "8f75a419d64c0b76",
+   "task_id": "4d12bce87d2290c6",
+   "role_group": "data engineer",
+   "split": "test"
+  },
+  {
+   "pair_id": "4eb54c55fcb88538",
+   "task_id": "fcdf100e00b06309",
+   "role_group": "data engineer",
+   "split": "dev"
+  },
+  {
+   "pair_id": "71073568d2706ff9",
+   "task_id": "8b5595ceaceb7828",
+   "role_group": "systems / network admin",
+   "split": "test"
+  },
+  {
+   "pair_id": "deae98934c53fee9",
+   "task_id": "ba2cc8e2d58bc278",
+   "role_group": "data engineer",
+   "split": "dev"
+  },
+  {
+   "pair_id": "b0b9f4c5925ec909",
+   "task_id": "8be2189aaca54c36",
+   "role_group": "attorney / counsel",
+   "split": "test"
+  },
+  {
+   "pair_id": "622ab66721246164",
+   "task_id": "e87322e68342f5a6",
+   "role_group": "support / help desk",
+   "split": "test"
+  },
+  {
+   "pair_id": "9313e827b70742bd",
+   "task_id": "dea7be6631653ae1",
+   "role_group": "ML / AI engineer",
+   "split": "test"
+  },
+  {
+   "pair_id": "4af4a70c0017188b",
+   "task_id": "c57c37714575e062",
+   "role_group": "security",
+   "split": "dev"
+  },
+  {
+   "pair_id": "804f7b46767e80d1",
+   "task_id": "013106991624dd59",
+   "role_group": "security",
+   "split": "dev"
+  },
+  {
+   "pair_id": "56d315ca3ab64d8e",
+   "task_id": "224ebd668e5c1315",
+   "role_group": "data engineer",
+   "split": "test"
+  },
+  {
+   "pair_id": "8c19c5fbcf66d2d9",
+   "task_id": "a527638359146162",
+   "role_group": "paralegal / legal assistant",
+   "split": "dev"
+  },
+  {
+   "pair_id": "4724a64257e5e8f1",
+   "task_id": "ea1950105099cf46",
+   "role_group": "data analyst",
+   "split": "dev"
+  },
+  {
+   "pair_id": "19c3b952b8890bcb",
+   "task_id": "dea7be6631653ae1",
+   "role_group": "security",
+   "split": "test"
+  },
+  {
+   "pair_id": "27edd39638301347",
+   "task_id": "ec8d28341ad274e2",
+   "role_group": "systems / network admin",
+   "split": "test"
+  },
+  {
+   "pair_id": "f6828acad1d36cc8",
+   "task_id": "a048dff4acd2fc23",
+   "role_group": "attorney / counsel",
+   "split": "dev"
+  },
+  {
+   "pair_id": "52512abf1cd24d08",
+   "task_id": "8be2189aaca54c36",
+   "role_group": "attorney / counsel",
+   "split": "test"
+  },
+  {
+   "pair_id": "3fc1829a0d26c5c3",
+   "task_id": "1ebbd6b503161388",
+   "role_group": "support / help desk",
+   "split": "dev"
+  },
+  {
+   "pair_id": "b70b04cd7c9bd27c",
+   "task_id": "faa59c411a79a06e",
+   "role_group": "attorney / counsel",
+   "split": "dev"
+  },
+  {
+   "pair_id": "d02f8fac6bbc34fb",
+   "task_id": "7f97c73eecfc7cf2",
+   "role_group": "attorney / counsel",
+   "split": "test"
+  },
+  {
+   "pair_id": "71de307e768ad6b7",
+   "task_id": "4d12bce87d2290c6",
+   "role_group": "data engineer",
+   "split": "test"
+  },
+  {
+   "pair_id": "b596368435a6c629",
+   "task_id": "de89bd82e5c240dd",
+   "role_group": "support / help desk",
+   "split": "dev"
+  },
+  {
+   "pair_id": "d21545e0fd41c7ca",
+   "task_id": "a527638359146162",
+   "role_group": "paralegal / legal assistant",
+   "split": "dev"
+  },
+  {
+   "pair_id": "7cdcdbf05d60f97a",
+   "task_id": "a18f263e931368ee",
+   "role_group": "data engineer",
+   "split": "dev"
+  },
+  {
+   "pair_id": "e1ed897080803a2e",
+   "task_id": "591286264a305e93",
+   "role_group": "attorney / counsel",
+   "split": "dev"
+  },
+  {
+   "pair_id": "7d69bd17d67cdfc7",
+   "task_id": "92100322e5fb007c",
+   "role_group": "support / help desk",
+   "split": "test"
+  },
+  {
+   "pair_id": "50048aaff879232d",
+   "task_id": "2b4663793a47ac3d",
+   "role_group": "data scientist",
+   "split": "dev"
+  }
+ ]
+}

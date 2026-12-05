@@ -58,6 +58,7 @@ data/eval/*
 !data/eval/SPEND.md
 !data/eval/spend_ledger.csv
 !data/eval/spend_ledger_key2.csv
+!data/eval/duty_split.json
 
 # Sprint 5 production batch: posting text local only; ID list in git
 data/batch/*
