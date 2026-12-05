@@ -64,8 +64,8 @@ Status: OPEN, IN PROGRESS, BLOCKED, DONE (date)
 | # | Item | Why it matters | Owner | Status |
 |---|---|---|---|---|
 | E1 | **Workhuman demo, Friday 2026-12-11** | Demo date | Team | OPEN |
-| E2 | Duty → IWA check: dev/test split committed first, rules scored on dev only, one frozen rule, tested once (bar 0.70 stays) | Top-1 agreement 0.515 < 0.70 (reports/integration/serving_checks.json) | Claude Code | OPEN, next |
-| E3 | Write-side plan `docs/write_side_plan.md`: drafts, statuses, intro requests, sample recognition and engagement data, privacy rules (plan only) | Demo needs the write side | Claude Code | OPEN (after E2) |
+| E2 | Duty → IWA check: dev/test split committed first, rules scored on dev only, one frozen rule, tested once (bar 0.70 stays) | Frozen R1_k10 (dev 0.58) scored 0.55 < 0.70 on test (reports/integration/duty_rule_test.json); stays xfail, /tasks/match switched | Claude Code | DONE 2026-12-05 (bar not met) |
+| E3 | Write-side plan `docs/write_side_plan.md`: drafts, statuses, intro requests, sample recognition and engagement data, privacy rules (plan only) | Demo needs the write side; open questions Q1-Q10 need answers | Claude Code | DONE 2026-12-05 (plan) |
 | E4 | Supabase: restore the paused project ("tenant/user not found"), then load serving tables; implement `SupabaseRepository` | SQLite is demo-only | Dhanush + Claude Code | BLOCKED (project paused) |
 | E5 | Task test set E14–E25: relabel under R1–R20, then the one-time test run | Every task score so far is dev | Team | OPEN |
 | E6 | Team confirms the 0.25 "also common" cut-off (skills and task groups) | Provisional value | Team | OPEN |
