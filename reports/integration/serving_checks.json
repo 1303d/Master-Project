@@ -60,13 +60,13 @@
  },
  "latency": {
   "median_ms": {
-   "GET /roles": 13.9,
-   "GET /roles/{id}/tasks": 26.2,
-   "POST /roles/match": 24.5,
-   "POST /tasks/match": 21.7,
-   "POST /requirements/suggest": 17.1,
-   "GET /skills/{id}/why": 5.9,
-   "GET /skills?q=": 12.2
+   "GET /roles": 15.3,
+   "GET /roles/{id}/tasks": 28.5,
+   "POST /roles/match": 27.8,
+   "POST /tasks/match": 22.5,
+   "POST /requirements/suggest": 18.6,
+   "GET /skills/{id}/why": 8.9,
+   "GET /skills?q=": 12.6
   },
   "threshold_ms": 300,
   "pass": true
