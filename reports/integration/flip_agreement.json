@@ -1,0 +1,26 @@
+{
+ "task_side_as_produced": {
+  "pairs_compared": 4561,
+  "share_equal": 855,
+  "core_union": 97,
+  "core_agree": 96,
+  "core_both": 96,
+  "borderline_agree_on_core_both": 92,
+  "canonical_core": 111,
+  "canonical_core_borderline": 39,
+  "task_core": 97,
+  "task_core_borderline": 30
+ },
+ "task_side_now_same_postings": {
+  "pairs_compared": 4582,
+  "share_equal": 4582,
+  "core_union": 96,
+  "core_agree": 96,
+  "core_both": 96,
+  "borderline_agree_on_core_both": 94,
+  "canonical_core": 111,
+  "canonical_core_borderline": 39,
+  "task_core": 96,
+  "task_core_borderline": 27
+ }
+}

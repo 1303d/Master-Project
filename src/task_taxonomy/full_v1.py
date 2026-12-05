@@ -6,8 +6,10 @@ pair_stats_fast  the same numbers as task_skill.pair_stats (same draws, same lif
 role_stats       per cell (role_group x seniority) and item (task group or skill): n_postings, n_found, share, and the
                  FLIP TEST for the LINE (0.25): FLIP_RESAMPLES bootstrap resamples of the cell's postings; flip_rate =
                  share of resamples on the other side of the line than the full data. also_common = share >= LINE, only
-                 when n_postings >= MIN_POSTINGS (else "too_small"). line_stable = flip_rate <= 1 - STABLE_SHARE (the
-                 same 90% rule as the task -> skill links).
+                 when n_postings >= MIN_POSTINGS (else "too_small"). borderline = flip_rate >= BORDERLINE_FLIP and
+                 line_stable = not borderline. Integration 2026-12-05: the flip constants (resamples, seed, borderline
+                 rate) come from src/requirements_tags.py, the CANONICAL skill flip test (feature/skill-stability);
+                 skill tags themselves are computed there. This function serves other items (IWA groups).
 emerging         UMAP + HDBSCAN with the skill pipeline's chosen settings (UMAP 10D cosine, 15 neighbours, min_dist 0,
                  seed 42; HDBSCAN min_cluster_size 10, min_samples 1).
 """
@@ -17,7 +19,10 @@ import numpy as np
 import pandas as pd
 from scipy import sparse
 
-LINE, MIN_POSTINGS, FLIP_RESAMPLES, FLIP_SEED = 0.25, 30, 1000, 20261205
+import requirements_tags as RT
+
+LINE, MIN_POSTINGS = 0.25, 30
+FLIP_RESAMPLES, FLIP_SEED, BORDERLINE_FLIP = RT.FLIP_RESAMPLES, RT.FLIP_SEED, RT.BORDERLINE_FLIP
 STABLE_SHARE = 0.90
 UMAP_DIM, UMAP_NEIGHBOURS, CLUSTER_SEED, MIN_CLUSTER, MIN_SAMPLES = 10, 15, 42, 10, 1
 EMERGING_SHARE = 0.10
@@ -100,13 +105,15 @@ def role_stats(found: pd.DataFrame, cells: pd.DataFrame, item_col: str, line: fl
             flip = ((sb >= line) != (share >= line)).mean(axis=0)
             row["also_common"] = share >= line
             row["flip_rate"] = np.round(flip, 4)
-            row["line_stable"] = flip <= 1 - STABLE_SHARE + 1e-12
+            row["borderline"] = flip >= BORDERLINE_FLIP - 1e-12
+            row["line_stable"] = ~row["borderline"]
             row["group_size"] = "ok"
         else:
-            row["also_common"], row["flip_rate"], row["line_stable"], row["group_size"] = pd.NA, pd.NA, pd.NA, "too_small"
+            row["also_common"], row["flip_rate"], row["borderline"], row["line_stable"] = pd.NA, pd.NA, pd.NA, pd.NA
+            row["group_size"] = "too_small"
         out.append(row)
     cols = ["role_group", "seniority", item_col, "n_postings", "n_found", "share", "also_common", "flip_rate",
-            "line_stable", "group_size"]
+            "borderline", "line_stable", "group_size"]
     return pd.concat(out, ignore_index=True)[cols] if out else pd.DataFrame(columns=cols)
 
 
