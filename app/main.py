@@ -149,13 +149,18 @@ class TaskIn(BaseModel):
 
 
 def match_tasks(r, v: np.ndarray, role_group: str | None, limit: int, exclude: frozenset = frozenset()) -> list[dict]:
-    """Nearest unique tasks (cosine) -> their IWA group (role-specific mapping when a role is given); group score = its
-    best task similarity. exclude: unique-task IDs left out of the index (used only by the held-out check)."""
+    """Nearest unique tasks (cosine) -> their IWA group (role-specific mapping when a role is given).
+    Rule from config (task_match_rule, frozen on dev; scripts/duty_iwa_eval.py):
+      R1_k*: group score = sum of the similarities of the task_match_k nearest tasks in the group (cosine-weighted vote);
+      R0:    group score = its best task similarity over match_task_neighbours tasks (rule before 2026-12-05).
+    exclude: unique-task IDs left out of the index (used only by the held-out check)."""
     keys, V = r.vectors("task")
     sim = V @ v
     if exclude:
         sim = np.where([k in exclude for k in keys], -np.inf, sim)
-    top = np.lexsort((np.arange(len(sim)), -sim))[:r.config["match_task_neighbours"]]
+    vote = str(r.config.get("task_match_rule", "R0")).startswith("R1")
+    k = r.config["task_match_k"] if vote else r.config["match_task_neighbours"]
+    top = np.lexsort((np.arange(len(sim)), -sim))[:k]
     tasks = r.tasks().set_index("group_id")
     tri = r.task_role_iwa(role_group) if role_group else {}
     groups = {}
@@ -163,8 +168,9 @@ def match_tasks(r, v: np.ndarray, role_group: str | None, limit: int, exclude: f
         g = keys[i]
         groups.setdefault(tri.get(g, tasks.iwa_id[g]), []).append((float(sim[i]), tasks.wording[g]))
     iw = r.iwas()
-    best = sorted(groups.items(), key=lambda kv: (-kv[1][0][0], kv[0]))[:limit]
-    return [{"iwa_id": g, "iwa": iw.iwa[g], "gwa": iw.gwa[g], "score": round(v_[0][0], 4),
+    gs = {g: (sum(s for s, _ in v_) if vote else v_[0][0]) for g, v_ in groups.items()}
+    best = sorted(groups.items(), key=lambda kv: (-gs[kv[0]], kv[0]))[:limit]
+    return [{"iwa_id": g, "iwa": iw.iwa[g], "gwa": iw.gwa[g], "score": round(gs[g], 4),
              "nearest_tasks": [{"wording": w, "similarity": round(s, 4)} for s, w in v_[:3]]} for g, v_ in best]
 
 

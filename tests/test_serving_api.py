@@ -94,8 +94,8 @@ def test_paraphrase_titles(c):
 
 
 @needs_db
-@pytest.mark.xfail(reason="known failure 2026-12-05: duty paraphrase top-1 IWA agreement 0.515 < 0.70 "
-                          "(reports/integration/serving_checks.json); threshold fixed before the run, not tuned",
+@pytest.mark.xfail(reason="known failure 2026-12-05: frozen rule R1_k10 (duty-rule-v1, chosen on dev) scored 0.55 < 0.70 "
+                          "on the held-out test split (reports/integration/duty_rule_test.json); bar fixed, not tuned",
                    strict=True)
 def test_paraphrase_duties_top1(c):
     import serving_checks as SC
