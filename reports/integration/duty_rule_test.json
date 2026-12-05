@@ -1,0 +1,12 @@
+{
+ "split": "test",
+ "rule": "R1_k10",
+ "task_match_version": "duty-rule-v1",
+ "pairs": 100,
+ "top1_same_share": 0.55,
+ "top3_hit": 0.74,
+ "threshold": 0.7,
+ "pass": false,
+ "needed_only_mean_jaccard": 0.534,
+ "needed_only_pairs": 85
+}
