@@ -64,7 +64,7 @@ Status: OPEN, IN PROGRESS, BLOCKED, DONE (date)
 | # | Item | Why it matters | Owner | Status |
 |---|---|---|---|---|
 | E1 | **Workhuman demo, Friday 2026-12-11** | Demo date | Team | OPEN |
-| E2 | Duty → IWA check: dev/test split committed first, rules scored on dev only, one frozen rule, tested once (bar 0.70 stays) | Frozen R1_k10 (dev 0.58) scored 0.55 < 0.70 on test (reports/integration/duty_rule_test.json); stays xfail, /tasks/match switched | Claude Code | DONE 2026-12-05 (bar not met) |
+| E2 | Duty → IWA check: rule **duty-rule-v1** (R1, cosine-weighted IWA vote over 10 nearest tasks; frozen on dev 0.58) | Test (once): top-1 **0.55 < 0.70 → FAIL, stays xfail**; top-3 0.74 (no bar). R0 on test, reporting only: top-1 0.43, top-3 0.70 (reports/integration/duty_rule_test.json, duty_r0_test.json); /tasks/match switched | Claude Code | DONE 2026-12-05 (bar not met) |
 | E3 | Write-side plan `docs/write_side_plan.md`: drafts, statuses, intro requests, sample recognition and engagement data, privacy rules (plan only) | Demo needs the write side; open questions Q1-Q10 need answers | Claude Code | DONE 2026-12-05 (plan) |
 | E4 | Supabase: restore the paused project ("tenant/user not found"), then load serving tables; implement `SupabaseRepository` | SQLite is demo-only | Dhanush + Claude Code | BLOCKED (project paused) |
 | E5 | Task test set E14–E25: relabel under R1–R20, then the one-time test run | Every task score so far is dev | Team | OPEN |
@@ -72,3 +72,5 @@ Status: OPEN, IN PROGRESS, BLOCKED, DONE (date)
 | E7 | Pop the `C:\master` stash "pre-integration 2026-12-05" | Main still uses the old secrets path | Dhanush | OPEN |
 | E8 | Task-linked (needed-for-tasks) Jaccard 0.4959: reported only, no bar | Honest task → skill stability number | Team | NOTE |
 | E9 | Untracked folder `Group-2 task team progres/` in `C:\master`: decide what it is and where it goes | Not in git | Dhanush | OPEN |
+| E10 | **Open decision (team + professor):** does the 0.70 duty bar apply to top-1 or to top-3? Depends on how the screen shows duty matches (one IWA group, or a short list to pick from). Bar not moved until decided | Test top-1 0.55 fails, top-3 0.74 would pass | Team + professor | OPEN |
+| E11 | Post-demo: store per-run IWA assignments (the bge-only and MiniLM-only swap rankings in `scripts/task_taxonomy_full_v1.py`, step 8a; computed today, not saved) so rule R2 becomes possible. **No paid calls:** both runs are local embeddings | R2 skipped (no stored runs) | Claude Code | LATER (after 2026-12-11) |
