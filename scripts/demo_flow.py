@@ -22,6 +22,9 @@ sys.path[:0] = [str(ROOT), str(ROOT / "src"), str(ROOT / "scripts")]
 UUID = re.compile(r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}")
 TIME = re.compile(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z")
 PERSONAS = {"hm": "u-hm", "hr": "u-hr", "ta": "u-ta", "admin": "u-admin"}
+# ticked task groups per demo role: 0-based positions on the role page (API order); all have linked skills (v1.1.2)
+TICK = {"systems-network-admin": [0, 2, 3], "paralegal-legal-assistant": [0, 1], "data-scientist": [0, 2]}
+EMPTY_PREVIEW = 1          # sysadmin group 2: no linked skill; shown once, never ticked
 
 
 def redact(x):
@@ -69,16 +72,21 @@ def run(base_url=None) -> list[dict]:
     # 2. role page: task groups and skills in their sections
     f.call("2a roles", "hm", "GET", "/roles")
     tasks = f.call("2b role page: task groups", "hm", "GET", "/roles/systems-network-admin/tasks",
-                   params={"seniority": "all", "limit": 5})["data"]["groups"]
-    iwa_ids = [t["iwa_id"] for t in tasks[:3]]
+                   params={"seniority": "all"})["data"]["groups"]
+    # v1.1.2 click path: tick only task groups with linked skills (TICK, positions on the role page in the API's
+    # order); group 2 of the sysadmin page has none: it stays unticked and is previewed once (empty-state sentence)
+    iwa_ids = [tasks[i]["iwa_id"] for i in TICK["systems-network-admin"]]
+    f.call("2c-empty preview an unticked task group with no linked skill (empty-state sentence)", "hm", "POST",
+           "/requirements/suggest", body={"role_id": "systems-network-admin", "seniority": "all",
+                                          "iwa_ids": [tasks[EMPTY_PREVIEW]["iwa_id"]]})
     sec = f.call("2c skills in sections for the chosen task groups", "hm", "POST", "/requirements/suggest",
                  body={"role_id": "systems-network-admin", "seniority": "all", "iwa_ids": iwa_ids})["data"]
-    # the other two demo roles (their top 2 task groups each)
+    # the other two demo roles (their ticked groups: see TICK)
     for k, other in (("2d", "paralegal-legal-assistant"), ("2e", "data-scientist")):
         g = f.call(f"{k} role page: {other}", "hm", "GET", f"/roles/{other}/tasks",
-                   params={"seniority": "all", "limit": 3})["data"]["groups"]
+                   params={"seniority": "all"})["data"]["groups"]
         f.call(f"{k} skills in sections: {other}", "hm", "POST", "/requirements/suggest",
-               body={"role_id": other, "seniority": "all", "iwa_ids": [x["iwa_id"] for x in g[:2]]})
+               body={"role_id": other, "seniority": "all", "iwa_ids": [g[i]["iwa_id"] for i in TICK[other]]})
     # 3. create the draft and save its items
     q = f.call("3a create draft", "hm", "POST", "/requisitions",
                body={"title": "Senior Systems Administrator", "role_id": "systems-network-admin", "seniority": "all"}, expect=201)["data"]

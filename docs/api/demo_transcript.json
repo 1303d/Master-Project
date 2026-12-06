@@ -662,8 +662,7 @@
   "method": "GET",
   "path": "/roles/systems-network-admin/tasks",
   "params": {
-   "seniority": "all",
-   "limit": 5
+   "seniority": "all"
   },
   "body": null,
   "status": 200,
@@ -819,8 +818,707 @@
         "postings": 4
        }
       ]
+     },
+     {
+      "iwa_id": "4.A.3.b.1.b",
+      "iwa": "Implement security measures for computer or information systems.",
+      "gwa": "Working with Computers",
+      "share": 0.3591,
+      "n_found": 65,
+      "n_postings": 181,
+      "common": true,
+      "borderline": false,
+      "level": "role",
+      "reason": "A common task group in systems / network admin job postings.",
+      "representative_tasks": [
+       {
+        "wording": "<task wording>",
+        "mentions": 4,
+        "postings": 4
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 4,
+        "postings": 4
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 3,
+        "postings": 3
+       }
+      ]
+     },
+     {
+      "iwa_id": "4.A.3.b.6.h",
+      "iwa": "Maintain operational records.",
+      "gwa": "Documenting/Recording Information",
+      "share": 0.3481,
+      "n_found": 63,
+      "n_postings": 181,
+      "common": true,
+      "borderline": false,
+      "level": "role",
+      "reason": "A common task group in systems / network admin job postings.",
+      "representative_tasks": [
+       {
+        "wording": "<task wording>",
+        "mentions": 6,
+        "postings": 6
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 4,
+        "postings": 4
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 4,
+        "postings": 1
+       }
+      ]
+     },
+     {
+      "iwa_id": "4.A.1.a.2.j",
+      "iwa": "Monitor operation of computer or information technologies.",
+      "gwa": "Monitoring Processes, Materials, or Surroundings",
+      "share": 0.3425,
+      "n_found": 62,
+      "n_postings": 181,
+      "common": true,
+      "borderline": false,
+      "level": "role",
+      "reason": "A common task group in systems / network admin job postings.",
+      "representative_tasks": [
+       {
+        "wording": "<task wording>",
+        "mentions": 11,
+        "postings": 10
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 5,
+        "postings": 5
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 4,
+        "postings": 4
+       }
+      ]
+     },
+     {
+      "iwa_id": "4.A.1.b.2.h",
+      "iwa": "Test performance of computer or information systems.",
+      "gwa": "Inspecting Equipment, Structures, or Materials",
+      "share": 0.2818,
+      "n_found": 51,
+      "n_postings": 181,
+      "common": true,
+      "borderline": true,
+      "level": "role",
+      "reason": "A common task group in systems / network admin job postings.",
+      "representative_tasks": [
+       {
+        "wording": "<task wording>",
+        "mentions": 2,
+        "postings": 2
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 2,
+        "postings": 2
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 2,
+        "postings": 2
+       }
+      ]
+     },
+     {
+      "iwa_id": "4.A.3.b.6.i",
+      "iwa": "Document technical designs, procedures, or activities.",
+      "gwa": "Documenting/Recording Information",
+      "share": 0.2431,
+      "n_found": 44,
+      "n_postings": 181,
+      "common": false,
+      "borderline": true,
+      "level": "role",
+      "reason": "A task group seen in systems / network admin job postings.",
+      "representative_tasks": [
+       {
+        "wording": "<task wording>",
+        "mentions": 9,
+        "postings": 9
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 5,
+        "postings": 5
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 3,
+        "postings": 3
+       }
+      ]
+     },
+     {
+      "iwa_id": "4.A.4.b.4.j",
+      "iwa": "Direct organizational operations, activities, or procedures.",
+      "gwa": "Guiding, Directing, and Motivating Subordinates",
+      "share": 0.2376,
+      "n_found": 43,
+      "n_postings": 181,
+      "common": false,
+      "borderline": true,
+      "level": "role",
+      "reason": "A task group seen in systems / network admin job postings.",
+      "representative_tasks": [
+       {
+        "wording": "<task wording>",
+        "mentions": 3,
+        "postings": 3
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 2,
+        "postings": 2
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 1,
+        "postings": 1
+       }
+      ]
+     },
+     {
+      "iwa_id": "4.A.2.b.2.b",
+      "iwa": "Design computer or information systems or applications.",
+      "gwa": "Thinking Creatively",
+      "share": 0.1989,
+      "n_found": 36,
+      "n_postings": 181,
+      "common": false,
+      "borderline": false,
+      "level": "role",
+      "reason": "A task group seen in systems / network admin job postings.",
+      "representative_tasks": [
+       {
+        "wording": "<task wording>",
+        "mentions": 4,
+        "postings": 4
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 3,
+        "postings": 3
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 2,
+        "postings": 2
+       }
+      ]
+     },
+     {
+      "iwa_id": "4.A.2.b.3.a",
+      "iwa": "Maintain current knowledge in area of expertise.",
+      "gwa": "Updating and Using Relevant Knowledge",
+      "share": 0.1602,
+      "n_found": 29,
+      "n_postings": 181,
+      "common": false,
+      "borderline": false,
+      "level": "role",
+      "reason": "A task group seen in systems / network admin job postings.",
+      "representative_tasks": [
+       {
+        "wording": "<task wording>",
+        "mentions": 4,
+        "postings": 4
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 2,
+        "postings": 2
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 2,
+        "postings": 2
+       }
+      ]
+     },
+     {
+      "iwa_id": "4.A.4.a.2.h",
+      "iwa": "Communicate with others about specifications or project details.",
+      "gwa": "Communicating with Supervisors, Peers, or Subordinates",
+      "share": 0.1547,
+      "n_found": 28,
+      "n_postings": 181,
+      "common": false,
+      "borderline": false,
+      "level": "role",
+      "reason": "A task group seen in systems / network admin job postings.",
+      "representative_tasks": [
+       {
+        "wording": "<task wording>",
+        "mentions": 3,
+        "postings": 3
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 2,
+        "postings": 2
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 2,
+        "postings": 2
+       }
+      ]
+     },
+     {
+      "iwa_id": "4.A.4.b.1.a",
+      "iwa": "Coordinate with others to resolve problems.",
+      "gwa": "Coordinating the Work and Activities of Others",
+      "share": 0.1492,
+      "n_found": 27,
+      "n_postings": 181,
+      "common": false,
+      "borderline": false,
+      "level": "role",
+      "reason": "A task group seen in systems / network admin job postings.",
+      "representative_tasks": [
+       {
+        "wording": "<task wording>",
+        "mentions": 5,
+        "postings": 5
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 3,
+        "postings": 3
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 2,
+        "postings": 2
+       }
+      ]
+     },
+     {
+      "iwa_id": "4.A.4.b.6.e",
+      "iwa": "Advise others on business or operational matters.",
+      "gwa": "Providing Consultation and Advice to Others",
+      "share": 0.1271,
+      "n_found": 23,
+      "n_postings": 181,
+      "common": false,
+      "borderline": false,
+      "level": "role",
+      "reason": "A task group seen in systems / network admin job postings.",
+      "representative_tasks": [
+       {
+        "wording": "<task wording>",
+        "mentions": 5,
+        "postings": 5
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 2,
+        "postings": 2
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 2,
+        "postings": 2
+       }
+      ]
+     },
+     {
+      "iwa_id": "4.A.2.a.1.g",
+      "iwa": "Evaluate the characteristics, usefulness, or performance of products or technologies.",
+      "gwa": "Judging the Qualities of Objects, Services, or People",
+      "share": 0.1215,
+      "n_found": 22,
+      "n_postings": 181,
+      "common": false,
+      "borderline": false,
+      "level": "role",
+      "reason": "A task group seen in systems / network admin job postings.",
+      "representative_tasks": [
+       {
+        "wording": "<task wording>",
+        "mentions": 2,
+        "postings": 2
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 2,
+        "postings": 2
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 1,
+        "postings": 1
+       }
+      ]
+     },
+     {
+      "iwa_id": "4.A.4.b.4.a",
+      "iwa": "Supervise personnel activities.",
+      "gwa": "Guiding, Directing, and Motivating Subordinates",
+      "share": 0.1105,
+      "n_found": 20,
+      "n_postings": 181,
+      "common": false,
+      "borderline": false,
+      "level": "role",
+      "reason": "A task group seen in systems / network admin job postings.",
+      "representative_tasks": [
+       {
+        "wording": "<task wording>",
+        "mentions": 3,
+        "postings": 3
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 1,
+        "postings": 1
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 1,
+        "postings": 1
+       }
+      ]
+     },
+     {
+      "iwa_id": "4.A.4.b.4.h",
+      "iwa": "Manage budgets or finances.",
+      "gwa": "Guiding, Directing, and Motivating Subordinates",
+      "share": 0.0939,
+      "n_found": 17,
+      "n_postings": 181,
+      "common": false,
+      "borderline": false,
+      "level": "role",
+      "reason": "A task group seen in systems / network admin job postings.",
+      "representative_tasks": [
+       {
+        "wording": "<task wording>",
+        "mentions": 2,
+        "postings": 2
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 2,
+        "postings": 2
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 1,
+        "postings": 1
+       }
+      ]
+     },
+     {
+      "iwa_id": "4.A.2.a.4.g",
+      "iwa": "Analyze data to improve operations.",
+      "gwa": "Analyzing Data or Information",
+      "share": 0.0884,
+      "n_found": 16,
+      "n_postings": 181,
+      "common": false,
+      "borderline": false,
+      "level": "role",
+      "reason": "A task group seen in systems / network admin job postings.",
+      "representative_tasks": [
+       {
+        "wording": "<task wording>",
+        "mentions": 2,
+        "postings": 2
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 2,
+        "postings": 2
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 1,
+        "postings": 1
+       }
+      ]
+     },
+     {
+      "iwa_id": "4.A.3.b.2.a",
+      "iwa": "Develop technical specifications for products or operations.",
+      "gwa": "Drafting, Laying Out, and Specifying Technical Devices, Parts, and Equipment",
+      "share": 0.0884,
+      "n_found": 16,
+      "n_postings": 181,
+      "common": false,
+      "borderline": false,
+      "level": "role",
+      "reason": "A task group seen in systems / network admin job postings.",
+      "representative_tasks": [
+       {
+        "wording": "<task wording>",
+        "mentions": 2,
+        "postings": 2
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 2,
+        "postings": 2
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 2,
+        "postings": 2
+       }
+      ]
+     },
+     {
+      "iwa_id": "4.A.4.a.3.c",
+      "iwa": "Provide information to guests, clients, or customers.",
+      "gwa": "Communicating with People Outside the Organization",
+      "share": 0.0884,
+      "n_found": 16,
+      "n_postings": 181,
+      "common": false,
+      "borderline": false,
+      "level": "role",
+      "reason": "A task group seen in systems / network admin job postings.",
+      "representative_tasks": [
+       {
+        "wording": "<task wording>",
+        "mentions": 4,
+        "postings": 4
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 1,
+        "postings": 1
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 1,
+        "postings": 1
+       }
+      ]
+     },
+     {
+      "iwa_id": "4.A.2.b.2.f",
+      "iwa": "Design databases.",
+      "gwa": "Thinking Creatively",
+      "share": 0.0718,
+      "n_found": 13,
+      "n_postings": 181,
+      "common": false,
+      "borderline": false,
+      "level": "role",
+      "reason": "A task group seen in systems / network admin job postings.",
+      "representative_tasks": [
+       {
+        "wording": "<task wording>",
+        "mentions": 2,
+        "postings": 2
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 2,
+        "postings": 2
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 2,
+        "postings": 2
+       }
+      ]
+     },
+     {
+      "iwa_id": "4.A.4.a.8.c",
+      "iwa": "Respond to customer problems or inquiries.",
+      "gwa": "Performing for or Working Directly with the Public",
+      "share": 0.0718,
+      "n_found": 13,
+      "n_postings": 181,
+      "common": false,
+      "borderline": false,
+      "level": "role",
+      "reason": "A task group seen in systems / network admin job postings.",
+      "representative_tasks": [
+       {
+        "wording": "<task wording>",
+        "mentions": 1,
+        "postings": 1
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 1,
+        "postings": 1
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 1,
+        "postings": 1
+       }
+      ]
+     },
+     {
+      "iwa_id": "4.A.4.b.3.e",
+      "iwa": "Train others to use equipment or products.",
+      "gwa": "Training and Teaching Others",
+      "share": 0.0718,
+      "n_found": 13,
+      "n_postings": 181,
+      "common": false,
+      "borderline": false,
+      "level": "role",
+      "reason": "A task group seen in systems / network admin job postings.",
+      "representative_tasks": [
+       {
+        "wording": "<task wording>",
+        "mentions": 3,
+        "postings": 3
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 2,
+        "postings": 2
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 2,
+        "postings": 2
+       }
+      ]
      }
     ]
+   }
+  }
+ },
+ {
+  "step": "2c-empty preview an unticked task group with no linked skill (empty-state sentence)",
+  "persona": "hm",
+  "method": "POST",
+  "path": "/requirements/suggest",
+  "params": null,
+  "body": {
+   "role_id": "systems-network-admin",
+   "seniority": "all",
+   "iwa_ids": [
+    "4.A.4.b.6.d"
+   ]
+  },
+  "status": 200,
+  "response": {
+   "taxonomy_version": "v1",
+   "provenance": "real_pipeline",
+   "data": {
+    "role_id": "systems-network-admin",
+    "seniority": "all",
+    "level": "role",
+    "needed_for_tasks": [],
+    "common_for_role": [
+     {
+      "skill_id": "SKf3e7cf5a7c",
+      "name": "troubleshooting",
+      "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
+      "topic_id": "T0140",
+      "topic_membership": "core",
+      "share": 0.6575,
+      "n_found": 119,
+      "n_postings": 181,
+      "borderline": false,
+      "reason": "Often asked for in systems / network admin job postings."
+     },
+     {
+      "skill_id": "SKefac6f62c3",
+      "name": "collaboration",
+      "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
+      "topic_id": "T0253",
+      "topic_membership": "edge",
+      "share": 0.3094,
+      "n_found": 56,
+      "n_postings": 181,
+      "borderline": false,
+      "reason": "Often asked for in systems / network admin job postings."
+     },
+     {
+      "skill_id": "SK19e24920b0",
+      "name": "firewalls",
+      "esco_id": null,
+      "topic_id": "T0011",
+      "topic_membership": "core",
+      "share": 0.2597,
+      "n_found": 47,
+      "n_postings": 181,
+      "borderline": true,
+      "reason": "Often asked for in systems / network admin job postings."
+     }
+    ],
+    "company_standard": [
+     {
+      "skill_id": "SK60c58ad2ef",
+      "name": "communication",
+      "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
+      "topic_id": "T0262",
+      "topic_membership": "edge",
+      "reason": "Your company asks for this skill in every requisition."
+     },
+     {
+      "skill_id": "SKebe0b74928",
+      "name": "written communication",
+      "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
+      "topic_id": "T0262",
+      "topic_membership": "edge",
+      "reason": "Your company asks for this skill in every requisition."
+     },
+     {
+      "skill_id": "SK11a8825d67",
+      "name": "verbal communication",
+      "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
+      "topic_id": "T0262",
+      "topic_membership": "edge",
+      "reason": "Your company asks for this skill in every requisition."
+     },
+     {
+      "skill_id": "SK90072e4474",
+      "name": "interpersonal communication",
+      "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
+      "topic_id": "T0262",
+      "topic_membership": "edge",
+      "reason": "Your company asks for this skill in every requisition."
+     },
+     {
+      "skill_id": "SK5363682657",
+      "name": "active listening",
+      "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
+      "topic_id": null,
+      "topic_membership": "noise",
+      "reason": "Your company asks for this skill in every requisition."
+     }
+    ],
+    "added_by_user": [],
+    "needed_for_tasks_empty": [
+     {
+      "iwa_id": "4.A.4.b.6.d",
+      "iwa": "Advise others on the design or use of technologies.",
+      "reason": "No skill stands out for this task group specifically. The skills under “Also common for this role” cover it."
+     }
+    ],
+    "thresholds": {
+     "common_share": 0.25,
+     "min_postings_cell": 30,
+     "link_min_support": 5,
+     "cross_role_min_role_postings": 3
+    }
    }
   }
  },
@@ -835,8 +1533,8 @@
    "seniority": "all",
    "iwa_ids": [
     "4.A.3.b.1.c",
-    "4.A.4.b.6.d",
-    "4.A.3.b.1.d"
+    "4.A.3.b.1.d",
+    "4.A.3.b.5.c"
    ]
   },
   "status": 200,
@@ -918,7 +1616,7 @@
       "support": 12,
       "lift": 2.3086,
       "link_scope": "all_roles",
-      "reason": "Linked to your task group “Set up computer systems, networks, or other information systems”."
+      "reason": "Linked to your task groups “Set up computer systems, networks, or other information systems” and “Maintain electronic, computer, or other technical equipment”."
      },
      {
       "skill_id": "SK644e3a05b4",
@@ -930,7 +1628,7 @@
       "support": 12,
       "lift": 2.2462,
       "link_scope": "all_roles",
-      "reason": "Linked to your task group “Set up computer systems, networks, or other information systems”."
+      "reason": "Linked to your task groups “Set up computer systems, networks, or other information systems” and “Maintain electronic, computer, or other technical equipment”."
      },
      {
       "skill_id": "SKfe50f7b65b",
@@ -991,6 +1689,42 @@
       "lift": 2.9599,
       "link_scope": "all_roles",
       "reason": "Linked to your task group “Resolve computer problems”."
+     },
+     {
+      "skill_id": "SKce997b8ec4",
+      "name": "switches",
+      "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
+      "topic_id": null,
+      "topic_membership": "noise",
+      "iwa_id": "4.A.3.b.5.c",
+      "support": 6,
+      "lift": 1.9239,
+      "link_scope": "all_roles",
+      "reason": "Linked to your task groups “Set up computer systems, networks, or other information systems” and “Maintain electronic, computer, or other technical equipment”."
+     },
+     {
+      "skill_id": "SK644e3a05b4",
+      "name": "routers",
+      "esco_id": null,
+      "topic_id": null,
+      "topic_membership": "noise",
+      "iwa_id": "4.A.3.b.5.c",
+      "support": 6,
+      "lift": 1.8719,
+      "link_scope": "all_roles",
+      "reason": "Linked to your task groups “Set up computer systems, networks, or other information systems” and “Maintain electronic, computer, or other technical equipment”."
+     },
+     {
+      "skill_id": "SK77d8690d4d",
+      "name": "network monitoring",
+      "esco_id": null,
+      "topic_id": "T0106",
+      "topic_membership": "core",
+      "iwa_id": "4.A.3.b.5.c",
+      "support": 5,
+      "lift": 1.9239,
+      "link_scope": "all_roles",
+      "reason": "Linked to your task group “Maintain electronic, computer, or other technical equipment”."
      }
     ],
     "common_for_role": [
@@ -1062,6 +1796,7 @@
      }
     ],
     "added_by_user": [],
+    "needed_for_tasks_empty": [],
     "thresholds": {
      "common_share": 0.25,
      "min_postings_cell": 30,
@@ -1077,8 +1812,7 @@
   "method": "GET",
   "path": "/roles/paralegal-legal-assistant/tasks",
   "params": {
-   "seniority": "all",
-   "limit": 3
+   "seniority": "all"
   },
   "body": null,
   "status": 200,
@@ -1174,6 +1908,644 @@
         "wording": "<task wording>",
         "mentions": 10,
         "postings": 10
+       }
+      ]
+     },
+     {
+      "iwa_id": "4.A.1.a.1.e",
+      "iwa": "Consult legal materials or public records.",
+      "gwa": "Getting Information",
+      "share": 0.4879,
+      "n_found": 101,
+      "n_postings": 207,
+      "common": true,
+      "borderline": false,
+      "level": "role",
+      "reason": "A common task group in paralegal / legal assistant job postings.",
+      "representative_tasks": [
+       {
+        "wording": "<task wording>",
+        "mentions": 32,
+        "postings": 31
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 13,
+        "postings": 13
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 7,
+        "postings": 7
+       }
+      ]
+     },
+     {
+      "iwa_id": "4.A.3.b.6.h",
+      "iwa": "Maintain operational records.",
+      "gwa": "Documenting/Recording Information",
+      "share": 0.4106,
+      "n_found": 85,
+      "n_postings": 207,
+      "common": true,
+      "borderline": false,
+      "level": "role",
+      "reason": "A common task group in paralegal / legal assistant job postings.",
+      "representative_tasks": [
+       {
+        "wording": "<task wording>",
+        "mentions": 6,
+        "postings": 6
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 4,
+        "postings": 4
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 3,
+        "postings": 3
+       }
+      ]
+     },
+     {
+      "iwa_id": "4.A.3.b.6.b",
+      "iwa": "Record information about legal matters.",
+      "gwa": "Documenting/Recording Information",
+      "share": 0.372,
+      "n_found": 77,
+      "n_postings": 207,
+      "common": true,
+      "borderline": false,
+      "level": "role",
+      "reason": "A common task group in paralegal / legal assistant job postings.",
+      "representative_tasks": [
+       {
+        "wording": "<task wording>",
+        "mentions": 10,
+        "postings": 10
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 6,
+        "postings": 6
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 3,
+        "postings": 3
+       }
+      ]
+     },
+     {
+      "iwa_id": "4.A.4.b.4.j",
+      "iwa": "Direct organizational operations, activities, or procedures.",
+      "gwa": "Guiding, Directing, and Motivating Subordinates",
+      "share": 0.3623,
+      "n_found": 75,
+      "n_postings": 207,
+      "common": true,
+      "borderline": false,
+      "level": "role",
+      "reason": "A common task group in paralegal / legal assistant job postings.",
+      "representative_tasks": [
+       {
+        "wording": "<task wording>",
+        "mentions": 23,
+        "postings": 22
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 6,
+        "postings": 6
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 3,
+        "postings": 3
+       }
+      ]
+     },
+     {
+      "iwa_id": "4.A.4.c.1.a",
+      "iwa": "Perform administrative or clerical activities.",
+      "gwa": "Performing Administrative Activities",
+      "share": 0.2899,
+      "n_found": 60,
+      "n_postings": 207,
+      "common": true,
+      "borderline": true,
+      "level": "role",
+      "reason": "A common task group in paralegal / legal assistant job postings.",
+      "representative_tasks": [
+       {
+        "wording": "<task wording>",
+        "mentions": 13,
+        "postings": 13
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 8,
+        "postings": 8
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 5,
+        "postings": 5
+       }
+      ]
+     },
+     {
+      "iwa_id": "4.A.2.b.4.b",
+      "iwa": "Draft legislation or regulations.",
+      "gwa": "Developing Objectives and Strategies",
+      "share": 0.2657,
+      "n_found": 55,
+      "n_postings": 207,
+      "common": true,
+      "borderline": true,
+      "level": "role",
+      "reason": "A common task group in paralegal / legal assistant job postings.",
+      "representative_tasks": [
+       {
+        "wording": "<task wording>",
+        "mentions": 22,
+        "postings": 21
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 10,
+        "postings": 10
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 1,
+        "postings": 1
+       }
+      ]
+     },
+     {
+      "iwa_id": "4.A.4.a.3.a",
+      "iwa": "Present information in legal proceedings.",
+      "gwa": "Communicating with People Outside the Organization",
+      "share": 0.2222,
+      "n_found": 46,
+      "n_postings": 207,
+      "common": false,
+      "borderline": true,
+      "level": "role",
+      "reason": "A task group seen in paralegal / legal assistant job postings.",
+      "representative_tasks": [
+       {
+        "wording": "<task wording>",
+        "mentions": 2,
+        "postings": 2
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 2,
+        "postings": 2
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 2,
+        "postings": 2
+       }
+      ]
+     },
+     {
+      "iwa_id": "4.A.3.a.3.a",
+      "iwa": "Operate office equipment.",
+      "gwa": "Controlling Machines and Processes",
+      "share": 0.2174,
+      "n_found": 45,
+      "n_postings": 207,
+      "common": false,
+      "borderline": true,
+      "level": "role",
+      "reason": "A task group seen in paralegal / legal assistant job postings.",
+      "representative_tasks": [
+       {
+        "wording": "<task wording>",
+        "mentions": 7,
+        "postings": 7
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 5,
+        "postings": 5
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 3,
+        "postings": 3
+       }
+      ]
+     },
+     {
+      "iwa_id": "4.A.3.b.6.m",
+      "iwa": "Prepare documentation for contracts, applications, or permits.",
+      "gwa": "Documenting/Recording Information",
+      "share": 0.2077,
+      "n_found": 43,
+      "n_postings": 207,
+      "common": false,
+      "borderline": false,
+      "level": "role",
+      "reason": "A task group seen in paralegal / legal assistant job postings.",
+      "representative_tasks": [
+       {
+        "wording": "<task wording>",
+        "mentions": 4,
+        "postings": 4
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 3,
+        "postings": 3
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 3,
+        "postings": 3
+       }
+      ]
+     },
+     {
+      "iwa_id": "4.A.3.b.6.k",
+      "iwa": "Maintain health or medical records.",
+      "gwa": "Documenting/Recording Information",
+      "share": 0.2029,
+      "n_found": 42,
+      "n_postings": 207,
+      "common": false,
+      "borderline": false,
+      "level": "role",
+      "reason": "A task group seen in paralegal / legal assistant job postings.",
+      "representative_tasks": [
+       {
+        "wording": "<task wording>",
+        "mentions": 14,
+        "postings": 14
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 7,
+        "postings": 7
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 3,
+        "postings": 3
+       }
+      ]
+     },
+     {
+      "iwa_id": "4.A.4.a.2.j",
+      "iwa": "Confer with clients to determine needs or order specifications.",
+      "gwa": "Communicating with Supervisors, Peers, or Subordinates",
+      "share": 0.1884,
+      "n_found": 39,
+      "n_postings": 207,
+      "common": false,
+      "borderline": false,
+      "level": "role",
+      "reason": "A task group seen in paralegal / legal assistant job postings.",
+      "representative_tasks": [
+       {
+        "wording": "<task wording>",
+        "mentions": 15,
+        "postings": 15
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 6,
+        "postings": 6
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 3,
+        "postings": 3
+       }
+      ]
+     },
+     {
+      "iwa_id": "4.A.2.a.3.a",
+      "iwa": "Examine materials or documentation for accuracy or compliance.",
+      "gwa": "Evaluating Information to Determine Compliance with Standards",
+      "share": 0.1836,
+      "n_found": 38,
+      "n_postings": 207,
+      "common": false,
+      "borderline": false,
+      "level": "role",
+      "reason": "A task group seen in paralegal / legal assistant job postings.",
+      "representative_tasks": [
+       {
+        "wording": "<task wording>",
+        "mentions": 10,
+        "postings": 10
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 9,
+        "postings": 9
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 3,
+        "postings": 3
+       }
+      ]
+     },
+     {
+      "iwa_id": "4.A.2.b.5.c",
+      "iwa": "Schedule appointments.",
+      "gwa": "Scheduling Work and Activities",
+      "share": 0.1787,
+      "n_found": 37,
+      "n_postings": 207,
+      "common": false,
+      "borderline": false,
+      "level": "role",
+      "reason": "A task group seen in paralegal / legal assistant job postings.",
+      "representative_tasks": [
+       {
+        "wording": "<task wording>",
+        "mentions": 9,
+        "postings": 9
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 6,
+        "postings": 6
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 4,
+        "postings": 4
+       }
+      ]
+     },
+     {
+      "iwa_id": "4.A.4.a.3.c",
+      "iwa": "Provide information to guests, clients, or customers.",
+      "gwa": "Communicating with People Outside the Organization",
+      "share": 0.1594,
+      "n_found": 33,
+      "n_postings": 207,
+      "common": false,
+      "borderline": false,
+      "level": "role",
+      "reason": "A task group seen in paralegal / legal assistant job postings.",
+      "representative_tasks": [
+       {
+        "wording": "<task wording>",
+        "mentions": 5,
+        "postings": 5
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 3,
+        "postings": 3
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 3,
+        "postings": 3
+       }
+      ]
+     },
+     {
+      "iwa_id": "4.A.4.a.7.b",
+      "iwa": "Negotiate contracts or agreements.",
+      "gwa": "Resolving Conflicts and Negotiating with Others",
+      "share": 0.1256,
+      "n_found": 26,
+      "n_postings": 207,
+      "common": false,
+      "borderline": false,
+      "level": "role",
+      "reason": "A task group seen in paralegal / legal assistant job postings.",
+      "representative_tasks": [
+       {
+        "wording": "<task wording>",
+        "mentions": 3,
+        "postings": 3
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 2,
+        "postings": 2
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 1,
+        "postings": 1
+       }
+      ]
+     },
+     {
+      "iwa_id": "4.A.1.a.1.d",
+      "iwa": "Gather information from physical or electronic sources.",
+      "gwa": "Getting Information",
+      "share": 0.1208,
+      "n_found": 25,
+      "n_postings": 207,
+      "common": false,
+      "borderline": false,
+      "level": "role",
+      "reason": "A task group seen in paralegal / legal assistant job postings.",
+      "representative_tasks": [
+       {
+        "wording": "<task wording>",
+        "mentions": 3,
+        "postings": 3
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 2,
+        "postings": 2
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 2,
+        "postings": 2
+       }
+      ]
+     },
+     {
+      "iwa_id": "4.A.4.b.4.a",
+      "iwa": "Supervise personnel activities.",
+      "gwa": "Guiding, Directing, and Motivating Subordinates",
+      "share": 0.1111,
+      "n_found": 23,
+      "n_postings": 207,
+      "common": false,
+      "borderline": false,
+      "level": "role",
+      "reason": "A task group seen in paralegal / legal assistant job postings.",
+      "representative_tasks": [
+       {
+        "wording": "<task wording>",
+        "mentions": 4,
+        "postings": 4
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 1,
+        "postings": 1
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 1,
+        "postings": 1
+       }
+      ]
+     },
+     {
+      "iwa_id": "4.A.1.a.2.k",
+      "iwa": "Monitor operations to ensure compliance with regulations or standards.",
+      "gwa": "Monitoring Processes, Materials, or Surroundings",
+      "share": 0.1063,
+      "n_found": 22,
+      "n_postings": 207,
+      "common": false,
+      "borderline": false,
+      "level": "role",
+      "reason": "A task group seen in paralegal / legal assistant job postings.",
+      "representative_tasks": [
+       {
+        "wording": "<task wording>",
+        "mentions": 10,
+        "postings": 10
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 4,
+        "postings": 4
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 3,
+        "postings": 3
+       }
+      ]
+     },
+     {
+      "iwa_id": "4.A.4.c.1.c",
+      "iwa": "Execute financial transactions.",
+      "gwa": "Performing Administrative Activities",
+      "share": 0.0966,
+      "n_found": 20,
+      "n_postings": 207,
+      "common": false,
+      "borderline": false,
+      "level": "role",
+      "reason": "A task group seen in paralegal / legal assistant job postings.",
+      "representative_tasks": [
+       {
+        "wording": "<task wording>",
+        "mentions": 2,
+        "postings": 2
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 2,
+        "postings": 2
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 1,
+        "postings": 1
+       }
+      ]
+     },
+     {
+      "iwa_id": "4.A.2.b.1.g",
+      "iwa": "Edit written materials or documents.",
+      "gwa": "Making Decisions and Solving Problems",
+      "share": 0.087,
+      "n_found": 18,
+      "n_postings": 207,
+      "common": false,
+      "borderline": false,
+      "level": "role",
+      "reason": "A task group seen in paralegal / legal assistant job postings.",
+      "representative_tasks": [
+       {
+        "wording": "<task wording>",
+        "mentions": 6,
+        "postings": 6
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 2,
+        "postings": 2
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 1,
+        "postings": 1
+       }
+      ]
+     },
+     {
+      "iwa_id": "4.A.2.a.2.a",
+      "iwa": "Evaluate the quality or accuracy of data.",
+      "gwa": "Processing Information",
+      "share": 0.0821,
+      "n_found": 17,
+      "n_postings": 207,
+      "common": false,
+      "borderline": false,
+      "level": "role",
+      "reason": "A task group seen in paralegal / legal assistant job postings.",
+      "representative_tasks": [
+       {
+        "wording": "<task wording>",
+        "mentions": 1,
+        "postings": 1
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 1,
+        "postings": 1
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 1,
+        "postings": 1
+       }
+      ]
+     },
+     {
+      "iwa_id": "4.A.4.a.2.c",
+      "iwa": "Communicate with others about operational plans or activities.",
+      "gwa": "Communicating with Supervisors, Peers, or Subordinates",
+      "share": 0.0725,
+      "n_found": 15,
+      "n_postings": 207,
+      "common": false,
+      "borderline": false,
+      "level": "role",
+      "reason": "A task group seen in paralegal / legal assistant job postings.",
+      "representative_tasks": [
+       {
+        "wording": "<task wording>",
+        "mentions": 1,
+        "postings": 1
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 1,
+        "postings": 1
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 1,
+        "postings": 1
        }
       ]
      }
@@ -1490,6 +2862,7 @@
      }
     ],
     "added_by_user": [],
+    "needed_for_tasks_empty": [],
     "thresholds": {
      "common_share": 0.25,
      "min_postings_cell": 30,
@@ -1505,8 +2878,7 @@
   "method": "GET",
   "path": "/roles/data-scientist/tasks",
   "params": {
-   "seniority": "all",
-   "limit": 3
+   "seniority": "all"
   },
   "body": null,
   "status": 200,
@@ -1604,6 +2976,644 @@
         "postings": 3
        }
       ]
+     },
+     {
+      "iwa_id": "4.A.3.b.6.c",
+      "iwa": "Present research or technical information.",
+      "gwa": "Documenting/Recording Information",
+      "share": 0.378,
+      "n_found": 48,
+      "n_postings": 127,
+      "common": true,
+      "borderline": false,
+      "level": "role",
+      "reason": "A common task group in data scientist job postings.",
+      "representative_tasks": [
+       {
+        "wording": "<task wording>",
+        "mentions": 6,
+        "postings": 6
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 3,
+        "postings": 3
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 3,
+        "postings": 3
+       }
+      ]
+     },
+     {
+      "iwa_id": "4.A.2.b.2.b",
+      "iwa": "Design computer or information systems or applications.",
+      "gwa": "Thinking Creatively",
+      "share": 0.2441,
+      "n_found": 31,
+      "n_postings": 127,
+      "common": false,
+      "borderline": true,
+      "level": "role",
+      "reason": "A task group seen in data scientist job postings.",
+      "representative_tasks": [
+       {
+        "wording": "<task wording>",
+        "mentions": 2,
+        "postings": 2
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 2,
+        "postings": 2
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 2,
+        "postings": 2
+       }
+      ]
+     },
+     {
+      "iwa_id": "4.A.2.b.3.a",
+      "iwa": "Maintain current knowledge in area of expertise.",
+      "gwa": "Updating and Using Relevant Knowledge",
+      "share": 0.2441,
+      "n_found": 31,
+      "n_postings": 127,
+      "common": false,
+      "borderline": true,
+      "level": "role",
+      "reason": "A task group seen in data scientist job postings.",
+      "representative_tasks": [
+       {
+        "wording": "<task wording>",
+        "mentions": 7,
+        "postings": 7
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 2,
+        "postings": 2
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 1,
+        "postings": 1
+       }
+      ]
+     },
+     {
+      "iwa_id": "4.A.3.b.1.f",
+      "iwa": "Process digital or online data.",
+      "gwa": "Working with Computers",
+      "share": 0.2047,
+      "n_found": 26,
+      "n_postings": 127,
+      "common": false,
+      "borderline": true,
+      "level": "role",
+      "reason": "A task group seen in data scientist job postings.",
+      "representative_tasks": [
+       {
+        "wording": "<task wording>",
+        "mentions": 2,
+        "postings": 2
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 2,
+        "postings": 2
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 2,
+        "postings": 2
+       }
+      ]
+     },
+     {
+      "iwa_id": "4.A.4.b.4.j",
+      "iwa": "Direct organizational operations, activities, or procedures.",
+      "gwa": "Guiding, Directing, and Motivating Subordinates",
+      "share": 0.1732,
+      "n_found": 22,
+      "n_postings": 127,
+      "common": false,
+      "borderline": false,
+      "level": "role",
+      "reason": "A task group seen in data scientist job postings.",
+      "representative_tasks": [
+       {
+        "wording": "<task wording>",
+        "mentions": 2,
+        "postings": 2
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 2,
+        "postings": 2
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 2,
+        "postings": 2
+       }
+      ]
+     },
+     {
+      "iwa_id": "4.A.4.b.6.e",
+      "iwa": "Advise others on business or operational matters.",
+      "gwa": "Providing Consultation and Advice to Others",
+      "share": 0.1654,
+      "n_found": 21,
+      "n_postings": 127,
+      "common": false,
+      "borderline": false,
+      "level": "role",
+      "reason": "A task group seen in data scientist job postings.",
+      "representative_tasks": [
+       {
+        "wording": "<task wording>",
+        "mentions": 4,
+        "postings": 4
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 2,
+        "postings": 2
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 2,
+        "postings": 2
+       }
+      ]
+     },
+     {
+      "iwa_id": "4.A.4.a.2.e",
+      "iwa": "Communicate with others about business strategies.",
+      "gwa": "Communicating with Supervisors, Peers, or Subordinates",
+      "share": 0.1575,
+      "n_found": 20,
+      "n_postings": 127,
+      "common": false,
+      "borderline": false,
+      "level": "role",
+      "reason": "A task group seen in data scientist job postings.",
+      "representative_tasks": [
+       {
+        "wording": "<task wording>",
+        "mentions": 2,
+        "postings": 2
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 2,
+        "postings": 2
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 1,
+        "postings": 1
+       }
+      ]
+     },
+     {
+      "iwa_id": "4.A.4.b.4.a",
+      "iwa": "Supervise personnel activities.",
+      "gwa": "Guiding, Directing, and Motivating Subordinates",
+      "share": 0.1496,
+      "n_found": 19,
+      "n_postings": 127,
+      "common": false,
+      "borderline": false,
+      "level": "role",
+      "reason": "A task group seen in data scientist job postings.",
+      "representative_tasks": [
+       {
+        "wording": "<task wording>",
+        "mentions": 2,
+        "postings": 2
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 2,
+        "postings": 2
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 2,
+        "postings": 2
+       }
+      ]
+     },
+     {
+      "iwa_id": "4.A.2.a.4.k",
+      "iwa": "Analyze business or financial data.",
+      "gwa": "Analyzing Data or Information",
+      "share": 0.1339,
+      "n_found": 17,
+      "n_postings": 127,
+      "common": false,
+      "borderline": false,
+      "level": "role",
+      "reason": "A task group seen in data scientist job postings.",
+      "representative_tasks": [
+       {
+        "wording": "<task wording>",
+        "mentions": 2,
+        "postings": 2
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 2,
+        "postings": 2
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 1,
+        "postings": 1
+       }
+      ]
+     },
+     {
+      "iwa_id": "4.A.3.b.6.h",
+      "iwa": "Maintain operational records.",
+      "gwa": "Documenting/Recording Information",
+      "share": 0.1339,
+      "n_found": 17,
+      "n_postings": 127,
+      "common": false,
+      "borderline": false,
+      "level": "role",
+      "reason": "A task group seen in data scientist job postings.",
+      "representative_tasks": [
+       {
+        "wording": "<task wording>",
+        "mentions": 2,
+        "postings": 2
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 2,
+        "postings": 2
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 2,
+        "postings": 1
+       }
+      ]
+     },
+     {
+      "iwa_id": "4.A.1.a.1.g",
+      "iwa": "Obtain information about goods or services.",
+      "gwa": "Getting Information",
+      "share": 0.1024,
+      "n_found": 13,
+      "n_postings": 127,
+      "common": false,
+      "borderline": false,
+      "level": "role",
+      "reason": "A task group seen in data scientist job postings.",
+      "representative_tasks": [
+       {
+        "wording": "<task wording>",
+        "mentions": 3,
+        "postings": 3
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 2,
+        "postings": 2
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 1,
+        "postings": 1
+       }
+      ]
+     },
+     {
+      "iwa_id": "4.A.2.a.4.b",
+      "iwa": "Analyze market or industry conditions.",
+      "gwa": "Analyzing Data or Information",
+      "share": 0.0945,
+      "n_found": 12,
+      "n_postings": 127,
+      "common": false,
+      "borderline": false,
+      "level": "role",
+      "reason": "A task group seen in data scientist job postings.",
+      "representative_tasks": [
+       {
+        "wording": "<task wording>",
+        "mentions": 2,
+        "postings": 2
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 1,
+        "postings": 1
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 1,
+        "postings": 1
+       }
+      ]
+     },
+     {
+      "iwa_id": "4.A.2.a.4.e",
+      "iwa": "Evaluate designs, specifications, or other technical data.",
+      "gwa": "Analyzing Data or Information",
+      "share": 0.0945,
+      "n_found": 12,
+      "n_postings": 127,
+      "common": false,
+      "borderline": false,
+      "level": "role",
+      "reason": "A task group seen in data scientist job postings.",
+      "representative_tasks": [
+       {
+        "wording": "<task wording>",
+        "mentions": 3,
+        "postings": 3
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 2,
+        "postings": 2
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 2,
+        "postings": 2
+       }
+      ]
+     },
+     {
+      "iwa_id": "4.A.2.b.2.o",
+      "iwa": "Create visual designs or displays.",
+      "gwa": "Thinking Creatively",
+      "share": 0.0945,
+      "n_found": 12,
+      "n_postings": 127,
+      "common": false,
+      "borderline": false,
+      "level": "role",
+      "reason": "A task group seen in data scientist job postings.",
+      "representative_tasks": [
+       {
+        "wording": "<task wording>",
+        "mentions": 3,
+        "postings": 3
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 1,
+        "postings": 1
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 1,
+        "postings": 1
+       }
+      ]
+     },
+     {
+      "iwa_id": "4.A.3.b.2.d",
+      "iwa": "Develop models of systems, processes, or products.",
+      "gwa": "Drafting, Laying Out, and Specifying Technical Devices, Parts, and Equipment",
+      "share": 0.0866,
+      "n_found": 11,
+      "n_postings": 127,
+      "common": false,
+      "borderline": false,
+      "level": "role",
+      "reason": "A task group seen in data scientist job postings.",
+      "representative_tasks": [
+       {
+        "wording": "<task wording>",
+        "mentions": 3,
+        "postings": 3
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 2,
+        "postings": 2
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 1,
+        "postings": 1
+       }
+      ]
+     },
+     {
+      "iwa_id": "4.A.4.b.1.a",
+      "iwa": "Coordinate with others to resolve problems.",
+      "gwa": "Coordinating the Work and Activities of Others",
+      "share": 0.0866,
+      "n_found": 11,
+      "n_postings": 127,
+      "common": false,
+      "borderline": false,
+      "level": "role",
+      "reason": "A task group seen in data scientist job postings.",
+      "representative_tasks": [
+       {
+        "wording": "<task wording>",
+        "mentions": 2,
+        "postings": 2
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 1,
+        "postings": 1
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 1,
+        "postings": 1
+       }
+      ]
+     },
+     {
+      "iwa_id": "4.A.2.a.2.a",
+      "iwa": "Evaluate the quality or accuracy of data.",
+      "gwa": "Processing Information",
+      "share": 0.0787,
+      "n_found": 10,
+      "n_postings": 127,
+      "common": false,
+      "borderline": false,
+      "level": "role",
+      "reason": "A task group seen in data scientist job postings.",
+      "representative_tasks": [
+       {
+        "wording": "<task wording>",
+        "mentions": 2,
+        "postings": 2
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 2,
+        "postings": 2
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 2,
+        "postings": 2
+       }
+      ]
+     },
+     {
+      "iwa_id": "4.A.4.b.6.d",
+      "iwa": "Advise others on the design or use of technologies.",
+      "gwa": "Providing Consultation and Advice to Others",
+      "share": 0.0787,
+      "n_found": 10,
+      "n_postings": 127,
+      "common": false,
+      "borderline": false,
+      "level": "role",
+      "reason": "A task group seen in data scientist job postings.",
+      "representative_tasks": [
+       {
+        "wording": "<task wording>",
+        "mentions": 2,
+        "postings": 2
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 1,
+        "postings": 1
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 1,
+        "postings": 1
+       }
+      ]
+     },
+     {
+      "iwa_id": "4.A.4.b.6.g",
+      "iwa": "Advise others on educational or vocational matters.",
+      "gwa": "Providing Consultation and Advice to Others",
+      "share": 0.0787,
+      "n_found": 10,
+      "n_postings": 127,
+      "common": false,
+      "borderline": false,
+      "level": "role",
+      "reason": "A task group seen in data scientist job postings.",
+      "representative_tasks": [
+       {
+        "wording": "<task wording>",
+        "mentions": 3,
+        "postings": 3
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 1,
+        "postings": 1
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 1,
+        "postings": 1
+       }
+      ]
+     },
+     {
+      "iwa_id": "4.A.4.b.4.h",
+      "iwa": "Manage budgets or finances.",
+      "gwa": "Guiding, Directing, and Motivating Subordinates",
+      "share": 0.0709,
+      "n_found": 9,
+      "n_postings": 127,
+      "common": false,
+      "borderline": false,
+      "level": "role",
+      "reason": "A task group seen in data scientist job postings.",
+      "representative_tasks": [
+       {
+        "wording": "<task wording>",
+        "mentions": 2,
+        "postings": 2
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 2,
+        "postings": 2
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 1,
+        "postings": 1
+       }
+      ]
+     },
+     {
+      "iwa_id": "4.A.4.b.1.c",
+      "iwa": "Coordinate activities with clients, agencies, or organizations.",
+      "gwa": "Coordinating the Work and Activities of Others",
+      "share": 0.063,
+      "n_found": 8,
+      "n_postings": 127,
+      "common": false,
+      "borderline": false,
+      "level": "role",
+      "reason": "A task group seen in data scientist job postings.",
+      "representative_tasks": [
+       {
+        "wording": "<task wording>",
+        "mentions": 2,
+        "postings": 2
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 1,
+        "postings": 1
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 1,
+        "postings": 1
+       }
+      ]
+     },
+     {
+      "iwa_id": "4.A.4.b.3.d",
+      "iwa": "Train others on operational or work procedures.",
+      "gwa": "Training and Teaching Others",
+      "share": 0.063,
+      "n_found": 8,
+      "n_postings": 127,
+      "common": false,
+      "borderline": false,
+      "level": "role",
+      "reason": "A task group seen in data scientist job postings.",
+      "representative_tasks": [
+       {
+        "wording": "<task wording>",
+        "mentions": 1,
+        "postings": 1
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 1,
+        "postings": 1
+       },
+       {
+        "wording": "<task wording>",
+        "mentions": 1,
+        "postings": 1
+       }
+      ]
      }
     ]
    }
@@ -1620,7 +3630,7 @@
    "seniority": "all",
    "iwa_ids": [
     "4.A.2.a.4.g",
-    "4.A.3.b.2.f"
+    "4.A.2.a.4.d"
    ]
   },
   "status": 200,
@@ -1633,6 +3643,114 @@
     "level": "role",
     "needed_for_tasks": [
      {
+      "skill_id": "SKcf87eb467c",
+      "name": "model evaluation",
+      "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
+      "topic_id": "T0241",
+      "topic_membership": "core",
+      "iwa_id": "4.A.2.a.4.d",
+      "support": 5,
+      "lift": 1.5423,
+      "link_scope": "role",
+      "reason": "Linked to your task group “Analyze scientific or applied data using mathematical principles”."
+     },
+     {
+      "skill_id": "SKdad3b4d79f",
+      "name": "machine learning",
+      "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
+      "topic_id": "T0094",
+      "topic_membership": "edge",
+      "iwa_id": "4.A.2.a.4.d",
+      "support": 35,
+      "lift": 1.7934,
+      "link_scope": "all_roles",
+      "reason": "Linked to your task groups “Analyze scientific or applied data using mathematical principles” and “Analyze data to improve operations”."
+     },
+     {
+      "skill_id": "SK13cae7a51a",
+      "name": "data analysis",
+      "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
+      "topic_id": "T0223",
+      "topic_membership": "loose",
+      "iwa_id": "4.A.2.a.4.d",
+      "support": 32,
+      "lift": 1.512,
+      "link_scope": "all_roles",
+      "reason": "Linked to your task groups “Analyze scientific or applied data using mathematical principles” and “Analyze data to improve operations”."
+     },
+     {
+      "skill_id": "SK05f109ba0c",
+      "name": "machine learning models",
+      "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
+      "topic_id": "T0094",
+      "topic_membership": "edge",
+      "iwa_id": "4.A.2.a.4.d",
+      "support": 11,
+      "lift": 3.8114,
+      "link_scope": "all_roles",
+      "reason": "Linked to your task groups “Analyze scientific or applied data using mathematical principles” and “Analyze data to improve operations”."
+     },
+     {
+      "skill_id": "SKaa2feaf390",
+      "name": "predictive modeling",
+      "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
+      "topic_id": "T0223",
+      "topic_membership": "loose",
+      "iwa_id": "4.A.2.a.4.d",
+      "support": 10,
+      "lift": 1.7324,
+      "link_scope": "all_roles",
+      "reason": "Linked to your task groups “Analyze scientific or applied data using mathematical principles” and “Analyze data to improve operations”."
+     },
+     {
+      "skill_id": "SK09670cd2ad",
+      "name": "NLP",
+      "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
+      "topic_id": "T0076",
+      "topic_membership": "loose",
+      "iwa_id": "4.A.2.a.4.d",
+      "support": 8,
+      "lift": 2.4254,
+      "link_scope": "all_roles",
+      "reason": "Linked to your task group “Analyze scientific or applied data using mathematical principles”."
+     },
+     {
+      "skill_id": "SK1cfc68a24e",
+      "name": "natural language processing",
+      "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
+      "topic_id": "T0077",
+      "topic_membership": "edge",
+      "iwa_id": "4.A.2.a.4.d",
+      "support": 8,
+      "lift": 1.7121,
+      "link_scope": "all_roles",
+      "reason": "Linked to your task group “Analyze scientific or applied data using mathematical principles”."
+     },
+     {
+      "skill_id": "SKfbcf9d9a88",
+      "name": "feature engineering",
+      "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
+      "topic_id": "T0087",
+      "topic_membership": "loose",
+      "iwa_id": "4.A.2.a.4.d",
+      "support": 7,
+      "lift": 2.8297,
+      "link_scope": "all_roles",
+      "reason": "Linked to your task groups “Analyze scientific or applied data using mathematical principles” and “Analyze data to improve operations”."
+     },
+     {
+      "skill_id": "SKcb0e130bd4",
+      "name": "exploratory data analysis",
+      "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
+      "topic_id": "T0223",
+      "topic_membership": "loose",
+      "iwa_id": "4.A.2.a.4.d",
+      "support": 6,
+      "lift": 2.9105,
+      "link_scope": "all_roles",
+      "reason": "Linked to your task group “Analyze scientific or applied data using mathematical principles”."
+     },
+     {
       "skill_id": "SK13cae7a51a",
       "name": "data analysis",
       "esco_id": "http://data.europa.eu/esco/skill/<uuid>",
@@ -1642,7 +3760,7 @@
       "support": 36,
       "lift": 1.6372,
       "link_scope": "all_roles",
-      "reason": "Linked to your task group “Analyze data to improve operations”."
+      "reason": "Linked to your task groups “Analyze scientific or applied data using mathematical principles” and “Analyze data to improve operations”."
      },
      {
       "skill_id": "SKdad3b4d79f",
@@ -1654,7 +3772,7 @@
       "support": 27,
       "lift": 1.3317,
       "link_scope": "all_roles",
-      "reason": "Linked to your task group “Analyze data to improve operations”."
+      "reason": "Linked to your task groups “Analyze scientific or applied data using mathematical principles” and “Analyze data to improve operations”."
      },
      {
       "skill_id": "SK05f109ba0c",
@@ -1666,7 +3784,7 @@
       "support": 12,
       "lift": 4.0021,
       "link_scope": "all_roles",
-      "reason": "Linked to your task group “Analyze data to improve operations”."
+      "reason": "Linked to your task groups “Analyze scientific or applied data using mathematical principles” and “Analyze data to improve operations”."
      },
      {
       "skill_id": "SKaa2feaf390",
@@ -1678,7 +3796,7 @@
       "support": 11,
       "lift": 1.8343,
       "link_scope": "all_roles",
-      "reason": "Linked to your task group “Analyze data to improve operations”."
+      "reason": "Linked to your task groups “Analyze scientific or applied data using mathematical principles” and “Analyze data to improve operations”."
      },
      {
       "skill_id": "SK2d1831e7c2",
@@ -1702,7 +3820,7 @@
       "support": 5,
       "lift": 1.9455,
       "link_scope": "all_roles",
-      "reason": "Linked to your task group “Analyze data to improve operations”."
+      "reason": "Linked to your task groups “Analyze scientific or applied data using mathematical principles” and “Analyze data to improve operations”."
      }
     ],
     "common_for_role": [
@@ -1810,6 +3928,7 @@
      }
     ],
     "added_by_user": [],
+    "needed_for_tasks_empty": [],
     "thresholds": {
      "common_share": 0.25,
      "min_postings_cell": 30,
@@ -1918,13 +4037,13 @@
     },
     {
      "kind": "task",
-     "ref_id": "4.A.4.b.6.d",
+     "ref_id": "4.A.3.b.1.d",
      "source": "posting_data",
      "user_note": "common task group for the role"
     },
     {
      "kind": "task",
-     "ref_id": "4.A.3.b.1.d",
+     "ref_id": "4.A.3.b.5.c",
      "source": "posting_data",
      "user_note": "common task group for the role"
     },
@@ -1995,8 +4114,8 @@
      },
      {
       "kind": "task",
-      "ref_id": "4.A.4.b.6.d",
-      "name": "Advise others on the design or use of technologies.",
+      "ref_id": "4.A.3.b.1.d",
+      "name": "Resolve computer problems.",
       "source": "posting_data",
       "section": null,
       "reason": "A common task group in systems / network admin job postings.",
@@ -2005,8 +4124,8 @@
      },
      {
       "kind": "task",
-      "ref_id": "4.A.3.b.1.d",
-      "name": "Resolve computer problems.",
+      "ref_id": "4.A.3.b.5.c",
+      "name": "Maintain electronic, computer, or other technical equipment.",
       "source": "posting_data",
       "section": null,
       "reason": "A common task group in systems / network admin job postings.",
@@ -2176,13 +4295,13 @@
     },
     {
      "kind": "task",
-     "ref_id": "4.A.4.b.6.d",
+     "ref_id": "4.A.3.b.1.d",
      "source": "posting_data",
      "user_note": "common task group for the role"
     },
     {
      "kind": "task",
-     "ref_id": "4.A.3.b.1.d",
+     "ref_id": "4.A.3.b.5.c",
      "source": "posting_data",
      "user_note": "common task group for the role"
     },
@@ -2253,8 +4372,8 @@
      },
      {
       "kind": "task",
-      "ref_id": "4.A.4.b.6.d",
-      "name": "Advise others on the design or use of technologies.",
+      "ref_id": "4.A.3.b.1.d",
+      "name": "Resolve computer problems.",
       "source": "posting_data",
       "section": null,
       "reason": "A common task group in systems / network admin job postings.",
@@ -2263,8 +4382,8 @@
      },
      {
       "kind": "task",
-      "ref_id": "4.A.3.b.1.d",
-      "name": "Resolve computer problems.",
+      "ref_id": "4.A.3.b.5.c",
+      "name": "Maintain electronic, computer, or other technical equipment.",
       "source": "posting_data",
       "section": null,
       "reason": "A common task group in systems / network admin job postings.",
@@ -2450,8 +4569,8 @@
      },
      {
       "kind": "task",
-      "ref_id": "4.A.4.b.6.d",
-      "name": "Advise others on the design or use of technologies.",
+      "ref_id": "4.A.3.b.1.d",
+      "name": "Resolve computer problems.",
       "source": "posting_data",
       "section": null,
       "reason": "A common task group in systems / network admin job postings.",
@@ -2460,8 +4579,8 @@
      },
      {
       "kind": "task",
-      "ref_id": "4.A.3.b.1.d",
-      "name": "Resolve computer problems.",
+      "ref_id": "4.A.3.b.5.c",
+      "name": "Maintain electronic, computer, or other technical equipment.",
       "source": "posting_data",
       "section": null,
       "reason": "A common task group in systems / network admin job postings.",
@@ -2835,17 +4954,17 @@
      },
      {
       "kind": "task",
-      "ref_id": "4.A.4.b.6.d",
-      "name": "Advise others on the design or use of technologies.",
-      "recognitions": 7,
-      "people": 6
-     },
-     {
-      "kind": "task",
       "ref_id": "4.A.3.b.1.d",
       "name": "Resolve computer problems.",
       "recognitions": 12,
       "people": 7
+     },
+     {
+      "kind": "task",
+      "ref_id": "4.A.3.b.5.c",
+      "name": "Maintain electronic, computer, or other technical equipment.",
+      "recognitions": 3,
+      "people": 3
      },
      {
       "kind": "skill",
@@ -2947,17 +5066,17 @@
      {
       "candidate_label": "Candidate A",
       "reasons": [
-       "recognised for written communication, 3 times",
+       "recognised for Resolve computer problems., 3 times",
        "recognised for verbal communication, 1 time",
-       "recognised for collaboration, 1 time"
+       "recognised for Maintain electronic, computer, or other technical equipment., 1 time"
       ]
      },
      {
       "candidate_label": "Candidate B",
       "reasons": [
-       "recognised for Advise others on the design or use of technologies., 2 times",
+       "recognised for written communication, 3 times",
        "recognised for verbal communication, 1 time",
-       "recognised for Set up computer systems, networks, or other information systems., 1 time"
+       "recognised for collaboration, 1 time"
       ]
      },
      {
@@ -3010,7 +5129,7 @@
    "data": [
     {
      "intro_id": "<uuid>",
-     "person_ref": "P-0025",
+     "person_ref": "P-0010",
      "req_title": "Senior Systems Administrator",
      "role_id": "systems-network-admin",
      "expires_at": "<time>",
@@ -3058,18 +5177,18 @@
      {
       "candidate_label": "Candidate A",
       "reasons": [
-       "recognised for written communication, 3 times",
+       "recognised for Resolve computer problems., 3 times",
        "recognised for verbal communication, 1 time",
-       "recognised for collaboration, 1 time"
+       "recognised for Maintain electronic, computer, or other technical equipment., 1 time"
       ],
-      "name": "Tatum Dunmore (sample)"
+      "name": "Frankie Ingram (sample)"
      },
      {
       "candidate_label": "Candidate B",
       "reasons": [
-       "recognised for Advise others on the design or use of technologies., 2 times",
+       "recognised for written communication, 3 times",
        "recognised for verbal communication, 1 time",
-       "recognised for Set up computer systems, networks, or other information systems., 1 time"
+       "recognised for collaboration, 1 time"
       ]
      },
      {
@@ -3105,7 +5224,7 @@
      "status": "consented",
      "created_at": "<time>",
      "expires_at": "<time>",
-     "name": "Tatum Dunmore (sample)"
+     "name": "Frankie Ingram (sample)"
     }
    ]
   }

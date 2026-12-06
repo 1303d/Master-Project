@@ -5,6 +5,8 @@
 
 Bars (fixed before labelling): role-level precision >= 0.80; cross-role precision reported, no bar; decoy "relevant"
 rate <= 0.20. Above 0.20 the labels are too lenient to trust and the precision verdict is void.
+Top-3 rule (plan section 2b, added 2026-12-06 before labelling): if the precision of real links at ranks 4-5 (both
+link types) is below 0.70, the next release shows only the top 3 skills per task group.
 """
 from __future__ import annotations
 
@@ -18,6 +20,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "reports/integration"
 ROLE_BAR, DECOY_MAX = 0.80, 0.20
+TOP3_BAR = 0.70                     # precision at ranks 4-5 below this -> next release shows the top 3 only
 
 
 def read_sheet(p: Path) -> pd.DataFrame:
@@ -47,6 +50,7 @@ def score(sheet: Path, key: Path) -> dict:
     decoy_rate = round(float(dec.y.mean()), 4)
     trusted = decoy_rate <= DECOY_MAX
     rp = prec(role)["precision"]
+    r45 = prec(real[real["rank"].isin(["4", "5"])])
     return {
         "plan": "reports/integration/map_eval_plan.md", "rows": len(d), "real": len(real), "decoys": len(dec),
         "precision_real_overall": prec(real),
@@ -57,7 +61,11 @@ def score(sheet: Path, key: Path) -> dict:
         "role_level_bar": ROLE_BAR,
         "role_level_verdict": ("void: labels too lenient (decoy rate above 0.20)" if not trusted
                                else "pass" if rp >= ROLE_BAR else "fail"),
-        "cross_role": "reported only, no bar"}
+        "cross_role": "reported only, no bar",
+        "precision_ranks_4_5": r45, "top3_rule_bar": TOP3_BAR,
+        "top3_rule": ("void: labels too lenient (decoy rate above 0.20)" if not trusted
+                      else "next release shows only the top 3 skills per task group" if r45["precision"] < TOP3_BAR
+                      else "keep the top 5")}
 
 
 def main():

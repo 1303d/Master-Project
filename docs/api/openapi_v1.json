@@ -450,7 +450,7 @@
  "info": {
   "description": "Read side (taxonomy facts and statistics) and write side (demo app state, sample data). Guide: docs/frontend_api_guide.md",
   "title": "Taxonomy serving API",
-  "version": "1.1.1"
+  "version": "1.1.2"
  },
  "openapi": "3.1.0",
  "paths": {
@@ -808,7 +808,7 @@
   },
   "/requirements/suggest": {
    "post": {
-    "description": "Sections. Precedence (v1.1.0): a skill on the company standard list is shown only under company_standard;\nit is left out of needed_for_tasks and common_for_role. company_standard in the body overrides the org's list.",
+    "description": "Sections. Precedence (v1.1.0): a skill on the company standard list is shown only under company_standard;\nit is left out of needed_for_tasks and common_for_role. company_standard in the body overrides the org's list.\nv1.1.2: needed_for_tasks_empty lists each chosen task group with no skill in needed_for_tasks, with a reason.",
     "operationId": "requirements_suggest_requirements_suggest_post",
     "requestBody": {
      "content": {

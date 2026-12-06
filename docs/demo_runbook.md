@@ -28,7 +28,7 @@ matches a step of `docs/api/demo_transcript.json` (step IDs in brackets).
 Warning: run these commands in the repo folder (the one with `docker-compose.yml`).
 
 1. Start: `docker compose up -d`. Wait about 30 s.
-2. Check that it is up: open <http://localhost:8000/docs>. The page must list the endpoints and show version 1.1.1.
+2. Check that it is up: open <http://localhost:8000/docs>. The page must list the endpoints and show version 1.1.2.
    If not, read the log: `docker compose logs api`.
 3. Before each rehearsal and before the real demo, reset the sample data (the API can keep running):
    `docker compose exec api python scripts/reset_demo.py`. Then sign in again.
@@ -52,8 +52,12 @@ file next to `docker-compose.yml` (never commit it). Without them: CORS allows `
 **A. Systems / network admin, the main story** (persona: Hiring Manager)
 
 1. Pick the persona "Hiring Manager (sample)" [1a–1c]. Show the company standard list (5 communication skills) [1d].
-2. Open the role "systems / network admin" [2a, 2b]. Tick the top 3 task groups, from "Set up computer systems,
-   networks, or other information systems" to "Resolve computer problems".
+2. Open the role "systems / network admin" [2a, 2b]. The page lists 9 common task groups.
+   - First show the empty state once [2c-empty]: tick only group 2, "Advise others on the design or use of
+     technologies". "Needed for your tasks" shows the sentence "No skill stands out for this task group
+     specifically. The skills under “Also common for this role” cover it." Untick it again.
+   - Tick groups 1, 3 and 4: "Set up computer systems, networks, or other information systems", "Resolve computer
+     problems", "Maintain electronic, computer, or other technical equipment". All three have linked skills.
 3. Show the four sections [2c]. Needed for your tasks: network design, VPN, LAN, VMware. Also common for this role:
    collaboration, firewalls. Company standard: communication and 4 more. Point at the reason line under each skill.
 4. Create the draft "Senior Systems Administrator" [3a]. The company standard skills are already in it. Save the
@@ -69,13 +73,13 @@ file next to `docker-compose.yml` (never commit it). Without them: CORS allows `
    now shows the name "Casey Everly (sample)" [8d, 8e].
 10. Optional: engagement panel for "Systems Administrator (sample)" (sample numbers) [E6].
 
-**B. Paralegal / legal assistant** (HM) [2d]: open the role, tick the top 2 groups ("Prepare legal or regulatory
-documents.", "Discuss legal matters with clients, ..."). Needed: legal research, legal document drafting, contract
+**B. Paralegal / legal assistant** (HM) [2d]: open the role, tick groups 1 and 2 ("Prepare legal or regulatory
+documents.", "Discuss legal matters with clients, ..."); both have linked skills. Needed: legal research, legal document drafting, contract
 drafting. Common: organization, Microsoft Office. The seeded draft "Litigation Paralegal (sample)" is also there.
 
-**C. Data scientist** (HM) [2e]: open the role, tick the top 2 groups ("Analyze data to improve operations.",
-"Develop operational or technical procedures or standards."). Needed: data analysis, machine learning. Common:
-Python, SQL. The seeded "Data Scientist (sample)" is waiting with HR (open it as HR).
+**C. Data scientist** (HM) [2e]: open the role, tick groups 1 and 3 ("Analyze data to improve operations.",
+"Analyze scientific or applied data using mathematical principles."); both have linked skills. Group 2 has none:
+leave it unticked. Needed: model evaluation, machine learning, data analysis. Common: Python, SQL. The seeded "Data Scientist (sample)" is waiting with HR (open it as HR).
 
 ## 3. If something fails
 

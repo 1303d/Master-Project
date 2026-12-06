@@ -93,6 +93,11 @@ def test_same_request_twice_gives_identical_response(c):
         f = SC.calls()[name]
         a, b = reasons_of(f(c).json()), reasons_of(f(c).json())
         assert a and a == b and all(isinstance(r, str) and r for r in a), name
+    # v1.1.2: the empty-section sentence repeats too
+    body = {"role_id": "systems-network-admin", "seniority": "all", "iwa_ids": ["4.A.4.b.6.d"]}
+    a, b = (reasons_of(c.post("/requirements/suggest", json=body).json()["data"]["needed_for_tasks_empty"])
+            for _ in range(2))
+    assert len(a) == 1 and a == b
 
 
 @needs_db

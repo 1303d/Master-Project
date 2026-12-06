@@ -17,6 +17,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "src"), str(ROOT / "scripts")]
+import data_paths as DP  # noqa: E402
 import score_tasks_v3 as CLI  # noqa: E402
 import task_scoring_v3 as SV  # noqa: E402
 from task_taxonomy import canonical as C, dedup as D, emerging as E, onet_map as O, task_skill as TS  # noqa: E402
@@ -26,7 +27,7 @@ OUT = ROOT / "reports/task_taxonomy/2026-12-03-slice"
 GOLD = ROOT / "data/eval/task_gold/task_gold_E01_E13_R1_R20_template.xlsx"
 ONET = ROOT / "data/external/onet/31.0"
 ONET_MANIFEST = ROOT / "data/external/onet/onet_31.0_manifest.json"
-MAIN = Path(r"C:\master")
+MAIN = DP.DATA_ROOT                          # env TAXONOMY_DATA_ROOT, default C:\master (src/data_paths.py)
 RUN = MAIN / "data/processed/sprint3_batch3s_2026-11-18"
 CER = RUN / "canonical_er"
 SKILL_INPUTS = {"mentions": RUN / "prepared_mentions.csv", "aliases": CER / "aliases.csv",

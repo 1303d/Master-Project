@@ -66,4 +66,19 @@ Rules: no paid calls. The link rule and every threshold stay as they are, whatev
   - **cross-role** precision: reported, **no bar**;
   - decoy relevant rate ≤ **0.20**. Above that, the labels are too lenient to trust, and the precision verdict is void.
 
-Nothing in sections 1–2 changes the link rule or a threshold, whatever the result.
+## 2b. Extension for ranks 3–5 (added 2026-12-06, BEFORE any label was given)
+
+- The v1 sheet had too few rows at ranks 4–5 to judge them (16 + 16). Added with
+  `python scripts/make_map_label_sheet.py --extend` (seed 20261206):
+  - **30 more real links**, 10 per rank 3, 4 and 5. Per rank: every unused role-level link first (only 3 exist, all
+    at rank 3), then cross-role links: up to 2 per demo role (systems / network admin, paralegal / legal assistant,
+    data scientist), then the other roles round-robin.
+  - **5 more decoys** (same rule as section 2), one per role, demo roles first.
+  - Every row (old and new) reshuffled and renumbered; the sheet stays blinded. The key has a `batch` column
+    (`v1`, `ext_2026-12-06`).
+- Sheet now: 135 rows = 115 real + 20 decoys. Real by rank: 1: 29, 2: 19, 3: 23, 4: 22, 5: 22.
+- **Top-3 rule (fixed now):** if the precision of real links at **ranks 4–5** (both link types, 44 rows) is
+  **below 0.70**, the next release shows only the **top 3** skills per task group. It is void if the decoy rate is
+  above 0.20, like the other verdicts. `score_map_labels.py` reports it as `top3_rule`.
+
+Nothing in sections 1–2b changes the link rule or a threshold, whatever the result.

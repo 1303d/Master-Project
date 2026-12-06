@@ -1,0 +1,804 @@
+{
+ "plan": "reports/integration/shrinkage_plan.md (committed before this run)",
+ "report_only": true,
+ "variants": {
+  "a": "lift (current); support then lift",
+  "b": "hyper-lift, delta 0.99; support then score",
+  "c": "Gamma-Poisson shrinker EB05; score then support"
+ },
+ "results": {
+  "a": {
+   "median_top5_jaccard_all_groups": 0.725,
+   "units_all": 343,
+   "median_top5_jaccard_displayed": 0.6846,
+   "displayed_groups": 100,
+   "displayed_groups_with_link": 66,
+   "median_links_per_displayed_group": 1.0,
+   "links_total_full_data": 790,
+   "paraphrase_needed_only_jaccard_dev": 0.6067,
+   "paraphrase_pairs_nonempty": 176,
+   "onet_check": {
+    "links": 790,
+    "evaluable": 15,
+    "under_onet": 15,
+    "share_of_evaluable": 1.0,
+    "onet_level": "Essential 2.A.x.x / Transferable 2.B.x.x skills -> GWA 4.A.x.x.x (Skills to Work Activities, O*NET 31.0); the Skills-Task Library is not published as a file"
+   },
+   "coverage_drop_vs_a": 0.0,
+   "eligible": true
+  },
+  "b": {
+   "median_top5_jaccard_all_groups": 0.8438,
+   "units_all": 174,
+   "median_top5_jaccard_displayed": 0.625,
+   "displayed_groups": 100,
+   "displayed_groups_with_link": 37,
+   "median_links_per_displayed_group": 0.0,
+   "links_total_full_data": 254,
+   "paraphrase_needed_only_jaccard_dev": 0.5951,
+   "paraphrase_pairs_nonempty": 118,
+   "onet_check": {
+    "links": 254,
+    "evaluable": 2,
+    "under_onet": 2,
+    "share_of_evaluable": 1.0,
+    "onet_level": "Essential 2.A.x.x / Transferable 2.B.x.x skills -> GWA 4.A.x.x.x (Skills to Work Activities, O*NET 31.0); the Skills-Task Library is not published as a file"
+   },
+   "coverage_drop_vs_a": 0.4394,
+   "eligible": false
+  },
+  "c": {
+   "median_top5_jaccard_all_groups": 0.7708,
+   "units_all": 164,
+   "median_top5_jaccard_displayed": 0.5917,
+   "displayed_groups": 100,
+   "displayed_groups_with_link": 35,
+   "median_links_per_displayed_group": 0.0,
+   "links_total_full_data": 242,
+   "paraphrase_needed_only_jaccard_dev": 0.5863,
+   "paraphrase_pairs_nonempty": 113,
+   "onet_check": {
+    "links": 242,
+    "evaluable": 0,
+    "under_onet": 0,
+    "share_of_evaluable": null,
+    "onet_level": "Essential 2.A.x.x / Transferable 2.B.x.x skills -> GWA 4.A.x.x.x (Skills to Work Activities, O*NET 31.0); the Skills-Task Library is not published as a file"
+   },
+   "coverage_drop_vs_a": 0.4697,
+   "eligible": false
+  }
+ },
+ "decision_rule": "highest median top-5 Jaccard on displayed groups, provided displayed groups with >= 1 link drop by no more than 10% against (a); tie keeps (a); shipping also needs label-sheet precision (E16)",
+ "winner_provisional": "a",
+ "sanity": {
+  "a_all_groups": [
+   0.725,
+   0.725
+  ],
+  "a_equal_map_stability": true,
+  "a_paraphrase_needed_only_expected": 0.6067
+ },
+ "examples_demo_roles": {
+  "a": [
+   {
+    "role": "systems / network admin",
+    "task_group": "Set up computer systems, networks, or other information systems.",
+    "top5": [
+     {
+      "skill": "network design",
+      "support": 17,
+      "score": 4.06,
+      "scope": "all_roles"
+     },
+     {
+      "skill": "VPN",
+      "support": 15,
+      "score": 1.924,
+      "scope": "all_roles"
+     },
+     {
+      "skill": "LAN",
+      "support": 14,
+      "score": 2.938,
+      "scope": "all_roles"
+     },
+     {
+      "skill": "VMware",
+      "support": 14,
+      "score": 1.796,
+      "scope": "all_roles"
+     },
+     {
+      "skill": "WAN",
+      "support": 13,
+      "score": 3.602,
+      "scope": "all_roles"
+     }
+    ],
+    "entered_top5": [],
+    "left_top5": []
+   },
+   {
+    "role": "paralegal / legal assistant",
+    "task_group": "Prepare legal or regulatory documents.",
+    "top5": [
+     {
+      "skill": "legal research",
+      "support": 36,
+      "score": 1.497,
+      "scope": "all_roles"
+     },
+     {
+      "skill": "legal document drafting",
+      "support": 15,
+      "score": 2.679,
+      "scope": "all_roles"
+     },
+     {
+      "skill": "legal document preparation",
+      "support": 12,
+      "score": 3.367,
+      "scope": "all_roles"
+     },
+     {
+      "skill": "correspondence drafting",
+      "support": 10,
+      "score": 2.535,
+      "scope": "all_roles"
+     },
+     {
+      "skill": "contract drafting",
+      "support": 10,
+      "score": 1.827,
+      "scope": "all_roles"
+     }
+    ],
+    "entered_top5": [],
+    "left_top5": []
+   },
+   {
+    "role": "data scientist",
+    "task_group": "Analyze data to improve operations.",
+    "top5": [
+     {
+      "skill": "data analysis",
+      "support": 36,
+      "score": 1.637,
+      "scope": "all_roles"
+     },
+     {
+      "skill": "machine learning",
+      "support": 27,
+      "score": 1.332,
+      "scope": "all_roles"
+     },
+     {
+      "skill": "machine learning models",
+      "support": 12,
+      "score": 4.002,
+      "scope": "all_roles"
+     },
+     {
+      "skill": "predictive modeling",
+      "support": 11,
+      "score": 1.834,
+      "scope": "all_roles"
+     },
+     {
+      "skill": "statistical methods",
+      "support": 7,
+      "score": 2.132,
+      "scope": "all_roles"
+     }
+    ],
+    "entered_top5": [],
+    "left_top5": []
+   }
+  ],
+  "b": [
+   {
+    "role": "systems / network admin",
+    "task_group": "Set up computer systems, networks, or other information systems.",
+    "top5": [
+     {
+      "skill": "network design",
+      "support": 17,
+      "score": 1.889,
+      "scope": "all_roles"
+     },
+     {
+      "skill": "WAN",
+      "support": 13,
+      "score": 1.625,
+      "scope": "all_roles"
+     }
+    ],
+    "entered_top5": [],
+    "left_top5": [
+     {
+      "skill": "VPN",
+      "support": 15,
+      "score": 1.924,
+      "scope": "all_roles",
+      "why": "not shown: score > 1 on the full data but > 1 in fewer than 90% of the bootstraps",
+      "detail": [
+       {
+        "scope": "role",
+        "support": 10,
+        "score_full_data": 0.455,
+        "stable": false
+       },
+       {
+        "scope": "all_roles",
+        "support": 15,
+        "score_full_data": 1.071,
+        "stable": false
+       }
+      ]
+     },
+     {
+      "skill": "LAN",
+      "support": 14,
+      "score": 2.938,
+      "scope": "all_roles",
+      "why": "not shown: score > 1 on the full data but > 1 in fewer than 90% of the bootstraps",
+      "detail": [
+       {
+        "scope": "role",
+        "support": 13,
+        "score_full_data": 0.591,
+        "stable": false
+       },
+       {
+        "scope": "all_roles",
+        "support": 14,
+        "score_full_data": 1.4,
+        "stable": false
+       }
+      ]
+     },
+     {
+      "skill": "VMware",
+      "support": 14,
+      "score": 1.796,
+      "scope": "all_roles",
+      "why": "not shown: score <= 1 on the full data (small count shrunk below 1)",
+      "detail": [
+       {
+        "scope": "role",
+        "support": 10,
+        "score_full_data": 0.357,
+        "stable": false
+       },
+       {
+        "scope": "all_roles",
+        "support": 14,
+        "score_full_data": 1.0,
+        "stable": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "role": "paralegal / legal assistant",
+    "task_group": "Prepare legal or regulatory documents.",
+    "top5": [],
+    "entered_top5": [],
+    "left_top5": [
+     {
+      "skill": "legal research",
+      "support": 36,
+      "score": 1.497,
+      "scope": "all_roles",
+      "why": "not shown: score > 1 on the full data but > 1 in fewer than 90% of the bootstraps",
+      "detail": [
+       {
+        "scope": "role",
+        "support": 20,
+        "score_full_data": 0.408,
+        "stable": false
+       },
+       {
+        "scope": "all_roles",
+        "support": 36,
+        "score_full_data": 1.029,
+        "stable": false
+       }
+      ]
+     },
+     {
+      "skill": "legal document drafting",
+      "support": 15,
+      "score": 2.679,
+      "scope": "all_roles",
+      "why": "not shown: score > 1 on the full data but > 1 in fewer than 90% of the bootstraps",
+      "detail": [
+       {
+        "scope": "role",
+        "support": 12,
+        "score_full_data": 0.706,
+        "stable": false
+       },
+       {
+        "scope": "all_roles",
+        "support": 15,
+        "score_full_data": 1.364,
+        "stable": false
+       }
+      ]
+     },
+     {
+      "skill": "legal document preparation",
+      "support": 12,
+      "score": 3.367,
+      "scope": "all_roles",
+      "why": "not shown: score > 1 on the full data but > 1 in fewer than 90% of the bootstraps",
+      "detail": [
+       {
+        "scope": "role",
+        "support": 7,
+        "score_full_data": 0.467,
+        "stable": false
+       },
+       {
+        "scope": "all_roles",
+        "support": 12,
+        "score_full_data": 1.5,
+        "stable": false
+       }
+      ]
+     },
+     {
+      "skill": "correspondence drafting",
+      "support": 10,
+      "score": 2.535,
+      "scope": "all_roles",
+      "why": "not shown: score > 1 on the full data but > 1 in fewer than 90% of the bootstraps",
+      "detail": [
+       {
+        "scope": "role",
+        "support": 9,
+        "score_full_data": 0.45,
+        "stable": false
+       },
+       {
+        "scope": "all_roles",
+        "support": 10,
+        "score_full_data": 1.111,
+        "stable": false
+       }
+      ]
+     },
+     {
+      "skill": "contract drafting",
+      "support": 10,
+      "score": 1.827,
+      "scope": "all_roles",
+      "why": "not shown: score <= 1 on the full data (small count shrunk below 1)",
+      "detail": [
+       {
+        "scope": "role",
+        "support": 5,
+        "score_full_data": 0.556,
+        "stable": false
+       },
+       {
+        "scope": "all_roles",
+        "support": 10,
+        "score_full_data": 0.909,
+        "stable": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "role": "data scientist",
+    "task_group": "Analyze data to improve operations.",
+    "top5": [
+     {
+      "skill": "machine learning models",
+      "support": 12,
+      "score": 1.714,
+      "scope": "all_roles"
+     }
+    ],
+    "entered_top5": [],
+    "left_top5": [
+     {
+      "skill": "data analysis",
+      "support": 36,
+      "score": 1.637,
+      "scope": "all_roles",
+      "why": "not shown: score > 1 on the full data but > 1 in fewer than 90% of the bootstraps",
+      "detail": [
+       {
+        "scope": "role",
+        "support": 8,
+        "score_full_data": 0.296,
+        "stable": false
+       },
+       {
+        "scope": "all_roles",
+        "support": 36,
+        "score_full_data": 1.125,
+        "stable": false
+       }
+      ]
+     },
+     {
+      "skill": "machine learning",
+      "support": 27,
+      "score": 1.332,
+      "scope": "all_roles",
+      "why": "not shown: score <= 1 on the full data (small count shrunk below 1)",
+      "detail": [
+       {
+        "scope": "role",
+        "support": 12,
+        "score_full_data": 0.273,
+        "stable": false
+       },
+       {
+        "scope": "all_roles",
+        "support": 27,
+        "score_full_data": 0.9,
+        "stable": false
+       }
+      ]
+     },
+     {
+      "skill": "predictive modeling",
+      "support": 11,
+      "score": 1.834,
+      "scope": "all_roles",
+      "why": "not shown: score <= 1 on the full data (small count shrunk below 1)",
+      "detail": [
+       {
+        "scope": "role",
+        "support": 11,
+        "score_full_data": 0.478,
+        "stable": false
+       },
+       {
+        "scope": "all_roles",
+        "support": 11,
+        "score_full_data": 0.917,
+        "stable": false
+       }
+      ]
+     },
+     {
+      "skill": "statistical methods",
+      "support": 7,
+      "score": 2.132,
+      "scope": "all_roles",
+      "why": "not shown: score <= 1 on the full data (small count shrunk below 1)",
+      "detail": [
+       {
+        "scope": "role",
+        "support": 1,
+        "score_full_data": null,
+        "stable": null
+       },
+       {
+        "scope": "all_roles",
+        "support": 7,
+        "score_full_data": 0.875,
+        "stable": false
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "c": [
+   {
+    "role": "systems / network admin",
+    "task_group": "Set up computer systems, networks, or other information systems.",
+    "top5": [
+     {
+      "skill": "network design",
+      "support": 17,
+      "score": 2.258,
+      "scope": "all_roles"
+     },
+     {
+      "skill": "WAN",
+      "support": 13,
+      "score": 1.822,
+      "scope": "all_roles"
+     }
+    ],
+    "entered_top5": [],
+    "left_top5": [
+     {
+      "skill": "VPN",
+      "support": 15,
+      "score": 1.924,
+      "scope": "all_roles",
+      "why": "not shown: score > 1 on the full data but > 1 in fewer than 90% of the bootstraps",
+      "detail": [
+       {
+        "scope": "role",
+        "support": 10,
+        "score_full_data": 0.211,
+        "stable": false
+       },
+       {
+        "scope": "all_roles",
+        "support": 15,
+        "score_full_data": 1.081,
+        "stable": false
+       }
+      ]
+     },
+     {
+      "skill": "LAN",
+      "support": 14,
+      "score": 2.938,
+      "scope": "all_roles",
+      "why": "not shown: score > 1 on the full data but > 1 in fewer than 90% of the bootstraps",
+      "detail": [
+       {
+        "scope": "role",
+        "support": 13,
+        "score_full_data": 0.28,
+        "stable": false
+       },
+       {
+        "scope": "all_roles",
+        "support": 14,
+        "score_full_data": 1.572,
+        "stable": false
+       }
+      ]
+     },
+     {
+      "skill": "VMware",
+      "support": 14,
+      "score": 1.796,
+      "scope": "all_roles",
+      "why": "not shown: score <= 1 on the full data (small count shrunk below 1)",
+      "detail": [
+       {
+        "scope": "role",
+        "support": 10,
+        "score_full_data": 0.183,
+        "stable": false
+       },
+       {
+        "scope": "all_roles",
+        "support": 14,
+        "score_full_data": 0.98,
+        "stable": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "role": "paralegal / legal assistant",
+    "task_group": "Prepare legal or regulatory documents.",
+    "top5": [],
+    "entered_top5": [],
+    "left_top5": [
+     {
+      "skill": "legal research",
+      "support": 36,
+      "score": 1.497,
+      "scope": "all_roles",
+      "why": "not shown: score > 1 on the full data but > 1 in fewer than 90% of the bootstraps",
+      "detail": [
+       {
+        "scope": "role",
+        "support": 20,
+        "score_full_data": 0.314,
+        "stable": false
+       },
+       {
+        "scope": "all_roles",
+        "support": 36,
+        "score_full_data": 1.076,
+        "stable": false
+       }
+      ]
+     },
+     {
+      "skill": "legal document drafting",
+      "support": 15,
+      "score": 2.679,
+      "scope": "all_roles",
+      "why": "not shown: score > 1 on the full data but > 1 in fewer than 90% of the bootstraps",
+      "detail": [
+       {
+        "scope": "role",
+        "support": 12,
+        "score_full_data": 0.459,
+        "stable": false
+       },
+       {
+        "scope": "all_roles",
+        "support": 15,
+        "score_full_data": 1.485,
+        "stable": false
+       }
+      ]
+     },
+     {
+      "skill": "legal document preparation",
+      "support": 12,
+      "score": 3.367,
+      "scope": "all_roles",
+      "why": "not shown: score > 1 on the full data but > 1 in fewer than 90% of the bootstraps",
+      "detail": [
+       {
+        "scope": "role",
+        "support": 7,
+        "score_full_data": 0.285,
+        "stable": false
+       },
+       {
+        "scope": "all_roles",
+        "support": 12,
+        "score_full_data": 1.656,
+        "stable": false
+       }
+      ]
+     },
+     {
+      "skill": "correspondence drafting",
+      "support": 10,
+      "score": 2.535,
+      "scope": "all_roles",
+      "why": "not shown: score > 1 on the full data but > 1 in fewer than 90% of the bootstraps",
+      "detail": [
+       {
+        "scope": "role",
+        "support": 9,
+        "score_full_data": 0.298,
+        "stable": false
+       },
+       {
+        "scope": "all_roles",
+        "support": 10,
+        "score_full_data": 1.167,
+        "stable": false
+       }
+      ]
+     },
+     {
+      "skill": "contract drafting",
+      "support": 10,
+      "score": 1.827,
+      "scope": "all_roles",
+      "why": "not shown: score <= 1 on the full data (small count shrunk below 1)",
+      "detail": [
+       {
+        "scope": "role",
+        "support": 5,
+        "score_full_data": 0.267,
+        "stable": false
+       },
+       {
+        "scope": "all_roles",
+        "support": 10,
+        "score_full_data": 0.84,
+        "stable": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "role": "data scientist",
+    "task_group": "Analyze data to improve operations.",
+    "top5": [
+     {
+      "skill": "machine learning models",
+      "support": 12,
+      "score": 1.918,
+      "scope": "all_roles"
+     }
+    ],
+    "entered_top5": [],
+    "left_top5": [
+     {
+      "skill": "data analysis",
+      "support": 36,
+      "score": 1.637,
+      "scope": "all_roles",
+      "why": "not shown: score > 1 on the full data but > 1 in fewer than 90% of the bootstraps",
+      "detail": [
+       {
+        "scope": "role",
+        "support": 8,
+        "score_full_data": 0.159,
+        "stable": false
+       },
+       {
+        "scope": "all_roles",
+        "support": 36,
+        "score_full_data": 1.177,
+        "stable": false
+       }
+      ]
+     },
+     {
+      "skill": "machine learning",
+      "support": 27,
+      "score": 1.332,
+      "scope": "all_roles",
+      "why": "not shown: score <= 1 on the full data (small count shrunk below 1)",
+      "detail": [
+       {
+        "scope": "role",
+        "support": 12,
+        "score_full_data": 0.166,
+        "stable": false
+       },
+       {
+        "scope": "all_roles",
+        "support": 27,
+        "score_full_data": 0.895,
+        "stable": false
+       }
+      ]
+     },
+     {
+      "skill": "predictive modeling",
+      "support": 11,
+      "score": 1.834,
+      "scope": "all_roles",
+      "why": "not shown: score <= 1 on the full data (small count shrunk below 1)",
+      "detail": [
+       {
+        "scope": "role",
+        "support": 11,
+        "score_full_data": 0.251,
+        "stable": false
+       },
+       {
+        "scope": "all_roles",
+        "support": 11,
+        "score_full_data": 0.891,
+        "stable": false
+       }
+      ]
+     },
+     {
+      "skill": "statistical methods",
+      "support": 7,
+      "score": 2.132,
+      "scope": "all_roles",
+      "why": "not shown: score <= 1 on the full data (small count shrunk below 1)",
+      "detail": [
+       {
+        "scope": "role",
+        "support": 1,
+        "score_full_data": null,
+        "stable": null
+       },
+       {
+        "scope": "all_roles",
+        "support": 7,
+        "score_full_data": 0.757,
+        "stable": false
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "seconds": 680,
+ "summary": [
+  "Winner by the pre-set rule: (a) lift (current). (b) and (c) are not eligible: displayed groups with a link drop from 66 to 37 (b, -44%) and 35 (c, -47%); limit 10%.",
+  "Displayed-group stability is also lower: a 0.685, b 0.625, c 0.592. All-groups stability rises (b 0.844, c 0.771) only because far fewer, larger-count links remain (174 / 164 units vs 343).",
+  "Paraphrase Needed-only Jaccard (dev): a 0.607 (= serving check), b 0.595, c 0.586.",
+  "Why so strict: hyper-lift and EB05 are already conservative scores (a 99% quantile; a 5th-percentile bound). The committed rule also requires score > 1 in >= 90% of 200 bootstraps, so the uncertainty is counted twice. Not changed (plan fixed before results); a follow-up could test score > 1 without the bootstrap rule, as a new pre-registered variant.",
+  "Role-level links suffer most: within one role, E is large relative to N, so EB05 / hyper-lift fall below 1 (e.g. paralegal legal research: role support 20, EB05 0.31); only cross-role links survive.",
+  "O*NET check (substitute, GWA level): only 15 of 790 (a), 2 of 254 (b), 0 of 242 (c) links are evaluable (skill maps to an Essential/Transferable skill); all evaluable ones agree. Too few to say anything."
+ ]
+}

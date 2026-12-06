@@ -108,6 +108,27 @@ def test_seeded_role_pages_and_drafts_have_reasons_without_numbers(who, role_nam
                              for i in items), rid
 
 
+EMPTY_GROUP = "4.A.4.b.6.d"   # sysadmin: "Advise others on the design or use of technologies." (no linked skill)
+
+
+@needs_db
+def test_empty_needed_section_has_a_fixed_reason_without_numbers(who):
+    """v1.1.2: a chosen task group with no skill in "Needed for your tasks" gets the fixed sentence."""
+    out = []
+    for _ in range(2):
+        d = who["hm"].post("/requirements/suggest", json={"role_id": "systems-network-admin", "seniority": "all",
+                                                         "iwa_ids": [EMPTY_GROUP]}).json()["data"]
+        out.append(d)
+    d = out[0]
+    assert d["needed_for_tasks"] == [] and d["common_for_role"]
+    assert [(e["iwa_id"], e["reason"]) for e in d["needed_for_tasks_empty"]] == [(EMPTY_GROUP, reasons.needed_empty())]
+    assert not NUMBER.search(reasons.needed_empty())
+    assert out[0] == out[1]                                   # same request, same answer
+    d = who["hm"].post("/requirements/suggest", json={"role_id": "systems-network-admin", "seniority": "all",
+                                                      "iwa_ids": ["4.A.3.b.1.c", EMPTY_GROUP]}).json()["data"]
+    assert d["needed_for_tasks"] and [e["iwa_id"] for e in d["needed_for_tasks_empty"]] == [EMPTY_GROUP]
+
+
 @needs_db
 def test_reason_wording_follows_the_section(who):
     from app.main import repo

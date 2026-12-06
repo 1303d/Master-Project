@@ -24,7 +24,7 @@ from app import reasons, rules  # noqa: E402
 from app.repository import SQLiteRepository  # noqa: E402
 
 PENDING = "Pending"
-API_VERSION = "1.1.1"   # API contract version: docs/api/openapi_v1.json (tests/test_api_contract.py); bump on any change
+API_VERSION = "1.1.2"   # API contract version: docs/api/openapi_v1.json (tests/test_api_contract.py); bump on any change
 app = FastAPI(title="Taxonomy serving API", version=API_VERSION,
               description="Read side (taxonomy facts and statistics) and write side (demo app state, sample data). "
                           "Guide: docs/frontend_api_guide.md")
@@ -230,7 +230,8 @@ def org_standard_ids(request: Request | None) -> list[str]:
 @app.post("/requirements/suggest")
 def requirements_suggest(body: SuggestIn, r: SQLiteRepository = Depends(repo), request: Request = None):
     """Sections. Precedence (v1.1.0): a skill on the company standard list is shown only under company_standard;
-    it is left out of needed_for_tasks and common_for_role. company_standard in the body overrides the org's list."""
+    it is left out of needed_for_tasks and common_for_role. company_standard in the body overrides the org's list.
+    v1.1.2: needed_for_tasks_empty lists each chosen task group with no skill in needed_for_tasks, with a reason."""
     role = role_or_404(r, body.role_id)
     cfg = r.config
     rs = r.role_skill_stats(role.role_group, body.seniority)
@@ -262,6 +263,8 @@ def requirements_suggest(body: SuggestIn, r: SQLiteRepository = Depends(repo), r
                                 for x in common.itertuples()],
             "company_standard": [skill_item(r, s, reason=reasons.company_standard()) for s in std],
             "added_by_user": added,
+            "needed_for_tasks_empty": [{"iwa_id": g, "iwa": iw[g], "reason": reasons.needed_empty()}
+                                       for g in chosen if g in iw.index and g not in set(need.iwa_id)],
             "thresholds": {k: cfg[k] for k in ("common_share", "min_postings_cell", "link_min_support",
                                                "cross_role_min_role_postings")}}
     return env(r, data)
