@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ROLESMITH</title>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+        <svg width="32" height="42" viewBox="8 2 66 90" fill="none" role="img" aria-label="Rolesmith">
+        <defs>
+          <linearGradient id="rsg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#1C4E79"/>
+            <stop offset="45%" stop-color="#2B6CA3"/>
+            <stop offset="100%" stop-color="#E07A1F"/>
+          </linearGradient>
+        </defs>
+        <g stroke="url(#rsg)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 84V8"/>
+          <path d="M14 8h24a18 18 0 0 1 0 36H14"/>
+          <path d="M32 44l19 32"/>
+        </g>
+        <path d="M61 68c1.4 7.3 3.1 9 10.5 10.5-7.3 1.4-9 3.1-10.5 10.5-1.4-7.3-3.1-9-10.5-10.5 7.3-1.4 9-3.1 10.5-10.5z" fill="#F5C04A"/>
+      </svg>
+    </div>
+    <div class="who" id="who"></div>
+  </header>
+  <div class="gradbar"></div>
+  <main class="hero">
+    <p class="wordmark">Role<em>smith</em></p>
+    <h1>Forge roles from<br><b> work people actually do</b></h1>
+    <p class="lead typewriter">WORK IN · ROLE OUT</p>
+    <form class="startbox" id="start-form">
+        <input type="text" id="job-title" maxlength="60" autocomplete="off"
+               placeholder="Type a job title, e.g. Cloud Support Engineer">
+        <button type="submit" class="btn-forge">Create</button>
+      </form>
+      <a class="hr-cta" id="hr-cta" hidden></a>
+      <p class="mono-note">STRIKE · SHAPE · SEND</p>
+      <p class="form-msg" id="form-msg" role="alert"></p>
+  </main>
+  <section class="newsfeed">
+    <div class="news-head">
+      <h2>FROM FIELD</h2>
+      <span class="chip" id="news-chip"></span>
+    </div>
+    <div class="news">
+      <div class="news-track" id="news-track"></div>
+    </div>
+  </section>
+  <script src="js/data.js"></script>
+  <script src="js/usermenu.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
