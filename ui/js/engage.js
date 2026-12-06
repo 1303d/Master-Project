@@ -98,14 +98,14 @@ function internalView(role) {
   const said = (s) => intros.filter((x) => x.status === s).length;
   return `
     <div class="dash-head"><h2>${role.id} · ${esc(role.title)}</h2><span class="status s-${role.status.toLowerCase().replace(/ /g, '-')}">${role.status}</span></div>
-    <p class="lock-msg">Internal posting. Groups this small could identify people, so there are no charts or gender figures. Charts appear once the role goes external.</p>
+    <p class="lock-msg">Internal posting · no charts for small groups.</p>
     <div class="stats">
       ${tile('Internal applicants', e.applicants, 'sample data')}
       ${tile('Intros asked', intros.length, 'by the hiring manager')}
       ${tile('Agreed to talk', said('Agreed'), said('Declined') + ' declined')}
       ${tile('Outcome', role.status === 'Filled internally' ? 'Filled' : 'Open', role.status === 'Filled internally' ? 'inside, nothing went out' : 'still inside only')}
     </div>
-    <p class="muted-s">Intro numbers are real: they come from Rolesmith's own intro requests.</p>`;
+`;
 }
 
 const BACK = '<button type="button" class="back link-back" data-back="1">← All posted roles</button>';
@@ -122,8 +122,7 @@ function show(role, fromHistory) {
   const g = e.responded >= GENDER_MIN;
   const low = e.skills.filter((s) => s.share < 0.25);
   dash.innerHTML = BACK + `
-    <div class="dash-head"><h2>${role.id} · ${esc(role.title)}</h2><span class="status s-posted">Posted</span><span class="muted-s">since ${role.postedOn}</span></div>
-    <div class="notice">Sample data · in production these come from the job board and applicant tracking system.</div>
+    <div class="dash-head"><h2>${role.id} · ${esc(role.title)}</h2><span class="status s-posted">Posted</span><span class="muted-s">since ${role.postedOn}</span><span class="sample-chip">Sample data</span></div>
 
     <div class="stats">
       ${tile('Total applicants', e.applicants, e.views.toLocaleString('en-US') + ' views')}
@@ -141,7 +140,6 @@ function show(role, fromHistory) {
       <section class="panel-box chart-card">
         <h2 class="sec-label">Applicants by gender <small>self-reported · ${e.responded} of ${e.applicants} answered</small></h2>
         ${g ? segBar(e.gender, e.responded) : `<p class="muted-s">Fewer than ${GENDER_MIN} people answered, so no breakdown is shown.</p>`}
-        <p class="muted-s">Totals only. Never shown against a person, never used in screening.</p>
       </section>
       <section class="panel-box chart-card">
         <h2 class="sec-label">Hiring funnel</h2>
@@ -224,7 +222,7 @@ document.getElementById('find').addEventListener('submit', (event) => {
   const msg = document.getElementById('find-msg');
   const hits = search(text);
   msg.textContent = '';
-  if (!hits.length) { msg.textContent = 'No posted role matches that. Only roles HR approved and sent appear here.'; return; }
+  if (!hits.length) { msg.textContent = 'No posted role matches that.'; return; }
   if (hits.length === 1) show(hits[0]); else listResults(hits);
 });
 
@@ -251,4 +249,4 @@ document.getElementById('role-list').innerHTML = all.map((r) => `<option value="
 const start = new URLSearchParams(location.search).get('id');
 if (start && getRole(start)) show(getRole(start));
 else if (all.length) listResults(all);
-else document.getElementById('results').innerHTML = '<p class="muted-s">No role has been sent out yet. Approve one and send it from step 2.</p>';
+else document.getElementById('results').innerHTML = '<p class="muted-s">No posted roles yet.</p>';

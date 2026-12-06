@@ -9,9 +9,9 @@ let role = getRole(roleId);
 let pick = role ? role.postType || role.route || 'Both' : 'Both';
 
 const HOW = {
-  Internal: 'Employees only. Nothing goes outside.',
-  External: 'Straight to the market: the job posting goes public.',
-  Both: 'Employees first. If nobody inside takes it, you send it outside from here.'
+  Internal: 'Employees only.',
+  External: 'Public job posting.',
+  Both: 'Employees first, then outside.'
 };
 
 function render() {

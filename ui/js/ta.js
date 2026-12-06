@@ -23,9 +23,9 @@ if (!roleId) {
       <a class="job-card" href="ta.html?id=${r.id}">
         <div><b>${esc(r.title)}</b><span class="muted-s">${r.id}${r.offer ? ' · ' + esc(r.offer.loc) + ' · ' + esc(r.offer.type) : ''}</span></div>
         <span class="job-tag">${r.status === 'Posted internally' ? 'Employees only' : 'Open to all'}</span>
-      </a>`).join('') : '<p class="muted-s">No open roles right now. Roles appear here once HR sends them out.</p>'}`;
+      </a>`).join('') : '<p class="muted-s">No open roles right now.</p>'}`;
 } else if (!role || !isLive(role)) {
-  box.innerHTML = '<h1>This posting is not live</h1><p class="page-sub">It appears here once HR sends the approved role out.</p><a class="back" href="ta.html">← All open roles</a>';
+  box.innerHTML = '<h1>This posting is not live</h1><a class="back" href="ta.html">← All open roles</a>';
 } else {
   const items = getItems(role);
   const reqs = role.reqs || {};

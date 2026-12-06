@@ -51,8 +51,8 @@ function roleTab(items) {
       ${open ? `<tr class="open-row"><td colspan="4">
         ${msgs.map((m, i) => messageCard(m, 'Colleague ' + (i + 1))).join('')}
         <p class="muted-s">${ev.moments - msgs.length
-          ? `${msgs.length} messages shown. ${ev.moments - msgs.length} more come from people who opted out of being quoted: counted, never shown.`
-          : `All ${msgs.length} messages shown.`} Highlighted: the words that matched this requirement.</p>
+          ? `${ev.moments - msgs.length} more from people who opted out (counted, not shown).`
+          : ''}</p>
       </td></tr>` : ''}`;
   }).join('');
 
@@ -69,7 +69,6 @@ function roleTab(items) {
         <thead><tr><th>Requirement</th><th>Moments</th><th>People</th><th></th></tr></thead>
         <tbody>${coveredRows || '<tr><td colspan="4">No core requirement is recognised yet.</td></tr>'}</tbody>
       </table>
-      <p class="muted-s">People counts of 2 or fewer are thin: treat them as a signal, not proof.</p>
     </section>
 
     <section class="panel-box">
@@ -122,7 +121,7 @@ function peopleTab(items) {
       <button type="button" class="btn-mini" data-cand="${c.person.id}">${open ? 'Hide moments' : 'Read their moments'}</button>
       ${open ? msgs.map((m) => messageCard(m, c.label)).join('') : ''}
     </section>`;
-  }).join('') + `<p class="muted-s">Only people who opted in to internal staffing are listed. You learn a name only after HR asks them and they agree to talk.</p>`;
+  }).join('');
 }
 
 function render() {

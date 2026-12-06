@@ -134,8 +134,8 @@ function init() {
   const match = matchRole(role.title);
   document.getElementById('role-title').textContent = role.id + ' · ' + role.title;
   document.getElementById('match').textContent = match
-    ? `Tasks and skills taken from ${match.n_postings} ${match.role_group} postings (${match.sector}). Pick the experience, then keep, retag or remove each item.`
-    : 'No market data for this title yet. Add the tasks and skills by hand below.';
+    ? `From ${match.n_postings} ${match.role_group} postings.`
+    : 'No market data for this title yet. Add tasks and skills below.';
   document.getElementById('teaser').href = 'hm-evidence.html?id=' + roleId;
   document.getElementById('experience').value = (role.reqs && role.reqs.experience) || '';
   document.getElementById('education').value = (role.reqs && role.reqs.education) || '';

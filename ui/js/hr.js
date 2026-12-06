@@ -23,7 +23,7 @@ function render() {
       <td class="right">${r.status === 'Approved'
         ? `<a class="btn-mini" href="hr-send.html?id=${r.id}">Send it</a>`
         : `<a class="btn-mini" href="hr-review.html?id=${r.id}">Review</a>`}</td>
-    </tr>`).join('') || '<tr><td colspan="5" class="muted-s">Nothing waiting. Roles appear here when a hiring manager sends one.</td></tr>';
+    </tr>`).join('') || '<tr><td colspan="5" class="muted-s">Nothing waiting.</td></tr>';
 
   // HR may see names: HR is the one who contacts the person.
   document.getElementById('intro-count').textContent = '(' + q.intros.length + ')';

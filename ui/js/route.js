@@ -5,9 +5,9 @@ const roleId = new URLSearchParams(location.search).get('id');
 const role = getRole(roleId);
 
 const ROUTES = [
-  { key: 'Internal', title: 'Internal', text: 'Look inside first. HR contacts the people you asked about and arranges intros.' },
-  { key: 'External', title: 'External', text: 'Post the role. Once HR approves, the job posting goes live for applicants.' },
-  { key: 'Both', title: 'Both', text: 'Talk to internal people and post the role at the same time.' }
+  { key: 'Internal', title: 'Internal', text: 'Look inside first.' },
+  { key: 'External', title: 'External', text: 'Post the role publicly.' },
+  { key: 'Both', title: 'Both', text: 'Inside and outside together.' }
 ];
 
 let choice = role ? role.route || '' : '';
@@ -28,7 +28,7 @@ function renderIntros() {
     <h2 class="sec-label">Intro requests</h2>
     ${intros.length
       ? intros.map((x) => `<div class="extra"><span>${x.label} <span class="muted-s">· asked ${x.when}</span></span><span class="status ${introText(x).cls}">${introText(x).text}</span></div>`).join('')
-      : '<p class="muted-s">None yet. You can ask HR for an intro from step 2, People who show it.</p>'}`;
+      : '<p class="muted-s">None yet.</p>'}`;
 }
 
 document.getElementById('routes').addEventListener('click', (event) => {

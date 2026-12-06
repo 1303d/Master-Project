@@ -136,7 +136,7 @@ function isLive(role) {
 }
 
 function lockBanner(role) {
-  if (role.status === 'With HR') return 'Sent to HR on ' + role.sent + '. Read-only until HR responds. To change something, recall it from step 4.';
+  if (role.status === 'With HR') return 'Sent to HR on ' + role.sent + '. Read-only until HR responds.';
   return role.status + ' by HR. This role can no longer be edited.';
 }
 
