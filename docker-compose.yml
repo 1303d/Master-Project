@@ -1,0 +1,21 @@
+# Demo API in Docker (docs/demo_runbook.md). Free, local, no paid calls.
+#   docker compose up --build -d                              start (first build about 10 min, needs internet)
+#   docker compose exec api python scripts/reset_demo.py      reset the sample data
+#   docker compose down                                       stop (the app state stays on the volume)
+services:
+  api:
+    build:
+      context: .
+      target: demo
+    image: taxonomy-demo
+    ports:
+      - "127.0.0.1:${API_PORT:-8000}:8000"
+    environment:
+      # from your shell or a local .env next to this file (never committed); empty = the defaults below
+      APP_SESSION_SECRET: ${APP_SESSION_SECRET:-}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:5173,http://localhost:3000}
+    volumes:
+      - ./data/serving:/app/data/serving:ro
+      - app_state:/state
+volumes:
+  app_state:

@@ -1,6 +1,8 @@
 """The Workhuman demo story, end to end through the API (in-process TestClient). Free, local, sample data only.
 
   python scripts/demo_flow.py     # fresh seed in a temp file -> docs/api/demo_transcript.json (examples for the guide)
+  python scripts/demo_flow.py --url http://localhost:8000   # the same story over HTTP against a running API (for
+      example the Docker demo) right after a reset; compares with the committed transcript, writes nothing
 
 Used by tests/test_demo_flow.py (run twice on fresh seeds; same normalised transcript both times) and as the source of
 the examples in docs/frontend_api_guide.md. UUIDs and times are normalised to <uuid> and <time> in the transcript.
@@ -36,10 +38,14 @@ def normalise(x):
 
 
 class Flow:
-    def __init__(self):
-        from fastapi.testclient import TestClient
-        from app.main import app
-        self.c = {k: TestClient(app) for k in [*PERSONAS, "anon"]}
+    def __init__(self, base_url=None):
+        if base_url:                                     # a running API; one cookie jar per persona
+            import httpx
+            self.c = {k: httpx.Client(base_url=base_url, timeout=60) for k in [*PERSONAS, "anon"]}
+        else:
+            from fastapi.testclient import TestClient
+            from app.main import app
+            self.c = {k: TestClient(app) for k in [*PERSONAS, "anon"]}
         self.steps = []
 
     def call(self, step, persona, method, path, params=None, body=None, expect=200):
@@ -51,9 +57,9 @@ class Flow:
         return j
 
 
-def run() -> list[dict]:
-    """The demo story. APP_STATE_DB must point to a freshly seeded store."""
-    f = Flow()
+def run(base_url=None) -> list[dict]:
+    """The demo story. APP_STATE_DB (or the API at base_url) must hold a freshly seeded store."""
+    f = Flow(base_url)
     # 1. HM picks a persona
     f.call("1a list personas (no session needed)", "hm", "GET", "/personas")
     for k, uid in PERSONAS.items():
@@ -173,6 +179,15 @@ def numeric_fields(steps) -> dict:
 
 
 if __name__ == "__main__":
+    if len(sys.argv) == 3 and sys.argv[1] == "--url":
+        live = normalise(run(sys.argv[2]))
+        saved = json.loads((ROOT / "docs/api/demo_transcript.json").read_text(encoding="utf-8"))
+        same = live == saved
+        print(len(live), "calls; equal to docs/api/demo_transcript.json:", same)
+        if not same:
+            diff = [a["step"] for a, b in zip(live, saved) if a != b]
+            print("first differing steps:", diff[:5])
+        sys.exit(0 if same else 1)
     with tempfile.TemporaryDirectory() as d:
         steps = fresh_run(Path(d))
     out = ROOT / "docs/api/demo_transcript.json"

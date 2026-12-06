@@ -1,30 +1,24 @@
-# secrets: never in an image
-.env
-*.env
-!.env.example
-
-# git and editor files
-.git
-.claude/
-.vscode/
-.DS_Store
-
-# data and caches: too big, plugged in at run time
-data/raw/
-data/interim/
-data/processed/
-data/batch/
-cache/
-logs/
-
-# python leftovers
-__pycache__/
-*.pyc
-.venv/
-.pytest_cache/
-
-# history and reports, not needed to run
-old/
+# Allowlist: only code, config and the API docs go into an image. Everything else (data, caches, reports,
+# .env files, .git, local working folders) stays out, even when it sits untracked in your folder.
+# Changed from PR #1 (a blocklist) for the demo: see docs/docker_changes_for_priyanka.md.
+*
+!app/
+!src/
+!scripts/
+!config/
+!sql/
+!prompts/
+!tests/
 !old/src/
-notebooks/
-reports/
+!docs/api/
+!requirements.txt
+!pytest.ini
+
+# never, even inside the allowed folders
+**/.env
+**/*.env
+**/__pycache__
+**/*.pyc
+**/desktop.ini
+**/*.sqlite
+**/*.sqlite-*

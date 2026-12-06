@@ -1,16 +1,48 @@
 # Demo runbook (Friday 2026-12-11)
 
+**Check out the `demo-2026-12-11` tag** (step 0.1). That is the tested demo version.
+
 For: teammates who run the demo without Dhanush. Windows, PowerShell, from the repo folder. Free and local: no paid
-calls, no internet needed. API details: `docs/frontend_api_guide.md`. Each step below matches a step of
-`docs/api/demo_transcript.json` (step IDs in brackets).
+calls; after the first Docker build, no internet needed. API details: `docs/frontend_api_guide.md`. Each step below
+matches a step of `docs/api/demo_transcript.json` (step IDs in brackets).
 
-## 1. Start, check, reset, stop
+## 0. One-time setup on a new machine
 
-1. Start: `powershell -ExecutionPolicy Bypass -File scripts\run_demo.ps1`. Leave this window open.
+1. Get the code: `git clone https://github.com/1303d/Master-Project.git taxonomy-demo`, then `cd taxonomy-demo`,
+   then `git checkout demo-2026-12-11`.
+2. Get the data file. It is **not in git**, because it holds masked quotes from job postings.
+   - File: `serving_v1.sqlite` (80 MB), in the team's private Google Drive folder `taxonomy-share/demo-2026-12-11/`.
+   - Put it here: `data\serving\serving_v1.sqlite` in the repo folder. Create the `data\serving` folder first:
+     `mkdir data\serving`.
+   - Check it: `(Get-FileHash data\serving\serving_v1.sqlite).Hash` must be
+     `AFE3D09BE5E28EACC1F8C1039D48E29820745476B14AEBA7EF5E35B384FD34FB`.
+3. Install Docker Desktop and start it (whale icon in the taskbar says "running").
+4. Build once, **with internet**: `docker compose build` (about 15 min; it downloads Python packages and the small
+   embedding model into the image).
+
+## 1. Start, check, reset, stop (Docker)
+
+Warning: run these commands in the repo folder (the one with `docker-compose.yml`).
+
+1. Start: `docker compose up -d`. Wait about 30 s.
 2. Check that it is up: open <http://localhost:8000/docs>. The page must list the endpoints and show version 1.1.1.
-3. Before each rehearsal and before the real demo, reset the sample data (in a second window; the API can keep running):
-   `powershell -ExecutionPolicy Bypass -File scripts\reset_demo.ps1`. Then sign in again.
-4. Stop: press Ctrl+C in the window from step 1.
+   If not, read the log: `docker compose logs api`.
+3. Before each rehearsal and before the real demo, reset the sample data (the API can keep running):
+   `docker compose exec api python scripts/reset_demo.py`. Then sign in again.
+4. Stop: `docker compose down`. The sample data stays on the Docker volume. (`docker compose down -v` deletes it;
+   the next start seeds it again.)
+
+Settings (optional): `CORS_ORIGINS`, `APP_SESSION_SECRET` and `API_PORT` are read from your shell or from a `.env`
+file next to `docker-compose.yml` (never commit it). Without them: CORS allows `http://localhost:5173` and
+`http://localhost:3000`, port 8000, and a session secret is created once on the volume, so sign-ins survive a restart.
+
+**Fallback if Docker fails:** use Python 3.11 on Windows instead. Steps 0.1 and 0.2 still apply.
+1. `py -3.11 -m pip install -r requirements.txt`.
+2. Download the model once, with internet:
+   `py -3.11 -c "from sentence_transformers import SentenceTransformer as S; S('BAAI/bge-small-en-v1.5', revision='5c38ec7c405ec4b44b94cc5a9bb96e735b38267a')"`.
+3. Start: `powershell -ExecutionPolicy Bypass -File scripts\run_demo.ps1` (set `$env:TAXONOMY_PYTHON` to your
+   `python.exe` if it says "Python 3.11 not found"). Leave this window open.
+4. Reset: `powershell -ExecutionPolicy Bypass -File scripts\reset_demo.ps1`. Stop: Ctrl+C.
 
 ## 2. Click path (three demo roles)
 
@@ -46,11 +78,13 @@ Python, SQL. The seeded "Data Scientist (sample)" is waiting with HR (open it as
 
 | symptom | fix |
 |---|---|
-| Start fails: port 8000 in use | Another API is running. Close its window, or find it with `netstat -ano \| findstr :8000` and stop it with `Stop-Process -Id <PID>`. Or start on another port: `run_demo.ps1 -Port 8001` (point the frontend proxy to 8001). |
-| A screen shows 401 / "not signed in" | Pick the persona again. Sessions survive an API restart only when it was started with `run_demo.ps1`. |
-| Old drafts, no company standard list, or odd data | The demo store is stale: run `reset_demo.ps1`, then sign in again. |
-| Browser console shows a CORS error | Open the frontend on `localhost`, not `127.0.0.1`. If its port is not 5173 or 3000, stop the API, run `$env:CORS_ORIGINS = "http://localhost:<port>"`, and start again. A Vite proxy avoids CORS. |
-| `/docs` does not open | Check the start window for an error. "Python 3.11 not found": set `$env:TAXONOMY_PYTHON` to `python.exe`. |
+| Start fails: port 8000 in use ("port is already allocated") | Another API is running. Stop it (`docker compose down`, or Ctrl+C in a `run_demo.ps1` window), or find it with `netstat -ano \| findstr :8000` and stop it with `Stop-Process -Id <PID>`. Or use another port: `$env:API_PORT = "8001"; docker compose up -d` (fallback: `run_demo.ps1 -Port 8001`), and point the frontend proxy to 8001. |
+| Log says "STOP: ... serving_v1.sqlite not found" | Step 0.2 is missing: put the file in `data\serving\`, then `docker compose up -d` again. |
+| `docker compose` says it cannot connect / "error during connect" | Docker Desktop is not running: start it, wait for "running", try again. |
+| A screen shows 401 / "not signed in" | Pick the persona again. Sessions survive `docker compose restart` and a `run_demo.ps1` restart. |
+| Old drafts, no company standard list, or odd data | The demo store is stale: `docker compose exec api python scripts/reset_demo.py` (fallback: `reset_demo.ps1`), then sign in again. |
+| Browser console shows a CORS error | Open the frontend on `localhost`, not `127.0.0.1`. If its port is not 5173 or 3000: `$env:CORS_ORIGINS = "http://localhost:<port>"; docker compose up -d` (it recreates the container; the data stays). A Vite proxy avoids CORS. |
+| `/docs` does not open | `docker compose logs api` shows the error. Fallback: "Python 3.11 not found": set `$env:TAXONOMY_PYTHON` to `python.exe`. |
 
 **Fallback if the frontend fails:** run the same story from <http://localhost:8000/docs>. For each step, open the
 endpoint, click "Try it out", paste the body from the transcript step, and click "Execute". Start with `POST /session`
