@@ -46,6 +46,16 @@ def test_demo_story_outcomes(runs):
     assert [x["skill_id"] for x in sec["company_standard"]] == std
     assert not set(std) & {x["skill_id"] for x in sec["needed_for_tasks"] + sec["common_for_role"]}   # precedence
     assert sec["needed_for_tasks"][0]["reason"].startswith("Linked to your task group")
+    # v1.1.2 click path: every ticked task group has linked skills; one empty group is previewed, never ticked
+    from app import reasons
+    body = {x["step"]: x["body"] for x in runs[0]}
+    for k in ("2c skills in sections for the chosen task groups", "2d skills in sections: paralegal-legal-assistant",
+              "2e skills in sections: data-scientist"):
+        d = s[k]["data"]
+        assert d["needed_for_tasks_empty"] == [], k
+        assert {x["iwa_id"] for x in d["needed_for_tasks"]} == set(body[k]["iwa_ids"]), k
+    empty = s["2c-empty preview an unticked task group with no linked skill (empty-state sentence)"]["data"]
+    assert empty["needed_for_tasks"] == [] and [e["reason"] for e in empty["needed_for_tasks_empty"]] ==         [reasons.needed_empty()]
     created = s["3a create draft"]["data"]["items"]
     assert [(i["ref_id"], i["section"]) for i in created] == [(x, "company_standard") for x in std]
     assert [i["ref_id"] for i in items if i["section"] == "company_standard"] == std              # not removed

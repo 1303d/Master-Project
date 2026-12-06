@@ -38,7 +38,7 @@ def test_committed_spec_lists_every_demo_endpoint():
 def test_committed_spec_version_matches_the_code_version():
     from app.main import API_VERSION
     saved = json.loads(COMMITTED.read_text(encoding="utf-8"))
-    assert saved["info"]["version"] == API_VERSION == "1.1.1"
+    assert saved["info"]["version"] == API_VERSION == "1.1.2"
     item = saved["components"]["schemas"]["ItemIn"]["properties"]
     assert set(item["source"]["enum"]) == {"posting_data", "company_standard", "added_by_user"}
     assert "StandardsIn" in saved["components"]["schemas"]

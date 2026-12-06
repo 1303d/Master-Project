@@ -1,7 +1,15 @@
 # Frontend API guide (demo, Friday 2026-12-11)
 
-For: the React frontend. API contract **v1.1.1** (`docs/api/openapi_v1.json`; live docs at `/docs`).
+For: the React frontend. API contract **v1.1.2** (`docs/api/openapi_v1.json`; live docs at `/docs`).
 
+> **Changed in 1.1.2** (for Priyanka; additive, 1.1.1 requests still work):
+> - `POST /requirements/suggest` has a new list **`needed_for_tasks_empty`**: one entry per chosen task group with no
+>   skill in "Needed for your tasks" (`iwa_id`, `iwa`, `reason`). Show its `reason` in place of the skill list, with
+>   no "0 skills" count (section 4, rule 9).
+> - The role page shows **all** displayed task groups in the API's order. Do not re-sort them or cut them to a top N
+>   (section 4, rule 10).
+> - The demo story ticks only task groups with linked skills; one empty group is previewed once (section 5).
+>
 > **Changed in 1.1.1:** draft item input takes **`user_note`**; `reason` on input is a deprecated alias of it (marked
 > `deprecated` in the spec). Reason sentences have no section-name prefix (the screen shows the heading) and put task
 > group names in typographic quotes (“ ”).
@@ -139,6 +147,18 @@ Keep the `row_version` from the latest response.
      company standard.
    - Only the admin changes the list (`PUT /org/standards`). Changes apply to **new drafts only**; a draft keeps the
      list it got when it was created (also when it is saved again).
+9. **Empty "Needed for your tasks" (1.1.2).** Some task groups have no skill that stands out for them. For each
+   chosen group without one, `needed_for_tasks_empty` has an entry with a fixed `reason` (no numbers):
+   "No skill stands out for this task group specifically. The skills under “Also common for this role” cover it."
+   - Show that sentence in the "Needed for your tasks" section, under the group name (`iwa`), in place of the skill
+     list. Do not show a "0 skills" count or an empty list.
+   - When some chosen groups have skills and some do not, show the skills, then one sentence per empty group.
+   - The list is `[]` when every chosen group has skills (or no group is chosen).
+10. **All displayed task groups, in the API's order (1.1.2).** The role page shows every displayed group: each group
+    with `common: true`. If `common` is `"Pending"` (a role with too few postings; only contracts), display the groups
+    whose `share` is at least `data.common_share`, tagged "Pending" (do not show the number). Keep the API's order. Do
+    not re-sort and do not cut to a top N. Call `GET /roles/{id}/tasks` without `limit` (default 25; no role has more
+    than 10 displayed groups). Groups with `common: false` may follow, after the displayed ones.
 
 ## 5. The demo story, step by step
 
@@ -160,7 +180,7 @@ Personas: `u-hm` Hiring Manager (sample), `u-hr` HR Partner (sample), `u-ta` Tal
 - `GET /roles` → roles with `role_id`, `role_group`, `sector`, `n_postings` and seniority cells. Use `role_id` from here.
   It lists all 13 roles. The demo uses three: `systems-network-admin` (the main story), `paralegal-legal-assistant`
   and `data-scientist`. Keep contracts, compliance and security out of demo examples (thin or unstable pages; checklist E18).
-- `GET /roles/systems-network-admin/tasks?seniority=all&limit=5` → task groups (O*NET IWAs):
+- `GET /roles/systems-network-admin/tasks?seniority=all` → task groups (O*NET IWAs), 9 displayed:
   ```json
   {"provenance": "real_pipeline", "data": {"role_id": "systems-network-admin", "seniority": "all", "common_share": 0.25,
    "groups": [{"iwa_id": "4.A.3.b.1.c", "iwa": "Set up computer systems, networks, or other information systems.",
@@ -171,8 +191,8 @@ Personas: `u-hm` Hiring Manager (sample), `u-hr` HR Partner (sample), `u-ta` Tal
   ```
   Show `iwa` as the group name. Show up to 3 `representative_tasks[].wording` under it. Add the "common" tag and the
   `reason`. Do not show `share` or the counts.
-- The HM ticks task groups. Then `POST /requirements/suggest`
-  body `{"role_id": "systems-network-admin", "seniority": "all", "iwa_ids": ["4.A.3.b.1.c", "4.A.4.b.6.d", "4.A.3.b.1.d"]}` →
+- The HM ticks task groups 1, 3 and 4 of the page (all have linked skills). Then `POST /requirements/suggest`
+  body `{"role_id": "systems-network-admin", "seniority": "all", "iwa_ids": ["4.A.3.b.1.c", "4.A.3.b.1.d", "4.A.3.b.5.c"]}` →
   ```json
   {"provenance": "real_pipeline", "data": {"role_id": "systems-network-admin", "seniority": "all", "level": "role",
    "needed_for_tasks": [{"skill_id": "SKe037d2f03d", "name": "network design", "topic_membership": "core",
@@ -184,18 +204,27 @@ Personas: `u-hm` Hiring Manager (sample), `u-hr` HR Partner (sample), `u-ta` Tal
    "company_standard": [{"skill_id": "SK60c58ad2ef", "name": "communication", "topic_membership": "edge",
        "reason": "Your company asks for this skill in every requisition."}, "..."],
    "added_by_user": [],
+   "needed_for_tasks_empty": [],
    "thresholds": {"common_share": 0.25, "min_postings_cell": 30, "link_min_support": 5, "cross_role_min_role_postings": 3}}}
   ```
   Show the four sections in this order, with the labels from section 4, and each item's `reason`.
   `company_standard` is the org's list (section 4, rule 8). Without a session the API uses the sample org's list.
   `added_by_user` in the body (skill IDs) previews them with the reason "Added by you.".
+- Empty-state preview (transcript step "2c-empty"): group 2, "Advise others on the design or use of technologies."
+  (`4.A.4.b.6.d`), has no linked skill. It stays unticked; the demo opens it once alone to show the sentence:
+  ```json
+  {"data": {"needed_for_tasks": [], "common_for_role": ["... troubleshooting, collaboration, firewalls ..."],
+   "needed_for_tasks_empty": [{"iwa_id": "4.A.4.b.6.d", "iwa": "Advise others on the design or use of technologies.",
+     "reason": "No skill stands out for this task group specifically. The skills under “Also common for this role” cover it."}]}}
+  ```
 - The other two demo roles (transcript steps 2d and 2e), for a second and third role page:
   - `paralegal-legal-assistant` (207 postings), its top 2 groups "Prepare legal or regulatory documents." and "Discuss
     legal matters with clients, disputants, or legal professionals or staff.": needed "legal research", "legal document
     drafting", "contract drafting" (a normal paralegal skill; the demo avoids the contracts *role*, not the skill),
     all "across roles"; common "organization", "Microsoft Office".
-  - `data-scientist` (127 postings), groups "Analyze data to improve operations." and "Develop operational or technical
-    procedures or standards.": needed "data analysis", "machine learning" ("across roles"); common "Python", "SQL".
+  - `data-scientist` (127 postings), groups 1 and 3, "Analyze data to improve operations." and "Analyze scientific or
+    applied data using mathematical principles.": needed "model evaluation", "machine learning", "data analysis";
+    common "Python", "SQL".
 - Errors: 404 `unknown role_id`, 404 `no statistics for seniority '...'`.
 
 ### Step 3: create the draft [HM]

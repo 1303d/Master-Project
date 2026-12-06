@@ -1,4 +1,5 @@
-"""Reason text for role-page task groups, suggested skills and draft items (API v1.1.0; wording v1.1.1).
+"""Reason text for role-page task groups, suggested skills and draft items (API v1.1.0; wording v1.1.1;
+empty Needed section v1.1.2).
 The screen shows the section heading, so the sentences carry no section-name prefix. Task group names are in
 typographic quotes.
 
@@ -15,6 +16,8 @@ TEMPLATES = {
     "common_for_role": "Often asked for in {role} job postings.",
     "company_standard": "Your company asks for this skill in every requisition.",
     "added_by_user": "Added by you.",
+    "needed_empty": "No skill stands out for this task group specifically. "
+                    "The skills under “Also common for this role” cover it.",
 }
 
 
@@ -47,3 +50,8 @@ def company_standard() -> str:
 
 def added_by_user() -> str:
     return TEMPLATES["added_by_user"]
+
+
+def needed_empty() -> str:
+    """A chosen task group with no skill in "Needed for your tasks" (v1.1.2)."""
+    return TEMPLATES["needed_empty"]
