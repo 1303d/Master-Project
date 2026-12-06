@@ -35,9 +35,10 @@ def test_prompt_keeps_injection_guard_and_no_tasks_mapping():
 
 
 def test_prompt_examples_not_from_eval_postings():
-    post = Path(r"C:\master\data\batch\batch3s_2000.csv")
-    if not post.exists():
-        pytest.skip("posting file not on this machine")
+    import data_paths as DP
+    post = DP.BATCH_POSTINGS
+    if DP.missing_reason(post):
+        pytest.skip(DP.missing_reason(post))
     ex = re.findall(r'^\d+\. "([^"]+)"', PROMPT, re.M) + re.findall(r'\. "([^"]+)" ->', PROMPT)
     assert len(ex) >= 14
     eval_ids = set(pd.read_csv(ROOT / "data/task_extraction/eval_25.csv", dtype=str).posting_id)

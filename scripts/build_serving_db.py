@@ -25,6 +25,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "src"), str(ROOT / "scripts")]
+import data_paths as DP  # noqa: E402
 import requirements_tags as RT  # noqa: E402
 import task_taxonomy_slice as S  # noqa: E402
 from task_taxonomy import families as FA, full_v1 as FV, onet_map as O, role_links as RL  # noqa: E402
@@ -34,7 +35,7 @@ DATA = ROOT / "data/processed/tasks_v1"
 OUT = ROOT / "data/serving/serving_v1.sqlite"
 CONFIG = ROOT / "config/serving_v1.yaml"
 MEMBERSHIP = ROOT / "reports/stability/2026-11-27-membership/skill_topic_membership.csv"
-BATCH = Path(r"C:\master\data\batch\batch3s_2000.csv")
+BATCH = DP.BATCH_POSTINGS                    # env TAXONOMY_DATA_ROOT (src/data_paths.py)
 
 
 def sha(p):

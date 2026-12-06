@@ -478,7 +478,12 @@ def test_no_person_ref_or_unconsented_name_in_hm_hr_responses(who, store):
 # ---------------------------------------------------------------- rebuild isolation and latency
 def test_rebuilding_the_serving_db_does_not_touch_app_state(tmp_path, monkeypatch, store, r):
     import build_serving_db as B
+    import data_paths as DP
     import seed_sample_app
+    import task_taxonomy_slice as S
+    why = DP.missing_reason(B.BATCH, *S.SKILL_INPUTS.values())          # the rebuild reads local posting data
+    if why:
+        pytest.skip(why)
     assert "app_state" not in Path(B.__file__).read_text(encoding="utf-8").lower()
     assert state.DEFAULT_DB.parent != B.OUT.parent
     out = tmp_path / "serving" / "serving_v1.sqlite"
