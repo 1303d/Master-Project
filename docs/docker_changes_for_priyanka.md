@@ -35,7 +35,7 @@ Not changed: API behaviour, serving DB contents, display rules, thresholds, `req
 - Full suite inside the container (repo mounted, `C:\master\data` mounted read-only): 455 passed, 1 failed, 1 skipped,
   1 xfailed. The failure and the skip need posting files by a hard-coded Windows path (`C:\master\data\batch\...`);
   posting text is correctly not in the container. Host (Windows): 457 passed, 1 xfailed.
-- Fresh clone from GitHub, runbook only: build, start, `/docs` 1.1.1, reset, demo story: all OK. Details:
+- Fresh clone from GitHub, runbook only: build, start, `/docs` 1.1.2 (re-run 2026-12-06), reset, demo story: all OK. Details:
   `docs/releases/demo-2026-12-11.md`.
 
 ## Open points for you
