@@ -7,8 +7,8 @@ FROM python:3.11-slim AS base
 WORKDIR /app
 ENV PIP_NO_CACHE_DIR=1
 RUN pip install torch --index-url https://download.pytorch.org/whl/cpu
-COPY requirements.txt .
-RUN pip install -r requirements.txt pytest
+COPY requirements.txt config/docker_constraints.txt ./
+RUN pip install -r requirements.txt pytest -c docker_constraints.txt
 
 # ---- demo: the FastAPI backend, offline at run time ----
 FROM base AS demo

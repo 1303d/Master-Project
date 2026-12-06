@@ -22,6 +22,7 @@ Friday demo API runs on any machine with Docker, offline, with no paid calls.
 | `APP_SESSION_SECRET`, `CORS_ORIGINS`, `API_PORT` come from the environment (shell or a local `.env` next to the compose file) | Nothing is baked in. Without `APP_SESSION_SECRET`, the entrypoint creates one once on the volume (`scripts/session_secret.py`), so sign-ins survive `docker compose restart`. |
 | `.dockerignore` is now an **allowlist** (only `app/ src/ scripts/ config/ sql/ prompts/ tests/ old/src/ docs/api/`, `requirements.txt`, `pytest.ini`) | A blocklist misses new local folders (`data/serving`, `data/app_state` with the secret, `data/gold`, `data/eval`, `exports/`, teammates' copies). Checked: every file in the image is a git-tracked file. |
 | `sed` strips CR from the entrypoint in the image | A Windows clone (`core.autocrlf=true`) checks the script out with CRLF; `sh` would fail on it. |
+| `config/docker_constraints.txt` (pip `-c`): pandas 2.2.3, numpy 2.2.6 | Unpinned, the image got pandas 3.1.2; two pipeline tests failed with it (string dtype change). The pins are the versions the suite passes with on Windows. `requirements.txt` is unchanged. |
 | `scripts/demo_flow.py --url` (small addition) | Runs the demo story over HTTP against the container and compares it with the committed transcript. |
 
 Not changed: API behaviour, serving DB contents, display rules, thresholds, `requirements.txt`.
@@ -31,7 +32,11 @@ Not changed: API behaviour, serving DB contents, display rules, thresholds, `req
 - Image `taxonomy-demo`: 3.64 GB (torch CPU + the full `requirements.txt`; your pipeline image is about the same).
   No `.env`, keys, secrets, SQLite files or posting text inside (file list compared with `git ls-files`).
 - Demo story (42 calls) over HTTP against the container = `docs/api/demo_transcript.json`.
-- Full suite inside the container: see `docs/releases/demo-2026-12-11.md`.
+- Full suite inside the container (repo mounted, `C:\master\data` mounted read-only): 455 passed, 1 failed, 1 skipped,
+  1 xfailed. The failure and the skip need posting files by a hard-coded Windows path (`C:\master\data\batch\...`);
+  posting text is correctly not in the container. Host (Windows): 457 passed, 1 xfailed.
+- Fresh clone from GitHub, runbook only: build, start, `/docs` 1.1.1, reset, demo story: all OK. Details:
+  `docs/releases/demo-2026-12-11.md`.
 
 ## Open points for you
 
