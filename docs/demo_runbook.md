@@ -1,6 +1,10 @@
 # Demo runbook (Friday 2026-12-11)
 
-**Check out the `demo-2026-12-11` tag** (step 0.1). That is the tested demo version.
+**Demo with the UI: check out the branch `ui-integration`** (step 0.1). The tag `demo-2026-12-11` holds the tested
+API without the UI; use it only for the API-only fallback (section 3).
+
+**Use one browser on one laptop for the whole demo.** Hiring route, offer, experience and education are stored in
+the browser only (not in the API yet). Another browser or laptop does not see them.
 
 **Build the Docker image on the demo laptop before Dec 11.** The first build takes about 15 minutes and needs
 internet; the demo itself needs none.
@@ -12,7 +16,7 @@ matches a step of `docs/api/demo_transcript.json` (step IDs in brackets).
 ## 0. One-time setup on a new machine
 
 1. Get the code: `git clone https://github.com/1303d/Master-Project.git taxonomy-demo`, then `cd taxonomy-demo`,
-   then `git checkout demo-2026-12-11`.
+   then `git checkout ui-integration` (API-only fallback: `git checkout demo-2026-12-11`).
 2. Get the data file. It is **not in git**, because it holds masked quotes from job postings.
    - File: `serving_v1.sqlite` (80 MB), in the team's private Google Drive folder `taxonomy-share/demo-2026-12-11/`.
    - Put it here: `data\serving\serving_v1.sqlite` in the repo folder. Create the `data\serving` folder first:
@@ -27,14 +31,15 @@ matches a step of `docs/api/demo_transcript.json` (step IDs in brackets).
 
 Warning: run these commands in the repo folder (the one with `docker-compose.yml`).
 
-1. Start: `docker compose up -d`. Wait about 30 s. This starts the API and the UI.
-   The UI is at <http://localhost:3000> (open it on `localhost`, not `127.0.0.1`). Sign in by picking a persona.
-   The click path below works in the UI; `docs/ui_integration_notes.md` maps each step to a screen.
-2. Check that it is up: open <http://localhost:8000/docs>. The page must list the endpoints and show version 1.1.2.
+1. Start: `docker compose up -d`. Wait about 30 s. This one command starts the API and the UI.
+2. Check the API: open <http://localhost:8000/docs>. The page must list the endpoints and show version 1.1.2.
    If not, read the log: `docker compose logs api`.
-3. Before each rehearsal and before the real demo, reset the sample data (the API can keep running):
-   `docker compose exec api python scripts/reset_demo.py`. Then sign in again.
-4. Stop: `docker compose down`. The sample data stays on the Docker volume. (`docker compose down -v` deletes it;
+3. **Before each rehearsal and before the real demo, reset the sample data** (the API can keep running):
+   `docker compose exec api python scripts/reset_demo.py`. Without a reset, old drafts stay, and the candidate
+   labels do not start at Candidate A (a person keeps the label they got the first time).
+4. Open the UI: <http://localhost:3000>, on `localhost`, not `127.0.0.1`. In this browser, also clear the old browser
+   data once after a reset: press F12, open Console, run `localStorage.clear()`, and reload.
+5. Stop: `docker compose down`. The sample data stays on the Docker volume. (`docker compose down -v` deletes it;
    the next start seeds it again.)
 
 Settings (optional): `CORS_ORIGINS`, `APP_SESSION_SECRET` and `API_PORT` are read from your shell or from a `.env`
@@ -49,39 +54,53 @@ file next to `docker-compose.yml` (never commit it). Without them: CORS allows `
    `python.exe` if it says "Python 3.11 not found"). Leave this window open.
 4. Reset: `powershell -ExecutionPolicy Bypass -File scripts\reset_demo.ps1`. Stop: Ctrl+C.
 
-## 2. Click path (three demo roles)
+## 2. Click path through the UI (three demo roles)
 
-**A. Systems / network admin, the main story** (persona: Hiring Manager)
+The 17 steps match `python scripts/ui_e2e.py` (step numbers in brackets). That script runs this exact path in a
+browser, so it is the rehearsal check. To switch persona, click the avatar (top right) → Sign out, then pick the
+next persona.
 
-1. Pick the persona "Hiring Manager (sample)" [1a–1c]. Show the company standard list (5 communication skills) [1d].
-2. Open the role "systems / network admin" [2a, 2b]. The page lists 9 common task groups.
-   - First show the empty state once [2c-empty]: tick only group 2, "Advise others on the design or use of
-     technologies". "Needed for your tasks" shows the sentence "No skill stands out for this task group
-     specifically. The skills under “Also common for this role” cover it." Untick it again.
-   - Tick groups 1, 3 and 4: "Set up computer systems, networks, or other information systems", "Resolve computer
-     problems", "Maintain electronic, computer, or other technical equipment". All three have linked skills.
-3. Show the four sections [2c]. Needed for your tasks: network design, VPN, LAN, VMware. Also common for this role:
-   collaboration, firewalls. Company standard: communication and 4 more. Point at the reason line under each skill.
-4. Create the draft "Senior Systems Administrator" [3a]. The company standard skills are already in it. Save the
-   ticked items [3b].
-5. Search "ansible" and add Ansible; drop one skill [4a, 4b]. Ansible shows under "Added by you". The company
-   standard skills cannot be removed.
-6. Submit to HR [5a]. Switch to "HR Partner (sample)": open the draft and send it back with the note "Please confirm
-   the network skills." [5b, 5c]. Switch to the HM: resubmit [5d]. Switch to HR: approve, then send to TA [5e, 5f].
-   Show the full history [5g].
-7. Switch to "Talent Acquisition (sample)": the list and the short status history, without names or notes [6a, 6b].
-8. Switch to the HM: internal candidates (sample) [7a, 7b]. Send an intro request for Candidate A [8a].
-9. Switch to "Demo Admin (sample)", which simulates the employee: consent [8b, 8c]. Switch to the HM: Candidate A
-   now shows the name "Casey Everly (sample)" [8d, 8e].
-10. Optional: engagement panel for "Systems Administrator (sample)" (sample numbers) [E6].
+**A. Systems / network admin, the main story**
 
-**B. Paralegal / legal assistant** (HM) [2d]: open the role, tick groups 1 and 2 ("Prepare legal or regulatory
-documents.", "Discuss legal matters with clients, ..."); both have linked skills. Needed: legal research, legal document drafting, contract
-drafting. Common: organization, Microsoft Office. The seeded draft "Litigation Paralegal (sample)" is also there.
+1. Open <http://localhost:3000/signin.html> and pick "Hiring Manager (sample)" [1].
+2. On "My roles", type the title "Senior Systems Administrator". Leave "Role family: best match". Click Create [2].
+   Step 1 says "Role family: systems / network admin" and lists 9 task groups, in the API's order. The 5 company
+   standard skills have no Remove button.
+3. Empty state, once [3]: tick only group 2, "Advise others on the design or use of technologies". "Needed for your
+   tasks" shows the sentence "No skill stands out for this task group specifically. The skills under “Also common
+   for this role” cover it." There is no "0 skills" count. Untick it.
+4. Tick groups 1, 3 and 4: "Set up computer systems, networks, or other information systems", "Resolve computer
+   problems", "Maintain electronic, computer, or other technical equipment" [4]. Show the four sections:
+   - Needed for your tasks: network design, VPN, LAN, VMware, and more.
+   - Also common for this role: collaboration, firewalls.
+   - Company standard: communication and 4 more.
+   Point at the reason line under each skill. No percentages anywhere.
+5. Under "Added by you", search "ansible" and click Add for Ansible. Its reason is "Added by you.". Remove one
+   common skill (firewalls) [5].
+6. Click Continue (step 2, Evidence). Show the "Sample data" label. Open "People who show it": Candidate A, B, C,
+   with no names. Click "Ask for an intro" on Candidate A [6].
+7. Click Continue (step 3): pick "Both". Click Continue (step 4): Send to HR [7].
+8. Sign in as "HR Partner (sample)". Click Review. Type the note "Please confirm the network skills." Click
+   "Request changes" [8].
+9. Sign in as the HM. "My roles" shows "Changes requested" with a New chip. Open it. Step 4 shows HR's note. Click
+   "Send again" [9].
+10. Sign in as HR. Open Review. Show the "Candidates and intros" tab (sample). Back on "What was asked for", type the
+    offer location "Boston, MA". Click Approve, then Continue, then "Send it to TA" [10].
+11. Sign in as "Talent Acquisition (sample)". The role is listed. Open it: the status history has no names and no
+    notes [11].
+12. Sign in as "Demo Admin (sample)". The screen says it **simulates the employee**. Click Consent [12].
+13. Sign in as the HM. Open the role, then Evidence, then "People who show it". Candidate A now shows the name
+    "Parker Glenhart (sample)". B and C stay labelled [13].
+14. Sign in as TA. Click "Mark posted" [14].
+15. Optional: sign in as HR. Avatar → Content engagement → "Systems Administrator (sample)" (sample numbers) [15].
 
-**C. Data scientist** (HM) [2e]: open the role, tick groups 1 and 3 ("Analyze data to improve operations.",
-"Analyze scientific or applied data using mathematical principles."); both have linked skills. Group 2 has none:
-leave it unticked. Needed: model evaluation, machine learning, data analysis. Common: Python, SQL. The seeded "Data Scientist (sample)" is waiting with HR (open it as HR).
+**B. Paralegal / legal assistant** [16]: as the HM, create "Litigation Paralegal". Tick groups 1 and 2 ("Prepare
+legal or regulatory documents.", "Discuss legal matters with clients, ..."). Both have linked skills. Needed:
+legal research, legal document drafting, contract drafting. Common: organization, Microsoft Office.
+
+**C. Data scientist** [17]: as the HM, create "Data Scientist". Tick groups 1 and 3 ("Analyze data to improve
+operations.", "Analyze scientific or applied data using mathematical principles."). Both have linked skills.
+Group 2 has none: leave it unticked. Needed: model evaluation, machine learning, data analysis. Common: Python, SQL.
 
 ## 3. If something fails
 
@@ -90,13 +109,16 @@ leave it unticked. Needed: model evaluation, machine learning, data analysis. Co
 | Start fails: port 8000 in use ("port is already allocated") | Another API is running. Stop it (`docker compose down`, or Ctrl+C in a `run_demo.ps1` window), or find it with `netstat -ano \| findstr :8000` and stop it with `Stop-Process -Id <PID>`. Or use another port: `$env:API_PORT = "8001"; docker compose up -d` (fallback: `run_demo.ps1 -Port 8001`), and point the frontend proxy to 8001. |
 | Log says "STOP: ... serving_v1.sqlite not found" | Step 0.2 is missing: put the file in `data\serving\`, then `docker compose up -d` again. |
 | `docker compose` says it cannot connect / "error during connect" | Docker Desktop is not running: start it, wait for "running", try again. |
+| The UI says "Cannot reach the API" | `docker compose ps` must show `api` and `ui` running; open <http://localhost:8000/docs>. |
+| UI shows old route, offer or roles after a reset | Clear the browser data: F12 → Console → `localStorage.clear()`, reload. |
 | A screen shows 401 / "not signed in" | Pick the persona again. Sessions survive `docker compose restart` and a `run_demo.ps1` restart. |
 | Old drafts, no company standard list, or odd data | The demo store is stale: `docker compose exec api python scripts/reset_demo.py` (fallback: `reset_demo.ps1`), then sign in again. |
 | Browser console shows a CORS error | Open the frontend on `localhost`, not `127.0.0.1`. If its port is not 5173 or 3000: `$env:CORS_ORIGINS = "http://localhost:<port>"; docker compose up -d` (it recreates the container; the data stays). A Vite proxy avoids CORS. |
 | `/docs` does not open | `docker compose logs api` shows the error. Fallback: "Python 3.11 not found": set `$env:TAXONOMY_PYTHON` to `python.exe`. |
 
-**Fallback if the frontend fails:** run the same story from <http://localhost:8000/docs>. For each step, open the
-endpoint, click "Try it out", paste the body from the transcript step, and click "Execute". Start with `POST /session`
+**Fallback if the UI fails:** run the same story from <http://localhost:8000/docs>. For each step, open the
+endpoint, click "Try it out", paste the body from the matching step of `docs/api/demo_transcript.json`, and click
+"Execute". Start with `POST /session`
 `{"user_id": "u-hm"}`; the browser keeps the cookie. Switch persona with `POST /session` again (`u-hr`, `u-ta`,
 `u-admin`). The IDs come from the previous answers (for example `req_id` from "create draft").
 

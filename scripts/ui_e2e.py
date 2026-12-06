@@ -172,6 +172,7 @@ def run(ui, api):
             expect(page.locator(".cand").first).to_be_visible()
             labels = page.locator(".cand-name").all_inner_texts()
             assert all(re.fullmatch(r"Candidate [A-Z]", x) for x in labels), labels   # no names before consent
+            assert labels[0] == "Candidate A", labels   # after a reset, labels start at A (runbook section 1.3)
             st["cand"] = labels[0]                                                    # the API's first candidate
             with page.expect_response(lambda r: "/intro-requests" in r.url and r.request.method == "POST"):
                 page.click(f'[data-intro="{st["cand"]}"]')
