@@ -144,3 +144,25 @@ def test_blank_title_or_duty_is_rejected_not_matched(c):
     for body, path in (({"title": "   "}, "/roles/match"), ({"text": " " + chr(9) + chr(10) + " "}, "/tasks/match")):
         assert c.post(path, json=body).status_code == 422, path
     assert c.post("/roles/match", json={"title": " Data Scientist "}).status_code == 200
+
+
+@needs_db
+def test_title_below_scope_cutoff_is_not_covered_but_keeps_candidates(c):
+    """v1.2.0: covered = false below the fixed cut-off (TITLE_SCOPE_TAU, chosen on existing data, not the hard-case
+    suite); a fixed reason sentence without numbers; the top-3 candidates stay. Covered titles: reason is null."""
+    import re
+    from app import reasons
+    from app.main import TITLE_SCOPE_TAU
+    assert TITLE_SCOPE_TAU == 0.7953                     # reports/integration/title_scope_threshold.json; never re-tuned
+    j = c.post("/roles/match", json={"title": "Senior Data Engineer"}).json()
+    assert j["covered"] is True and j["reason"] is None and len(j["data"]) == 3
+    seen = []
+    for t in ("Pastry Chef", "Long-haul Truck Driver"):  # dev-style out-of-domain titles, not the suite's wording
+        j = c.post("/roles/match", json={"title": t}).json()
+        seen.append(j["covered"])
+        if not j["covered"]:
+            assert j["reason"] == reasons.title_not_covered() and not re.search(r"\d|%", j["reason"])
+            assert len(j["data"]) == 3 and all({"role_id", "score"} <= set(x) for x in j["data"])
+    assert False in seen
+    assert c.post("/roles/match", json={"title": "Pastry Chef"}).json() == \
+        c.post("/roles/match", json={"title": "Pastry Chef"}).json()

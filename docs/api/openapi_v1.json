@@ -450,7 +450,7 @@
  "info": {
   "description": "Read side (taxonomy facts and statistics) and write side (demo app state, sample data). Guide: docs/frontend_api_guide.md",
   "title": "Taxonomy serving API",
-  "version": "1.1.2"
+  "version": "1.2.0"
  },
  "openapi": "3.1.0",
  "paths": {
@@ -1124,6 +1124,7 @@
   },
   "/roles/match": {
    "post": {
+    "description": "Top 3 role families for a job title (data: scores are shares that sum to 1, best first).\nv1.2.0: covered = false when the title's best raw similarity to any known title is below a fixed cut-off; then\nreason is a fixed sentence (no numbers) and the UI shows the full role list. The 3 candidates are still returned.\ncovered = true: reason is null.",
     "operationId": "roles_match_roles_match_post",
     "requestBody": {
      "content": {

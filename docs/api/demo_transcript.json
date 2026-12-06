@@ -657,6 +657,74 @@
   }
  },
  {
+  "step": "2a-match title search: top 3 to pick from",
+  "persona": "hm",
+  "method": "POST",
+  "path": "/roles/match",
+  "params": null,
+  "body": {
+   "title": "Senior Systems Administrator"
+  },
+  "status": 200,
+  "response": {
+   "taxonomy_version": "v1",
+   "provenance": "real_pipeline",
+   "data": [
+    {
+     "role_id": "systems-network-admin",
+     "role_group": "systems / network admin",
+     "score": 0.9235,
+     "n_postings": 181
+    },
+    {
+     "role_id": "it-management-dba",
+     "role_group": "IT management / DBA",
+     "score": 0.0765,
+     "n_postings": 50
+    }
+   ],
+   "covered": true,
+   "reason": null
+  }
+ },
+ {
+  "step": "2a-not-covered title search: not covered, choose from the full list",
+  "persona": "hm",
+  "method": "POST",
+  "path": "/roles/match",
+  "params": null,
+  "body": {
+   "title": "Pastry Chef"
+  },
+  "status": 200,
+  "response": {
+   "taxonomy_version": "v1",
+   "provenance": "real_pipeline",
+   "data": [
+    {
+     "role_id": "support-help-desk",
+     "role_group": "support / help desk",
+     "score": 0.3192,
+     "n_postings": 167
+    },
+    {
+     "role_id": "ml-ai-engineer",
+     "role_group": "ML / AI engineer",
+     "score": 0.1603,
+     "n_postings": 100
+    },
+    {
+     "role_id": "cloud-devops-sre",
+     "role_group": "cloud / devops / SRE",
+     "score": 0.159,
+     "n_postings": 115
+    }
+   ],
+   "covered": false,
+   "reason": "This title isn't covered yet. Choose the closest role from the full list."
+  }
+ },
+ {
   "step": "2b role page: task groups",
   "persona": "hm",
   "method": "GET",

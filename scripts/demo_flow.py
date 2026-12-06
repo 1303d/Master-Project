@@ -71,6 +71,12 @@ def run(base_url=None) -> list[dict]:
     f.call("1d company standard list (any persona reads it; only admin changes it)", "hm", "GET", "/org/standards")
     # 2. role page: task groups and skills in their sections
     f.call("2a roles", "hm", "GET", "/roles")
+    # v1.2.0: the HM types the job title and picks a role family from the top 3 (the UI never auto-picks);
+    # a title below the scope cut-off gets covered = false and the full role list
+    f.call("2a-match title search: top 3 to pick from", "hm", "POST", "/roles/match",
+           body={"title": "Senior Systems Administrator"})
+    f.call("2a-not-covered title search: not covered, choose from the full list", "hm", "POST", "/roles/match",
+           body={"title": "Pastry Chef"})
     tasks = f.call("2b role page: task groups", "hm", "GET", "/roles/systems-network-admin/tasks",
                    params={"seniority": "all"})["data"]["groups"]
     # v1.1.2 click path: tick only task groups with linked skills (TICK, positions on the role page in the API's

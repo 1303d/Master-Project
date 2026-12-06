@@ -24,7 +24,7 @@ from app import reasons, rules  # noqa: E402
 from app.repository import SQLiteRepository  # noqa: E402
 
 PENDING = "Pending"
-API_VERSION = "1.1.2"   # API contract version: docs/api/openapi_v1.json (tests/test_api_contract.py); bump on any change
+API_VERSION = "1.2.0"   # API contract version: docs/api/openapi_v1.json (tests/test_api_contract.py); bump on any change
 app = FastAPI(title="Taxonomy serving API", version=API_VERSION,
               description="Read side (taxonomy facts and statistics) and write side (demo app state, sample data). "
                           "Guide: docs/frontend_api_guide.md")
@@ -149,10 +149,21 @@ class TitleIn(BaseModel):
     _not_blank = field_validator("title")(not_blank)
 
 
+# v1.2.0 "not covered" cut-off on the best raw title cosine: the 5th percentile of the in-scope leave-one-out scores,
+# rule fixed before computing (scripts/title_scope_threshold.py -> reports/integration/title_scope_threshold.json).
+# Chosen on existing data, never on tests/e2e/hard_cases.yaml. Do not re-tune.
+TITLE_SCOPE_TAU = 0.7953
+
+
 @app.post("/roles/match")
 def roles_match(body: TitleIn, r: SQLiteRepository = Depends(repo)):
+    """Top 3 role families for a job title (data: scores are shares that sum to 1, best first).
+    v1.2.0: covered = false when the title's best raw similarity to any known title is below a fixed cut-off; then
+    reason is a fixed sentence (no numbers) and the UI shows the full role list. The 3 candidates are still returned.
+    covered = true: reason is null."""
     keys, V = r.vectors("title")
     sim = V @ embed(body.title.strip().lower())
+    covered = bool(sim.max() >= TITLE_SCOPE_TAU)
     k = r.config["match_title_neighbours"]
     top = np.lexsort((np.arange(len(sim)), -sim))[:k]
     t = r.titles()
@@ -164,8 +175,9 @@ def roles_match(body: TitleIn, r: SQLiteRepository = Depends(repo)):
     tot = sum(score.values()) or 1.0
     ro = r.roles().set_index("role_group")
     best = sorted(score.items(), key=lambda kv: (-kv[1], kv[0]))[:3]
-    return env(r, [{"role_id": ro.role_id[g], "role_group": g, "score": round(s / tot, 4),
-                    "n_postings": int(ro.n_postings[g])} for g, s in best])
+    return {**env(r, [{"role_id": ro.role_id[g], "role_group": g, "score": round(s / tot, 4),
+                       "n_postings": int(ro.n_postings[g])} for g, s in best]),
+            "covered": covered, "reason": None if covered else reasons.title_not_covered()}
 
 
 class TaskIn(BaseModel):

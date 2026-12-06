@@ -1,5 +1,5 @@
 """Reason text for role-page task groups, suggested skills and draft items (API v1.1.0; wording v1.1.1;
-empty Needed section v1.1.2).
+empty Needed section v1.1.2; title not covered v1.2.0).
 The screen shows the section heading, so the sentences carry no section-name prefix. Task group names are in
 typographic quotes.
 
@@ -18,6 +18,7 @@ TEMPLATES = {
     "added_by_user": "Added by you.",
     "needed_empty": "No skill stands out for this task group specifically. "
                     "The skills under “Also common for this role” cover it.",
+    "title_not_covered": "This title isn't covered yet. Choose the closest role from the full list.",
 }
 
 
@@ -55,3 +56,8 @@ def added_by_user() -> str:
 def needed_empty() -> str:
     """A chosen task group with no skill in "Needed for your tasks" (v1.1.2)."""
     return TEMPLATES["needed_empty"]
+
+
+def title_not_covered() -> str:
+    """POST /roles/match when the title is below the scope cut-off (v1.2.0)."""
+    return TEMPLATES["title_not_covered"]

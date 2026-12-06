@@ -1,7 +1,17 @@
 # Frontend API guide (demo, Friday 2026-12-11)
 
-For: the React frontend. API contract **v1.1.2** (`docs/api/openapi_v1.json`; live docs at `/docs`).
+For: the React frontend. API contract **v1.2.0** (`docs/api/openapi_v1.json`; live docs at `/docs`).
 
+> **Changed in 1.2.0** (for Priyanka; additive, 1.1.x requests still work):
+> - `POST /roles/match` has two new top-level fields: **`covered`** (true/false) and **`reason`** (null when covered).
+>   `covered` is false when the title is far from every known job title (a fixed cut-off, chosen on existing data).
+>   Then `reason` is a fixed sentence with no numbers: "This title isn't covered yet. Choose the closest role from the
+>   full list." The candidates in `data` (up to 3) are still returned.
+> - Show the candidates for the HM to pick from; never pick the first one silently. When `covered` is false, show
+>   `reason` and the full role list (`GET /roles`). Always offer "None of these, choose from all roles" (section 4,
+>   rule 11).
+> - The demo story has two new steps: `2a-match` and `2a-not-covered` (section 5).
+>
 > **Changed in 1.1.2** (for Priyanka; additive, 1.1.1 requests still work):
 > - `POST /requirements/suggest` has a new list **`needed_for_tasks_empty`**: one entry per chosen task group with no
 >   skill in "Needed for your tasks" (`iwa_id`, `iwa`, `reason`). Show its `reason` in place of the skill list, with
@@ -160,6 +170,11 @@ Keep the `row_version` from the latest response.
     not re-sort and do not cut to a top N. Call `GET /roles/{id}/tasks` without `limit` (default 25; no role has more
     than 10 displayed groups). Groups with `common: false` may follow, after the displayed ones.
 
+11. **Title search (1.2.0).** `POST /roles/match` returns up to 3 candidate role families. Show them all for the HM to pick
+    from, with no score (scores are shares, not confidence). Never create a draft from the first one silently.
+    - `covered: false`: show `reason` as is, then the full list from `GET /roles` (13 role families).
+    - Both screens offer "None of these, choose from all roles".
+
 ## 5. The demo story, step by step
 
 Personas: `u-hm` Hiring Manager (sample), `u-hr` HR Partner (sample), `u-ta` Talent Acquisition (sample),
@@ -180,6 +195,16 @@ Personas: `u-hm` Hiring Manager (sample), `u-hr` HR Partner (sample), `u-ta` Tal
 - `GET /roles` → roles with `role_id`, `role_group`, `sector`, `n_postings` and seniority cells. Use `role_id` from here.
   It lists all 13 roles. The demo uses three: `systems-network-admin` (the main story), `paralegal-legal-assistant`
   and `data-scientist`. Keep contracts, compliance and security out of demo examples (thin or unstable pages; checklist E18).
+- Title search (1.2.0): `POST /roles/match` body `{"title": "Senior Systems Administrator"}` →
+  ```json
+  {"provenance": "real_pipeline", "data": [
+    {"role_id": "systems-network-admin", "role_group": "systems / network admin", "score": 0.9235, "n_postings": 181},
+    {"role_id": "it-management-dba", "role_group": "IT management / DBA", "score": 0.0765, "n_postings": 50}],
+   "covered": true, "reason": null}
+  ```
+  The HM picks one (rule 11). A title far from every known one (`{"title": "Pastry Chef"}`) →
+  `"covered": false, "reason": "This title isn't covered yet. Choose the closest role from the full list."`, with 3
+  candidates in `data`. Show the sentence and the full role list.
 - `GET /roles/systems-network-admin/tasks?seniority=all` → task groups (O*NET IWAs), 9 displayed:
   ```json
   {"provenance": "real_pipeline", "data": {"role_id": "systems-network-admin", "seniority": "all", "common_share": 0.25,
