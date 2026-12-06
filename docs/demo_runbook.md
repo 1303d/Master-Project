@@ -53,6 +53,7 @@ file next to `docker-compose.yml` (never commit it). Without them: CORS allows `
 3. Start: `powershell -ExecutionPolicy Bypass -File scripts\run_demo.ps1` (set `$env:TAXONOMY_PYTHON` to your
    `python.exe` if it says "Python 3.11 not found"). Leave this window open.
 4. Reset: `powershell -ExecutionPolicy Bypass -File scripts\reset_demo.ps1`. Stop: Ctrl+C.
+5. UI: in a second window, `py -3.11 -m http.server 3000 --directory ui`, then open <http://localhost:3000>.
 
 ## 2. Click path through the UI (three demo roles)
 
