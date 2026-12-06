@@ -2,6 +2,9 @@
 
 **Check out the `demo-2026-12-11` tag** (step 0.1). That is the tested demo version.
 
+**Build the Docker image on the demo laptop before Dec 11.** The first build takes about 15 minutes and needs
+internet; the demo itself needs none.
+
 For: teammates who run the demo without Dhanush. Windows, PowerShell, from the repo folder. Free and local: no paid
 calls; after the first Docker build, no internet needed. API details: `docs/frontend_api_guide.md`. Each step below
 matches a step of `docs/api/demo_transcript.json` (step IDs in brackets).
