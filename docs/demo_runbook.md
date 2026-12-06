@@ -134,3 +134,15 @@ endpoint, click "Try it out", paste the body from the matching step of `docs/api
   data scientist 0.73; all displayed groups 0.68). Contracts, compliance and security are not shown for that reason.
 - Task groups are O\*NET work activities. A few task groups can be mapped wrongly; none of them is shown on these
   role pages.
+- **Known limits from the hard-case suite** (`tests/e2e/hard_cases.yaml`, results
+  `reports/integration/hard_cases_results.json`; say them if asked, and stay on the click path):
+  - **Titles outside the 13 roles get a role anyway.** "Chef" or "Truck Driver" is matched to the closest covered
+    role family. There is no "not covered" answer yet (a fix is proposed, not shipped). Use only titles from the click path.
+  - **Vague titles** ("Analyst", "Consultant") are matched to one role family without asking. Pick the role family
+    by hand in "My roles" if a title is vague.
+  - **Niche titles:** the right role family is in the API's top 3 for 21 of 22 niche titles, but the UI takes only
+    the first one (18 of 22 right). Example: "SOC Analyst" becomes data analyst. Pick the role family by hand.
+  - **Duty text → task group** finds the right group in the top 3 for 5 of 11 written duties (known open bar, E10).
+    The UI does not use duty search.
+  - Messy input (typos, capitals, emojis, other languages, very long text, SQL or prompt-injection text) gives a
+    normal answer or a clear 422 error. There is no LLM in the request path, so prompt injection does nothing.

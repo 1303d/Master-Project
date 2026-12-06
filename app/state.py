@@ -33,8 +33,12 @@ def now() -> str:
 
 
 def connect(path: Path | str | None = None) -> sqlite3.Connection:
-    c = sqlite3.connect(path or db_path(), check_same_thread=False)  # one connection per request (FastAPI threadpool)
+    # one connection per request (FastAPI threadpool). Hard-case load test (20 users): "database is locked" 500s with the
+    # default 5 s wait and rollback journal. WAL lets readers and the writer run together; writers wait up to 30 s.
+    c = sqlite3.connect(path or db_path(), check_same_thread=False, timeout=30)
     c.row_factory = sqlite3.Row
+    c.execute("pragma busy_timeout = 30000")
+    c.execute("pragma journal_mode = wal")
     c.execute("pragma foreign_keys = on")
     return c
 

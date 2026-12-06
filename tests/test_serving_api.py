@@ -136,3 +136,11 @@ def test_latency(c):
     import serving_checks as SC
     res = SC.latency(c)
     assert res["pass"], res
+
+
+@needs_db
+def test_blank_title_or_duty_is_rejected_not_matched(c):
+    """Hard-case suite M05 (tests/e2e/hard_cases.yaml): only spaces = empty input -> 422, never a 5xx or a match."""
+    for body, path in (({"title": "   "}, "/roles/match"), ({"text": " " + chr(9) + chr(10) + " "}, "/tasks/match")):
+        assert c.post(path, json=body).status_code == 422, path
+    assert c.post("/roles/match", json={"title": " Data Scientist "}).status_code == 200

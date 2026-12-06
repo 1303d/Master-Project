@@ -1,0 +1,20 @@
+{
+ "rule": "tau = 0.05 quantile of in-scope leave-one-out best cosine",
+ "n_in": 1275,
+ "n_out": 1000,
+ "tau": 0.7953,
+ "in_scope_covered": 0.9498,
+ "out_of_scope_caught": 0.912,
+ "in_quantiles": {
+  "0.01": 0.7474,
+  "0.05": 0.7953,
+  "0.1": 0.8207,
+  "0.5": 0.895
+ },
+ "out_quantiles": {
+  "0.5": 0.7179,
+  "0.9": 0.7908,
+  "0.95": 0.8214,
+  "0.99": 0.8876
+ }
+}

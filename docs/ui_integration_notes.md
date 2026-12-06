@@ -118,3 +118,37 @@ It also checks these display rules:
 
 Results: `reports/integration/ui_e2e_results.json`. Screenshots: `reports/integration/ui_e2e/` (local only, not in git:
 role pages show real task wordings).
+
+## 7. Hard-case suite (2026-12-06)
+
+Cases and pass rules: `tests/e2e/hard_cases.yaml` (65 inputs, committed before the first run). Run it against any
+deployment with one command:
+
+    python scripts/hard_cases.py --api http://localhost:8000 --ui http://localhost:3000 --load-users 20 --load-seconds 300 --restart-cmd "docker compose restart api"
+
+Then reset the store: every run creates drafts.
+
+| category | API | UI |
+|---|---|---|
+| in-scope niche titles (right role in top 3) | 21 / 22 | 18 / 22 (the UI takes only the top match) |
+| ambiguous titles (candidates, not one confident match) | 7 / 8 | 0 / 8 (the UI makes a draft without asking) |
+| out-of-scope titles ("not covered") | 0 / 10 | 0 / 10 (always a forced role) |
+| messy input (no 5xx, sensible answer) | 14 / 14 (after the blank-input fix) | 11 / 11 |
+| duty paraphrases (right task group in top 3) | 5 / 11 | n/a (no duty input in the UI) |
+
+- **Latency:** p95 over all suite calls was 153 ms.
+- **Load:** 20 simulated users ran the demo story for 5 minutes. 741 stories completed and 20,774 requests were sent,
+  with 1 client timeout (0.005%) and p95 941 ms.
+- **Session:** the session survives `docker compose restart api`.
+
+**Fixed (with tests):**
+- A title or duty of only spaces now gets 422 (it used to match the empty string).
+- Concurrent writes failed with "database is locked" (9 errors of type 500 in the first load run). The app-state store
+  now uses WAL and a 30 s busy timeout (`app/state.py`).
+
+**Not changed (waiting for a decision):**
+- **Out-of-scope matching:** the proposed fix is a fixed cut-off on the raw best title similarity (τ = 0.795,
+  `scripts/title_scope_threshold.py`, chosen on existing data, not on this suite).
+- **UI:** show the top 3 role families to choose from, in place of taking the first one silently.
+- **`GET /requisitions`:** it does one lookup per row, so it slows down as the store grows (p95 9.4 s at about 740
+  drafts). This does not matter at demo size.

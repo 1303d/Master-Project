@@ -16,7 +16,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 from fastapi import Depends, FastAPI, HTTPException, Query, Request
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "src")]
@@ -137,8 +137,16 @@ def get_role_tasks(role_id: str, seniority: str = "all", limit: int = Query(25, 
     return env(r, {"role_id": role_id, "seniority": seniority, "common_share": r.config["common_share"], "groups": out})
 
 
+def not_blank(v: str) -> str:
+    """Hard-case suite M05: text of only spaces is empty input (422), not a match for ""."""
+    if not v.strip():
+        raise ValueError("must not be empty or only spaces")
+    return v
+
+
 class TitleIn(BaseModel):
     title: str = Field(min_length=1, max_length=200)
+    _not_blank = field_validator("title")(not_blank)
 
 
 @app.post("/roles/match")
@@ -162,6 +170,7 @@ def roles_match(body: TitleIn, r: SQLiteRepository = Depends(repo)):
 
 class TaskIn(BaseModel):
     text: str = Field(min_length=1, max_length=500)
+    _not_blank = field_validator("text")(not_blank)
     role_id: str | None = None
     limit: int = Field(5, ge=1, le=20)
 
