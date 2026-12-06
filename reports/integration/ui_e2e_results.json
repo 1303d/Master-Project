@@ -1,0 +1,124 @@
+[
+ {
+  "step": 1,
+  "name": "HM signs in (persona picker)",
+  "ok": true,
+  "error": null,
+  "screenshot": "01-hm-signs-in-persona-picker.png"
+ },
+ {
+  "step": 2,
+  "name": "HM creates the draft; role page lists all 9 displayed task groups in API order",
+  "ok": true,
+  "error": null,
+  "screenshot": "02-hm-creates-the-draft-role-page-lists-all-9-displayed-task-gr.png"
+ },
+ {
+  "step": 3,
+  "name": "Empty-state preview: tick only group 2, the API sentence replaces the skill list",
+  "ok": true,
+  "error": null,
+  "screenshot": "03-empty-state-preview-tick-only-group-2-the-api-sentence-repla.png"
+ },
+ {
+  "step": 4,
+  "name": "Tick groups 1, 3, 4: four sections with reasons (needed, common, company standard)",
+  "ok": true,
+  "error": null,
+  "screenshot": "04-tick-groups-1-3-4-four-sections-with-reasons-needed-common-c.png"
+ },
+ {
+  "step": 5,
+  "name": "Add Ansible (Added by you), drop one skill; company standard cannot be removed",
+  "ok": true,
+  "error": null,
+  "screenshot": "05-add-ansible-added-by-you-drop-one-skill-company-standard-can.png"
+ },
+ {
+  "step": 6,
+  "name": "Step 2: recognition and candidates (sample label, no names); intro request for the first candidate",
+  "ok": true,
+  "error": null,
+  "screenshot": "06-step-2-recognition-and-candidates-sample-label-no-names-intr.png"
+ },
+ {
+  "step": 7,
+  "name": "Steps 3-4: hiring route, then Send to HR",
+  "ok": true,
+  "error": null,
+  "screenshot": "07-steps-3-4-hiring-route-then-send-to-hr.png"
+ },
+ {
+  "step": 8,
+  "name": "HR reviews and sends it back with a note",
+  "ok": true,
+  "error": null,
+  "screenshot": "08-hr-reviews-and-sends-it-back-with-a-note.png"
+ },
+ {
+  "step": 9,
+  "name": "HM sees the note (Changes requested) and sends again",
+  "ok": true,
+  "error": null,
+  "screenshot": "09-hm-sees-the-note-changes-requested-and-sends-again.png"
+ },
+ {
+  "step": 10,
+  "name": "HR approves, then sends it to TA",
+  "ok": true,
+  "error": null,
+  "screenshot": "10-hr-approves-then-sends-it-to-ta.png"
+ },
+ {
+  "step": 11,
+  "name": "TA sees the role and the short status history (no names, no notes)",
+  "ok": true,
+  "error": null,
+  "screenshot": "11-ta-sees-the-role-and-the-short-status-history-no-names-no-no.png"
+ },
+ {
+  "step": 12,
+  "name": "Demo Admin consents for the employee (screen says simulated)",
+  "ok": true,
+  "error": null,
+  "screenshot": "12-demo-admin-consents-for-the-employee-screen-says-simulated.png"
+ },
+ {
+  "step": 13,
+  "name": "HM sees that candidate's name (sample), the others stay labelled",
+  "ok": true,
+  "error": null,
+  "screenshot": "13-hm-sees-that-candidate-s-name-sample-the-others-stay-labelle.png"
+ },
+ {
+  "step": 14,
+  "name": "TA marks it Posted",
+  "ok": true,
+  "error": null,
+  "screenshot": "14-ta-marks-it-posted.png"
+ },
+ {
+  "step": 15,
+  "name": "Optional: engagement panel (sample data label)",
+  "ok": true,
+  "error": null,
+  "screenshot": "15-optional-engagement-panel-sample-data-label.png"
+ },
+ {
+  "step": 16,
+  "name": "B. paralegal-legal-assistant: tick groups [1, 2], all have linked skills",
+  "ok": true,
+  "error": null,
+  "screenshot": "16-b-paralegal-legal-assistant-tick-groups-1-2-all-have-linked-.png"
+ },
+ {
+  "step": 17,
+  "name": "C. data-scientist: tick groups [1, 3], all have linked skills",
+  "ok": true,
+  "error": null,
+  "screenshot": "17-c-data-scientist-tick-groups-1-3-all-have-linked-skills.png"
+ },
+ {
+  "page_errors": []
+ }
+]

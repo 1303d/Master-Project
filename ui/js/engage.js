@@ -1,5 +1,5 @@
 // HR · Content engagement: pick a posted role by job ID or title, see how it is doing.
-if (user && user.role !== 'HR') window.location.replace('hm.html');
+if (user && user.role !== 'HR') window.location.replace(HOME_OF[user.role]);
 
 function esc(text) {
   return String(text).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));

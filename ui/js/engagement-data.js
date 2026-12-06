@@ -7,7 +7,7 @@ const SKILL_MENTIONS = { SK_S01: 0.71, SK_S02: 0.64, SK_S09: 0.38, SK_S10: 0.18,
 const GENDER_MIN = 10;   // fewer self-reported answers than this -> no breakdown is shown
 
 function engagementFor(role) {
-  const seed = Number(role.id.split('-')[1]) % 7;
+  const seed = [...String(role.id)].reduce((n, ch) => (n * 31 + ch.charCodeAt(0)) % 997, 7) % 7;   // any ID (API IDs are UUIDs)
   const inside = role.status === 'Posted internally' || role.status === 'Filled internally';
   const applicants = inside ? 7 + (seed % 3) : 42 + seed * 3;
   const views = inside ? 180 + seed * 12 : 1240 + seed * 85;

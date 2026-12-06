@@ -1,32 +1,77 @@
-const STORE_KEY = 'rs_roles';
+// All reads and writes of roles go through here (same function names as before; see ui/README.md section 5).
+// Since the API connection (docs/ui_integration_notes.md): requisitions, items, statuses, notes, recognition,
+// candidates and intros come from the API (CACHE, filled by boot() in api.js). Fields the API does not have yet
+// (hiring route, offer, experience, education, "seen" marks, skills the HM removed) stay in this browser
+// (localStorage 'rs_local', per requisition).
 
-function loadRoles() {
-  const saved = localStorage.getItem(STORE_KEY);
-  if (!saved) return SAMPLE_ROLES.slice();
-  // Fields added to the sample data later (like hrNote) fill in for older saved copies.
-  return JSON.parse(saved).map((r) => ({ ...(SAMPLE_ROLES.find((s) => s.id === r.id) || {}), ...r }));
+const LOCAL_KEY = 'rs_local';
+
+function localAll() {
+  return JSON.parse(localStorage.getItem(LOCAL_KEY) || '{}');
 }
 
-function saveRoles(roles) {
-  localStorage.setItem(STORE_KEY, JSON.stringify(roles));
+function localFor(id) {
+  return localAll()[id] || {};
+}
+
+function saveLocal(id, changes) {
+  const all = localAll();
+  all[id] = { ...(all[id] || {}), ...changes };
+  localStorage.setItem(LOCAL_KEY, JSON.stringify(all));
+}
+
+function day(iso) {
+  return iso ? new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) : '';
 }
 
 function today() {
-  return new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+  return day(new Date().toISOString());
 }
 
-function createRole(title, owner) {
-  const roles = loadRoles();
-  const numbers = roles.map((r) => Number(r.id.split('-')[1]));
-  const id = 'RS-' + (Math.max(1040, ...numbers) + 1);
-  const role = { id: id, title: titleCase(title), owner: owner, status: 'Draft', updated: today() };
-  roles.unshift(role);
-  saveRoles(roles);
-  return role;
+// Short form of a requisition ID for the screen (the full ID stays in links).
+function shortId(id) {
+  return /^[0-9a-f]{8}-/.test(id) ? 'RS-' + id.slice(0, 4).toUpperCase() : id;
+}
+
+function me() {
+  return JSON.parse(localStorage.getItem('rs_user') || 'null') || {};
+}
+
+// API requisition (+ its history) -> the UI's role object.
+function toRole(r) {
+  const h = CACHE.history[r.req_id] || [];
+  const last = h[h.length - 1];
+  const sends = h.filter((x) => x.to === 'With HR');
+  const sentBack = r.status === 'Draft' && last && last.from === 'With HR' && last.to === 'Draft';
+  const lastTo = (to) => { const x = h.filter((y) => y.to === to).pop(); return x ? day(x.at) : ''; };
+  const local = localFor(r.req_id);
+  return {
+    ...local,
+    id: r.req_id, title: r.title, roleId: r.role_id, seniority: r.seniority,
+    owner: r.owned_by_me ? me().name : (sends[0] && sends[0].by) || 'Hiring manager',
+    ownedByMe: r.owned_by_me,
+    status: sentBack ? 'Changes requested' : r.status,   // UI name for "sent back to Draft by HR, with a note"
+    apiStatus: r.status, rowVersion: r.row_version,
+    updated: day(r.updated_at), sent: lastTo('With HR'), reviewed: lastTo('Approved') || lastTo('Draft'),
+    postedOn: lastTo('Posted') || lastTo('Sent to TA') || lastTo('Filled internally'),
+    hrNote: sentBack ? last.note : local.hrNote,
+    hmNote: sends.length && sends[sends.length - 1].note ? sends[sends.length - 1].note : local.hmNote
+  };
+}
+
+function loadRoles() {
+  return CACHE.list.map(toRole);
 }
 
 function getRole(id) {
-  return loadRoles().find((r) => r.id === id);
+  const r = CACHE.list.find((x) => x.req_id === id);
+  return r ? toRole(r) : undefined;
+}
+
+// UI-only fields (route, offer, notes kept locally, seen marks). Statuses and items have their own calls below.
+function updateRole(id, changes) {
+  saveLocal(id, changes);
+  return getRole(id);
 }
 
 const ACRONYMS = ['AI', 'ML', 'BI', 'IT', 'QA', 'UX', 'UI', 'HR', 'SRE', 'ETL', 'SQL', 'AWS', 'GCP', 'DBA'];
@@ -43,96 +88,95 @@ function titleCase(text) {
     .join(' ');
 }
 
-function updateRole(id, changes) {
-    const roles = loadRoles();
-    const i = roles.findIndex((r) => r.id === id);
-    roles[i] = { ...roles[i], ...changes, updated: today() };
-    saveRoles(roles);
-    return roles[i];
-  }
-  
-  function matchRole(title) {
-    const norm = title.trim().toLowerCase().replace(/\s+/g, ' ');
-    return TITLE_TO_ROLE.find((r) => r.title_norm === norm);
-  }
-  
-  function wilson(k, n) {
-    const z = 1.96;
-    const p = k / n;
-    const denom = 1 + (z * z) / n;
-    const centre = (p + (z * z) / (2 * n)) / denom;
-    const half = (z * Math.sqrt((p * (1 - p)) / n + (z * z) / (4 * n * n))) / denom;
-    return [centre - half, centre + half];
-  }
+// ---------- API writes (async) ----------
 
-// ---------- Requirements (shared by every HM and HR page) ----------
+// The role family for a job title: POST /roles/match, best match first.
+async function matchRole(title) {
+  return (await api('POST', '/roles/match', { title: title })).data;
+}
 
-function defaultItems() {
-  const out = [];
-  ROLE_TASKS.forEach((t) => {
-    out.push({ id: t.task_id, kind: 'task', label: t.task_text, tag: t.score >= 0.7 ? 'Core' : 'Optional', source: 'market', score: t.score });
-  });
-  ROLE_SKILLS.filter((s) => s.share >= 0.25).forEach((s) => {
-    const kind = GENERIC_SKILLS.includes(s.display_label) ? 'soft' : s.kind;
-    const tag = kind !== 'soft' && s.share >= 0.5 ? 'Core' : 'Optional';
-    out.push({ id: s.canonical_skill_id, kind: kind, label: s.display_label, tag: tag, source: 'market', n: s.n_postings, N: s.n_role_postings });
-  });
+async function createRole(title, roleId) {
+  const r = (await api('POST', '/requisitions', { title: titleCase(title), role_id: roleId, seniority: 'all' })).data;
+  return r.req_id;
+}
+
+// Status moves: Draft -> With HR (HM), With HR -> Draft with a note / Approved / Filled internally (HR),
+// Approved -> Sent to TA (HR), Sent to TA -> Posted (TA).
+async function moveRole(id, to, note) {
+  const r = CACHE.list.find((x) => x.req_id === id);
+  const body = { to: to, row_version: r.row_version };
+  if (note) body.note = note;
+  return (await api('POST', '/requisitions/' + id + '/transitions', body)).data;
+}
+
+// Replace the draft's items (the company standard items always stay; the API adds them).
+async function saveItems(id, items) {
+  const r = CACHE.list.find((x) => x.req_id === id);
+  const out = (await api('PUT', '/requisitions/' + id + '/items', { row_version: r.row_version, items: items })).data;
+  r.row_version = out.row_version;
+  r.updated_at = out.updated_at;
+  CACHE.full[id] = out;
   return out;
 }
 
+// ---------- Requirements (shared by every HM and HR page) ----------
+
+const SECTION_LABEL = {
+  needed_for_tasks: 'Needed for your tasks', common_for_role: 'Also common for this role',
+  company_standard: 'Company standard', added_by_user: 'Added by you'
+};
+
+// The saved items of a requisition, in the API's order. There is no Core / Optional in the API: every item counts.
 function getItems(role) {
-  const saved = role.reqs && role.reqs.items && role.reqs.items.length ? role.reqs.items : null;
-  return saved || (matchRole(role.title) ? defaultItems() : []);
+  const full = CACHE.full[role.id];
+  return (full ? full.items : []).map((i) => ({
+    id: i.ref_id, kind: i.kind, label: i.name, section: i.section, source: i.source, reason: i.reason,
+    user_note: i.user_note, tag: 'Core'
+  }));
 }
 
 function coreItems(items) {
   return items.filter((it) => it.tag === 'Core');
 }
 
-// ---------- Recognition evidence (needs js/evidence-data.js) ----------
+// ---------- Recognition evidence and candidates (sample data from the API) ----------
+
+async function loadEvidence(id) {
+  const tries = [
+    api('GET', '/recognition/summary?req=' + encodeURIComponent(id)).then((j) => { CACHE.recog = j.data; }),
+    api('GET', '/candidates?req=' + encodeURIComponent(id)).then((j) => { CACHE.cands = j.data; })
+  ];
+  if (me().role === 'HM') {
+    tries.push(api('GET', '/intro-requests?req=' + encodeURIComponent(id)).then((j) => { CACHE.intros = j.data; }));
+  }
+  await Promise.all(tries.map((p) => p.catch((e) => console.warn(e))));
+}
 
 function evidenceFor(reqId) {
-  const people = PEOPLE.filter((p) => p.ev[reqId]);
-  return { people: people.length, moments: people.reduce((sum, p) => sum + p.ev[reqId][1], 0) };
+  const x = ((CACHE.recog && CACHE.recog.items) || []).find((i) => i.ref_id === reqId);
+  return x ? { people: x.people, moments: x.recognitions } : { people: 0, moments: 0 };
 }
 
-function messagesFor(reqId) {
-  const out = [];
-  PEOPLE.filter((p) => p.optIn).forEach((p) => {
-    ((CAND_MSGS[p.id] || {})[reqId] || []).forEach((m) => out.push({ ...m, personId: p.id }));
-  });
-  return out;
+function candidatesFor() {
+  return ((CACHE.cands && CACHE.cands.candidates) || []).map((c) => ({ ...c, label: c.candidate_label }));
 }
 
-function candidatesFor(items) {
-  const core = coreItems(items);
-  return PEOPLE
-    .filter((p) => p.optIn)
-    .map((p) => {
-      const shown = core.filter((it) => p.ev[it.id]);
-      const tasks = shown.filter((it) => it.kind === 'task').length;
-      return { person: p, shown: shown, tasks: tasks, skills: shown.length - tasks,
-               moments: shown.reduce((sum, it) => sum + p.ev[it.id][1], 0) };
-    })
-    // The rule: at least 3 core requirements, with at least one task AND one skill.
-    .filter((c) => c.shown.length >= MIN_CORE_FOR_CANDIDATE && c.tasks >= 1 && c.skills >= 1)
-    // Breadth first (more core requirements), then moments to break ties.
-    .sort((a, b) => b.shown.length - a.shown.length || b.moments - a.moments)
-    .map((c, i) => ({ ...c, label: 'Candidate ' + String.fromCharCode(65 + i) }));
+function sampleLabel() {
+  return (CACHE.cands && CACHE.cands.label) || (CACHE.recog && CACHE.recog.label) ||
+    'sample data: fictional people and numbers, not measured';
 }
 
-// After Send to HR the HM's pages are read-only until HR acts or the HM recalls it.
-// Every status from With HR onwards is out of the hiring manager's hands.
-const HR_STATUSES = ['With HR', 'Approved', 'Posted internally', 'Posted', 'Filled internally'];
+// After Send to HR the HM's pages are read-only until HR acts.
+const HR_STATUSES = ['With HR', 'Approved', 'Sent to TA', 'Posted', 'Filled internally'];
 // Statuses the hiring manager is told about (red count / New chip).
-const NEWS_STATUSES = ['Approved', 'Changes requested', 'Posted internally', 'Posted', 'Filled internally'];
+const NEWS_STATUSES = ['Approved', 'Changes requested', 'Sent to TA', 'Posted', 'Filled internally'];
 
 function isLocked(role) {
   return HR_STATUSES.includes(role.status);
 }
 
 function isLive(role) {
-  return role.status === 'Posted' || role.status === 'Posted internally';
+  return role.status === 'Posted';
 }
 
 function lockBanner(role) {
@@ -141,20 +185,13 @@ function lockBanner(role) {
 }
 
 // Notifications: a role is "new" when HR has acted on it and its owner has not opened it since.
-// `seen` remembers the status the HM last saw, so a later HR action makes it new again.
 function isNew(role) {
-  const statusNews = NEWS_STATUSES.includes(role.status) && role.seen !== role.status;
-  return statusNews || answeredUnseen(role);
+  return NEWS_STATUSES.includes(role.status) && role.seen !== role.status;
 }
 
 function markSeen(id) {
-  const roles = loadRoles();
-  const r = roles.find((x) => x.id === id);
-  if (r && isNew(r)) {
-    r.seen = r.status; // no date change: looking is not editing
-    (r.intros || []).forEach((x) => { if (x.status !== 'Requested') x.seen = true; });
-    saveRoles(roles);
-  }
+  const r = getRole(id);
+  if (r && isNew(r)) saveLocal(id, { seen: r.status });
 }
 
 function newCount(owner) {
@@ -162,37 +199,25 @@ function newCount(owner) {
 }
 
 function markAllSeen(owner) {
-  const roles = loadRoles();
-  roles.forEach((r) => {
-    if (r.owner === owner && isNew(r)) {
-      r.seen = r.status;
-      (r.intros || []).forEach((x) => { if (x.status !== 'Requested') x.seen = true; });
-    }
-  });
-  saveRoles(roles);
+  loadRoles().forEach((r) => { if (r.owner === owner && isNew(r)) saveLocal(r.id, { seen: r.status }); });
 }
 
-// ---------- Intro requests ----------
-// Requested (HM asks) -> Agreed or Declined (HR, after asking the person).
-// The HM sees a name only when the status is Agreed.
+// ---------- Intro requests (API: the HM asks; the employee consents, simulated by the Demo Admin persona) ----------
 function introText(intro) {
-  if (intro.status === 'Agreed') {
-    const p = PEOPLE.find((x) => x.id === intro.personId);
-    return { cls: 's-approved', text: 'Agreed to talk · ' + p.name + ', ' + p.team };
+  if (intro.status === 'consented') {
+    return { cls: 's-approved', text: 'Agreed to talk' + (intro.name ? ' · ' + intro.name : '') };
   }
-  if (intro.status === 'Declined') return { cls: 's-draft', text: 'Not available right now' };
-  return { cls: 's-with-hr', text: 'Intro requested · with HR' };
+  if (intro.status === 'declined') return { cls: 's-draft', text: 'Not available right now' };
+  if (intro.status === 'expired') return { cls: 's-draft', text: 'Expired' };
+  return { cls: 's-with-hr', text: 'Intro requested · waiting for the person' };
 }
 
-function answeredUnseen(role) {
-  return (role.intros || []).some((x) => x.status !== 'Requested' && !x.seen);
+function introsFor() {
+  return CACHE.intros || [];
 }
 
-// HR side: what is waiting for HR across all hiring managers.
+// HR side: what is waiting for HR. Intros are not HR's in the API (the employee answers).
 function hrQueue() {
   const roles = loadRoles();
-  return {
-    reviews: roles.filter((r) => r.status === 'With HR' || r.status === 'Approved'),
-    intros: roles.flatMap((r) => (r.intros || []).map((x, i) => ({ ...x, index: i, role: r }))).filter((x) => x.status === 'Requested')
-  };
+  return { reviews: roles.filter((r) => r.status === 'With HR' || r.status === 'Approved'), intros: [] };
 }

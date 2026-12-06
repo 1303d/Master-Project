@@ -1,5 +1,5 @@
-// Step 3 · Hiring route: Internal, External or Both. Saved as role.route.
-if (user && user.role !== 'HM') window.location.replace('hr.html');
+// Step 3 · Hiring route: Internal, External or Both. Saved as role.route in this browser (not in the API yet).
+if (user && user.role !== 'HM') window.location.replace(HOME_OF[user.role]);
 
 const roleId = new URLSearchParams(location.search).get('id');
 const role = getRole(roleId);
@@ -13,7 +13,7 @@ const ROUTES = [
 let choice = role ? role.route || '' : '';
 
 function renderRoutes() {
-  const cands = candidatesFor(getItems(role)).length;
+  const cands = candidatesFor().length;
   document.getElementById('routes').innerHTML = ROUTES.map((r) => `
     <button type="button" class="route ${choice === r.key ? 'on' : ''}" data-route="${r.key}" ${isLocked(role) ? 'disabled' : ''}>
       <b>${r.title}</b>
@@ -23,11 +23,11 @@ function renderRoutes() {
 }
 
 function renderIntros() {
-  const intros = role.intros || [];
+  const intros = introsFor();
   document.getElementById('intro-box').innerHTML = `
     <h2 class="sec-label">Intro requests</h2>
     ${intros.length
-      ? intros.map((x) => `<div class="extra"><span>${x.label} <span class="muted-s">· asked ${x.when}</span></span><span class="status ${introText(x).cls}">${introText(x).text}</span></div>`).join('')
+      ? intros.map((x) => `<div class="extra"><span>${x.candidate_label} <span class="muted-s">· asked ${day(x.created_at)}</span></span><span class="status ${introText(x).cls}">${introText(x).text}</span></div>`).join('')
       : '<p class="muted-s">None yet.</p>'}`;
 }
 
@@ -51,12 +51,14 @@ document.getElementById('next').addEventListener('click', () => {
 if (!role) {
   window.location.replace('hm.html');
 } else {
-  document.getElementById('role-title').textContent = role.id + ' · ' + role.title;
+  document.getElementById('role-title').textContent = shortId(role.id) + ' · ' + role.title;
   document.getElementById('back').href = 'hm-evidence.html?id=' + roleId;
   if (isLocked(role)) {
     document.getElementById('lock-msg').textContent = lockBanner(role);
     document.getElementById('lock-msg').hidden = false;
   }
-  renderRoutes();
-  renderIntros();
+  loadEvidence(roleId).then(() => {
+    renderRoutes();
+    renderIntros();
+  });
 }

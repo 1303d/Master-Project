@@ -9,24 +9,14 @@
     }
   
     const initials = me.name.split(' ').map((w) => w[0]).join('').slice(0, 2).toUpperCase();
-    const home = me.role === 'HM' ? 'hm.html' : 'hr.html';
-    const homeLabel = me.role === 'HM' ? 'My roles' : 'My reviews';
+    const home = HOME_OF[me.role] || 'index.html';
+    const homeLabel = { HM: 'My roles', HR: 'My reviews', TA: 'Roles to post', ADMIN: 'Simulated consent' }[me.role] || 'Home';
 
-    // Roles HR approved or sent back that the HM has not opened yet. Self-contained so it also
-    // works on the front page, which does not load store.js.
+    // Updates from the API cache (api.js): HM = roles HR acted on and not opened yet; HR = roles waiting for HR.
     let count = 0;
-    if (me.role === 'HM') {
-      const saved = localStorage.getItem('rs_roles');
-      const roles = saved ? JSON.parse(saved) : (typeof SAMPLE_ROLES !== 'undefined' ? SAMPLE_ROLES : []);
-      count = roles.filter((r) => r.owner === me.name && (
-        (['Approved', 'Changes requested', 'Posted internally', 'Posted', 'Filled internally'].includes(r.status) && r.seen !== r.status) ||
-        (r.intros || []).some((x) => x.status !== 'Requested' && !x.seen))).length;
-    } else if (me.role === 'HR') {
-      // HR: roles waiting for review + intro requests not yet answered.
-      const saved = localStorage.getItem('rs_roles');
-      const roles = saved ? JSON.parse(saved) : [];
-      count = roles.filter((r) => r.status === 'With HR' || r.status === 'Approved').length +
-        roles.reduce((n, r) => n + (r.intros || []).filter((x) => x.status === 'Requested').length, 0);
+    if (typeof loadRoles === 'function') {
+      if (me.role === 'HM') count = loadRoles().filter((r) => r.ownedByMe && isNew(r)).length;
+      else if (me.role === 'HR') count = hrQueue().reviews.length;
     }
     // Pages with the role sidebar already have "My roles" (and its count) there, so the
     // header menu then shows only the name and Sign out. Elsewhere My roles lives in the menu.
@@ -61,7 +51,8 @@
       if (event.key === 'Escape') setOpen(false);
     });
   
-    document.getElementById('signout').addEventListener('click', () => {
+    document.getElementById('signout').addEventListener('click', async () => {
+      try { await api('DELETE', '/session'); } catch (e) { /* signed out anyway */ }
       localStorage.removeItem('rs_user');
       window.location.href = 'signin.html';
     });

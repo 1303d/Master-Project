@@ -1,8 +1,7 @@
 // HR step 2 · Send it. Internal / External / Both, starting from what the HM asked for.
-//   Internal -> Posted internally (employees only)
-//   External -> Posted (public job posting)
-//   Both     -> Posted internally first; then "Filled inside" or "Not filled: post externally"
-if (user && user.role !== 'HR') window.location.replace('hm.html');
+// API: every choice moves Approved -> Sent to TA (the choice is kept in this browser; the API has no hiring route
+// yet). TA then marks it Posted. "Filled internally" (Approved -> Filled internally) needs a note.
+if (user && user.role !== 'HR') window.location.replace(HOME_OF[user.role]);
 
 const roleId = new URLSearchParams(location.search).get('id');
 let role = getRole(roleId);
@@ -33,23 +32,19 @@ function render() {
       </div>
       <div class="actions">
         <a class="btn-ghost" href="hr-review.html?id=${roleId}">← Back</a>
-        <button class="btn-forge" id="send-out">Send it</button>
+        <button class="btn-ghost" id="filled">Filled internally</button>
+        <button class="btn-forge" id="send-out">Send it to TA</button>
       </div>`;
     return;
   }
 
-  if (role.status === 'Posted internally') {
-    box.innerHTML = `<p class="lock-msg ok">Posted internally on ${role.postedOn}. ${link}</p>
-      ${role.postType === 'Both' ? `<section class="panel-box"><h2 class="sec-label">Did someone inside take it?</h2>
-        <div class="actions left">
-          <button class="btn-ghost" id="filled">Yes: mark filled internally</button>
-          <button class="btn-forge" id="go-external">No: post externally</button>
-        </div></section>` : `<section class="panel-box"><div class="actions left"><button class="btn-ghost" id="filled">Mark filled internally</button></div></section>`}`;
+  if (role.status === 'Sent to TA') {
+    box.innerHTML = `<p class="lock-msg ok">Sent to talent acquisition on ${role.postedOn} (${esc(role.postType || 'route not chosen')}). TA posts it.</p>`;
     return;
   }
 
   if (role.status === 'Posted') {
-    box.innerHTML = `<p class="lock-msg ok">Posted externally on ${role.postedOn}${role.postType === 'Both' ? ', after going inside first' : ''}. ${link}</p>`;
+    box.innerHTML = `<p class="lock-msg ok">Posted on ${role.postedOn}. ${link}</p>`;
     return;
   }
 
@@ -60,20 +55,24 @@ function esc(text) {
   return String(text).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 }
 
-document.getElementById('board').addEventListener('click', (event) => {
-  const t = event.target.closest('[data-pick], #send-out, #filled, #go-external');
+document.getElementById('board').addEventListener('click', async (event) => {
+  const t = event.target.closest('[data-pick], #send-out, #filled');
   if (!t) return;
   if (t.dataset.pick) { pick = t.dataset.pick; render(); return; }
-  if (t.id === 'send-out') {
-    role = updateRole(roleId, { postType: pick, status: pick === 'External' ? 'Posted' : 'Posted internally', postedOn: today() });
+  try {
+    if (t.id === 'send-out') {
+      updateRole(roleId, { postType: pick });
+      await moveRole(roleId, 'Sent to TA');
+    }
+    if (t.id === 'filled') await moveRole(roleId, 'Filled internally', 'Filled internally (marked by HR).');
+    location.reload();
+  } catch (e) {
+    showApiError(e);
   }
-  if (t.id === 'filled') role = updateRole(roleId, { status: 'Filled internally', postedOn: today() });
-  if (t.id === 'go-external') role = updateRole(roleId, { status: 'Posted', postedOn: today() });
-  render();
 });
 
 if (!role) window.location.replace('hr.html');
 else {
-  document.getElementById('role-title').textContent = role.id + ' · ' + role.title;
+  document.getElementById('role-title').textContent = shortId(role.id) + ' · ' + role.title;
   render();
 }

@@ -27,7 +27,9 @@ matches a step of `docs/api/demo_transcript.json` (step IDs in brackets).
 
 Warning: run these commands in the repo folder (the one with `docker-compose.yml`).
 
-1. Start: `docker compose up -d`. Wait about 30 s.
+1. Start: `docker compose up -d`. Wait about 30 s. This starts the API and the UI.
+   The UI is at <http://localhost:3000> (open it on `localhost`, not `127.0.0.1`). Sign in by picking a persona.
+   The click path below works in the UI; `docs/ui_integration_notes.md` maps each step to a screen.
 2. Check that it is up: open <http://localhost:8000/docs>. The page must list the endpoints and show version 1.1.2.
    If not, read the log: `docker compose logs api`.
 3. Before each rehearsal and before the real demo, reset the sample data (the API can keep running):

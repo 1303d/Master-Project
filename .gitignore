@@ -109,3 +109,6 @@ data/serving/
 
 # App state (write side; demo SQLite, sample data only). Never committed.
 data/app_state/
+
+# UI e2e screenshots: role pages show real task wordings (local only)
+reports/integration/ui_e2e/

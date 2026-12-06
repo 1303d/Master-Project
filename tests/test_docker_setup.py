@@ -36,3 +36,12 @@ def test_entrypoint_hides_api_keys_and_migrates_before_start():
     order = [sh.index(s) for s in ("unset ANTHROPIC_API_KEY", "session_secret.py", "migrate_app.py",
                                    "seed_sample_app.py", "uvicorn")]
     assert order == sorted(order)
+
+
+def test_compose_serves_the_ui_and_allows_it_through_cors():
+    dc = (ROOT / "docker-compose.yml").read_text(encoding="utf-8")
+    ui = dc[dc.index("  ui:"):]
+    assert '"127.0.0.1:${UI_PORT:-3000}:3000"' in ui and "./ui:/ui:ro" in ui and "http.server" in ui
+    assert "CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000" in dc
+    js = (ROOT / "ui/js/api.js").read_text(encoding="utf-8")
+    assert "credentials: 'include'" in js and "'http://localhost:8000'" in js

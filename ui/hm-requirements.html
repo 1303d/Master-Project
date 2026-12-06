@@ -41,7 +41,7 @@
     </aside>
 
     <main class="work" id="board">
-      <span class="step-tag">Step 1 of 4 <span class="sample-chip">Sample data</span></span>
+      <span class="step-tag">Step 1 of 4</span>
       <h1>Role Requirements</h1>
       <p class="role-line" id="role-title"></p>
       <p class="page-sub" id="match"></p>
@@ -75,8 +75,11 @@
       <div class="stats stats-3" id="stats"></div>
       <a class="teaser" id="teaser">See who inside already does this work → Evidence</a>
 
-      <section class="panel-box" id="sec-task"></section>
-      <section class="panel-box" id="sec-skill"></section>
+      <section class="panel-box" id="sec-groups"></section>
+      <section class="panel-box" id="sec-needed_for_tasks"></section>
+      <section class="panel-box" id="sec-common_for_role"></section>
+      <section class="panel-box" id="sec-company_standard"></section>
+      <section class="panel-box" id="sec-added_by_user"></section>
 
       <div class="actions">
         <button class="btn-ghost" id="save">Save draft</button>
@@ -86,11 +89,7 @@
     </main>
   </div>
   <script src="js/data.js"></script>
-  <script src="js/evidence-data.js"></script>
-  <script src="js/store.js"></script>
-  <script src="js/session.js"></script>
-  <script src="js/usermenu.js"></script>
-  <script src="js/stepper.js"></script>
-  <script src="js/req.js"></script>
+  <script src="js/api.js"></script>
+  <script>boot(['js/store.js', 'js/session.js', 'js/usermenu.js', 'js/stepper.js', 'js/req.js']);</script>
 </body>
 </html>

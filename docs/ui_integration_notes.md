@@ -1,0 +1,120 @@
+# UI ↔ API integration notes (for Priyanka)
+
+Branch `ui-integration`, made from tag `demo-2026-12-11` (API 1.1.2), with `ui/` from your branch `feature/ui`
+(`0e8f2b5`). Nothing is merged, and nothing was pushed to your branches. Run it with
+`docker compose up -d`: the API is at <http://localhost:8000>, and the UI is at <http://localhost:3000>.
+
+## 1. Why the changes
+
+Before, every screen ran on sample data in `localStorage`, and nothing called the API (your README, section 5).
+For the Dec 11 demo, the screens now read and write through the API. I kept your page design, CSS, page names and
+`store.js` function names. Where the API has no field yet, the value stays in the browser and is listed in section 4.
+
+The API display rules (`docs/frontend_api_guide.md` section 4) changed these parts of your design:
+- **Step 1:** there are no percentages, 95% intervals or share bars. The HM ticks **task groups**. Skills then show in
+  four sections (Needed for your tasks · Also common for this role · Company standard · Added by you), each with
+  its reason sentence.
+- **Core / Optional:** removed from step 1, because the API does not store it. Every saved item counts.
+- **Sign-in:** a persona picker (`GET /personas`, `POST /session`) replaces the email and password.
+- **Intro consent:** the employee answers (simulated by the Demo Admin persona), not HR. HR's "They agreed /
+  They declined" buttons are gone.
+
+## 2. Call map (screen → endpoint, before → now)
+
+| screen | file | before | now |
+|---|---|---|---|
+| every page | `js/api.js` (new) | – | `boot()`: `GET /users/me`, `GET /requisitions`, `GET /requisitions/{id}/history` per row, `GET /requisitions/{id}` for `?id=`; then loads the page scripts |
+| sign-in | `signin.html`, `js/auth.js` | `USERS` email/password (mock) | `GET /personas`, `POST /session`, `GET /users/me` |
+| sign out | `js/usermenu.js` | clear localStorage | `DELETE /session` |
+| front page | `js/app.js` | `rs_roles` count | `hrQueue()` from the API list |
+| My roles (HM) | `hm.html`, `js/hm.js` | `createRole()` in localStorage | `GET /roles` (role family list), `POST /roles/match` (best match), `POST /requisitions` |
+| Step 1 requirements | `hm-requirements.html`, `js/req.js` | `ROLE_TASKS`, `ROLE_SKILLS`, `SKILL_EVIDENCE`, share %, Wilson interval | `GET /roles/{id}/tasks`, `POST /requirements/suggest`, `PUT /requisitions/{id}/items`, `GET /skills?q=`, `GET /skills/{id}/why` |
+| Step 2 evidence | `js/evidence.js` | `PEOPLE`, `CAND_MSGS`, `EXTRA_REC` (fictional) | `GET /recognition/summary`, `GET /candidates`, `GET /intro-requests`, `POST /intro-requests` |
+| Step 3 route | `js/route.js` | route + intros in localStorage | route stays local; candidate count and intros from the API |
+| Step 4 send | `js/send.js` | status in localStorage | `POST /requisitions/{id}/transitions` (Draft → With HR, note optional) |
+| HR home | `js/hr.js` | localStorage queue, HR answers intros | API list; the intro section says who answers |
+| HR review | `js/review.js` | share %, people by name | items by section with reasons; `GET /candidates` (names only for opted-in people); transitions With HR → Draft (note required) / → Approved |
+| HR send | `js/hrsend.js` | Posted internally / Posted | transition Approved → Sent to TA, or → Filled internally (with a note) |
+| TA | `ta.html`, `js/ta.js` | public careers page from localStorage | TA persona: `GET /requisitions`, history (no names or notes), transition Sent to TA → Posted |
+| Demo admin | `admin.html`, `js/admin.js` (new) | – | `GET /intro-requests/pending`, `POST /intro-requests/{id}/respond`; the screen says "simulated" |
+| Engagement | `js/engage.js`, `js/engagement-data.js` | synthetic | **still synthetic**, labelled "Sample data" (only the seed works with API IDs now) |
+
+**Before the change:** every call was mocked, and none called an endpoint that does not exist. These display rules
+were not followed: share %, intervals and bars on steps 1–2 and HR review; no reason sentences; no empty-state
+sentence; Core/Optional re-sorting. "(sample)" names and the "simulated" consent did not exist.
+
+## 3. Files changed
+
+New:
+- `ui/js/api.js`, `ui/admin.html`, `ui/js/admin.js`
+- `scripts/ui_e2e.py` (browser test)
+- this file
+
+Rewritten:
+- `ui/js/store.js` (same function names; async writes added: `matchRole`, `createRole`, `moveRole`, `saveItems`,
+  `loadEvidence`)
+- `ui/js/req.js`, `ui/js/evidence.js`, `ui/js/auth.js`, `ui/js/ta.js`
+
+Edited:
+- `ui/js/hm.js`, `route.js`, `send.js`, `hr.js`, `review.js`, `hrsend.js`, `usermenu.js`, `app.js`, `engagement-data.js`
+  (the seed)
+- every page script guard (each persona goes to its home page)
+- `ui/css/style.css` (rules added at the end)
+
+HTML:
+- each page loads `api.js`, then `boot([...])` with its old scripts, in the same order. `evidence-data.js` is no longer
+  loaded (the file stays).
+- `signin.html` (persona list), `hm.html` (role family select), `hm-requirements.html` (the four section boxes),
+  `hm-evidence.html` (Sample data chip moved next to the data)
+
+Outside `ui/`:
+- `docker-compose.yml` (`ui` service, CORS), `tests/test_docker_setup.py` (1 test), `docs/demo_runbook.md` (start
+  line), `.gitignore` (screenshots)
+
+No backend code changed.
+
+## 4. Still in the browser only (gaps; each needs an API field or a decision)
+
+| UI field | where | API |
+|---|---|---|
+| Hiring route (Internal / External / Both), HR's send choice | steps 3, HR send | none |
+| Offer (location, type, salary) | HR review, job posting | none |
+| Experience, education | step 1 | none |
+| Skills the HM removed from a suggestion | step 1 | none (the PUT just leaves them out) |
+| "Seen" marks (New chip, counts) | My roles, menu | none |
+| HM Recall (With HR → Draft) | step 4 | not allowed for the HM: only HR sends back |
+| "Posted internally" | HR send | no such status; all choices go to Sent to TA |
+| Engagement charts | HR engagement | `GET /engagement` has 3 sample metrics, for the seeded requisition only |
+
+These are per browser, so the HM and HR see the same route and offer only on one machine.
+
+## 5. Things to know
+
+- `ui/js/api.js` sets the API address: `http://localhost:8000`. To change it, run
+  `localStorage.setItem('rs_api', 'http://localhost:8001')` in the browser console.
+- Open the UI on `localhost`, not `127.0.0.1`. The API allows `http://localhost:3000` and `http://localhost:5173`.
+- **Candidate labels:** the API fixes a person's label (Candidate A, B, …) the first time `GET /candidates` sees them.
+  So the UI calls it only from step 2 on, after step 1 is saved. Otherwise the list can start at "Candidate D".
+- Requisition IDs are UUIDs. The screen shows `RS-` plus the first 4 characters (`shortId()` in `store.js`); links
+  keep the full ID.
+- The owner's name is not in the requisition. The UI takes it from the first "→ With HR" history entry.
+
+## 6. Browser check
+
+`python scripts/ui_e2e.py` (needs `pip install playwright` and `playwright install chromium`; the API and UI running;
+a reset store) drives the runbook story through the UI:
+- all three demo roles;
+- the empty-state preview;
+- HR send-back and approve;
+- TA;
+- the simulated consent.
+
+It also checks these display rules:
+- no percentages;
+- a reason under every skill;
+- task groups in the API's order;
+- no names before consent;
+- "simulated" on the consent screen.
+
+Results: `reports/integration/ui_e2e_results.json`. Screenshots: `reports/integration/ui_e2e/` (local only, not in git:
+role pages show real task wordings).

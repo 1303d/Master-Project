@@ -30,25 +30,16 @@
   <div class="gradbar"></div>
 
   <main class="hero signin">
-    <form class="card" id="signin-form">
+    <div class="card" id="signin-form">
       <h1>Sign in</h1>
-      <p class="card-sub">Welcome back. Sign in to continue.</p>
-
-      <div class="field">
-        <label for="email">Email</label>
-        <input type="email" id="email" autocomplete="username" required>
-      </div>
-      <div class="field">
-        <label for="password">Password</label>
-        <input type="password" id="password" autocomplete="current-password" required>
-      </div>
-
-      <button type="submit" class="btn-forge full">Sign in</button>
+      <p class="card-sub">Pick a sample persona. Demo sign-in: no password, not real security.</p>
+      <div class="persona-list" id="personas"></div>
       <p class="form-msg err" id="signin-msg" role="alert"></p>
-    </form>
+    </div>
   </main>
 
   <script src="js/data.js"></script>
-  <script src="js/auth.js"></script>
+  <script src="js/api.js"></script>
+  <script>boot(['js/auth.js'], { public: true });</script>
 </body>
 </html>

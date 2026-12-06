@@ -934,3 +934,26 @@ a.btn-mini { display: inline-block; text-decoration: none; }
 /* small "Sample data" chip replaces the long banners */
 .sample-chip { display: inline-block; margin-left: 10px; padding: 2px 9px; border-radius: 999px; border: 1px solid rgba(245, 192, 74, .5);
   color: var(--amber); font-family: var(--mono); font-size: 11px; letter-spacing: .04em; text-transform: none; vertical-align: middle; }
+
+/* ---------- API connection (docs/ui_integration_notes.md) ---------- */
+.s-sent-to-ta { color: #6FA8DC; border-color: rgba(111, 168, 220, .5); }
+.api-error { border-color: #E5484D; color: #FF9C8F; }
+#board .req-line { grid-template-columns: minmax(0, 1fr) auto auto; }
+#board .why { padding-left: 0; }
+.reason { margin: -4px 0 10px; color: var(--muted-dark); font-size: 13px; }
+.user-note { margin: -6px 0 10px; color: var(--amber); font-size: 13px; }
+.group-row { display: flex; gap: 12px; align-items: flex-start; padding: 10px 8px; border-bottom: 1px solid rgba(43, 108, 163, .18); cursor: pointer; }
+.group-row.on { background: rgba(43, 108, 163, .14); }
+.group-row input { margin-top: 4px; }
+.group-body { display: flex; flex-direction: column; gap: 4px; }
+.group-body .reason { margin: 0; }
+.rep-tasks { display: flex; flex-direction: column; gap: 2px; }
+.rep-task { color: var(--muted-dark); font-size: 12px; }
+.rep-task::before { content: "· "; }
+.empty-note { margin: 8px 0; padding: 10px 12px; border-left: 3px solid var(--amber); background: rgba(245, 192, 74, .08); }
+.empty-note p { margin: 4px 0 0; color: var(--muted-dark); font-size: 14px; }
+.found .req-line { padding: 6px 0; }
+.persona-list { display: flex; flex-direction: column; gap: 10px; margin: 16px 0; }
+.persona { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: left; width: 100%; }
+.persona span { color: var(--muted-dark); font-size: 13px; }
+.sample-line { color: var(--muted-dark); font-size: 13px; }

@@ -7,8 +7,9 @@ sends it out.
 Plain HTML, CSS and JavaScript: no build step, no framework, no packages. Every page is a separate HTML file. State
 lives in the browser (`localStorage`) until the API is connected.
 
-> **Status:** every screen works end to end on **sample data**. Nothing is connected to the API yet. This README lists
-> every piece of sample data, where it is used, and what replaces it, so the API can be wired in one piece at a time.
+> **Status (branch `ui-integration`):** connected to the API v1.1.2. Start both with `docker compose up -d` and open
+> <http://localhost:3000>. What changed, the call map and the remaining browser-only fields:
+> `docs/ui_integration_notes.md`. Sections 1, 4 and 5 below describe the earlier sample-data version.
 
 ---
 

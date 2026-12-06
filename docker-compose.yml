@@ -1,5 +1,6 @@
-# Demo API in Docker (docs/demo_runbook.md). Free, local, no paid calls.
-#   docker compose up --build -d                              start (first build about 10 min, needs internet)
+# Demo API + UI in Docker (docs/demo_runbook.md). Free, local, no paid calls.
+#   docker compose up --build -d                              start both (first build about 10 min, needs internet)
+#   UI: http://localhost:3000 (open it on localhost, not 127.0.0.1)   API: http://localhost:8000/docs
 #   docker compose exec api python scripts/reset_demo.py      reset the sample data
 #   docker compose down                                       stop (the app state stays on the volume)
 services:
@@ -13,9 +14,20 @@ services:
     environment:
       # from your shell or a local .env next to this file (never committed); empty = the defaults below
       APP_SESSION_SECRET: ${APP_SESSION_SECRET:-}
-      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:5173,http://localhost:3000}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000,http://localhost:5173}   # the ui service below
     volumes:
       - ./data/serving:/app/data/serving:ro
       - app_state:/state
+  ui:
+    # Priyanka's UI (plain HTML/CSS/JS, no build step), served by the same image's Python. It calls the API at
+    # http://localhost:8000 from the browser (ui/js/api.js); the API allows this origin through CORS_ORIGINS above.
+    image: taxonomy-demo
+    depends_on:
+      - api
+    entrypoint: ["python", "-m", "http.server", "3000", "--directory", "/ui"]
+    ports:
+      - "127.0.0.1:${UI_PORT:-3000}:3000"
+    volumes:
+      - ./ui:/ui:ro
 volumes:
   app_state:

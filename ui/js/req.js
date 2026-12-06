@@ -1,164 +1,273 @@
-if (user && user.role !== 'HM') window.location.replace('hr.html');
+// Step 1 · Requirements, connected to the API (v1.1.2). The HM ticks task groups (GET /roles/{id}/tasks); the API
+// suggests skills in four sections (POST /requirements/suggest); every change is saved as the draft's items
+// (PUT /requisitions/{id}/items). Display rules: docs/frontend_api_guide.md section 4 (reasons, no percentages,
+// all displayed task groups in the API's order, the empty-state sentence).
+if (user && user.role !== 'HM') window.location.replace(HOME_OF[user.role]);
 
 const roleId = new URLSearchParams(location.search).get('id');
 const role = getRole(roleId);
 
-const SECTIONS = [
-  { kinds: ['task'], add: 'task', title: 'Tasks', el: 'sec-task' },
-  { kinds: ['tool', 'concept', 'skill', 'soft'], add: 'skill', title: 'Skills', el: 'sec-skill' }
-];
+const SECTIONS = ['needed_for_tasks', 'common_for_role', 'company_standard', 'added_by_user'];
 
-let items = [];
+let groups = [];          // displayed task groups, API order
+let ticked = new Set();   // iwa_ids
+let sugg = null;          // last /requirements/suggest answer
+let added = [];           // [{skill_id, name, user_note}] added by the HM
+let dropped = new Set(localFor(roleId).dropped || []);   // suggested skills the HM removed
 let openId = null;
+const whyText = {};
+let found = [];           // skill search results
 
-function pct(x) {
-  return Math.round(x * 100) + '%';
+function esc(text) {
+  return String(text == null ? '' : text).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 }
 
-
-function signal(it) {
-  if (it.source === 'manual') return '<span class="sig muted">Added by you</span>';
-  if (it.kind === 'task') return '<span class="sig muted">From the task list</span>';
-  const [lo, hi] = wilson(it.n, it.N);
-  return `<span class="sig"><span class="bar"><i style="width:${pct(it.n / it.N)}"></i></span>${pct(it.n / it.N)} <small>${pct(lo)}–${pct(hi)}</small></span>`;
+function locked() {
+  return isLocked(role);
 }
 
-function why(it) {
-  if (it.source === 'manual') return '<p>Added by the hiring manager. Not in the market data.</p>';
-  if (it.kind === 'task') return "<p>Taken from the occupation's task list for this role. How tasks link to skills is still being finalised, so no score is shown yet.</p>";
-  const [lo, hi] = wilson(it.n, it.N);
-  const quotes = SKILL_EVIDENCE.filter((e) => e.canonical_skill_id === it.id).slice(0, 3)
-    .map((e) => `<blockquote>“${e.snippet}”</blockquote>`).join('');
-  return `<p>Asked for in ${it.n} of ${it.N} postings for this role (${pct(it.n / it.N)}; 95% interval ${pct(lo)}–${pct(hi)}).</p>${quotes}`;
+// Skills shown per section: the API's lists in the API's order, one row per skill, minus the ones the HM removed.
+function shown(section) {
+  if (locked()) {
+    return getItems(role).filter((i) => i.kind === 'skill' && i.section === section)
+      .map((i) => ({ skill_id: i.id, name: i.label, reason: i.reason, user_note: i.user_note }));
+  }
+  const seen = new Set();
+  return ((sugg && sugg[section]) || []).filter((x) => {
+    const removable = section === 'needed_for_tasks' || section === 'common_for_role';
+    if (seen.has(x.skill_id) || (removable && dropped.has(x.skill_id))) return false;
+    seen.add(x.skill_id);
+    return true;
+  }).map((x) => ({ ...x, user_note: (added.find((a) => a.skill_id === x.skill_id) || {}).user_note }));
 }
 
-function row(it) {
-  return `<div class="req-item">
+function skillRow(x, section) {
+  const canRemove = !locked() && section !== 'company_standard';
+  return `<div class="req-item" data-skill="${x.skill_id}">
     <div class="req-line">
-      <select class="tag tag-${it.tag.toLowerCase()}" data-tag="${it.id}">
-        <option ${it.tag === 'Core' ? 'selected' : ''}>Core</option>
-        <option ${it.tag === 'Optional' ? 'selected' : ''}>Optional</option>
-      </select>
-      <span class="req-name">${it.label}${it.kind === 'soft' ? ' <small class="kind-chip">general</small>' : ''}</span>
-      ${signal(it)}
-      <button type="button" class="btn-mini" data-why="${it.id}">${openId === it.id ? 'Hide' : 'Details'}</button>
-      <button type="button" class="btn-mini danger" data-remove="${it.id}">Remove</button>
+      <span class="req-name">${esc(x.name)}${x.link_scope === 'all_roles' ? ' <small class="kind-chip">across roles</small>' : ''}</span>
+      <button type="button" class="btn-mini" data-why="${x.skill_id}">${openId === x.skill_id ? 'Hide' : 'Details'}</button>
+      ${canRemove ? `<button type="button" class="btn-mini danger" data-remove="${x.skill_id}" data-sec="${section}">Remove</button>` : ''}
     </div>
-    ${openId === it.id ? `<div class="why">${why(it)}</div>` : ''}
+    <p class="reason">${esc(x.reason)}</p>
+    ${x.user_note ? `<p class="user-note">Your note: ${esc(x.user_note)}</p>` : ''}
+    ${openId === x.skill_id ? `<div class="why">${whyText[x.skill_id] || '<p>Loading…</p>'}</div>` : ''}
   </div>`;
 }
 
-function addForm(kind) {
-  return `<form class="add-row" data-add="${kind}">
-    <input type="text" maxlength="80" placeholder="Add another ${kind === 'task' ? 'task' : 'skill'}">
-    <select><option>Core</option><option>Optional</option></select>
-    <button class="btn-ghost" type="submit">Add</button>
-  </form>`;
+function renderGroups() {
+  const box = document.getElementById('sec-groups');
+  box.innerHTML = `<h2 class="sec-label">Task groups for this role</h2>
+    <p class="muted-s">Tick the task groups this role does. The skills below follow from them.</p>` +
+    groups.map((g) => `<label class="group-row${ticked.has(g.iwa_id) ? ' on' : ''}">
+      <input type="checkbox" data-group="${g.iwa_id}" ${ticked.has(g.iwa_id) ? 'checked' : ''} ${locked() ? 'disabled' : ''}>
+      <span class="group-body">
+        <span class="req-name">${esc(g.iwa)} <small class="kind-chip">${g.common === true ? 'common' : 'Pending'}</small></span>
+        <span class="reason">${esc(g.reason)}</span>
+        <span class="rep-tasks">${(g.representative_tasks || []).slice(0, 3).map((t) => `<span class="rep-task">${esc(t.wording)}</span>`).join('')}</span>
+      </span>
+    </label>`).join('');
+}
+
+function renderSection(section) {
+  const box = document.getElementById('sec-' + section);
+  const list = shown(section);
+  let body = list.map((x) => skillRow(x, section)).join('');
+  if (section === 'needed_for_tasks') {
+    const empty = locked() ? [] : ((sugg && sugg.needed_for_tasks_empty) || []);
+    // v1.1.2: the API's sentence in place of a skill list, never a "0 skills" count
+    body += empty.map((e) => `<div class="empty-note" data-empty="${e.iwa_id}"><b>${esc(e.iwa)}</b><p>${esc(e.reason)}</p></div>`).join('');
+    if (!list.length && !empty.length) body = '<p class="muted-s">Tick a task group above to see the skills it needs.</p>';
+  }
+  if (section === 'added_by_user' && !locked()) {
+    body += `<form class="add-row" id="skill-search">
+        <input type="text" id="skill-q" maxlength="80" placeholder="Search a skill to add, e.g. ansible">
+        <button class="btn-ghost" type="submit">Search</button>
+      </form>
+      <div class="found">${found.map((s) => `<div class="req-line"><span class="req-name">${esc(s.name)}</span>
+        <button type="button" class="btn-mini" data-add="${s.skill_id}" data-name="${esc(s.name)}">Add</button></div>`).join('')}</div>`;
+  }
+  if (section === 'company_standard' && list.length) body += '<p class="muted-s">Your company asks for these in every role. They cannot be removed.</p>';
+  box.innerHTML = `<h2 class="sec-label">${SECTION_LABEL[section]}</h2>` + (body || '<p class="muted-s">None.</p>');
 }
 
 function renderStats() {
-  const count = (kinds) => {
-    const list = items.filter((i) => (kinds ? kinds.includes(i.kind) : true));
-    const core = list.filter((i) => i.tag === 'Core').length;
-    return `<b>${list.length}</b><span>${core} core · ${list.length - core} optional</span>`;
-  };
+  const skills = SECTIONS.reduce((n, s) => n + shown(s).length, 0);
   document.getElementById('stats').innerHTML = [
-    ['Tasks', ['task']], ['Skills', ['tool', 'concept', 'skill', 'soft']], ['All requirements', null]
-  ].map(([label, kind]) => `<div class="stat"><span class="stat-k">${label}</span>${count(kind)}</div>`).join('');
+    ['Task groups', ticked.size], ['Skills', skills], ['All requirements', ticked.size + skills]
+  ].map(([label, n]) => `<div class="stat"><span class="stat-k">${label}</span><b>${n}</b></div>`).join('');
 }
 
 function render() {
-  SECTIONS.forEach((sec) => {
-    const list = items.filter((i) => sec.kinds.includes(i.kind));
-    document.getElementById(sec.el).innerHTML =
-      `<h2 class="sec-label">${sec.title} <small>(${list.length})</small></h2>` +
-      list.map(row).join('') + addForm(sec.add);
-  });
+  renderGroups();
+  SECTIONS.forEach(renderSection);
   renderStats();
 }
 
-function save() {
-  if (isLocked(role)) return;
-  updateRole(roleId, { reqs: {
-    experience: document.getElementById('experience').value,
-    education: document.getElementById('education').value,
-    items: items
-  } });
+async function suggest() {
+  sugg = (await api('POST', '/requirements/suggest', {
+    role_id: role.roleId, seniority: role.seniority || 'all', iwa_ids: [...ticked],
+    added_by_user: added.map((a) => a.skill_id)
+  })).data;
 }
 
-// Leaving through the sidebar keeps the edits too.
-document.getElementById('stepper').addEventListener('click', save);
+// The draft's items = ticked task groups + shown suggested skills + the HM's own skills. The API keeps the company
+// standard items itself.
+function itemsToSave() {
+  const out = groups.filter((g) => ticked.has(g.iwa_id))
+    .map((g) => ({ kind: 'task', ref_id: g.iwa_id, source: 'posting_data' }));
+  const have = new Set();
+  ['needed_for_tasks', 'common_for_role'].forEach((sec) => shown(sec).forEach((x) => {
+    if (!have.has(x.skill_id)) { have.add(x.skill_id); out.push({ kind: 'skill', ref_id: x.skill_id, source: 'posting_data' }); }
+  }));
+  shown('added_by_user').forEach((x) => {
+    if (!have.has(x.skill_id)) {
+      have.add(x.skill_id);
+      const a = added.find((y) => y.skill_id === x.skill_id) || {};
+      out.push({ kind: 'skill', ref_id: x.skill_id, source: 'added_by_user', user_note: a.user_note || null });
+    }
+  });
+  return out;
+}
+
+function saveLocalFields() {
+  updateRole(roleId, {
+    experience: document.getElementById('experience').value,
+    education: document.getElementById('education').value,
+    dropped: [...dropped]
+  });
+}
+
+async function save() {
+  if (locked()) return;
+  saveLocalFields();
+  await saveItems(roleId, itemsToSave());
+}
+
+async function change(fn) {
+  try {
+    await fn();
+    await suggest();
+    render();
+    await save();
+    document.getElementById('save-msg').textContent = 'Saved.';
+  } catch (e) {
+    showApiError(e);
+  }
+}
 
 const board = document.getElementById('board');
 
-board.addEventListener('click', (event) => {
+board.addEventListener('change', (event) => {
+  const g = event.target.dataset.group;
+  if (g) change(async () => { if (event.target.checked) ticked.add(g); else ticked.delete(g); });
+});
+
+board.addEventListener('click', async (event) => {
   const t = event.target;
   if (t.dataset.why) {
-    openId = openId === t.dataset.why ? null : t.dataset.why;
+    const id = t.dataset.why;
+    openId = openId === id ? null : id;
     render();
+    if (openId && !whyText[id]) {
+      try {
+        const w = (await api('GET', '/skills/' + id + '/why?role=' + encodeURIComponent(role.roleId))).data;
+        whyText[id] = `<p>${esc(w.summary || '')}</p>` +
+          (w.quote && w.quote !== 'Pending' ? `<blockquote>“${esc(w.quote)}”</blockquote>` : '');
+      } catch (e) {
+        whyText[id] = '<p class="muted-s">No details for this skill.</p>';
+      }
+      render();
+    }
   }
   if (t.dataset.remove) {
-    items = items.filter((i) => i.id !== t.dataset.remove);
-    render();
+    const id = t.dataset.remove;
+    change(async () => {
+      if (t.dataset.sec === 'added_by_user') added = added.filter((a) => a.skill_id !== id);
+      else dropped.add(id);
+    });
+  }
+  if (t.dataset.add) {
+    const id = t.dataset.add;
+    change(async () => {
+      dropped.delete(id);
+      if (!added.some((a) => a.skill_id === id)) added.push({ skill_id: id, name: t.dataset.name, user_note: null });
+      found = [];
+    });
   }
 });
 
-board.addEventListener('change', (event) => {
-  const id = event.target.dataset.tag;
-  if (id) {
-    items.find((i) => i.id === id).tag = event.target.value;
-    render();
-  }
-});
-
-board.addEventListener('submit', (event) => {
+board.addEventListener('submit', async (event) => {
+  if (event.target.id !== 'skill-search') return;
   event.preventDefault();
-  const form = event.target;
-  const text = form.querySelector('input').value.trim();
-  if (!text) return;
-  items.push({ id: 'M' + Date.now(), kind: form.dataset.add, label: text, tag: form.querySelector('select').value, source: 'manual' });
-  render();
+  const q = document.getElementById('skill-q').value.trim();
+  if (q.length < 2) return;
+  try {
+    found = (await api('GET', '/skills?q=' + encodeURIComponent(q) + '&limit=5')).data;
+    renderSection('added_by_user');
+  } catch (e) {
+    showApiError(e);
+  }
 });
 
-document.getElementById('save').addEventListener('click', () => {
-  save();
-  document.getElementById('save-msg').textContent = 'Draft saved.';
+document.getElementById('stepper').addEventListener('click', () => { if (!locked()) saveLocalFields(); });
+
+document.getElementById('save').addEventListener('click', async () => {
+  try {
+    await save();
+    document.getElementById('save-msg').textContent = 'Draft saved.';
+  } catch (e) {
+    showApiError(e);
+  }
 });
 
-document.getElementById('next').addEventListener('click', () => {
-  save();
-  window.location.href = 'hm-evidence.html?id=' + roleId;
+document.getElementById('next').addEventListener('click', async () => {
+  try {
+    await save();
+    window.location.href = 'hm-evidence.html?id=' + roleId;
+  } catch (e) {
+    showApiError(e);
+  }
 });
 
-function init() {
-  const match = matchRole(role.title);
-  document.getElementById('role-title').textContent = role.id + ' · ' + role.title;
-  document.getElementById('match').textContent = match
-    ? `From ${match.n_postings} ${match.role_group} postings.`
-    : 'No market data for this title yet. Add tasks and skills below.';
+async function init() {
+  document.getElementById('role-title').textContent = shortId(role.id) + ' · ' + role.title;
   document.getElementById('teaser').href = 'hm-evidence.html?id=' + roleId;
-  document.getElementById('experience').value = (role.reqs && role.reqs.experience) || '';
-  document.getElementById('education').value = (role.reqs && role.reqs.education) || '';
+  document.getElementById('experience').value = role.experience || '';
+  document.getElementById('education').value = role.education || '';
   if (role.status === 'Changes requested') {
-    document.getElementById('lock-msg').innerHTML = '<b>HR asked for changes:</b> ' + (role.hrNote || 'no note given') +
+    document.getElementById('lock-msg').innerHTML = '<b>HR asked for changes:</b> ' + esc(role.hrNote || 'no note given') +
       ` · <a href="hm-send.html?id=${roleId}">Send again from step 4 →</a>`;
     document.getElementById('lock-msg').hidden = false;
   }
-  if (isLocked(role)) {
+  if (locked()) {
     board.classList.add('locked');
     document.getElementById('lock-msg').textContent = lockBanner(role);
     document.getElementById('lock-msg').hidden = false;
     document.getElementById('experience').disabled = true;
     document.getElementById('education').disabled = true;
   }
-  items = getItems(role);
-  const core = coreItems(items);
-  const covered = core.filter((it) => evidenceFor(it.id).people > 0).length;
-  if (core.length) {
-    document.getElementById('teaser').textContent =
-      covered + ' of ' + core.length + ' core requirements are already recognised inside the organisation. Look inside →';
+  const saved = getItems(role);
+  ticked = new Set(saved.filter((i) => i.kind === 'task').map((i) => i.id));
+  added = saved.filter((i) => i.source === 'added_by_user').map((i) => ({ skill_id: i.id, name: i.label, user_note: i.user_note }));
+  try {
+    const [page, roles] = await Promise.all([
+      api('GET', '/roles/' + role.roleId + '/tasks?seniority=' + encodeURIComponent(role.seniority || 'all')),
+      api('GET', '/roles')
+    ]);
+    const d = page.data;
+    // rule 10: every displayed group (common, or Pending above the cut-off), API order, nothing re-sorted or cut
+    groups = d.groups.filter((g) => g.common === true || (g.common === 'Pending' && g.share >= d.common_share));
+    const fam = roles.data.find((r) => r.role_id === role.roleId);
+    document.getElementById('match').textContent = fam
+      ? `Role family: ${fam.role_group}. Task groups and skills come from its job postings.` : '';
+    if (!locked()) await suggest();
+    render();
+  } catch (e) {
+    showApiError(e);
   }
-  render();
+  // No candidate call here: GET /candidates gives each person a fixed label the first time it sees them, so it is
+  // first called in step 2, once the requirements are saved.
 }
 
 if (!role) {

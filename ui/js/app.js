@@ -48,9 +48,7 @@ track.innerHTML = set + set;
 chip.textContent =  NEWS_SNAPSHOT_AT;
 // HR does not start roles here: the title box becomes a link to what is waiting for HR.
 if (signedIn && signedIn.role === 'HR') {
-  const roles = JSON.parse(localStorage.getItem('rs_roles') || '[]');
-  const waiting = roles.filter((r) => r.status === 'With HR' || r.status === 'Approved').length +
-    roles.reduce((n, r) => n + (r.intros || []).filter((x) => x.status === 'Requested').length, 0);
+  const waiting = hrQueue().reviews.length;
   form.hidden = true;
   const cta = document.getElementById('hr-cta');
   cta.hidden = false;
