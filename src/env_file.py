@@ -1,6 +1,6 @@
 """The ONE place that says where secrets come from (API keys, DB URL). Never print, log or commit them.
 
-Order (2026-12-07):
+Order (2026-12-06):
 1. Real environment variables (a hosted deploy or Docker sets them). They always win.
 2. The secrets file: env var TAXONOMY_ENV_FILE if set, else %USERPROFILE%\\secrets\\taxonomy.env. It only fills
    variables that are not already set. A missing file is fine when the variables are already set.
