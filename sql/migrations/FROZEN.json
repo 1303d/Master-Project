@@ -1,10 +1,11 @@
 {
- "note": "Frozen migrations (0001-0004 pushed 2026-12-05; 0005 with API 1.1.0, 2026-12-05). Never edit these files: add a new NNNN_*.sql instead. sha256 of the file with line endings normalised to LF; checked by app/state.py migrate().",
+ "note": "Frozen migrations (0001-0004 pushed 2026-12-05; 0005 with API 1.1.0, 2026-12-05). Never edit these files: add a new NNNN_*.sql instead. sha256 of the file with line endings normalised to LF; checked by app/state.py migrate(); 0006 with API 1.3.0, 2026-12-07.",
  "frozen": {
   "0001_app_core": "f838e1dc27a80d6aca492f0be23c2526113da5135269c7b7a4c67cf55b5e6f51",
   "0002_requisitions": "7303fea08d97771b2633c65f1a7efb32f008fa254ea74aad8c484a91e2c9c454",
   "0003_people_sample": "90c604dbe80c3d02c9be83123c6fe7dbddae227e38f2ce1cb07f3fd2b8d81fea",
   "0004_engagement_sample": "9f43651f3292c0669a6a0617891b15d39f63e7bf75b6704f154edf503a07f3ad",
-  "0005_company_standard": "fc7c16ffd122c26e39765721c7003028be85416c5c5ca9c033da1c0b93192600"
+  "0005_company_standard": "fc7c16ffd122c26e39765721c7003028be85416c5c5ca9c033da1c0b93192600",
+  "0006_v13_statuses_details": "d3fb58fea8a01d4eedb017f33e005a52e037e51a8b10d60ac4f92cfa08ec03bd"
  }
 }

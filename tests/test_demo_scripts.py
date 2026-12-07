@@ -23,7 +23,7 @@ def test_reset_reseeds_and_leaves_the_serving_db_alone(tmp_path, monkeypatch):
     c = sqlite3.connect(p)
     with c:
         c.execute("insert into requisitions select 'X', org_id, owner_user_id, 'rehearsal', role_id, seniority, "
-                  "taxonomy_version, status, 1, 'user', created_at, updated_at from requisitions limit 1")
+                  "taxonomy_version, status, 1, 'user', created_at, updated_at, details from requisitions limit 1")
     c.close()                                   # Windows: an open connection locks the file
     out = reset_demo.reset(p, repo())
     assert out["seeded"] and out["people"] == 30

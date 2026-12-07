@@ -43,7 +43,7 @@ def db_errors():
 def test_migrations_apply_in_order_then_noop(tmp_path):
     p = tmp_path / "a.sqlite"
     assert state.migrate(p) == ["0001_app_core", "0002_requisitions", "0003_people_sample", "0004_engagement_sample",
-                                "0005_company_standard"]
+                                "0005_company_standard", "0006_v13_statuses_details"]
     assert state.migrate(p) == []
     assert APP_TABLES | {"schema_migrations"} == tables(p)
 
@@ -65,7 +65,7 @@ def test_0005_upgrades_a_1_0_store_and_keeps_its_rows(tmp_path):
               "'old text', 0)")
     c.commit()
     c.close()
-    assert state.migrate(p) == ["0005_company_standard"]
+    assert state.migrate(p) == ["0005_company_standard", "0006_v13_statuses_details"]  # 0006: API 1.3.0
     c = state.connect(p)
     assert [tuple(r) for r in c.execute("select reason, user_note from requisition_items").fetchall()] ==         [("old text", None)]
     c.close()

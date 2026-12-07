@@ -49,11 +49,14 @@ def backend() -> str:
 
 
 def pg_schema(path: Path | str | None = None) -> str:
-    """The Postgres schema of a store: APP_STATE_SCHEMA (default app_state); per path only in tests."""
+    """The Postgres schema of a store: APP_STATE_SCHEMA (default app_state_v2 on branch ui-integration-v2); per path
+    only in tests. API 1.3.0 adds migration 0006, which API 1.2.0 (branch ui-integration, the current demo and its
+    deployment) cannot run on: its inserts are positional. So v2 never touches the shared schema app_state until the
+    team switches the demo to v2 (then set APP_STATE_SCHEMA=app_state, or change this default)."""
     if os.getenv("APP_STATE_PG_PER_PATH") == "1":
         import hashlib
         return "t_" + hashlib.sha1(str(Path(path or db_path()).resolve()).lower().encode()).hexdigest()[:12]
-    return os.getenv("APP_STATE_SCHEMA", "app_state")
+    return os.getenv("APP_STATE_SCHEMA", "app_state_v2")
 
 
 def exists(path: Path | str | None = None) -> bool:
@@ -95,9 +98,25 @@ def connect_sqlite(path: Path | str | None = None) -> sqlite3.Connection:
 
 
 def render(sql: str, dialect: str = "sqlite") -> str:
+    """Placeholders ({TS}) per dialect, and (since 0006) blocks between "-- sqlite-only begin/end" or
+    "-- postgres-only begin/end" kept only for that dialect."""
+    out, skip = [], None
+    for line in sql.splitlines():
+        s = line.strip().lower()
+        for d in ("sqlite", "postgres"):
+            if s == f"-- {d}-only begin":
+                skip = d != dialect
+            elif s == f"-- {d}-only end":
+                skip = None
+        if not skip:
+            out.append(line)
+    sql = "\n".join(out)
     for k, v in DIALECT[dialect].items():
         sql = sql.replace(k, v)
     return sql
+
+
+FK_OFF = "-- requires: foreign_keys_off"   # SQLite table rebuilds (0006): foreign keys off, checked before commit
 
 
 def file_sha(f: Path) -> str:
@@ -151,18 +170,26 @@ def migrate(path: Path | str | None = None, folder: Path = MIGRATIONS) -> list[s
                     raise MigrationError(f"{f.name} changed after it was applied (sha256 differs); "
                                          "add a new migration instead")
                 continue
+            text = f.read_text(encoding="utf-8")
+            fk_off = dialect == "sqlite" and FK_OFF in text
+            if fk_off:
+                c.execute("pragma foreign_keys = off")      # outside the transaction (SQLite ignores it inside)
             try:
                 c.execute("begin")
-                body = "\n".join(l for l in render(f.read_text(encoding="utf-8"), dialect).splitlines()
-                                 if not l.lstrip().startswith("--"))
+                body = "\n".join(l for l in render(text, dialect).splitlines() if not l.lstrip().startswith("--"))
                 for stmt in body.split(";"):
                     if stmt.strip():
                         c.execute(stmt)
+                if fk_off and c.execute("pragma foreign_key_check").fetchall():
+                    raise MigrationError(f"{f.name} left rows whose foreign keys do not match")
                 c.execute("insert into schema_migrations values (?, ?, ?)", (f.stem, sha, now()))
                 c.execute("commit")
             except Exception:
                 c.execute("rollback")
                 raise
+            finally:
+                if fk_off:
+                    c.execute("pragma foreign_keys = on")
             applied.append(f.stem)
         if dialect == "postgres":                 # RLS on every table, no policies; no anon/authenticated rights
             from app import pg
