@@ -1,11 +1,11 @@
-// API connection (added for the demo, API v1.1.2; see docs/ui_integration_notes.md).
+// API connection (UI v2 on API v1.3.0; see docs/ui_integration_notes.md).
 // Every page loads this file, then calls boot([...scripts]). boot() reads what the page needs from the API into
 // CACHE, then loads the page scripts in order, so the page scripts can stay synchronous.
 
 // Where the API runs. Change it with localStorage.setItem('rs_api', 'http://localhost:8001') if needed.
 const API_BASE = localStorage.getItem('rs_api') || 'http://localhost:8000';
 
-const CACHE = { me: null, list: [], full: {}, history: {} };
+const CACHE = { me: null, list: [], full: {}, history: {}, personas: [] };
 
 class ApiError extends Error {
   constructor(status, detail) {
@@ -43,7 +43,16 @@ function showApiError(err) {
 }
 
 const ROLE_OF = { hiring_manager: 'HM', hr: 'HR', ta: 'TA', admin: 'ADMIN' };
-const HOME_OF = { HM: 'hm.html', HR: 'hr.html', TA: 'ta.html', ADMIN: 'admin.html' };
+const HOME_OF = { HM: 'hm.html', HR: 'hr.html', EMP: 'employee.html', TA: 'ta.html', ADMIN: 'signin.html' };
+
+// The signed-in user in Priyanka's shape ({name, role, title, email, personId}): her demo user (js/data.js USERS)
+// for the API persona, so her names and mail addresses stay. An API persona with no demo user keeps its API name.
+function uiUser(me) {
+  const u = USERS.find((x) => x.apiUser === me.user_id);
+  const role = u ? u.role : ROLE_OF[me.roles.find((r) => ROLE_OF[r])] || 'HM';
+  return { name: u ? u.name : me.display_name, role: role, title: u ? u.title : me.display_name,
+           email: u ? u.email : '', user_id: me.user_id };
+}
 
 function loadScripts(list) {
   return list.reduce((p, src) => p.then(() => new Promise((ok, fail) => {
@@ -59,6 +68,11 @@ function loadScripts(list) {
 async function boot(scripts, opts) {
   opts = opts || {};
   try {
+    const local = JSON.parse(localStorage.getItem('rs_user') || 'null');
+    if (local && local.role === 'EMP') {           // employees: browser sample data only (no API persona yet)
+      await loadScripts(scripts);
+      return;
+    }
     try {
       CACHE.me = (await api('GET', '/users/me')).data;
     } catch (e) {
@@ -66,12 +80,9 @@ async function boot(scripts, opts) {
       CACHE.me = null;
     }
     if (CACHE.me) {
-      const role = ROLE_OF[CACHE.me.roles.find((r) => ROLE_OF[r])] || 'HM';
-      const prev = JSON.parse(localStorage.getItem('rs_user') || 'null');
-      localStorage.setItem('rs_user', JSON.stringify({
-        name: CACHE.me.display_name, role: role, user_id: CACHE.me.user_id,
-        title: prev && prev.user_id === CACHE.me.user_id ? prev.title : CACHE.me.display_name
-      }));
+      const role = uiUser(CACHE.me).role;
+      localStorage.setItem('rs_user', JSON.stringify(uiUser(CACHE.me)));
+      CACHE.personas = (await api('GET', '/personas')).data;   // API names -> her demo names (store.js)
       if (role !== 'ADMIN') {
         CACHE.list = (await api('GET', '/requisitions')).data;
         // owner and HR's note come from the status history (TA gets it without names or notes)

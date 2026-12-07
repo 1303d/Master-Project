@@ -16,18 +16,14 @@
     const home = { HM: 'hm.html', HR: 'hr.html', EMP: 'employee.html' }[me.role] || 'index.html';
     const homeLabel = { HM: 'My roles', HR: 'My reviews', EMP: 'Home' }[me.role] || 'Home';
 
-    // Roles HR approved or sent back that the HM has not opened yet. Self-contained so it also
-    // works on the front page, which does not load store.js.
+    // Roles HR approved or sent back that the HM has not opened yet (roles from the API via store.js).
     let count = 0;
+    const roles = typeof loadRoles === 'function' ? loadRoles() : [];
     if (me.role === 'HM') {
-      const saved = localStorage.getItem('rs_roles');
-      const roles = saved ? JSON.parse(saved) : (typeof SAMPLE_ROLES !== 'undefined' ? SAMPLE_ROLES : []);
       count = roles.filter((r) => r.owner === me.name &&
         ['Approved', 'Changes requested', 'Posted internally', 'Posted', 'Filled internally'].includes(r.status) && r.seen !== r.status).length;
     } else if (me.role === 'HR') {
       // HR: roles waiting for review or for sending.
-      const saved = localStorage.getItem('rs_roles');
-      const roles = saved ? JSON.parse(saved) : [];
       count = roles.filter((r) => r.status === 'With HR' || r.status === 'Approved').length;
     }
     // Pages with the role sidebar already have "My roles" (and its count) there, so the
@@ -67,7 +63,8 @@
   
     document.getElementById('signout').addEventListener('click', () => {
       localStorage.removeItem('rs_user');
-      window.location.href = 'signin.html';
+      const out = typeof api === 'function' ? api('DELETE', '/session').catch(() => null) : Promise.resolve();
+      out.then(() => { window.location.href = 'signin.html'; });   // ends the API session too
     });
   })();
 

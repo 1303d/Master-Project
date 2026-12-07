@@ -14,6 +14,15 @@ signinForm.addEventListener('submit', (event) => {
     return;
   }
 
-  localStorage.setItem('rs_user', JSON.stringify({ name: user.name, role: user.role, title: user.title }));
-  window.location.href = user.home;
+  // Demo sign-in, not security: the password is checked in this browser only. The API session is the persona.
+  localStorage.setItem('rs_user', JSON.stringify({ name: user.name, role: user.role, title: user.title,
+                                                   email: user.email, personId: user.personId }));
+  if (!user.apiUser) {                              // employees: browser sample data only
+    window.location.href = user.home;
+    return;
+  }
+  api('POST', '/session', { user_id: user.apiUser })
+    .then(() => { window.location.href = user.home; })
+    .catch((err) => { signinMsg.textContent = err instanceof ApiError ? 'Sign-in failed: ' + err.message
+      : 'Cannot reach the API at ' + API_BASE + '. Is it running?'; });
 });

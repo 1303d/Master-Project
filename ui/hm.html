@@ -31,8 +31,10 @@
 
     <form class="startbox" id="new-role">
       <input type="text" id="new-title" maxlength="60" autocomplete="off" placeholder="New role: type a job title, e.g. Data Engineer">
+      <select id="new-family" class="select" aria-label="Role family"><option value="">Role family: suggest from title</option></select>
       <button type="submit" class="btn-forge">Create</button>
     </form>
+    <section class="pickbox" id="pick" hidden aria-live="polite"></section>
     <p class="form-msg err" id="new-msg" role="alert"></p>
 
     <div class="table-head"><span class="muted-s" id="new-note"></span><button type="button" class="btn-mini" id="mark-read" hidden>Mark read</button></div>
@@ -44,10 +46,7 @@
   </div>
 
   <script src="js/data.js"></script>
-  <script src="js/store.js"></script>
-  <script src="js/session.js"></script>
-  <script src="js/usermenu.js"></script>
-  <script src="js/hmnav.js"></script>
-  <script src="js/hm.js"></script>
+  <script src="js/api.js"></script>
+  <script>boot(['js/store.js', 'js/session.js', 'js/usermenu.js', 'js/hmnav.js', 'js/hm.js']);</script>
 </body>
 </html>

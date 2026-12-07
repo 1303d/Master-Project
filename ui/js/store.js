@@ -1,42 +1,88 @@
-const STORE_KEY = 'rs_roles';
+// All reads and writes go through here (Priyanka's function names; ui/README.md sections 5 and 8).
+// UI v2 on API v1.3.0 (docs/ui_integration_notes.md): requisitions, items (with Core / Optional), statuses, notes and
+// details (experience, education, route, offer) come from the API: CACHE, filled by boot() in api.js before the page
+// scripts run, so reads stay synchronous; writes are async API calls. Still in this browser: "seen" marks
+// (rs_local), and the sample layer (recognition, candidates, opt-in, mail, applications: sections below).
 
-function loadRoles() {
-  const saved = localStorage.getItem(STORE_KEY);
-  if (!saved) return SAMPLE_ROLES.slice();
-  // Fields added to the sample data later (like hrNote) fill in for older saved copies.
-  let roles = JSON.parse(saved).map((r) => ({ ...(SAMPLE_ROLES.find((s) => s.id === r.id) || {}), ...r }));
-  // Sample roles added later (like the live RS-1033) are added once to older saved copies.
-  // rs_seeded remembers which sample ids were already offered, so a deleted one stays deleted.
-  const seeded = JSON.parse(localStorage.getItem('rs_seeded') || '[]');
-  const add = SAMPLE_ROLES.filter((s) => !seeded.includes(s.id) && !roles.some((r) => r.id === s.id));
-  localStorage.setItem('rs_seeded', JSON.stringify(SAMPLE_ROLES.map((s) => s.id).concat(seeded.filter((id) => !SAMPLE_ROLES.some((s) => s.id === id)))));
-  if (add.length) {
-    roles = roles.concat(add);
-    saveRoles(roles);
-  }
-  return roles;
+const LOCAL_KEY = 'rs_local';
+
+function localAll() {
+  return JSON.parse(localStorage.getItem(LOCAL_KEY) || '{}');
 }
 
-function saveRoles(roles) {
-  localStorage.setItem(STORE_KEY, JSON.stringify(roles));
+function localFor(id) {
+  return localAll()[id] || {};
+}
+
+function saveLocal(id, changes) {
+  const all = localAll();
+  all[id] = { ...(all[id] || {}), ...changes };
+  localStorage.setItem(LOCAL_KEY, JSON.stringify(all));
+}
+
+function day(iso) {
+  return iso ? new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) : '';
 }
 
 function today() {
-  return new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+  return day(new Date().toISOString());
 }
 
-function createRole(title, owner) {
-  const roles = loadRoles();
-  const numbers = roles.map((r) => Number(r.id.split('-')[1]));
-  const id = 'RS-' + (Math.max(1040, ...numbers) + 1);
-  const role = { id: id, title: titleCase(title), owner: owner, status: 'Draft', updated: today() };
-  roles.unshift(role);
-  saveRoles(roles);
-  return role;
+// Short form of a requisition ID for the screen (the full ID stays in links).
+function shortId(id) {
+  return /^[0-9a-f]{8}-/.test(id) ? 'RS-' + id.slice(0, 4).toUpperCase() : id;
+}
+
+function me() {
+  return JSON.parse(localStorage.getItem('rs_user') || 'null') || {};
+}
+
+// An API display name (status history "by") -> her demo user's name (js/data.js USERS.apiUser).
+function demoName(apiName) {
+  const p = (CACHE.personas || []).find((x) => x.display_name === apiName);
+  const u = p && USERS.find((x) => x.apiUser === p.user_id);
+  return u ? u.name : apiName;
+}
+
+// API requisition (+ its history) -> her role object (ui/README.md section 5.3).
+function toRole(r) {
+  const h = CACHE.history[r.req_id] || [];
+  const lastTo = (to) => h.filter((y) => y.to === to).pop();
+  const at = (to) => { const x = lastTo(to); return x ? day(x.at) : ''; };
+  const sends = h.filter((x) => x.to === 'With HR');
+  const asked = lastTo('Changes requested');
+  const d = r.details || {};
+  const full = CACHE.full[r.req_id];
+  const wentInternal = h.some((x) => x.to === 'Posted internally');
+  return {
+    ...localFor(r.req_id),
+    id: r.req_id, title: r.title, roleId: r.role_id, seniority: r.seniority,
+    owner: r.owned_by_me ? me().name : demoName(sends[0] && sends[0].by) || 'Hiring manager',
+    ownedByMe: r.owned_by_me, status: r.status, rowVersion: r.row_version,
+    updated: day(r.updated_at), sent: at('With HR'), reviewed: at('Approved') || at('Changes requested'),
+    postedOn: at('Posted') || at('Posted internally') || at('Filled internally'),
+    hrNote: asked ? asked.note : '',
+    hmNote: sends.length ? sends[sends.length - 1].note || '' : '',
+    route: d.route || '', offer: d.offer,
+    postType: r.status === 'Posted internally' ? 'Internal' : r.status === 'Posted' ? (wentInternal ? 'Both' : 'External')
+      : r.status === 'Filled internally' && wentInternal ? 'Internal' : undefined,
+    reqs: { experience: d.experience || '', education: d.education || '', items: full ? getItems({ id: r.req_id }) : [] }
+  };
+}
+
+function loadRoles() {
+  return CACHE.list.map(toRole);
 }
 
 function getRole(id) {
-  return loadRoles().find((r) => r.id === id);
+  const r = CACHE.list.find((x) => x.req_id === id);
+  return r ? toRole(r) : undefined;
+}
+
+// UI-only fields (the "seen" mark). Statuses, items and details have their own API calls below.
+function updateRole(id, changes) {
+  saveLocal(id, changes);
+  return getRole(id);
 }
 
 const ACRONYMS = ['AI', 'ML', 'BI', 'IT', 'QA', 'UX', 'UI', 'HR', 'SRE', 'ETL', 'SQL', 'AWS', 'GCP', 'DBA'];
@@ -53,53 +99,77 @@ function titleCase(text) {
     .join(' ');
 }
 
-function updateRole(id, changes) {
-    const roles = loadRoles();
-    const i = roles.findIndex((r) => r.id === id);
-    roles[i] = { ...roles[i], ...changes, updated: today() };
-    saveRoles(roles);
-    return roles[i];
-  }
-  
-  function matchRole(title) {
-    const norm = title.trim().toLowerCase().replace(/\s+/g, ' ');
-    return TITLE_TO_ROLE.find((r) => r.title_norm === norm);
-  }
-  
-  function wilson(k, n) {
-    const z = 1.96;
-    const p = k / n;
-    const denom = 1 + (z * z) / n;
-    const centre = (p + (z * z) / (2 * n)) / denom;
-    const half = (z * Math.sqrt((p * (1 - p)) / n + (z * z) / (4 * n * n))) / denom;
-    return [centre - half, centre + half];
-  }
+// ---------- API writes (async). Each one refreshes this requisition in CACHE. ----------
+
+async function refreshRole(id) {
+  const [r, h] = await Promise.all([api('GET', '/requisitions/' + id), api('GET', '/requisitions/' + id + '/history')]);
+  CACHE.full[id] = r.data;
+  CACHE.history[id] = h.data;
+  const i = CACHE.list.findIndex((x) => x.req_id === id);
+  const { items, ...head } = r.data;
+  if (i >= 0) CACHE.list[i] = head; else CACHE.list.unshift(head);
+  return getRole(id);
+}
+
+// Candidate role families for a job title: POST /roles/match. Returns { data, covered, reason }: data = up to 3
+// candidates, best first; covered = false -> reason is the API's sentence (show the full role list).
+async function matchRole(title) {
+  return api('POST', '/roles/match', { title: title });
+}
+
+async function createRole(title, roleId) {
+  const r = (await api('POST', '/requisitions', { title: titleCase(title), role_id: roleId, seniority: 'all' })).data;
+  await refreshRole(r.req_id);
+  return r.req_id;
+}
+
+// Status moves (API 1.3.0): HM Draft -> With HR, Changes requested -> With HR, With HR -> Draft (recall);
+// HR With HR -> Changes requested (note) / Approved, Approved -> Posted internally / Posted,
+// Posted internally -> Posted (both) / Filled internally.
+async function moveRole(id, to, note) {
+  const r = CACHE.list.find((x) => x.req_id === id);
+  const body = { to: to, row_version: r.row_version };
+  if (note) body.note = note;
+  await api('POST', '/requisitions/' + id + '/transitions', body);
+  return refreshRole(id);
+}
+
+// Details (API 1.3.0): HM experience / education / route; HR offer. null clears a field.
+async function saveDetails(id, fields) {
+  const r = CACHE.list.find((x) => x.req_id === id);
+  await api('PATCH', '/requisitions/' + id + '/details', { row_version: r.row_version, ...fields });
+  return refreshRole(id);
+}
+
+// Replace the draft's items (the API keeps the company standard items; tag = Core / Optional, null = default).
+async function saveItems(id, items) {
+  const r = CACHE.list.find((x) => x.req_id === id);
+  await api('PUT', '/requisitions/' + id + '/items', { row_version: r.row_version, items: items });
+  return refreshRole(id);
+}
 
 // ---------- Requirements (shared by every HM and HR page) ----------
 
-function defaultItems() {
-  const out = [];
-  ROLE_TASKS.forEach((t) => {
-    out.push({ id: t.task_id, kind: 'task', label: t.task_text, tag: t.score >= 0.7 ? 'Core' : 'Optional', source: 'market', score: t.score });
-  });
-  ROLE_SKILLS.filter((s) => s.share >= 0.25).forEach((s) => {
-    const kind = GENERIC_SKILLS.includes(s.display_label) ? 'soft' : s.kind;
-    const tag = kind !== 'soft' && s.share >= 0.5 ? 'Core' : 'Optional';
-    out.push({ id: s.canonical_skill_id, kind: kind, label: s.display_label, tag: tag, source: 'market', n: s.n_postings, N: s.n_role_postings });
-  });
-  return out;
-}
+const SECTION_LABEL = {
+  needed_for_tasks: 'Needed for your tasks', common_for_role: 'Also common for this role',
+  company_standard: 'Company standard', added_by_user: 'Added by you'
+};
 
+// The saved items of a requisition, in the API's order, in her item shape (+ section and the API's reason).
 function getItems(role) {
-  const saved = role.reqs && role.reqs.items && role.reqs.items.length ? role.reqs.items : null;
-  return saved || (matchRole(role.title) ? defaultItems() : []);
+  const full = CACHE.full[role.id];
+  return (full ? full.items : []).map((i) => ({
+    id: i.ref_id, kind: i.kind, label: i.name, tag: i.tag, section: i.section,
+    source: i.source === 'added_by_user' ? 'manual' : 'market', apiSource: i.source, reason: i.reason,
+    user_note: i.user_note
+  }));
 }
 
 function coreItems(items) {
   return items.filter((it) => it.tag === 'Core');
 }
 
-// ---------- Recognition evidence (needs js/evidence-data.js) ----------
+// ---------- Recognition evidence (sample layer: js/evidence-data.js, re-keyed to real ids) ----------
 
 function evidenceFor(reqId) {
   const people = PEOPLE.filter((p) => p.ev[reqId]);
@@ -132,7 +202,6 @@ function candidatesFor(items) {
 }
 
 // After Send to HR the HM's pages are read-only until HR acts or the HM recalls it.
-// Every status from With HR onwards is out of the hiring manager's hands.
 const HR_STATUSES = ['With HR', 'Approved', 'Posted internally', 'Posted', 'Filled internally'];
 // Statuses the hiring manager is told about (red count / New chip).
 const NEWS_STATUSES = ['Approved', 'Changes requested', 'Posted internally', 'Posted', 'Filled internally'];
@@ -151,19 +220,14 @@ function lockBanner(role) {
 }
 
 // Notifications: a role is "new" when HR has acted on it and its owner has not opened it since.
-// `seen` remembers the status the HM last saw, so a later HR action makes it new again.
+// `seen` (this browser) remembers the status the HM last saw, so a later HR action makes it new again.
 function isNew(role) {
-  const statusNews = NEWS_STATUSES.includes(role.status) && role.seen !== role.status;
-  return statusNews;
+  return NEWS_STATUSES.includes(role.status) && role.seen !== role.status;
 }
 
 function markSeen(id) {
-  const roles = loadRoles();
-  const r = roles.find((x) => x.id === id);
-  if (r && isNew(r)) {
-    r.seen = r.status; // no date change: looking is not editing
-    saveRoles(roles);
-  }
+  const r = getRole(id);
+  if (r && isNew(r)) saveLocal(id, { seen: r.status });   // no date change: looking is not editing
 }
 
 function newCount(owner) {
@@ -171,13 +235,7 @@ function newCount(owner) {
 }
 
 function markAllSeen(owner) {
-  const roles = loadRoles();
-  roles.forEach((r) => {
-    if (r.owner === owner && isNew(r)) {
-      r.seen = r.status;
-    }
-  });
-  saveRoles(roles);
+  loadRoles().forEach((r) => { if (r.owner === owner && isNew(r)) saveLocal(r.id, { seen: r.status }); });
 }
 
 // HR side: what is waiting for HR across all hiring managers.
