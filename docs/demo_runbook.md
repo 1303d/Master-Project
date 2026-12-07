@@ -181,6 +181,9 @@ endpoint, click "Try it out", paste the body from the matching step of `docs/api
     role from the full list." and all 13 roles (API 1.2.0; 10 of 10 test titles). The cut-off was chosen on existing
     data, not on the test titles: about 5 in 100 real in-scope titles also get "not covered". Examples:
     "e-Discovery Specialist", "Legal Operations Analyst", "Penetration Tester". The HM then picks from the full list.
+    The other way round, a few one-word titles outside the 13 roles slip through: "Nurse" alone shows candidates
+    (help desk first) instead of "not covered" ("Registered Nurse" is not covered). Nothing is made until the HM
+    picks; found in the README test on 2026-12-07, not tuned.
   - **Vague titles** ("Analyst", "Consultant") show 2-3 candidates. The HM picks one; the UI never picks by itself.
   - **Niche titles:** the right role family is among the candidates for 21 of 22 niche titles (the miss is
     "e-Discovery Specialist", shown as not covered). The HM picks it from the box.

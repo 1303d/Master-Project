@@ -57,7 +57,10 @@ Do a reset (step 2.4) before you start.
 1. **Demo path (10 min):** follow the three roles in [docs/demo_runbook.md](docs/demo_runbook.md) section 2:
    hiring manager, then employee, then admin. Each step says what you must see.
 2. **Try to break it (7 min).** On the hiring manager page, type each title as a new role:
-   - `Chef` and `Nurse`: "This title isn't covered yet. Choose the closest role from the full list." and all 13 roles.
+   - `Chef` and `Registered Nurse`: "This title isn't covered yet. Choose the closest role from the full list." and
+     all 13 roles.
+   - `Nurse` alone: known gap. It shows candidates (help desk first) instead of "not covered"; nothing is made
+     until you pick. No need to report it.
    - `SOC Analyst`: a short list of candidate roles; you pick one. The app never picks by itself.
    - `Analyst`: 2–3 candidates; you pick one.
    - An empty title, a very long title (type to the 60-character limit), and a typo (`Data Scientsit`): a clear message or
