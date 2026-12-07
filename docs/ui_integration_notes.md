@@ -36,9 +36,12 @@ first integration (`ui-integration`); this section lists what changed for v2.
    sections (Needed for your tasks, Also common for this role, Company standard, Added by you). Your Core/Optional
    tag, stats tiles and teaser stay. Recognition counts on Look inside stay.
 4. **Employee view**: employees sign in as one read-only API persona (`u-emp`, shared by Amara and Hannah; the browser
-   keeps who signed in). It sees posted roles only, so the openings show "Hiring manager" and "Hiring manager's team"
-   instead of the owner's name and team (the API does not give owner names to employees). Applications, mail and
-   the opt-in switch stay in the browser (your sample layer).
+   keeps who signed in). It sees posted roles only, and the API gives employees no owner names. The demo workspace has one hiring manager,
+   so the employee's sample layer names Maya as the contact (team, "Ask", application mail): `demoHiringManager()`
+   in `store.js`. Applications, mail and the opt-in switch stay in the browser (your sample layer), so they show up
+   only for people signed in on the same browser (the e2e runs them that way).
+6. Saves on step 1 now run one after another (`queued()` in `store.js`): two quick changes used to send the same
+   row version, and the API refused the second (409).
 5. Small items: "Design databases." keeps the API's full stop inside sentences; step 3 note: the HR offer salary is
    optional (both or neither), as in your form.
 

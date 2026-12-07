@@ -1,4 +1,7 @@
-"""Browser end-to-end check of the demo story through the UI (docs/demo_runbook.md click path, API v1.2.0).
+"""Browser end-to-end check of the UI v2 demo story (docs/demo_runbook.md section 2, API v1.3.0), in three browser
+windows: hiring manager (Maya), HR (Ana) and employee (Amara). Follows Priyanka's internal flow (ui/TEST-CASES.md
+I1-I30) on the real Data Engineer page. Applications, mail and the opt-in switch live in each browser (her sample
+layer, decision D2), so those steps run in one window, as in the demo.
 
 Needs the API and the UI running (docker compose up -d) and a freshly reset demo store
 (docker compose exec api python scripts/reset_demo.py). Free and local; no paid calls.
@@ -22,87 +25,83 @@ from playwright.sync_api import expect, sync_playwright
 ROOT = Path(__file__).resolve().parents[1]
 SHOTS = ROOT / "reports/integration/ui_e2e"
 RESULTS = ROOT / "reports/integration/ui_e2e_results.json"
-EMPTY = ("No skill stands out for this task group specifically. "
-         "The skills under “Also common for this role” cover it.")
-# click path (docs/demo_runbook.md): 1-based positions on the role page, API order
-TICK = {"systems-network-admin": [1, 3, 4], "paralegal-legal-assistant": [1, 2], "data-scientist": [1, 3]}
-EMPTY_PREVIEW = 2   # sysadmin group 2: no linked skill; ticked alone once, then unticked
+ROLE = "data-engineer"
+DEMO_GROUPS = ["4.A.3.b.2.f", "4.A.2.b.2.f", "4.A.3.b.6.h"]     # same as scripts/check_sample_evidence.py
+EMPTY_GROUP = "4.A.3.b.6.h"                                     # no linked skill: the API's sentence instead
+DEMO_CORE = {"SK4235227b51": "Python", "SKdb1dfd45b1": "SQL"}   # "Also common"; the HM marks them Core
+CANDIDATES = ["Marcus Owens", "Amara Okafor", "Sofia Ramos"]    # her candidate rule, this order
 PERCENT = re.compile(r"\d\s?%")
+USERS = {"hm": ("maya@northbeam.io", "hm.html"), "hr": ("ana@northbeam.io", "hr.html"),
+         "amara": ("amara.okafor@northbeam.io", "employee.html"), "hannah": ("hannah.brooks@northbeam.io", "employee.html")}
 
 
 class Story:
-    def __init__(self, page, ui, api):
-        self.p, self.ui, self.api, self.results, self.n = page, ui, api, [], 0
+    def __init__(self, browser, ui, api):
+        self.ui, self.api, self.results, self.n, self.errors = ui, api, [], 0, []
+        self.w = {}
+        for k in ("hm", "hr", "emp"):                  # three windows: separate cookies and browser storage
+            p = browser.new_context(viewport={"width": 1280, "height": 900}).new_page()
+            p.on("pageerror", lambda e, k=k: self.errors.append(f"{k}: {e}"))
+            self.w[k] = p
+        self.rid = None
 
-    def step(self, name, fn):
+    def step(self, name, window, fn):
         self.n += 1
         shot = SHOTS / f"{self.n:02d}-{re.sub(r'[^a-z0-9]+', '-', name.lower()).strip('-')[:60]}.png"
         try:
-            fn()
+            fn(self.w[window])
             ok, err = True, None
         except Exception as e:   # report the step, keep going
-            ok, err = False, f"{type(e).__name__}: {str(e).splitlines()[0][:300]}"
+            ok, err = False, f"{type(e).__name__}: {(str(e) or repr(e)).splitlines()[0][:300]}"
         try:
-            self.p.screenshot(path=str(shot), full_page=True)
+            self.w[window].screenshot(path=str(shot), full_page=True)
         except Exception:
             pass
-        self.results.append({"step": self.n, "name": name, "ok": ok, "error": err, "screenshot": shot.name})
-        print(("PASS " if ok else "FAIL ") + f"{self.n:02d} {name}" + ("" if ok else f"  <- {err}"))
+        self.results.append({"step": self.n, "window": window, "name": name, "ok": ok, "error": err,
+                             "screenshot": shot.name})
+        print(("PASS " if ok else "FAIL ") + f"{self.n:02d} [{window}] {name}" + ("" if ok else f"  <- {err}"))
 
     # helpers
-    def go(self, path):
-        self.p.goto(self.ui + "/" + path)
-        self.p.wait_for_load_state("networkidle")
+    def go(self, p, path):
+        p.goto(self.ui + "/" + path)
+        p.wait_for_load_state("networkidle")
 
-    def sign_in(self, display_name):
-        self.go("signin.html")
-        self.p.get_by_role("button", name=re.compile(re.escape(display_name))).click()
-        self.p.wait_for_url(re.compile(r"/(hm|hr|ta|admin)\.html"))
-        self.p.wait_for_load_state("networkidle")
+    def sign_in(self, p, who, password="demo"):
+        email, home = USERS[who]
+        self.go(p, "signin.html")
+        p.fill("#email", email)
+        p.fill("#password", password)
+        p.click("#signin-form button[type=submit]")
+        if password == "demo":
+            p.wait_for_url(re.compile(re.escape(home)))
+            p.wait_for_load_state("networkidle")
 
-    def no_percent(self):
-        text = self.p.locator("main").inner_text()
+    def sign_out(self, p):
+        p.click("#avatar")
+        p.click("#signout")
+        p.wait_for_url(re.compile(r"signin\.html"))
+
+    def status(self, p):
+        return p.evaluate("(id) => api('GET', '/requisitions/' + id).then(r => r.data.status)", self.rid)
+
+    def api_status_code(self, p, path):
+        return p.evaluate("(u) => api('GET', u).then(() => 200).catch(e => e.status)", path)
+
+    def no_percent(self, p):
+        text = p.locator("main").inner_text()
         assert not PERCENT.search(text), f"percentage on screen: {PERCENT.search(text).group(0)!r}"
 
-    def role_page(self, role_id):
-        with urllib.request.urlopen(f"{self.api}/roles/{role_id}/tasks?seniority=all") as r:
+    def saved(self, p, action):
+        """Run an action on step 1 and wait for the items save (PUT /items) or details save (PATCH)."""
+        with p.expect_response(lambda r: r.request.method in ("PUT", "PATCH") and "/requisitions/" in r.url):
+            action()
+        p.wait_for_load_state("networkidle")
+
+    def role_page(self):
+        with urllib.request.urlopen(f"{self.api}/roles/{ROLE}/tasks?seniority=all") as r:
             d = json.load(r)["data"]
-        return [g for g in d["groups"]
+        return [g["iwa_id"] for g in d["groups"]
                 if g["common"] is True or (g["common"] == "Pending" and g["share"] >= d["common_share"])]
-
-    def tick(self, iwa_id, on=True):
-        box = self.p.locator(f'input[data-group="{iwa_id}"]')
-        with self.p.expect_response(lambda r: "/items" in r.url and r.request.method == "PUT"):
-            box.check() if on else box.uncheck()
-        self.p.wait_for_load_state("networkidle")
-
-    def search(self, title):
-        self.go("hm.html")
-        self.p.wait_for_load_state("networkidle")
-        self.p.fill("#new-title", title)
-        self.p.click("#new-role button[type=submit]")
-        self.p.wait_for_selector("#pick:not([hidden]) .pick-role")
-        self.no_percent()
-
-    def create(self, title, role_id):
-        """API 1.2.0 picker: the title search shows the candidates and "None of these"; the HM clicks the role."""
-        self.search(title)
-        assert "None of these" in self.p.locator("#pick-none").inner_text(), "no 'None of these' choice"
-        assert 1 <= self.p.locator("[data-candidate-role]").count() <= 3
-        self.p.click(f"[data-candidate-role][data-role='{role_id}']")
-        self.p.wait_for_url(re.compile(r"hm-requirements\.html\?id="))
-        self.p.wait_for_load_state("networkidle")
-        self.p.wait_for_selector("input[data-group]")
-        return self.p.url.split("id=")[1]
-
-    def check_sections(self, groups):
-        """Display rules on step 1: groups in API order, reasons under every skill, no percentages."""
-        shown = self.p.locator("input[data-group]").evaluate_all("els => els.map(e => e.dataset.group)")
-        assert shown == [g["iwa_id"] for g in groups], "task groups re-sorted or cut"
-        items = self.p.locator("#board .req-item")
-        for i in range(items.count()):
-            assert items.nth(i).locator(".reason").inner_text().strip(), "a skill without its reason"
-        self.no_percent()
 
 
 def run(ui, api):
@@ -111,198 +110,222 @@ def run(ui, api):
         f.unlink()
     with sync_playwright() as pw:
         browser = pw.chromium.launch()
-        page = browser.new_page(viewport={"width": 1280, "height": 900})
-        errors = []
-        page.on("pageerror", lambda e: errors.append(str(e)))
-        s = Story(page, ui, api)
-        st = {}
+        s = Story(browser, ui, api)
 
-        # --- A. systems / network admin, the main story (HM) ---
-        def a1():
-            s.sign_in("Hiring Manager (sample)")
-            expect(page).to_have_url(re.compile(r"hm\.html"))
-            s.search("Pastry Chef")                                    # API 1.2.0: not covered -> sentence + all roles
-            expect(page.locator("#pick .pick-head")).to_contain_text("isn't covered yet")
-            assert page.locator("[data-any-role]").count() == 13 and page.locator("[data-candidate-role]").count() == 0
-            expect(page).to_have_url(re.compile(r"hm\.html"))         # no draft made
-        s.step("HM signs in (persona picker); a title not covered shows the API sentence and all 13 roles", a1)
+        def s1(p):                                                          # sign-in, scope check (I1)
+            s.sign_in(p, "hm", password="wrong")
+            expect(p.locator("#signin-msg")).to_contain_text("not recognised")
+            s.sign_in(p, "hm")
+            p.fill("#new-title", "Pastry Chef")
+            p.click("#new-role button[type=submit]")
+            expect(p.locator("#pick .pick-head")).to_contain_text("isn't covered yet")
+            assert p.locator("[data-any-role]").count() == 13 and p.locator("[data-candidate-role]").count() == 0
+            expect(p).to_have_url(re.compile(r"hm\.html"))
+        s.step("Maya signs in (a wrong password is refused); 'Pastry Chef' is not covered, no draft", "hm", s1)
 
-        def a2():
-            st["sys"] = s.create("Senior Systems Administrator", "systems-network-admin")
-            st["groups"] = s.role_page("systems-network-admin")
-            expect(page.locator("#match")).to_contain_text("systems / network admin")
-            assert page.locator("input[data-group]").count() == len(st["groups"]) == 9
-            cs = page.locator("#sec-company_standard .req-item")
-            assert cs.count() == 5 and page.locator("#sec-company_standard [data-remove]").count() == 0
-            s.check_sections(st["groups"])
-        s.step("HM searches the title, picks the role family from the candidates; role page lists all 9 displayed task groups in API order", a2)
+        def s2(p):                                                          # create via the picker (I1, I2)
+            p.fill("#new-title", "Data Engineer")
+            p.click("#new-role button[type=submit]")
+            p.wait_for_selector("#pick:not([hidden]) [data-candidate-role]")
+            assert "None of these" in p.locator("#pick").inner_text()
+            p.click(f"[data-candidate-role][data-role='{ROLE}']")
+            p.wait_for_url(re.compile(r"hm-requirements\.html\?id="))
+            p.wait_for_selector("input[data-group]")
+            s.rid = p.url.split("id=")[1]
+            shown = p.locator("input[data-group]").evaluate_all("els => els.map(e => e.dataset.group)")
+            assert shown == s.role_page(), "task groups re-sorted or cut"
+            assert s.status(p) == "Draft"
+        s.step("Create 'Data Engineer', pick the role family; 6 task groups in the API's order", "hm", s2)
 
-        def a3():
-            g2 = st["groups"][EMPTY_PREVIEW - 1]["iwa_id"]
-            s.tick(g2)
-            note = page.locator(f'#sec-needed_for_tasks .empty-note[data-empty="{g2}"]')
-            expect(note).to_contain_text(EMPTY)
-            assert page.locator("#sec-needed_for_tasks .req-item").count() == 0
-            assert not re.search(r"\b0 skills?\b", page.locator("#sec-needed_for_tasks").inner_text())
-            s.no_percent()
-        s.step("Empty-state preview: tick only group 2, the API sentence replaces the skill list", a3)
+        def s3(p):                                                          # four sections with reasons
+            for g in DEMO_GROUPS:
+                s.saved(p, lambda g=g: p.check(f"input[data-group='{g}']"))
+            for sec in ("needed_for_tasks", "common_for_role", "company_standard", "added_by_user"):
+                assert p.locator(f"#sec-{sec} h2").count() == 1, sec
+            items = p.locator("#board .req-item")
+            assert items.count() > 0
+            for i in range(items.count()):
+                assert items.nth(i).locator(".reason").inner_text().strip(), "a skill without its reason"
+            assert p.locator(f"#sec-needed_for_tasks .empty-note[data-empty='{EMPTY_GROUP}']").count() == 1
+            s.no_percent(p)
+        s.step("Tick 3 task groups: four sections, a reason under every skill, the empty-group sentence", "hm", s3)
 
-        def a4():
-            s.tick(st["groups"][EMPTY_PREVIEW - 1]["iwa_id"], on=False)
-            for i in TICK["systems-network-admin"]:
-                s.tick(st["groups"][i - 1]["iwa_id"])
-            needed = page.locator("#sec-needed_for_tasks .req-name").all_inner_texts()
-            assert page.locator("#sec-needed_for_tasks .empty-note").count() == 0, "a ticked group is empty"
-            for k in ("network design", "VPN", "LAN", "VMware"):
-                assert any(x.startswith(k) for x in needed), k
-            common = page.locator("#sec-common_for_role .req-name").all_inner_texts()
-            assert any(x.startswith("collaboration") for x in common) and any(x.startswith("firewalls") for x in common)
-            assert page.locator("#sec-needed_for_tasks .reason").first.inner_text().startswith("Linked to your task group")
-            s.check_sections(st["groups"])
-        s.step("Tick groups 1, 3, 4: four sections with reasons (needed, common, company standard)", a4)
+        def s4(p):                                                          # Core/Optional, experience, kept
+            for sk in DEMO_CORE:
+                sel = p.locator(f"select[data-tag='skill:{sk}']")
+                assert sel.input_value() == "Optional", "common skills start Optional"
+                s.saved(p, lambda sel=sel: sel.select_option("Core"))
+            s.saved(p, lambda: p.select_option("#experience", "3–5 years"))
+            p.reload()
+            p.wait_for_selector("#sec-needed_for_tasks .req-item")
+            for sk in DEMO_CORE:
+                assert p.locator(f"select[data-tag='skill:{sk}']").input_value() == "Core"
+            assert p.locator("#experience").input_value() == "3–5 years"
+            assert p.locator("input[data-group]:checked").count() == len(DEMO_GROUPS)
+        s.step("Mark Python and SQL Core, pick experience; all kept after a reload (API)", "hm", s4)
 
-        def a5():
-            page.fill("#skill-q", "ansible")
-            page.click("#skill-search button")
-            page.locator('[data-add][data-name="Ansible"]').wait_for()
-            with page.expect_response(lambda r: "/items" in r.url and r.request.method == "PUT"):
-                page.click('[data-add][data-name="Ansible"]')
-            page.wait_for_load_state("networkidle")
-            expect(page.locator("#sec-added_by_user")).to_contain_text("Ansible")
-            expect(page.locator("#sec-added_by_user .reason")).to_have_text("Added by you.")
-            fw = page.locator('#sec-common_for_role [data-remove]').last
-            with page.expect_response(lambda r: "/items" in r.url and r.request.method == "PUT"):
-                fw.click()
-            page.wait_for_load_state("networkidle")
-            assert page.locator("#sec-company_standard [data-remove]").count() == 0
-        s.step("Add Ansible (Added by you), drop one skill; company standard cannot be removed", a5)
+        def s5(p):                                                          # Look inside (I3, I4)
+            s.go(p, f"hm-evidence.html?id={s.rid}")
+            tabs = p.locator(".cand-tabs button").all_inner_texts()
+            assert tabs == CANDIDATES, tabs
+            text = p.locator("main").inner_text()
+            assert "Hannah" not in text, "an opted-out person is named"
+            assert "6 of 23" in text and "core requirements recognised inside" in text
+            assert p.locator("details.gap-list").count() == 1 and p.locator("details.gap-list[open]").count() == 0
+            s.no_percent(p)
+        s.step("Look inside: Marcus, Amara, Sofia named; Hannah never; '6 of 23 core'; gaps collapsed", "hm", s5)
 
-        def a6():
-            page.click("#next")
-            page.wait_for_url(re.compile(r"hm-evidence"))
-            page.wait_for_load_state("networkidle")
-            expect(page.locator(".sample-line")).to_contain_text("sample data")
-            page.click('[data-tab="people"]')
-            expect(page.locator(".cand").first).to_be_visible()
-            labels = page.locator(".cand-name").all_inner_texts()
-            assert all(re.fullmatch(r"Candidate [A-Z]", x) for x in labels), labels   # no names before consent
-            assert labels[0] == "Candidate A", labels   # after a reset, labels start at A (runbook section 1.3)
-            st["cand"] = labels[0]                                                    # the API's first candidate
-            with page.expect_response(lambda r: "/intro-requests" in r.url and r.request.method == "POST"):
-                page.click(f'[data-intro="{st["cand"]}"]')
-            page.wait_for_load_state("networkidle")
-            expect(page.locator(f'.cand[data-cand="{st["cand"]}"] .status')).to_contain_text("Intro requested")
-        s.step("Step 2: recognition and candidates (sample label, no names); intro request for the first candidate", a6)
+        def s6(p):                                                          # route, send, recall (I5-I8)
+            s.go(p, f"hm-send.html?id={s.rid}")
+            expect(p.locator("#send-actions")).to_contain_text("Still needed")
+            s.go(p, f"hm-evidence.html?id={s.rid}")
+            p.click("[data-route='Internal']")
+            p.wait_for_url(re.compile(r"hm-send\.html"))
+            p.wait_for_selector("#send")
+            p.click("#send")
+            p.wait_for_selector("#recall")
+            assert s.status(p) == "With HR"
+            p.click("#recall")
+            p.wait_for_selector("#send")
+            assert s.status(p) == "Draft"
+            p.click("#send")
+            p.wait_for_selector("#recall")
+            assert s.status(p) == "With HR"
+        s.step("Send blocked before a route; Post internally; Send; Recall; Send again", "hm", s6)
 
-        def a7():
-            s.go(f"hm-route.html?id={st['sys']}")
-            page.click('[data-route="Both"]')
-            page.click("#next")
-            page.wait_for_url(re.compile(r"hm-send"))
-            page.wait_for_load_state("networkidle")
-            s.no_percent()
-            with page.expect_response(lambda r: "/transitions" in r.url):
-                page.click("#send")
-            page.wait_for_load_state("networkidle")
-            expect(page.locator("#state")).to_contain_text("Sent to HR")
-        s.step("Steps 3-4: hiring route, then Send to HR", a7)
+        def s7(p):                                                          # employee cannot see drafts
+            s.sign_in(p, "amara")
+            assert p.evaluate("JSON.parse(localStorage.rs_user).personId") == "p1"
+            ids = [r["req_id"] for r in p.evaluate("CACHE.list")]
+            assert s.rid not in ids and ids, "the employee sees a role that is With HR"
+            assert s.api_status_code(p, f"/requisitions/{s.rid}") == 404
+        s.step("Amara (employee window) signs in; the role With HR is not visible to her", "emp", s7)
 
-        def a8():
-            s.sign_in("HR Partner (sample)")
-            expect(page).to_have_url(re.compile(r"hr\.html"))
-            s.go(f"hr-review.html?id={st['sys']}")
-            s.no_percent()
-            page.fill("#hr-note", "Please confirm the network skills.")
-            with page.expect_response(lambda r: "/transitions" in r.url):
-                page.click("#changes")
-            page.wait_for_load_state("networkidle")
-            expect(page.locator("#state")).to_contain_text("Please confirm the network skills.")
-        s.step("HR reviews and sends it back with a note", a8)
+        def s8(p):                                                          # request changes (I9-I12)
+            s.sign_in(p, "hr")
+            s.go(p, f"hr-review.html?id={s.rid}")
+            p.click("#changes")
+            expect(p.locator("#decide-msg")).to_contain_text("note")
+            p.fill("#hr-note", "Please add the cloud tasks.")
+            with p.expect_response(lambda r: "/transitions" in r.url):
+                p.click("#changes")
+            p.wait_for_load_state("networkidle")
+            assert s.status(p) == "Changes requested"
+        s.step("Ana: Request changes needs a note; with the note the role is 'Changes requested'", "hr", s8)
 
-        def a9():
-            s.sign_in("Hiring Manager (sample)")
-            expect(page.locator("#roles-body")).to_contain_text("Changes requested")
-            s.go(f"hm-send.html?id={st['sys']}")
-            expect(page.locator("#state")).to_contain_text("Please confirm the network skills.")
-            with page.expect_response(lambda r: "/transitions" in r.url):
-                page.click("#send")
-            page.wait_for_load_state("networkidle")
-            expect(page.locator("#state")).to_contain_text("Sent to HR")
-        s.step("HM sees the note (Changes requested) and sends again", a9)
+        def s9(p):                                                          # HM sees the note (I13-I15)
+            s.go(p, "hm.html")
+            assert "Changes requested" in p.locator("main").inner_text()
+            s.go(p, f"hm-requirements.html?id={s.rid}")
+            expect(p.locator("#lock-msg")).to_contain_text("Please add the cloud tasks.")
+            s.go(p, f"hm-send.html?id={s.rid}")
+            expect(p.locator("#send")).to_have_text("Send again")
+            p.click("#send")
+            p.wait_for_selector("#recall")
+            assert s.status(p) == "With HR"
+        s.step("Maya sees 'Changes requested' and HR's note; Send again", "hm", s9)
 
-        def a10():
-            s.sign_in("HR Partner (sample)")
-            s.go(f"hr-review.html?id={st['sys']}")
-            page.click('[data-tab="people"]')
-            expect(page.locator(".sample-line")).to_be_visible()
-            page.click('[data-tab="asked"]')
-            page.fill("#o-loc", "Boston, MA")
-            with page.expect_response(lambda r: "/transitions" in r.url):
-                page.click("#approve")
-            page.wait_for_load_state("networkidle")
-            s.go(f"hr-send.html?id={st['sys']}")
-            with page.expect_response(lambda r: "/transitions" in r.url):
-                page.click("#send-out")
-            page.wait_for_load_state("networkidle")
-            expect(page.locator("#body")).to_contain_text("Sent to talent acquisition")
-        s.step("HR approves, then sends it to TA", a10)
+        def s10(p):                                                         # approve with offer, post (I16-I20)
+            s.go(p, f"hr-review.html?id={s.rid}")
+            p.fill("#o-loc", "")
+            p.click("#approve")
+            expect(p.locator("#decide-msg")).to_contain_text("location")
+            p.fill("#o-loc", "Boston, MA")
+            p.fill("#o-min", "$110,000")
+            p.click("#approve")
+            expect(p.locator("#decide-msg")).to_contain_text("both salary")
+            p.fill("#o-max", "$140,000")
+            with p.expect_response(lambda r: "/transitions" in r.url):
+                p.click("#approve")
+            p.wait_for_load_state("networkidle")
+            assert s.status(p) == "Approved"
+            offer = p.evaluate("(id) => api('GET', '/requisitions/' + id).then(r => r.data.details.offer)", s.rid)
+            assert (offer["loc"], offer["min"], offer["max"]) == ("Boston, MA", 110000, 140000), offer
+            s.go(p, f"hr-send.html?id={s.rid}")
+            p.click("#post-inside")
+            p.wait_for_selector("#filled")
+            assert s.status(p) == "Posted internally"
+        s.step("Ana: Approve needs a location and both salaries; approved with the offer; Post internally", "hr", s10)
 
-        def a11():
-            s.sign_in("Talent Acquisition (sample)")
-            expect(page).to_have_url(re.compile(r"ta\.html"))
-            expect(page.locator("#posting")).to_contain_text("Senior Systems Administrator")
-            s.go(f"ta.html?id={st['sys']}")
-            hist = page.locator("#posting .sum-list").last.inner_text()
-            assert "Approved → Sent to TA" in hist and "HR Partner" not in hist and "Please confirm" not in hist, hist
-        s.step("TA sees the role and the short status history (no names, no notes)", a11)
+        def s11(p):                                                         # employee sees it (I23)
+            s.go(p, "employee.html?view=openings")
+            assert s.rid in [r["req_id"] for r in p.evaluate("CACHE.list")]
+            assert {r["status"] for r in p.evaluate("CACHE.list")} <= {"Posted internally", "Posted"}
+            text = p.locator("main").inner_text()
+            assert "Data Engineer" in text and "Employees only" in text
+            for path in (f"/requisitions/{s.rid}/history", f"/candidates?req={s.rid}",
+                         f"/recognition/summary?req={s.rid}"):
+                assert s.api_status_code(p, path) == 403, path
+        s.step("Amara sees the opening ('Employees only'); history, candidates, recognition are closed (403)", "emp", s11)
 
-        def a12():
-            s.sign_in("Demo Admin (sample)")
-            expect(page).to_have_url(re.compile(r"admin\.html"))
-            expect(page.locator("main")).to_contain_text("simulates the employee")
-            with page.expect_response(lambda r: "/respond" in r.url):
-                page.locator('[data-decision="consent"]').first.click()
-            expect(page.locator("#done-msg")).to_contain_text("simulated")
-        s.step("Demo Admin consents for the employee (screen says simulated)", a12)
+        def s12(p):                                                         # apply, same browser (I24-I27)
+            s.sign_out(p)
+            s.sign_in(p, "amara")
+            s.go(p, f"employee.html?view=openings&role={s.rid}")
+            p.click(f"[data-apply='{s.rid}']")
+            expect(p.locator("main")).to_contain_text("Applied")
+            assert p.locator(f"[data-apply='{s.rid}']").count() == 0
+            s.sign_out(p)
+            s.sign_in(p, "hm")
+            s.go(p, "messages.html")
+            assert "Amara" in p.locator("main").inner_text(), "no application mail from Amara"
+            s.go(p, f"hm-evidence.html?id={s.rid}")
+            p.click("[data-cand='p1']")
+            expect(p.locator(".cc-who")).to_contain_text("Applied")
+            s.go(p, f"hm-send.html?id={s.rid}")
+            expect(p.locator("main")).to_contain_text("1 employee has applied")
+        s.step("Same browser (sample layer): Amara applies; Maya gets the mail, sees 'Applied' and '1 employee'", "hm", s12)
 
-        def a13():
-            s.sign_in("Hiring Manager (sample)")
-            s.go(f"hm-evidence.html?id={st['sys']}&tab=people")
-            a = page.locator(f'.cand[data-cand="{st["cand"]}"]')
-            expect(a.locator(".cand-name")).to_contain_text("(sample)")
-            expect(a.locator(".status")).to_contain_text("Agreed to talk")
-            assert page.locator(".cand-name").filter(has_text="(sample)").count() == 1
-        s.step("HM sees that candidate's name (sample), the others stay labelled", a13)
+        def s13(p):                                                         # opt-in, same browser (P20-P24)
+            s.sign_out(p)
+            s.sign_in(p, "amara")
+            s.go(p, "employee.html?view=profile")
+            sw = p.locator("[data-act='optin']")
+            assert sw.get_attribute("aria-checked") == "true"
+            sw.click()
+            expect(p.locator("[data-act='optin']")).to_have_attribute("aria-checked", "false")
+            s.sign_out(p)
+            s.sign_in(p, "hm")
+            s.go(p, f"hm-evidence.html?id={s.rid}")
+            tabs = p.locator(".cand-tabs button").all_inner_texts()
+            assert "Amara Okafor" not in tabs and tabs == ["Marcus Owens", "Sofia Ramos"], tabs
+            expect(p.locator("main")).to_contain_text("more would fit but are not open to internal moves")
+            s.sign_out(p)
+            s.sign_in(p, "amara")
+            s.go(p, "employee.html?view=profile")
+            p.click("[data-act='optin']")
+            expect(p.locator("[data-act='optin']")).to_have_attribute("aria-checked", "true")
+            s.sign_out(p)
+            s.sign_in(p, "hm")
+        s.step("Same browser (her opt-in, D2): Amara switches off; Maya sees 2 names and 'more would fit'; back on", "hm", s13)
 
-        def a14():
-            s.sign_in("Talent Acquisition (sample)")
-            with page.expect_response(lambda r: "/transitions" in r.url):
-                page.click(f'[data-post="{st["sys"]}"]')
-            page.wait_for_load_state("networkidle")
-            expect(page.locator("#posting")).to_contain_text("Posted")
-        s.step("TA marks it Posted", a14)
+        def s14(p):                                                         # filled (I28)
+            s.go(p, f"hr-send.html?id={s.rid}")
+            p.click("#filled")
+            p.wait_for_load_state("networkidle")
+            p.wait_for_timeout(500)
+            assert s.status(p) == "Filled internally"
+            h = p.evaluate("(id) => api('GET', '/requisitions/' + id + '/history').then(r => r.data.map(x => x.to))", s.rid)
+            assert h == ["With HR", "Draft", "With HR", "Changes requested", "With HR", "Approved", "Posted internally",
+                         "Filled internally"], h
+        s.step("Ana marks it filled; the full status history is in the API", "hr", s14)
 
-        def a15():
-            s.sign_in("HR Partner (sample)")
-            s.go("hr-engage.html?id=S-REQ-1")
-            expect(page.locator("main")).to_contain_text("Sample data")
-        s.step("Optional: engagement panel (sample data label)", a15)
+        def s15(p):                                                         # role gone for the employee (I29)
+            p.reload()
+            p.wait_for_load_state("networkidle")
+            assert s.rid not in [r["req_id"] for r in p.evaluate("CACHE.list")]
+        s.step("Amara's openings no longer list the filled role", "emp", s15)
 
-        # --- B and C: the other two demo roles ---
-        for key, title, role_id in (("B", "Litigation Paralegal", "paralegal-legal-assistant"),
-                                    ("C", "Data Scientist", "data-scientist")):
-            def other(title=title, role_id=role_id):
-                s.sign_in("Hiring Manager (sample)")
-                s.create(title, role_id)
-                groups = s.role_page(role_id)
-                for i in TICK[role_id]:
-                    s.tick(groups[i - 1]["iwa_id"])
-                assert page.locator("#sec-needed_for_tasks .req-item").count() > 0
-                assert page.locator("#sec-needed_for_tasks .empty-note").count() == 0, "a ticked group is empty"
-                s.check_sections(groups)
-            s.step(f"{key}. {role_id}: tick groups {TICK[role_id]}, all have linked skills", other)
+        def s16(p):                                                         # access between sides (G1, G3, G7)
+            s.go(p, "hm.html")
+            p.wait_for_url(re.compile(r"employee\.html"))
+            s.sign_out(p)
+            s.go(p, "employee.html")
+            p.wait_for_url(re.compile(r"signin\.html"))
+            s.sign_in(p, "amara")
+        s.step("Access: Amara opening My roles goes to her feed; signed out, the employee page goes to sign-in", "emp", s16)
 
-        s.results.append({"page_errors": errors})
+        s.results.append({"page_errors": s.errors})
         browser.close()
     return s.results
 

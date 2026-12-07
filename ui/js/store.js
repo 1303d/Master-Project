@@ -45,6 +45,13 @@ function demoName(apiName) {
 }
 
 // API requisition (+ its history) -> her role object (ui/README.md section 5.3).
+// The employee persona gets no status history (no owner names from the API). The demo workspace has one hiring
+// manager (Maya), so the employee's sample layer (team, contact, application mail) names her. Sample layer only.
+function demoHiringManager() {
+  const hm = USERS.filter((u) => u.role === 'HM');
+  return hm.length === 1 ? hm[0].name : 'Hiring manager';
+}
+
 function toRole(r) {
   const h = CACHE.history[r.req_id] || [];
   const lastTo = (to) => h.filter((y) => y.to === to).pop();
@@ -57,7 +64,7 @@ function toRole(r) {
   return {
     ...localFor(r.req_id),
     id: r.req_id, title: r.title, roleId: r.role_id, seniority: r.seniority,
-    owner: r.owned_by_me ? signedInUser().name : demoName(sends[0] && sends[0].by) || 'Hiring manager',
+    owner: r.owned_by_me ? signedInUser().name : demoName(sends[0] && sends[0].by) || demoHiringManager(),
     ownedByMe: r.owned_by_me, status: r.status, rowVersion: r.row_version,
     updated: day(r.updated_at), sent: at('With HR'), reviewed: at('Approved') || at('Changes requested'),
     postedOn: at('Posted') || at('Posted internally') || at('Filled internally'),
@@ -123,10 +130,22 @@ async function createRole(title, roleId) {
   return r.req_id;
 }
 
+// Writes run one at a time: each one needs the row_version that the previous write's refresh brings back
+// (two quick clicks would otherwise send the same version, and the API answers 409).
+let writeQueue = Promise.resolve();
+function queued(fn) {
+  const run = writeQueue.then(fn, fn);
+  writeQueue = run.catch(() => null);
+  return run;
+}
+
 // Status moves (API 1.3.0): HM Draft -> With HR, Changes requested -> With HR, With HR -> Draft (recall);
 // HR With HR -> Changes requested (note) / Approved, Approved -> Posted internally / Posted,
 // Posted internally -> Posted (both) / Filled internally.
-async function moveRole(id, to, note) {
+function moveRole(id, to, note) {
+  return queued(() => moveRoleNow(id, to, note));
+}
+async function moveRoleNow(id, to, note) {
   const r = CACHE.list.find((x) => x.req_id === id);
   const body = { to: to, row_version: r.row_version };
   if (note) body.note = note;
@@ -135,14 +154,20 @@ async function moveRole(id, to, note) {
 }
 
 // Details (API 1.3.0): HM experience / education / route; HR offer. null clears a field.
-async function saveDetails(id, fields) {
+function saveDetails(id, fields) {
+  return queued(() => saveDetailsNow(id, fields));
+}
+async function saveDetailsNow(id, fields) {
   const r = CACHE.list.find((x) => x.req_id === id);
   await api('PATCH', '/requisitions/' + id + '/details', { row_version: r.row_version, ...fields });
   return refreshRole(id);
 }
 
 // Replace the draft's items (the API keeps the company standard items; tag = Core / Optional, null = default).
-async function saveItems(id, items) {
+function saveItems(id, items) {
+  return queued(() => saveItemsNow(id, items));
+}
+async function saveItemsNow(id, items) {
   const r = CACHE.list.find((x) => x.req_id === id);
   await api('PUT', '/requisitions/' + id + '/items', { row_version: r.row_version, items: items });
   return refreshRole(id);

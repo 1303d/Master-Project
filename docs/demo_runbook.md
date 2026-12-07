@@ -3,8 +3,9 @@
 **Demo with the UI: check out the branch `ui-integration`** (step 0.1). The tag `demo-2026-12-11` holds the tested
 API without the UI; use it only for the API-only fallback (section 3).
 
-**Use one browser on one laptop for the whole demo.** Hiring route, offer, experience and education are stored in
-the browser only (not in the API yet). Another browser or laptop does not see them.
+**`ui-integration` (today's demo): use one browser on one laptop.** Hiring route, offer, experience and education are
+stored in the browser only there. **`ui-integration-v2`:** they are in the API (1.3.0); only applications, mail and
+the employee's opt-in switch stay in the browser (section 2).
 
 **Backend: the demo runs on Supabase** (`DB_BACKEND=supabase`, the default): the shared team data, so it needs
 internet. **If the internet is down, switch to SQLite** (section 1b): the same demo, local data, no network.
@@ -128,7 +129,21 @@ stable than our bar (shown-group stability 0.68 against 0.70), while the full se
 10. The feed and Openings list "Data Engineer", Employees only, with her match ("3/23 core"). The employee login can
     only read posted roles: no drafts, no candidates, no recognition of others, no history.
 
-(Steps for applications, mail and the HR dashboard follow when those pages are wired.)
+**HR window**
+
+11. Open the role's Post page and click "Mark filled" at the end of the demo (status Filled internally; Amara's
+    openings no longer list it).
+
+**Same browser (applications, mail, opt-in are browser-only: do these in one window)**
+
+12. Sign out, sign in as Amara: Openings → Data Engineer → Apply ("Applied"). Sign out, sign in as Maya: Mail has
+    Amara's application; Look inside tags Amara "Applied"; Send to HR says "1 employee has applied".
+13. Her opt-in: sign in as Amara → My profile → switch "Open to internal moves" off. Sign in as Maya → Look inside:
+    only Marcus and Sofia are named, and the page says "fewer than 3 more would fit but are not open to internal
+    moves". Switch it back on as Amara.
+
+`python scripts/ui_e2e.py` runs steps 1-13 (16 checks) in three browser windows; steps 12-13 run in the HM window.
+
 
 ## 3. If something fails
 
