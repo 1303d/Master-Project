@@ -20,14 +20,25 @@ from app import state  # noqa: E402
 
 SERVING_DB = ROOT / "data/serving/serving_v1.sqlite"
 pytestmark = pytest.mark.skipif(not SERVING_DB.exists(), reason="serving DB not built")
-STATUSES = ("Draft", "With HR", "Approved", "Sent to TA", "Posted", "Filled internally")
-ALLOWED = {("Draft", "With HR"): "hm", ("With HR", "Draft"): "hr", ("With HR", "Approved"): "hr",
-           ("Approved", "Sent to TA"): "hr", ("Sent to TA", "Posted"): "ta", ("Draft", "Filled internally"): "hr",
-           ("With HR", "Filled internally"): "hr", ("Approved", "Filled internally"): "hr"}
-NOTE_NEEDED = {("With HR", "Draft"), ("Draft", "Filled internally"), ("With HR", "Filled internally"),
-               ("Approved", "Filled internally")}
+STATUSES = ("Draft", "With HR", "Changes requested", "Approved", "Sent to TA", "Posted internally", "Posted",
+            "Filled internally")
+# (from, to) -> {persona: note required}. API 1.2.0 moves, plus the 1.3.0 UI v2 moves (marked).
+ALLOWED = {("Draft", "With HR"): {"hm": False},
+           ("With HR", "Draft"): {"hr": True, "hm": False},            # 1.3.0: the HM may recall (no note)
+           ("With HR", "Changes requested"): {"hr": True},              # 1.3.0
+           ("Changes requested", "With HR"): {"hm": False},             # 1.3.0
+           ("With HR", "Approved"): {"hr": False}, ("Approved", "Sent to TA"): {"hr": False},
+           ("Sent to TA", "Posted"): {"ta": False},
+           ("Approved", "Posted internally"): {"hr": False},            # 1.3.0
+           ("Approved", "Posted"): {"hr": False},                       # 1.3.0
+           ("Posted internally", "Posted"): {"hr": False},              # 1.3.0
+           ("Posted internally", "Filled internally"): {"hr": False},   # 1.3.0
+           ("Draft", "Filled internally"): {"hr": True}, ("With HR", "Filled internally"): {"hr": True},
+           ("Approved", "Filled internally"): {"hr": True}}
 PATH_TO = {"Draft": [], "With HR": [("With HR", "hm")], "Approved": [("With HR", "hm"), ("Approved", "hr")],
+           "Changes requested": [("With HR", "hm"), ("Changes requested", "hr")],
            "Sent to TA": [("With HR", "hm"), ("Approved", "hr"), ("Sent to TA", "hr")],
+           "Posted internally": [("With HR", "hm"), ("Approved", "hr"), ("Posted internally", "hr")],
            "Posted": [("With HR", "hm"), ("Approved", "hr"), ("Sent to TA", "hr"), ("Posted", "ta")],
            "Filled internally": [("Filled internally", "hr")]}
 # person / recognition fields TA must never get ("name" is not here: items carry skill and task names)
@@ -136,7 +147,8 @@ def move(who, role, q, to, note=None):
 
 def walk(who, q, target):
     for to, role in PATH_TO[target]:
-        res = move(who, role, q, to, note="sample note" if role == "hr" and to == "Filled internally" else None)
+        res = move(who, role, q, to, note="sample note" if role == "hr" and to in ("Filled internally",
+                                                                                     "Changes requested") else None)
         assert res.status_code == 200, res.text
 
 
@@ -301,19 +313,22 @@ def test_transition_matrix(who, frm, to):
     q = new_req(who)
     walk(who, q, frm)
     rule = ALLOWED.get((frm, to))
-    note = "reason given" if (frm, to) in NOTE_NEEDED else None
     if rule is None:
         for role in ("hm", "hr", "ta"):
             res = move(who, role, q, to, note="n")
             assert res.status_code in (404, 409), (frm, to, role, res.status_code)   # 404: TA cannot see a Draft
         return
-    for role in {"hm", "hr", "ta"} - {rule}:
-        res = move(who, role, q, to, note=note)
+    for role in {"hm", "hr", "ta"} - set(rule):
+        res = move(who, role, q, to, note="reason given")
         assert res.status_code in (403, 404), (frm, to, role, res.status_code)
-    if note:
-        assert move(who, rule, q, to).status_code == 422                 # note required
-    res = move(who, rule, q, to, note=note)
-    assert res.status_code == 200 and res.json()["data"]["status"] == to
+    for i, (role, note_needed) in enumerate(sorted(rule.items())):    # every allowed persona, each on a fresh draft
+        if i:
+            q = new_req(who)
+            walk(who, q, frm)
+        if note_needed:
+            assert move(who, role, q, to).status_code == 422             # note required
+        res = move(who, role, q, to, note="reason given" if note_needed else None)
+        assert res.status_code == 200 and res.json()["data"]["status"] == to, (frm, to, role, res.text)
 
 
 def test_transition_stale_version_and_bad_status(who):

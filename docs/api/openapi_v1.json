@@ -1,6 +1,71 @@
 {
  "components": {
   "schemas": {
+   "DetailsIn": {
+    "additionalProperties": false,
+    "description": "1.3.0: requisition details. The owning HM sets experience, education and route (Draft or Changes requested);\nHR sets the offer (With HR, Approved or Posted internally). A field left out stays as it is; null clears it.",
+    "properties": {
+     "education": {
+      "anyOf": [
+       {
+        "maxLength": 200,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Education"
+     },
+     "experience": {
+      "anyOf": [
+       {
+        "maxLength": 100,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Experience"
+     },
+     "offer": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Offer"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "route": {
+      "anyOf": [
+       {
+        "enum": [
+         "Internal",
+         "External",
+         "Both"
+        ],
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Route"
+     },
+     "row_version": {
+      "title": "Row Version",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "row_version"
+    ],
+    "title": "DetailsIn",
+    "type": "object"
+   },
    "HTTPValidationError": {
     "properties": {
      "detail": {
@@ -73,6 +138,22 @@
       ],
       "title": "Source",
       "type": "string"
+     },
+     "tag": {
+      "anyOf": [
+       {
+        "enum": [
+         "Core",
+         "Optional"
+        ],
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "1.3.0: the HM's Core / Optional choice; omitted = the section's default",
+      "title": "Tag"
      },
      "user_note": {
       "anyOf": [
@@ -155,8 +236,10 @@
       "enum": [
        "Draft",
        "With HR",
+       "Changes requested",
        "Approved",
        "Sent to TA",
+       "Posted internally",
        "Posted",
        "Filled internally"
       ],
@@ -169,6 +252,48 @@
      "row_version"
     ],
     "title": "MoveIn",
+    "type": "object"
+   },
+   "Offer": {
+    "additionalProperties": false,
+    "properties": {
+     "loc": {
+      "description": "location",
+      "maxLength": 100,
+      "minLength": 1,
+      "title": "Loc",
+      "type": "string"
+     },
+     "max": {
+      "maximum": 10000000.0,
+      "minimum": 0.0,
+      "title": "Max",
+      "type": "integer"
+     },
+     "min": {
+      "description": "salary range, whole currency units per year",
+      "maximum": 10000000.0,
+      "minimum": 0.0,
+      "title": "Min",
+      "type": "integer"
+     },
+     "type": {
+      "enum": [
+       "On-site",
+       "Hybrid",
+       "Remote"
+      ],
+      "title": "Type",
+      "type": "string"
+     }
+    },
+    "required": [
+     "loc",
+     "type",
+     "min",
+     "max"
+    ],
+    "title": "Offer",
     "type": "object"
    },
    "ReqIn": {
@@ -450,7 +575,7 @@
  "info": {
   "description": "Read side (taxonomy facts and statistics) and write side (demo app state, sample data). Guide: docs/frontend_api_guide.md",
   "title": "Taxonomy serving API",
-  "version": "1.2.0"
+  "version": "1.3.0"
  },
  "openapi": "3.1.0",
  "paths": {
@@ -974,6 +1099,54 @@
      }
     },
     "summary": "Patch Req"
+   }
+  },
+  "/requisitions/{req_id}/details": {
+   "patch": {
+    "description": "1.3.0: experience, education, route (owning HM, Draft or Changes requested) and offer (HR, With HR, Approved or\nPosted internally). Stored as one JSON object on the requisition.",
+    "operationId": "patch_details_requisitions__req_id__details_patch",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "req_id",
+      "required": true,
+      "schema": {
+       "title": "Req Id",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/DetailsIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Patch Details"
    }
   },
   "/requisitions/{req_id}/history": {

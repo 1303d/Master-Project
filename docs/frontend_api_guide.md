@@ -1,7 +1,23 @@
 # Frontend API guide (demo, Friday 2026-12-11)
 
-For: the React frontend. API contract **v1.2.0** (`docs/api/openapi_v1.json`; live docs at `/docs`).
+For: the React frontend. API contract **v1.3.0** (`docs/api/openapi_v1.json`; live docs at `/docs`).
 
+> **Changed in 1.3.0** (for Priyanka's UI v2, `docs/ui_v2_plan.md` part B; additive, 1.2.x requests still work):
+> - **Statuses:** two new ones, `Changes requested` and `Posted internally`. New moves (`POST …/transitions`):
+>   HR `With HR → Changes requested` (note required); HM `Changes requested → With HR`; HM **Recall**
+>   `With HR → Draft` (no note; HR's old send-back to Draft with a note still works); HR `Approved → Posted internally`,
+>   `Approved → Posted` (post externally), `Posted internally → Posted` (both), `Posted internally → Filled internally`
+>   (no note). The old TA path (`Approved → Sent to TA → Posted`) still works. Items and HM details change in `Draft`
+>   or `Changes requested`.
+> - **Details:** every requisition has `details` (`{}` when empty): `experience` (≤ 100 chars), `education`
+>   (≤ 200), `route` (`Internal` | `External` | `Both`), `offer` (`{loc, type: On-site|Hybrid|Remote, min, max}`,
+>   whole numbers, `max ≥ min`). Set them with `PATCH /requisitions/{id}/details` `{row_version, …}`: the owning HM
+>   sets experience, education and route (Draft or Changes requested); HR sets the offer (With HR, Approved or
+>   Posted internally). A field left out stays; `null` clears it. Unknown fields → 422.
+> - **Core / Optional:** each item has `tag` (`Core` | `Optional`). Send it in `PUT …/items`; left out, the API uses the
+>   section's default: task groups, "Needed for your tasks" and "Added by you" → Core; "Also common" and company
+>   standard → Optional. The `reason` sentence stays on every item, whatever the tag.
+>
 > **Changed in 1.2.0** (for Priyanka; additive, 1.1.x requests still work):
 > - `POST /roles/match` has two new top-level fields: **`covered`** (true/false) and **`reason`** (null when covered).
 >   `covered` is false when the title is far from every known job title (a fixed cut-off, chosen on existing data).

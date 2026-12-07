@@ -98,7 +98,8 @@ def seed(path=None, repo=None) -> dict:
                 ("Sent to TA", "Posted", "u-ta")]
         for rid_, title, role_id, status in reqs:
             steps = flow[:{"Posted": 4, "With HR": 1, "Draft": 0}[status]]
-            c.execute("insert into requisitions values (?,?,?,?,?,?,?,?,?,?,?,?)",
+            c.execute("insert into requisitions (req_id, org_id, owner_user_id, title, role_id, seniority, taxonomy_version, "
+              "status, row_version, provenance, created_at, updated_at) values (?,?,?,?,?,?,?,?,?,?,?,?)",
                       (rid_, ORG, "u-hm", title, role_id, "all", version, status, 1 + len(steps), "sample", T0, T0))
             iw = r.role_group_stats(rgs[role_id], "all").sort_values(["share", "iwa_id"], ascending=[False, True])
             tasks = list(iw.iwa_id.head(2 if status == "Draft" else 3))

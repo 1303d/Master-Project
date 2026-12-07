@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import hashlib
 import hmac
+import json
 import os
 import re
 import secrets
@@ -32,14 +33,30 @@ from app import reasons, state
 
 router = APIRouter()
 
-STATUSES = ("Draft", "With HR", "Approved", "Sent to TA", "Posted", "Filled internally")
+STATUSES = ("Draft", "With HR", "Changes requested", "Approved", "Sent to TA", "Posted internally", "Posted",
+            "Filled internally")
 FINAL = {"Posted", "Filled internally"}
 TA_VISIBLE = {"Sent to TA", "Posted"}
-# (from, to) -> (who may move it, note required)
-MOVES = {("Draft", "With HR"): ("owner", False), ("With HR", "Draft"): ("hr", True),
-         ("With HR", "Approved"): ("hr", False), ("Approved", "Sent to TA"): ("hr", False),
-         ("Sent to TA", "Posted"): ("ta", False), ("Draft", "Filled internally"): ("hr", True),
-         ("With HR", "Filled internally"): ("hr", True), ("Approved", "Filled internally"): ("hr", True)}
+EDITABLE = {"Draft", "Changes requested"}       # the owner edits items and HM details only here
+# (from, to) -> {who may move it: note required}. API 1.3.0 adds the UI v2 flow; every 1.2 move still works.
+MOVES = {("Draft", "With HR"): {"owner": False},
+         ("With HR", "Draft"): {"hr": True, "owner": False},          # HR sends back (1.2) or the HM recalls (1.3)
+         ("With HR", "Changes requested"): {"hr": True},               # 1.3: HR asks for changes, with a note
+         ("Changes requested", "With HR"): {"owner": False},           # 1.3: the HM sends it again
+         ("With HR", "Approved"): {"hr": False},
+         ("Approved", "Sent to TA"): {"hr": False},
+         ("Sent to TA", "Posted"): {"ta": False},
+         ("Approved", "Posted internally"): {"hr": False},             # 1.3: employees only
+         ("Approved", "Posted"): {"hr": False},                        # 1.3: HR posts externally
+         ("Posted internally", "Posted"): {"hr": False},               # 1.3: both (internal first, then public)
+         ("Posted internally", "Filled internally"): {"hr": False},    # 1.3: an employee got the role
+         ("Draft", "Filled internally"): {"hr": True},
+         ("With HR", "Filled internally"): {"hr": True},
+         ("Approved", "Filled internally"): {"hr": True}}
+ROUTES = ("Internal", "External", "Both")
+WORK_TYPES = ("On-site", "Hybrid", "Remote")
+DEFAULT_TAG = {"task": "Core", "needed_for_tasks": "Core", "common_for_role": "Optional",
+               "company_standard": "Optional", "added_by_user": "Core"}   # docs/ui_v2_plan.md section 5
 MAX_ITEMS_PER_KIND = 50
 MAX_OPEN_INTROS = 3          # TODO(privacy-Q7): limit not decided; low value = fewer contacts
 INTRO_DAYS = 7               # TODO(privacy-Q6): expiry not decided; short = less kept open
@@ -142,12 +159,15 @@ def req_view(c, u, x, items: bool = True) -> dict:
     out = {"req_id": x["req_id"], "title": x["title"], "role_id": x["role_id"], "seniority": x["seniority"],
            "taxonomy_version": x["taxonomy_version"], "status": x["status"], "row_version": x["row_version"],
            "owned_by_me": x["owner_user_id"] == u["user_id"], "provenance": x["provenance"],
-           "created_at": x["created_at"], "updated_at": x["updated_at"]}
+           "created_at": x["created_at"], "updated_at": x["updated_at"],
+           "details": json.loads(x["details"]) if x["details"] else {}}
     if items:
         rows = c.execute("select * from requisition_items where req_id = ? order by position", (x["req_id"],))
         out["items"] = [{"kind": i["kind"], "ref_id": i["ref_id"], "name": ref_name(i["kind"], i["ref_id"]),
                          "source": i["source"], "section": i["section"], "reason": i["reason"],
-                         "user_note": i["user_note"], "position": i["position"]} for i in rows]
+                         "user_note": i["user_note"], "position": i["position"],
+                         "tag": i["tag"] or DEFAULT_TAG["task" if i["kind"] == "task" else i["section"]]}
+                        for i in rows]
     return out
 
 
@@ -205,6 +225,25 @@ def users_me(u: dict = Depends(me)):
 
 
 # ---------------------------------------------------------------- requisitions (drafts)
+class Offer(BaseModel):
+    model_config = {"extra": "forbid"}
+    loc: str = Field(min_length=1, max_length=100, description="location")
+    type: Literal[WORK_TYPES]
+    min: int = Field(ge=0, le=10_000_000, description="salary range, whole currency units per year")
+    max: int = Field(ge=0, le=10_000_000)
+
+
+class DetailsIn(BaseModel):
+    """1.3.0: requisition details. The owning HM sets experience, education and route (Draft or Changes requested);
+    HR sets the offer (With HR, Approved or Posted internally). A field left out stays as it is; null clears it."""
+    model_config = {"extra": "forbid"}
+    row_version: int
+    experience: str | None = Field(None, max_length=100)
+    education: str | None = Field(None, max_length=200)
+    route: Literal[ROUTES] | None = None
+    offer: Offer | None = None
+
+
 class ReqIn(BaseModel):
     title: str = Field(min_length=1, max_length=200)
     role_id: str = Field(min_length=1, max_length=100)
@@ -221,6 +260,8 @@ class ItemIn(BaseModel):
     kind: Literal["task", "skill"]
     ref_id: str = Field(min_length=1, max_length=100)
     source: Literal["posting_data", "company_standard", "added_by_user"]
+    tag: Literal["Core", "Optional"] | None = Field(None, description="1.3.0: the HM's Core / Optional choice; "
+                                                    "omitted = the section's default")
     user_note: str | None = Field(None, max_length=300, description="The user's own text about this item (optional).")
     reason: str | None = Field(None, max_length=300, deprecated=True,
                                description="Deprecated alias of user_note (API 1.0.0 input). Stored as user_note; "
@@ -249,14 +290,16 @@ def create_req(body: ReqIn, u: dict = Depends(me), c: sqlite3.Connection = Depen
         raise HTTPException(422, "title: empty")
     role_and_seniority(body.role_id, body.seniority)
     rid, t = str(uuid.uuid4()), state.now()
-    c.execute("insert into requisitions values (?,?,?,?,?,?,?,?,?,?,?,?)",
+    c.execute("insert into requisitions (req_id, org_id, owner_user_id, title, role_id, seniority, taxonomy_version, "
+              "status, row_version, provenance, created_at, updated_at) values (?,?,?,?,?,?,?,?,?,?,?,?)",
               (rid, u["org_id"], u["user_id"], title, body.role_id, body.seniority,
                read_repo().settings()["taxonomy_version"], "Draft", 1, "user", t, t))
     # the org's company standard list, copied now: later admin edits apply to new drafts only
     std = [x[0] for x in c.execute("select skill_id from org_standard_skills where org_id = ? order by position",
                                    (u["org_id"],))]
     c.executemany(INSERT_ITEM, [(str(uuid.uuid4()), rid, "skill", s, "company_standard", "company_standard",
-                                 reasons.company_standard(), None, i) for i, s in enumerate(std)])
+                                 reasons.company_standard(), None, i, DEFAULT_TAG["company_standard"])
+                                for i, s in enumerate(std)])
     c.commit()
     return envelope(req_view(c, u, load_req(c, u, rid)), "app_state")
 
@@ -278,7 +321,7 @@ def get_req(req_id: str, u: dict = Depends(me), c: sqlite3.Connection = Depends(
 
 
 INSERT_ITEM = ("insert into requisition_items (item_id, req_id, kind, ref_id, source, section, reason, user_note, "
-               "position) values (?,?,?,?,?,?,?,?,?)")
+               "position, tag) values (?,?,?,?,?,?,?,?,?,?)")
 
 
 def draft_standard(c, req_id) -> list[str]:
@@ -291,8 +334,8 @@ def editable(c, u, req_id):
     x = load_req(c, u, req_id)
     if not is_owner(u, x):
         raise HTTPException(403, "only the owning hiring manager edits a requisition")
-    if x["status"] != "Draft":
-        raise HTTPException(409, f"status {x['status']!r}: tasks and skills change only in Draft")
+    if x["status"] not in EDITABLE:
+        raise HTTPException(409, f"status {x['status']!r}: tasks and skills change only in Draft or Changes requested")
     pinned(x)
     return x
 
@@ -313,6 +356,54 @@ def patch_req(req_id: str, body: ReqPatch, u: dict = Depends(me), c: sqlite3.Con
                                      "(company standard items do not count)")
     c.execute("update requisitions set title = ?, seniority = ?, row_version = row_version + 1, updated_at = ? "
               "where req_id = ?", (title, sen, state.now(), req_id))
+    c.commit()
+    return envelope(req_view(c, u, load_req(c, u, req_id)), "app_state")
+
+
+HM_DETAILS = ("experience", "education", "route")
+HR_DETAILS = ("offer",)
+OFFER_STATUSES = {"With HR", "Approved", "Posted internally"}
+
+
+@router.patch("/requisitions/{req_id}/details")
+def patch_details(req_id: str, body: DetailsIn, u: dict = Depends(me), c: sqlite3.Connection = Depends(db)):
+    """1.3.0: experience, education, route (owning HM, Draft or Changes requested) and offer (HR, With HR, Approved or
+    Posted internally). Stored as one JSON object on the requisition."""
+    x = load_req(c, u, req_id)
+    sent = body.model_fields_set - {"row_version"}
+    if not sent:
+        raise HTTPException(422, "send at least one of experience, education, route, offer")
+    hm_part, hr_part = sent & set(HM_DETAILS), sent & set(HR_DETAILS)
+    if hm_part:
+        if not is_owner(u, x):
+            raise HTTPException(403, f"{', '.join(sorted(hm_part))}: only the owning hiring manager sets these")
+        if x["status"] not in EDITABLE:
+            raise HTTPException(409, f"status {x['status']!r}: experience, education and route change only in Draft "
+                                     "or Changes requested")
+    if hr_part:
+        if "hr" not in u["roles"]:
+            raise HTTPException(403, "offer: only HR sets the offer")
+        if x["status"] not in OFFER_STATUSES:
+            raise HTTPException(409, f"status {x['status']!r}: the offer changes only in With HR, Approved or "
+                                     "Posted internally")
+    check_version(x, body.row_version)
+    d = json.loads(x["details"]) if x["details"] else {}
+    for k in sorted(sent):
+        v = getattr(body, k)
+        if k in ("experience", "education") and v is not None:
+            v = clean(v, k, 100 if k == "experience" else 200)
+        if k == "offer" and v is not None:
+            if v.max < v.min:
+                raise HTTPException(422, "offer: max is below min")
+            v = {"loc": clean(v.loc, "offer.loc", 100), "type": v.type, "min": v.min, "max": v.max}
+            if not v["loc"]:
+                raise HTTPException(422, "offer.loc: empty")
+        if v is None or v == "":
+            d.pop(k, None)
+        else:
+            d[k] = v
+    c.execute("update requisitions set details = ?, row_version = row_version + 1, updated_at = ? where req_id = ?",
+              (json.dumps(d, ensure_ascii=False, sort_keys=True) if d else None, state.now(), req_id))
     c.commit()
     return envelope(req_view(c, u, load_req(c, u, req_id)), "app_state")
 
@@ -370,13 +461,14 @@ def put_items(req_id: str, body: ItemsIn, u: dict = Depends(me), c: sqlite3.Conn
             why = need.get(it.ref_id) or common[it.ref_id]
         else:
             section, why = "added_by_user", reasons.added_by_user()
+        tag = it.tag or DEFAULT_TAG["task" if it.kind == "task" else section]
         rows.append([str(uuid.uuid4()), req_id, it.kind, it.ref_id, source, section, why,
-                     clean(it.note(), "user_note", 300)])
+                     clean(it.note(), "user_note", 300), tag])
     # company standard items the list left out stay on the draft (the HM cannot remove them)
     rows += [[str(uuid.uuid4()), req_id, "skill", s, "company_standard", "company_standard",
-              reasons.company_standard(), None] for s in std if s not in kept]
+              reasons.company_standard(), None, DEFAULT_TAG["company_standard"]] for s in std if s not in kept]
     c.execute("delete from requisition_items where req_id = ?", (req_id,))
-    c.executemany(INSERT_ITEM, [tuple(x + [pos]) for pos, x in enumerate(rows)])
+    c.executemany(INSERT_ITEM, [tuple(x[:8] + [pos, x[8]]) for pos, x in enumerate(rows)])
     c.execute("update requisitions set row_version = row_version + 1, updated_at = ? where req_id = ?",
               (state.now(), req_id))
     c.commit()
@@ -396,10 +488,10 @@ def move(req_id: str, body: MoveIn, u: dict = Depends(me), c: sqlite3.Connection
     rule = MOVES.get((x["status"], body.to))
     if rule is None:
         raise HTTPException(409, f"move {x['status']!r} -> {body.to!r} is not allowed")
-    who, note_needed = rule
-    allowed = is_owner(u, x) if who == "owner" else who in u["roles"]
-    if not allowed:
-        raise HTTPException(403, f"move {x['status']!r} -> {body.to!r} is for {who}")
+    mine = [w for w in rule if (is_owner(u, x) if w == "owner" else w in u["roles"])]
+    if not mine:
+        raise HTTPException(403, f"move {x['status']!r} -> {body.to!r} is for {' or '.join(rule)}")
+    note_needed = rule[mine[0]]
     note = clean(body.note, "note", 500)
     if note_needed and not note:
         raise HTTPException(422, f"move {x['status']!r} -> {body.to!r} needs a note")
