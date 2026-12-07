@@ -135,7 +135,7 @@ def main():
     if a.dry_run:
         return
     from env_file import load
-    load()
+    load("SUPABASE_DB_URL")
     import psycopg
     with psycopg.connect(os.environ["SUPABASE_DB_URL"]) as c:
         n = c.execute("select count(*) from information_schema.tables where table_schema = 'public'").fetchone()[0]

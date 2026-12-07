@@ -242,7 +242,7 @@ All endpoints need a server-side session. Responses carry `taxonomy_version` and
 7. **G7 Role-specific links are sparse.** Median top-10 coverage is 0.2 (vs 0.8 cross-role). The API shows the cross-role fallback with a label. More postings per role would help.
 8. **G8 No app-state tables or auth.** Build schema `app`, the roles and RLS (sections 5 and 10).
 9. **G9 No real data** for recognition, candidates, pay bands and engagement. Use `sample` + `Pending` until a source exists.
-10. **G10 Stale deploy doc.** `docs/for_priyanka.md` names the old secrets path (`%USERPROFILE%\secrets\taxonomy.env`). Since 2026-12-03 it is `C:\master\.env` (CLAUDE.md).
+10. **G10 Stale deploy doc.** `docs/for_priyanka.md` names the old secrets path (`%USERPROFILE%\secrets\taxonomy.env`). Resolved 2026-12-07: environment variables first, then `%USERPROFILE%\secrets	axonomy.env`; a `.env` in a repo folder is ignored (`src/env_file.py`, CLAUDE.md).
 11. **G11 Build script.** `scripts/build_serving_stats.py` and `config/serving_v1.yaml` do not exist yet.
 
 ## 13. Merge plan
