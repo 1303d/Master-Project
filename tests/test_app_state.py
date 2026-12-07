@@ -21,8 +21,22 @@ APP_TABLES = {"orgs", "users", "user_roles", "requisitions", "requisition_items"
 
 
 def tables(p):
-    with sqlite3.connect(p) as c:
-        return {r[0] for r in c.execute("select name from sqlite_master where type = 'table'")}
+    """Tables of the store (SQLite file or its Postgres schema, by DB_BACKEND)."""
+    c = state.connect(p)
+    try:
+        if state.backend() == "sqlite":
+            return {r[0] for r in c.execute("select name from sqlite_master where type = 'table'")}
+        return {r[0] for r in c.execute("select tablename from pg_tables where schemaname = ?", (state.pg_schema(p),))}
+    finally:
+        c.close()
+
+
+def db_errors():
+    """Database errors of the backend under test."""
+    if state.backend() == "sqlite":
+        return sqlite3.Error
+    import psycopg
+    return psycopg.Error
 
 
 # ---------------------------------------------------------------- migrations
@@ -42,18 +56,18 @@ def test_0005_upgrades_a_1_0_store_and_keeps_its_rows(tmp_path):
         shutil.copy(f, old / f.name)
     p = tmp_path / "a.sqlite"
     state.migrate(p, old)
-    c = sqlite3.connect(p)
-    with c:
-        c.execute("insert into orgs values ('o', 'O', 'sample', 't')")
-        c.execute("insert into users values ('u', 'o', 'U', null, 'sample', 't')")
-        c.execute("insert into requisitions values ('q', 'o', 'u', 'T', 'r', 'all', 'v1', 'Draft', 1, 'user', 't', 't')")
-        c.execute("insert into requisition_items values ('i', 'q', 'skill', 's', 'added_by_user', 'added_by_user', "
-                  "'old text', 0)")
+    t = state.now()                                      # a valid time on both backends
+    c = state.connect(p)
+    c.execute("insert into orgs values ('o', 'O', 'sample', ?)", (t,))
+    c.execute("insert into users values ('u', 'o', 'U', null, 'sample', ?)", (t,))
+    c.execute("insert into requisitions values ('q', 'o', 'u', 'T', 'r', 'all', 'v1', 'Draft', 1, 'user', ?, ?)", (t, t))
+    c.execute("insert into requisition_items values ('i', 'q', 'skill', 's', 'added_by_user', 'added_by_user', "
+              "'old text', 0)")
+    c.commit()
     c.close()
     assert state.migrate(p) == ["0005_company_standard"]
-    c = sqlite3.connect(p)
-    with c:
-        assert c.execute("select reason, user_note from requisition_items").fetchall() == [("old text", None)]
+    c = state.connect(p)
+    assert [tuple(r) for r in c.execute("select reason, user_note from requisition_items").fetchall()] ==         [("old text", None)]
     c.close()
 
 
@@ -83,11 +97,12 @@ def test_failed_migration_rolls_back(tmp_path):
     shutil.copytree(state.MIGRATIONS, mig)
     (mig / "0099_bad.sql").write_text("create table ok_t (a text);\ncreate table broken (;\n", encoding="utf-8")
     p = tmp_path / "a.sqlite"
-    with pytest.raises(sqlite3.OperationalError):
+    with pytest.raises(db_errors()):
         state.migrate(p, mig)
     assert "ok_t" not in tables(p)
-    with sqlite3.connect(p) as c:
-        assert "0099_bad" not in {r[0] for r in c.execute("select version from schema_migrations")}
+    c = state.connect(p)
+    assert "0099_bad" not in {r[0] for r in c.execute("select version from schema_migrations")}
+    c.close()
 
 
 def test_migrations_stay_postgres_compatible():

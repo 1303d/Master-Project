@@ -55,7 +55,7 @@ MAX_STANDARD = 50
 # ---------------------------------------------------------------- plumbing
 def db():
     p = state.db_path()
-    if not p.exists():
+    if not state.exists(p):
         raise HTTPException(503, "app state not set up: python scripts/migrate_app.py && "
                                  "python scripts/seed_sample_app.py")
     c = state.connect(p)

@@ -1,5 +1,11 @@
-"""App-state store (write side): a SQLite file of its own, separate from the read-side serving DB, so that
-scripts/build_serving_db.py (which replaces data/serving/serving_v1.sqlite) never touches it.
+"""App-state store (write side), separate from the read-side serving data, so that scripts/build_serving_db.py
+(which replaces data/serving/serving_v1.sqlite) never touches it.
+
+Backend (env DB_BACKEND, read at use, no code change): "supabase" (default) = Postgres schema APP_STATE_SCHEMA
+(default app_state) through app/pg.py; "sqlite" (fallback, no network) = the file APP_STATE_DB. Same code paths: the
+API, the seeder and the reset call connect() / migrate() here. SQLite-only settings (WAL, busy timeout) run only on
+sqlite. Tests on supabase set APP_STATE_PG_PER_PATH=1: every store path gets its own throwaway schema (t_<hash>), so a
+test never touches the shared app_state schema (tests/conftest.py drops them).
 
 Migrations: sql/migrations/NNNN_name.sql, applied in order, each in one transaction, recorded with its sha256 (line endings normalised to LF)
 in schema_migrations. An applied file that was edited later stops the runner. Postgres-compatible SQL; the only dialect
@@ -18,6 +24,9 @@ ROOT = Path(__file__).resolve().parents[1]
 MIGRATIONS = ROOT / "sql/migrations"
 DEFAULT_DB = ROOT / "data/app_state/app_state_v1.sqlite"
 DIALECT = {"sqlite": {"{TS}": "text"}, "postgres": {"{TS}": "timestamptz"}}
+BACKENDS = ("supabase", "sqlite")
+_seen: set[str] = set()
+made_schemas: set[str] = set()          # test schemas created by this process (tests/conftest.py drops them)
 
 
 class MigrationError(RuntimeError):
@@ -32,7 +41,49 @@ def now() -> str:
     return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
-def connect(path: Path | str | None = None) -> sqlite3.Connection:
+def backend() -> str:
+    b = os.getenv("DB_BACKEND", "supabase").strip().lower() or "supabase"
+    if b not in BACKENDS:
+        raise RuntimeError(f"DB_BACKEND={b!r}: use one of {BACKENDS}")
+    return b
+
+
+def pg_schema(path: Path | str | None = None) -> str:
+    """The Postgres schema of a store: APP_STATE_SCHEMA (default app_state); per path only in tests."""
+    if os.getenv("APP_STATE_PG_PER_PATH") == "1":
+        import hashlib
+        return "t_" + hashlib.sha1(str(Path(path or db_path()).resolve()).lower().encode()).hexdigest()[:12]
+    return os.getenv("APP_STATE_SCHEMA", "app_state")
+
+
+def exists(path: Path | str | None = None) -> bool:
+    """The store is set up (migrations table present)."""
+    if backend() == "sqlite":
+        return Path(path or db_path()).exists()
+    from app import pg
+    schema = pg_schema(path)
+    if schema in _seen:                      # one round trip saved per request (the network is ~90 ms away)
+        return True
+    c = pg.connect("public")
+    try:
+        ok = c.execute("select 1 from pg_tables where schemaname = ? and tablename = 'schema_migrations'",
+                       (schema,)).fetchone() is not None
+    finally:
+        c.rollback()
+        c.close()
+    if ok:
+        _seen.add(schema)
+    return ok
+
+
+def connect(path: Path | str | None = None):
+    if backend() == "supabase":
+        from app import pg
+        return pg.connect(pg_schema(path))
+    return connect_sqlite(path)
+
+
+def connect_sqlite(path: Path | str | None = None) -> sqlite3.Connection:
     # one connection per request (FastAPI threadpool). Hard-case load test (20 users): "database is locked" 500s with the
     # default 5 s wait and rollback journal. WAL lets readers and the writer run together; writers wait up to 30 s.
     c = sqlite3.connect(path or db_path(), check_same_thread=False, timeout=30)
@@ -71,8 +122,21 @@ def check_frozen(folder: Path = MIGRATIONS) -> None:
 def migrate(path: Path | str | None = None, folder: Path = MIGRATIONS) -> list[str]:
     """Apply missing migrations; return the versions applied now."""
     check_frozen(folder)
-    path = Path(path or db_path())
-    path.parent.mkdir(parents=True, exist_ok=True)
+    dialect = "postgres" if backend() == "supabase" else "sqlite"
+    if dialect == "postgres":
+        from app import pg
+        schema = pg_schema(path)
+        c0 = pg.connect("public")
+        try:
+            c0.execute(f'create schema if not exists "{pg.check_schema(schema)}"')
+            c0.commit()
+        finally:
+            c0.close()
+        if os.getenv("APP_STATE_PG_PER_PATH") == "1":
+            made_schemas.add(schema)
+    else:
+        path = Path(path or db_path())
+        path.parent.mkdir(parents=True, exist_ok=True)
     c = connect(path)
     try:
         c.execute("create table if not exists schema_migrations (version text primary key, "
@@ -89,7 +153,7 @@ def migrate(path: Path | str | None = None, folder: Path = MIGRATIONS) -> list[s
                 continue
             try:
                 c.execute("begin")
-                body = "\n".join(l for l in render(f.read_text(encoding="utf-8")).splitlines()
+                body = "\n".join(l for l in render(f.read_text(encoding="utf-8"), dialect).splitlines()
                                  if not l.lstrip().startswith("--"))
                 for stmt in body.split(";"):
                     if stmt.strip():
@@ -100,6 +164,24 @@ def migrate(path: Path | str | None = None, folder: Path = MIGRATIONS) -> list[s
                 c.execute("rollback")
                 raise
             applied.append(f.stem)
+        if dialect == "postgres":                 # RLS on every table, no policies; no anon/authenticated rights
+            from app import pg
+            pg.secure_schema(c, schema)
+            c.commit()
         return applied
+    finally:
+        c.close()
+
+
+def drop_pg_schema(schema: str) -> None:
+    """Drop a Postgres app-state schema (reset or test cleanup). Never the serving schema."""
+    from app import pg
+    if schema in ("serving", "public") or schema.startswith(("pg_", "auth", "storage")):
+        raise RuntimeError(f"refusing to drop schema {schema!r}")
+    c = pg.connect("public")
+    try:
+        c.execute(f'drop schema if exists "{pg.check_schema(schema)}" cascade')
+        c.commit()
+        _seen.discard(schema)
     finally:
         c.close()

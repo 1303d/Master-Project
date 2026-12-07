@@ -13,7 +13,8 @@ SERVING = ROOT / "data/serving/serving_v1.sqlite"
 pytestmark = pytest.mark.skipif(not SERVING.exists(), reason="serving DB not built")
 
 
-def test_reset_reseeds_and_leaves_the_serving_db_alone(tmp_path):
+def test_reset_reseeds_and_leaves_the_serving_db_alone(tmp_path, monkeypatch):
+    monkeypatch.setenv("DB_BACKEND", "sqlite")      # the file reset (supabase: tests/test_backend_switch.py)
     import reset_demo
     from app.main import repo
     p = tmp_path / "app_state.sqlite"
@@ -33,7 +34,8 @@ def test_reset_reseeds_and_leaves_the_serving_db_alone(tmp_path):
 
 
 @pytest.mark.parametrize("bad", ["data/serving/serving_v1.sqlite", "data/serving/x.sqlite", "notes.txt"])
-def test_reset_refuses_anything_but_an_app_state_store(bad):
+def test_reset_refuses_anything_but_an_app_state_store(bad, monkeypatch):
+    monkeypatch.setenv("DB_BACKEND", "sqlite")
     import reset_demo
     with pytest.raises(SystemExit):
         reset_demo.reset(ROOT / bad)

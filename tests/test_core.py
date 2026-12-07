@@ -82,7 +82,20 @@ def test_contacts_masked():
 
 
 def test_greenhouse_html_cleaned():
-    pipeline = pytest.importorskip("pipeline")
+    # old/src/pipeline.py imports the archived old/src/load_supabase.py, not scripts/load_supabase.py (same name)
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("load_supabase", ROOT / "old/src/load_supabase.py")
+    old_ls = importlib.util.module_from_spec(spec)
+    saved = sys.modules.get("load_supabase")
+    sys.modules["load_supabase"] = old_ls
+    try:
+        spec.loader.exec_module(old_ls)
+        pipeline = pytest.importorskip("pipeline")
+    finally:
+        if saved is not None:
+            sys.modules["load_supabase"] = saved
+        else:
+            sys.modules.pop("load_supabase", None)
     html = "&lt;p&gt;We need &lt;strong&gt;SQL&lt;/strong&gt;.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Python&lt;/li&gt;&lt;/ul&gt;"
     assert pipeline.clean(html) == "We need SQL.\n\n- Python"
 

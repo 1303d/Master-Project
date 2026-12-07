@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import math
 import sys
+from contextlib import asynccontextmanager
 from functools import lru_cache
 from pathlib import Path
 
@@ -25,7 +26,21 @@ from app.repository import SQLiteRepository  # noqa: E402
 
 PENDING = "Pending"
 API_VERSION = "1.2.0"   # API contract version: docs/api/openapi_v1.json (tests/test_api_contract.py); bump on any change
-app = FastAPI(title="Taxonomy serving API", version=API_VERSION,
+@asynccontextmanager
+async def lifespan(_app):
+    """Load the read side once at startup (serving data is read-only per release); print where from and how long."""
+    import time
+    from app import state
+    t = time.perf_counter()
+    repo()
+    print(f"serving data loaded from {state.backend()} in {time.perf_counter() - t:.1f} s", flush=True)
+    yield
+    if state.backend() == "supabase":
+        from app import pg
+        pg.close_pools()
+
+
+app = FastAPI(title="Taxonomy serving API", version=API_VERSION, lifespan=lifespan,
               description="Read side (taxonomy facts and statistics) and write side (demo app state, sample data). "
                           "Guide: docs/frontend_api_guide.md")
 
@@ -45,6 +60,11 @@ if cors_origins():
 
 @lru_cache(maxsize=1)
 def repo() -> SQLiteRepository:
+    """The read side, loaded once (DB_BACKEND: supabase = schema serving in Supabase, sqlite = the local file)."""
+    from app import state
+    if state.backend() == "supabase":
+        from app.repository import SupabaseRepository
+        return SupabaseRepository()
     return SQLiteRepository()
 
 
@@ -232,7 +252,7 @@ def org_standard_ids(request: Request | None) -> list[str]:
     No app-state store -> empty list."""
     from app import state, write
     p = state.db_path()
-    if not p.exists():
+    if not state.exists(p):
         return []
     c = state.connect(p)
     try:
