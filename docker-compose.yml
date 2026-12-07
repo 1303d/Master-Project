@@ -1,7 +1,9 @@
 # Demo API + UI in Docker (docs/demo_runbook.md). Free, local, no paid calls.
 #   docker compose up --build -d                              start both (first build about 10 min, needs internet)
 #   UI: http://localhost:3000 (open it on localhost, not 127.0.0.1)   API: http://localhost:8000/docs
-#   docker compose exec api python scripts/reset_demo.py      reset the sample data
+#   $env:DB_BACKEND = "sqlite"                                local testing: your own data, no keys, no network
+#   docker compose exec api python scripts/reset_demo.py      reset (sqlite); on supabase only the demo runner,
+#                                                             with --confirm-shared (shared team data)
 #   docker compose down                                       stop (the app state stays on the volume)
 services:
   api:
@@ -11,8 +13,14 @@ services:
     image: taxonomy-demo
     ports:
       - "127.0.0.1:${API_PORT:-8000}:8000"
+    env_file:
+      # DB_BACKEND=supabase: only SUPABASE_DB_URL, from python scripts/make_app_env.py (outside the repo). Never the
+      # full secrets file: no LLM key reaches compose or the container. Optional: DB_BACKEND=sqlite needs no keys.
+      - path: ${TAXONOMY_APP_ENV_FILE:-${USERPROFILE:-.}/secrets/taxonomy_app.env}
+        required: false
     environment:
-      # from your shell or a local .env next to this file (never committed); empty = the defaults below
+      # from your shell (never committed); empty = the defaults below
+      DB_BACKEND: ${DB_BACKEND:-supabase}        # supabase (shared demo data) or sqlite (local fallback, no network)
       APP_SESSION_SECRET: ${APP_SESSION_SECRET:-}
       CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000,http://localhost:5173}   # the ui service below
     volumes:

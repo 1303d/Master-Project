@@ -6,7 +6,7 @@ requests
 python-dotenv
 google-genai
 anthropic
-psycopg[binary]
+psycopg[binary,pool]
 litellm
 langfuse
 pyyaml

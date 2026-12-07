@@ -1,6 +1,7 @@
 # One-command demo start (Windows PowerShell 5.1+). Free, local, no paid calls.
 #   powershell -ExecutionPolicy Bypass -File scripts\run_demo.ps1            # API on http://localhost:8000
 #   powershell -ExecutionPolicy Bypass -File scripts\run_demo.ps1 -Port 8001
+#   set $env:DB_BACKEND = "sqlite" first for the local fallback (no network, no keys); the default is supabase
 # Steps: session secret (created once, reused) -> build the read-side serving DB if missing -> apply app-state migrations -> seed the sample data (skipped when
 # already seeded) -> start the API. Stop it with Ctrl+C. Reset app state between rehearsals: scripts\reset_demo.ps1.
 param([int]$Port = 8000)
@@ -32,5 +33,6 @@ if ($LASTEXITCODE -ne 0) { throw "migrate_app.py failed" }
 & $Py scripts\seed_sample_app.py
 if ($LASTEXITCODE -ne 0) { throw "seed_sample_app.py failed" }
 
-Write-Host "API: http://localhost:$Port   docs: http://localhost:$Port/docs   CORS: $env:CORS_ORIGINS"
+if (-not $env:DB_BACKEND) { $env:DB_BACKEND = "supabase" }
+Write-Host "API: http://localhost:$Port   docs: http://localhost:$Port/docs   backend: $env:DB_BACKEND   CORS: $env:CORS_ORIGINS"
 & $Py -m uvicorn app.main:app --host 127.0.0.1 --port $Port
