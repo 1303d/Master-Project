@@ -60,22 +60,22 @@ function esc(text) {
   return String(text).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 }
 
-document.getElementById('board').addEventListener('click', (event) => {
+// Each button is a real status move; postType and postedOn follow from the history (store.js toRole).
+const MOVE_TO = { 'send-out': 'Posted', 'post-inside': 'Posted internally', filled: 'Filled internally', 'go-external': 'Posted' };
+document.getElementById('board').addEventListener('click', async (event) => {
   const t = event.target.closest('#send-out, #post-inside, #filled, #go-external');
   if (!t) return;
-  if (t.id === 'send-out') {
-    role = updateRole(roleId, { postType: 'External', status: 'Posted', postedOn: today() });
+  try {
+    role = await moveRole(roleId, MOVE_TO[t.id]);
+  } catch (e) {
+    showApiError(e);
+    return;
   }
-  if (t.id === 'post-inside') {
-    role = updateRole(roleId, { postType: 'Internal', status: 'Posted internally', postedOn: today() });
-  }
-  if (t.id === 'filled') role = updateRole(roleId, { status: 'Filled internally', postedOn: today() });
-  if (t.id === 'go-external') role = updateRole(roleId, { postType: 'Both', status: 'Posted', postedOn: today() });
   render();
 });
 
 if (!role) window.location.replace('hr.html');
 else {
-  document.getElementById('role-title').textContent = role.id + ' · ' + role.title;
+  document.getElementById('role-title').textContent = shortId(role.id) + ' · ' + role.title;
   render();
 }

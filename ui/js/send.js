@@ -84,21 +84,26 @@ function render() {
   renderActions();
 }
 
-document.getElementById('board').addEventListener('click', (event) => {
-  if (event.target.id === 'send') {
-    const note = document.getElementById('note').value.trim();
-    role = updateRole(roleId, { status: 'With HR', sent: today(), hmNote: note });
-    render();
-  }
-  if (event.target.id === 'recall') {
-    role = updateRole(roleId, { status: 'Draft' });
-    render();
+// Send and recall are real status moves (POST /requisitions/{id}/transitions).
+document.getElementById('board').addEventListener('click', async (event) => {
+  try {
+    if (event.target.id === 'send') {
+      const note = document.getElementById('note').value.trim();
+      role = await moveRole(roleId, 'With HR', note);
+      render();
+    }
+    if (event.target.id === 'recall') {
+      role = await moveRole(roleId, 'Draft');
+      render();
+    }
+  } catch (e) {
+    showApiError(e);
   }
 });
 
 if (!role) {
   window.location.replace('hm.html');
 } else {
-  document.getElementById('role-title').textContent = role.id + ' · ' + role.title;
+  document.getElementById('role-title').textContent = shortId(role.id) + ' · ' + role.title;
   render();
 }

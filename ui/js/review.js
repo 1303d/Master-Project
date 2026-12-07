@@ -91,7 +91,7 @@ function decideBox() {
 }
 
 function render() {
-  document.getElementById('role-title').textContent = role.id + ' · ' + role.title;
+  document.getElementById('role-title').textContent = shortId(role.id) + ' · ' + role.title;
   document.getElementById('role-sub').textContent = 'From ' + role.owner + (role.sent ? ' · sent ' + role.sent : '');
   const state = document.getElementById('state');
   if (role.status === 'Changes requested') state.innerHTML = `<p class="lock-msg">Sent back to ${esc(role.owner)}: “${esc(role.hrNote || '')}”</p>`;
@@ -109,7 +109,13 @@ function readOffer() {
   return { loc: v('o-loc'), type: v('o-type'), min: v('o-min'), max: v('o-max') };
 }
 
-document.getElementById('board').addEventListener('click', (event) => {
+// "$110,000" -> 110000; empty -> null (the API takes whole numbers, both or neither).
+function money(text) {
+  const digits = String(text || '').split('.')[0].replace(/[^0-9]/g, '');
+  return digits ? Number(digits) : null;
+}
+
+document.getElementById('board').addEventListener('click', async (event) => {
   const t = event.target;
   if (t.dataset.tab) {
     tab = t.dataset.tab;
@@ -120,13 +126,22 @@ document.getElementById('board').addEventListener('click', (event) => {
   const note = document.getElementById('hr-note').value.trim();
   const offer = readOffer();
   const msg = document.getElementById('decide-msg');
-  if (t.id === 'changes') {
-    if (!note) { msg.textContent = 'Add a note so the manager knows what to change.'; return; }
-    role = updateRole(roleId, { status: 'Changes requested', hrNote: note, offer: offer, reviewed: today() });
-  } else {
-    if (!offer.loc) { msg.textContent = 'Add a location to the offer first.'; return; }
-    if (!!offer.min !== !!offer.max) { msg.textContent = 'Give both salary numbers, or leave both empty.'; return; }
-    role = updateRole(roleId, { status: 'Approved', hrNote: note, offer: offer, reviewed: today() });
+  const apiOffer = { loc: offer.loc, type: offer.type, min: money(offer.min), max: money(offer.max) };
+  try {
+    if (t.id === 'changes') {
+      if (!note) { msg.textContent = 'Add a note so the manager knows what to change.'; return; }
+      if (offer.loc) await saveDetails(roleId, { offer: apiOffer });
+      role = await moveRole(roleId, 'Changes requested', note);
+    } else {
+      if (!offer.loc) { msg.textContent = 'Add a location to the offer first.'; return; }
+      if ((apiOffer.min === null) !== (apiOffer.max === null)) { msg.textContent = 'Give both salary numbers, or leave both empty.'; return; }
+      if (apiOffer.min !== null && apiOffer.max < apiOffer.min) { msg.textContent = 'The maximum is below the minimum.'; return; }
+      await saveDetails(roleId, { offer: apiOffer });
+      role = await moveRole(roleId, 'Approved', note);
+    }
+  } catch (e) {
+    showApiError(e);
+    return;
   }
   render();
 });

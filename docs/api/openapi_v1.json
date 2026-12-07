@@ -265,17 +265,31 @@
       "type": "string"
      },
      "max": {
-      "maximum": 10000000.0,
-      "minimum": 0.0,
-      "title": "Max",
-      "type": "integer"
+      "anyOf": [
+       {
+        "maximum": 10000000.0,
+        "minimum": 0.0,
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Max"
      },
      "min": {
-      "description": "salary range, whole currency units per year",
-      "maximum": 10000000.0,
-      "minimum": 0.0,
-      "title": "Min",
-      "type": "integer"
+      "anyOf": [
+       {
+        "maximum": 10000000.0,
+        "minimum": 0.0,
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "salary range, whole currency units per year; give both or neither",
+      "title": "Min"
      },
      "type": {
       "enum": [
@@ -289,9 +303,7 @@
     },
     "required": [
      "loc",
-     "type",
-     "min",
-     "max"
+     "type"
     ],
     "title": "Offer",
     "type": "object"

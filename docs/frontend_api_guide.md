@@ -11,7 +11,7 @@ For: the React frontend. API contract **v1.3.0** (`docs/api/openapi_v1.json`; li
 >   or `Changes requested`.
 > - **Details:** every requisition has `details` (`{}` when empty): `experience` (≤ 100 chars), `education`
 >   (≤ 200), `route` (`Internal` | `External` | `Both`), `offer` (`{loc, type: On-site|Hybrid|Remote, min, max}`,
->   whole numbers, `max ≥ min`). Set them with `PATCH /requisitions/{id}/details` `{row_version, …}`: the owning HM
+>   min and max are optional whole numbers: both or neither, `max ≥ min`). Set them with `PATCH /requisitions/{id}/details` `{row_version, …}`: the owning HM
 >   sets experience, education and route (Draft or Changes requested); HR sets the offer (With HR, Approved or
 >   Posted internally). A field left out stays; `null` clears it. Unknown fields → 422.
 > - **Core / Optional:** each item has `tag` (`Core` | `Optional`). Send it in `PUT …/items`; left out, the API uses the

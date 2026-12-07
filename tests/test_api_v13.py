@@ -134,6 +134,8 @@ def test_details_owner_fields_and_hr_offer(who):
     r = details(who, "hr", q, offer=OFFER)
     assert r.status_code == 200 and r.json()["data"]["details"]["offer"] == OFFER
     assert details(who, "hr", q, offer=None).json()["data"]["details"].get("offer") is None   # null clears it
+    no_pay = {"loc": "Boston, MA", "type": "Remote"}                            # salary is optional (both or neither)
+    assert details(who, "hr", q, offer=no_pay).json()["data"]["details"]["offer"] == {**no_pay, "min": None, "max": None}
     lst = who["hr"].get("/requisitions").json()["data"]
     assert next(x for x in lst if x["req_id"] == q["req_id"])["details"]["route"] == "Both"
 
@@ -145,6 +147,7 @@ def test_details_owner_fields_and_hr_offer(who):
     {"offer": {"loc": "", "type": "Remote", "min": 1, "max": 2}},
     {"offer": {"loc": "Boston", "type": "Remote", "min": -1, "max": 2}},
     {"offer": {"loc": "Boston", "type": "Remote", "min": 1, "max": 2, "bonus": 3}},
+    {"offer": {"loc": "Boston", "type": "Remote", "min": 100}},
     {"experience": "bad\x07text"}, {}])
 def test_details_validation(who, body):
     q = new_req(who)

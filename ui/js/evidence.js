@@ -148,20 +148,20 @@ document.getElementById('board').addEventListener('click', (event) => {
     render();
   }
   const opt = t.closest('[data-route]');
+  // The route is stored in the draft's details (PATCH /requisitions/{id}/details).
   if (opt && !opt.disabled) {
-    role = updateRole(roleId, { route: opt.dataset.route });
-    window.location.href = 'hm-send.html?id=' + roleId;
+    saveDetails(roleId, { route: opt.dataset.route })
+      .then(() => { window.location.href = 'hm-send.html?id=' + roleId; }).catch(showApiError);
   }
   if (t.id === 'change-route') {
-    role = updateRole(roleId, { route: '' });
-    render();
+    saveDetails(roleId, { route: null }).then((r) => { role = r; render(); }).catch(showApiError);
   }
 });
 
 if (!role) {
   window.location.replace('hm.html');
 } else {
-  document.getElementById('role-title').textContent = role.id + ' · ' + role.title;
+  document.getElementById('role-title').textContent = shortId(role.id) + ' · ' + role.title;
   document.getElementById('back').href = 'hm-requirements.html?id=' + roleId;
   render();
 }

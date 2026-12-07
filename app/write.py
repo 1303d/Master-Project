@@ -229,8 +229,9 @@ class Offer(BaseModel):
     model_config = {"extra": "forbid"}
     loc: str = Field(min_length=1, max_length=100, description="location")
     type: Literal[WORK_TYPES]
-    min: int = Field(ge=0, le=10_000_000, description="salary range, whole currency units per year")
-    max: int = Field(ge=0, le=10_000_000)
+    min: int | None = Field(default=None, ge=0, le=10_000_000,
+                            description="salary range, whole currency units per year; give both or neither")
+    max: int | None = Field(default=None, ge=0, le=10_000_000)
 
 
 class DetailsIn(BaseModel):
@@ -393,7 +394,9 @@ def patch_details(req_id: str, body: DetailsIn, u: dict = Depends(me), c: sqlite
         if k in ("experience", "education") and v is not None:
             v = clean(v, k, 100 if k == "experience" else 200)
         if k == "offer" and v is not None:
-            if v.max < v.min:
+            if (v.min is None) != (v.max is None):
+                raise HTTPException(422, "offer: give both min and max, or neither")
+            if v.min is not None and v.max < v.min:
                 raise HTTPException(422, "offer: max is below min")
             v = {"loc": clean(v.loc, "offer.loc", 100), "type": v.type, "min": v.min, "max": v.max}
             if not v["loc"]:
