@@ -3,28 +3,23 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Review and approve · Rolesmith</title>
-  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <title>Review · Rolesmith</title>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/light.css">
+  <link rel="stylesheet" href="css/theme.css">
 </head>
-<body>
+<body class="light">
   <header class="top">
     <a class="brand" href="index.html">
       <svg width="32" height="42" viewBox="8 2 66 90" fill="none" role="img" aria-label="Rolesmith home">
-        <defs>
-          <linearGradient id="rsg" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#1C4E79"/>
-            <stop offset="45%" stop-color="#2B6CA3"/>
-            <stop offset="100%" stop-color="#E07A1F"/>
-          </linearGradient>
-        </defs>
-        <g stroke="url(#rsg)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+        <g stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
           <path d="M14 84V8"/>
           <path d="M14 8h24a18 18 0 0 1 0 36H14"/>
           <path d="M32 44l19 32"/>
         </g>
-        <path d="M61 68c1.4 7.3 3.1 9 10.5 10.5-7.3 1.4-9 3.1-10.5 10.5-1.4-7.3-3.1-9-10.5-10.5 7.3-1.4 9-3.1 10.5-10.5z" fill="#F5C04A"/>
-      </svg>
+        <path d="M61 68c1.4 7.3 3.1 9 10.5 10.5-7.3 1.4-9 3.1-10.5 10.5-1.4-7.3-3.1-9-10.5-10.5 7.3-1.4 9-3.1 10.5-10.5z" class="logo-star"/>
+      </svg><span class="brand-name">Rolesmith</span>
     </a>
     <div class="who" id="who"></div>
   </header>
@@ -33,21 +28,21 @@
       <a class="side-home" href="hr.html" id="side-home">← My reviews</a>
       <span class="side-label">This role</span>
       <nav class="stepper" id="stepper">
-        <a data-step="hr-review" class="on"><b>1</b> Review and approve</a>
-        <a data-step="hr-send"><b>2</b> Send it</a>
+        <a data-step="hr-review" class="on"><b>1</b> Review</a>
+        <a data-step="hr-send"><b>2</b> Post</a>
       </nav>
     </aside>
 
     <main class="work" id="board">
       <span class="step-tag">Step 1 of 2</span>
-      <h1>Review and approve</h1>
+      <h1>Review</h1>
       <p class="role-line" id="role-title"></p>
       <p class="page-sub" id="role-sub"></p>
       <div id="state"></div>
 
       <div class="seg" role="tablist" aria-label="Review view">
         <button type="button" role="tab" data-tab="asked" class="on">What was asked for</button>
-        <button type="button" role="tab" data-tab="people">Candidates and intros</button>
+        <button type="button" role="tab" data-tab="people">People inside</button>
       </div>
 
       <div id="tab-body"></div>
@@ -58,7 +53,11 @@
   </div>
 
   <script src="js/data.js"></script>
-  <script src="js/api.js"></script>
-  <script>boot(['js/store.js', 'js/session.js', 'js/usermenu.js', 'js/stepper.js', 'js/review.js']);</script>
+  <script src="js/evidence-data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/session.js"></script>
+  <script src="js/usermenu.js"></script>
+  <script src="js/stepper.js"></script>
+  <script src="js/review.js"></script>
 </body>
 </html>

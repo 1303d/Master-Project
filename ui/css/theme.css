@@ -1,0 +1,174 @@
+/* =====================================================================
+   Rolesmith · Network theme. Loaded last on every page.
+   One font (Geist), dark slate frame (header + sidebar), light work area,
+   one coral accent. No background gradients. Same radius and buttons everywhere.
+   ===================================================================== */
+:root {
+  --navy: #121110; --navy-2: #1C1A18; --blue: #34302C;
+  --amber: #FF6B4A; --orange: #FF6B4A;
+  --accent: #FF6B4A; --accent-ink: #C2410C; --accent-soft: #FFEEE8; --on-accent: #121110;
+  --frame: #121110; --frame-2: #1C1A18; --frame-3: #262320; --frame-line: #2A2724; --frame-text: #EDEAE4; --frame-muted: #A39E96;
+  --ink-dark: #EDEAE4; --muted-dark: #A39E96;
+  --head: Geist, system-ui, sans-serif; --body: Geist, system-ui, sans-serif; --mono: 'Geist Mono', ui-monospace, monospace;
+  --r-sm: 8px; --r: 10px; --r-lg: 14px;
+}
+body { font-family: var(--body); -webkit-font-smoothing: antialiased; background: var(--frame); }
+body.light {
+  --bg: #FAFAF7; --card: #FFFFFF; --line: #E8E6E0; --line-2: #F0EEE9;
+  --ink: #1A1917; --ink-2: #6B6862; --link: #C2410C; --field: #FFFFFF;
+  --shadow: 0 1px 2px rgba(18, 17, 16, .04); --shadow-up: 0 10px 28px rgba(18, 17, 16, .08);
+  background: var(--bg);
+}
+::selection { background: rgba(255, 107, 74, .28); }
+
+/* ---------- Frame: header ---------- */
+.top, body.light .top { background: var(--frame); color: var(--frame-text); border-bottom: 1px solid var(--frame-line); min-height: 64px; padding: 0 24px; }
+.gradbar { display: none; }
+.brand { display: flex; align-items: center; gap: 10px; color: #FFFFFF; text-decoration: none; }
+.brand svg { width: 20px; height: 27px; }
+.brand-name { font: 600 17px/1 var(--head); letter-spacing: -.01em; color: #FFFFFF; }
+.logo-star { fill: var(--accent); }
+.workspace { color: var(--frame-muted); border-color: var(--frame-line); }
+.top .btn-ghost { background: transparent; color: #FFFFFF; border: 1px solid var(--frame-line); border-radius: 999px; padding: 8px 16px; font-size: 14px; font-weight: 500; }
+.top .btn-ghost:hover { border-color: var(--accent); background: transparent; }
+.avatar { background: var(--frame-3); color: var(--accent); border: 1px solid var(--frame-line); font-family: var(--head); font-weight: 600; }
+.badge { background: var(--accent); color: var(--on-accent); font-weight: 600; box-shadow: 0 0 0 2px var(--frame); }
+.badge.inline { box-shadow: none; }
+.menu { border-radius: var(--r-lg); }
+
+/* ---------- Frame: sidebar ---------- */
+.side { background: var(--frame); border-right: 1px solid var(--frame-line); }
+.layout { background: linear-gradient(90deg, var(--frame) 0 259px, var(--frame-line) 259px 260px, transparent 260px) no-repeat; }
+.side-label { color: var(--frame-muted); font-family: var(--mono); font-size: 11px; letter-spacing: .14em; }
+.side .stepper a { color: #D6D1C9; border-radius: var(--r); min-height: 40px; }
+.side .stepper a:hover:not(.on) { background: var(--frame-2); color: #FFFFFF; }
+.side .stepper a.on { background: var(--frame-3); color: #FFFFFF; box-shadow: inset 2px 0 0 var(--accent); }
+.side .stepper a b { color: var(--frame-muted); }
+.side .stepper a.on b { color: var(--accent); }
+.side-home { background: var(--frame-2); border: 1px solid var(--frame-line); border-radius: var(--r); }
+.side-home:hover { border-color: var(--accent); color: var(--accent); }
+.side .status { background: var(--frame-2); }
+
+/* ---------- Type ---------- */
+.work h1, .page h1, body.light .work h1, body.light .page h1 { font: 600 32px/1.15 var(--head); letter-spacing: -.03em; color: var(--ink, #FFFFFF); }
+.page h1 { color: inherit; }
+.step-tag, body.light .step-tag { font-family: var(--mono); font-size: 11px; letter-spacing: .16em; color: var(--accent-ink); }
+.sec-label, body.light .sec-label { font-family: var(--mono); font-size: 11px; letter-spacing: .14em; color: var(--ink-2); }
+body.light .page-sub, body.light .muted-s { color: var(--ink-2); }
+body.light .table th { font-family: var(--mono); font-size: 11px; letter-spacing: .1em; font-weight: 500; color: var(--ink-2); }
+body.light :where(.work, .page, #dash, .posting) a:not([class]), .rail-link, body.light .lock-msg a { color: var(--link); }
+.rail-row:hover b, .rail-news:hover b, body.light .table a:hover { color: var(--link); }
+body.light .table a { color: var(--ink); font-weight: 500; }
+
+/* ---------- Cards ---------- */
+body.light .panel-box, body.light .stat, body.light .table, body.light .job-card, body.light .route, body.light .startbox,
+body.light .mom, body.light .mail-card {
+  border-radius: var(--r-lg); border: 1px solid var(--line); box-shadow: var(--shadow);
+}
+body.light .table.flat { border: 0; box-shadow: none; }
+body.light .stat::before { background: var(--accent); height: 2px; }
+body.light .panel-box:hover, body.light .stat:hover { box-shadow: var(--shadow); transform: none; }
+body.light .job-card:hover, body.light .route:hover:not(:disabled) { box-shadow: var(--shadow-up); border-color: var(--accent); }
+body.light .table tbody tr:hover { background: #F7F6F2; }
+
+/* ---------- Buttons (one style everywhere) ---------- */
+.btn-forge, body.light .btn-forge { background: var(--accent); color: var(--on-accent); font-family: var(--head); font-weight: 600; border-radius: var(--r); box-shadow: none; }
+.btn-forge:hover:not(:disabled), body.light .btn-forge:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 8px 22px rgba(255, 107, 74, .32); filter: none; }
+body.light .btn-ghost, body.light .btn-mini { background: var(--card); color: var(--ink); border: 1px solid var(--line); border-radius: var(--r); }
+body.light .btn-ghost:hover, body.light .btn-mini:hover { border-color: var(--accent); }
+.bar i, body.light .bar i { background: var(--accent); }
+.hr-cta span { background: var(--accent); color: var(--on-accent); }
+
+/* ---------- Forms ---------- */
+body.light .select, body.light .input, body.light .note, body.light .add-row input, body.light .add-row select,
+body.light .startbox input, body.light .msg-search, body.light .reply-grid textarea, body.light .tag {
+  background: var(--field); border: 1px solid var(--line); border-radius: var(--r); color: var(--ink);
+}
+body.light .startbox input { border: 0; }
+body.light .select:focus, body.light .input:focus, body.light .note:focus, body.light .add-row input:focus, body.light .msg-search:focus,
+body.light .reply-grid textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(255, 107, 74, .22); }
+body.light .startbox:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(255, 107, 74, .18); }
+body.light .startbox input:focus { box-shadow: none; }
+
+/* ---------- Status tags: one shape, a dot, calm tints ---------- */
+.status { display: inline-flex; align-items: center; gap: 6px; font: 500 12px/1 var(--body); padding: 5px 10px; border-radius: 999px; border: 1px solid transparent; white-space: nowrap; }
+.status::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex: none; }
+body.light .s-draft { color: #6B6862; background: #F0EEE9; }
+body.light .s-with-hr { color: #9A3412; background: #FFEEE8; }
+body.light .s-changes-requested { color: #B42318; background: #FDECEA; }
+body.light .s-approved { color: #17703F; background: #E7F5EC; }
+body.light .s-posted { color: #FFFFFF; background: #121110; }
+body.light .s-posted::before { background: var(--accent); }
+body.light .s-posted-internally { color: #121110; background: #FFFFFF; border-color: #D6D2CA; }
+body.light .s-posted-internally::before { background: var(--accent); }
+body.light .s-filled-internally { color: #17703F; background: #E7F5EC; }
+.side .status { color: #EDEAE4; background: var(--frame-2); border-color: var(--frame-line); }
+
+/* ---------- Avatars and small chips ---------- */
+.ct-avatar, .mi-av, body.light .ct-avatar, body.light .mi-av { background: var(--accent-soft); color: var(--accent-ink); font-family: var(--head); font-weight: 600; }
+body.light .sample-chip, body.light .teaser, body.light .tag-core { color: var(--accent-ink); background: var(--accent-soft); border-color: rgba(194, 65, 12, .28); }
+.fp-tag { background: #F0EEE9; color: #45423D; }
+body.light .mom-tag { background: #F0EEE9; color: #45423D; }
+body.light .moment mark, body.light .mom-text mark { background: #FFE2D8; color: var(--ink); }
+
+/* ---------- Selected / active states (coral instead of amber) ---------- */
+body.light .cand-tabs button, body.light .mom-filter button { border-radius: var(--r); }
+body.light .cand-tabs button.on, body.light .mom-filter button.on,
+body.light .msg-item.on, body.light .tpl.on, body.light .tool.on, body.light .slot.on { background: var(--accent-soft); border-color: var(--accent); color: #9A3412; }
+body.light .msg-item:hover { background: #FFF8F5; }
+body.light .msg-item.unread { border-left-color: var(--accent); }
+body.light .route.on { background: #FFF8F5; border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+body.light .route:hover { border-color: var(--accent); }
+body.light .att-role { border-left-color: var(--accent); }
+body.light .mail-card.me { background: #FFFAF8; }
+body.light .seg button.on { box-shadow: var(--shadow), inset 0 -2px 0 var(--accent); }
+body.light .lock-msg { background: #FFF8F5; border-color: #FFD4C7; color: #7A2E14; }
+body.light .hr-note { background: #FFF8F5; border-color: #FFD4C7; }
+
+/* ---------- Sign in and other dark pages ---------- */
+.hero, .hero.signin { background: var(--frame); }
+.hero::before { display: none; }
+.signin { position: relative; overflow: hidden; }
+.signin > .card { position: relative; z-index: 2; }
+.bg-net { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; }
+.card { background: rgba(28, 26, 24, .84); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border: 1px solid var(--frame-line); border-radius: 16px; }
+.card h1 { font-family: var(--head); letter-spacing: -.02em; }
+.card-sub { color: var(--frame-muted); }
+.field input, .card .input { background: #121110; border: 1px solid #34302C; border-radius: var(--r); color: #FFFFFF; }
+.field input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(255, 107, 74, .2); }
+.field label, .field span { color: var(--frame-muted); }
+.demo-foot { color: var(--frame-muted); }
+body.light .demo-foot { color: var(--ink-2); }
+
+@media (max-width: 900px) {
+  .layout { background: none; }
+}
+
+/* ---------- Fixes after review ---------- */
+.brand span.brand-name { text-transform: none; letter-spacing: -.01em; }
+body.light .startbox { display: flex; align-items: center; gap: 8px; max-width: 760px; padding: 6px 6px 6px 8px; min-height: 0; }
+body.light .startbox input { font-size: 15px; padding: 10px 12px; min-height: 0; height: 44px; }
+body.light .startbox .btn-forge { min-height: 40px; height: 40px; padding: 0 18px; font-size: 14px; }
+
+/* ---------- Calmer labels: small uppercase kept for the step tag only ---------- */
+.sec-label, body.light .sec-label { font: 600 14px/1.4 var(--body); letter-spacing: -.005em; text-transform: none; color: var(--ink); }
+.sec-label small, body.light .sec-label small { font: 500 13px var(--body); color: var(--ink-2); letter-spacing: 0; }
+.table th, body.light .table th { font: 500 13px var(--body); letter-spacing: 0; text-transform: none; color: var(--ink-2); }
+.stat-k, .cc-nums span, .mail-field > span:first-child, .att-kind, .wf-level, .wf-row-head span,
+.em-h3, .rail-title, .op-facts span, .field label, .demo-label, .side-label, .eyebrow {
+  font-family: var(--body); letter-spacing: 0; text-transform: none; font-weight: 500;
+}
+.stat-k, .rail-title, .em-h3, .op-facts span, .wf-row-head span { font-size: 13px; }
+.cc-nums span, .att-kind, .wf-level, .mail-field > span:first-child { font-size: 12px; }
+.side-label { font-size: 12px; color: var(--frame-muted); }
+.field label, .demo-label { font-size: 13px; }
+.em-state { font-family: var(--body); letter-spacing: 0; text-transform: none; font-size: 12px; font-weight: 500; }
+
+/* ---------- "New" is information, not an alert: neutral tag ---------- */
+.new-chip, body.light .new-chip { background: #F0EEE9; color: #45423D; font-weight: 600; border: 0; }
+
+/* ---------- One font in the app: monospace only for the step tag (and the front page taglines) ---------- */
+:root { --mono: Geist, system-ui, sans-serif; --true-mono: 'Geist Mono', ui-monospace, monospace; }
+.step-tag, body.light .step-tag { font-family: var(--true-mono); }
+.sample-chip, body.light .sample-chip { letter-spacing: 0; font-weight: 500; }
+.table .num, .wf-num, .wf-val, .hbar-v, .chart .axis, .cc-nums b, .stat b { font-variant-numeric: tabular-nums; }

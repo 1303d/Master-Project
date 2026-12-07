@@ -1,77 +1,42 @@
-// All reads and writes of roles go through here (same function names as before; see ui/README.md section 5).
-// Since the API connection (docs/ui_integration_notes.md): requisitions, items, statuses, notes, recognition,
-// candidates and intros come from the API (CACHE, filled by boot() in api.js). Fields the API does not have yet
-// (hiring route, offer, experience, education, "seen" marks, skills the HM removed) stay in this browser
-// (localStorage 'rs_local', per requisition).
+const STORE_KEY = 'rs_roles';
 
-const LOCAL_KEY = 'rs_local';
-
-function localAll() {
-  return JSON.parse(localStorage.getItem(LOCAL_KEY) || '{}');
+function loadRoles() {
+  const saved = localStorage.getItem(STORE_KEY);
+  if (!saved) return SAMPLE_ROLES.slice();
+  // Fields added to the sample data later (like hrNote) fill in for older saved copies.
+  let roles = JSON.parse(saved).map((r) => ({ ...(SAMPLE_ROLES.find((s) => s.id === r.id) || {}), ...r }));
+  // Sample roles added later (like the live RS-1033) are added once to older saved copies.
+  // rs_seeded remembers which sample ids were already offered, so a deleted one stays deleted.
+  const seeded = JSON.parse(localStorage.getItem('rs_seeded') || '[]');
+  const add = SAMPLE_ROLES.filter((s) => !seeded.includes(s.id) && !roles.some((r) => r.id === s.id));
+  localStorage.setItem('rs_seeded', JSON.stringify(SAMPLE_ROLES.map((s) => s.id).concat(seeded.filter((id) => !SAMPLE_ROLES.some((s) => s.id === id)))));
+  if (add.length) {
+    roles = roles.concat(add);
+    saveRoles(roles);
+  }
+  return roles;
 }
 
-function localFor(id) {
-  return localAll()[id] || {};
-}
-
-function saveLocal(id, changes) {
-  const all = localAll();
-  all[id] = { ...(all[id] || {}), ...changes };
-  localStorage.setItem(LOCAL_KEY, JSON.stringify(all));
-}
-
-function day(iso) {
-  return iso ? new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) : '';
+function saveRoles(roles) {
+  localStorage.setItem(STORE_KEY, JSON.stringify(roles));
 }
 
 function today() {
-  return day(new Date().toISOString());
+  return new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
 }
 
-// Short form of a requisition ID for the screen (the full ID stays in links).
-function shortId(id) {
-  return /^[0-9a-f]{8}-/.test(id) ? 'RS-' + id.slice(0, 4).toUpperCase() : id;
-}
-
-function me() {
-  return JSON.parse(localStorage.getItem('rs_user') || 'null') || {};
-}
-
-// API requisition (+ its history) -> the UI's role object.
-function toRole(r) {
-  const h = CACHE.history[r.req_id] || [];
-  const last = h[h.length - 1];
-  const sends = h.filter((x) => x.to === 'With HR');
-  const sentBack = r.status === 'Draft' && last && last.from === 'With HR' && last.to === 'Draft';
-  const lastTo = (to) => { const x = h.filter((y) => y.to === to).pop(); return x ? day(x.at) : ''; };
-  const local = localFor(r.req_id);
-  return {
-    ...local,
-    id: r.req_id, title: r.title, roleId: r.role_id, seniority: r.seniority,
-    owner: r.owned_by_me ? me().name : (sends[0] && sends[0].by) || 'Hiring manager',
-    ownedByMe: r.owned_by_me,
-    status: sentBack ? 'Changes requested' : r.status,   // UI name for "sent back to Draft by HR, with a note"
-    apiStatus: r.status, rowVersion: r.row_version,
-    updated: day(r.updated_at), sent: lastTo('With HR'), reviewed: lastTo('Approved') || lastTo('Draft'),
-    postedOn: lastTo('Posted') || lastTo('Sent to TA') || lastTo('Filled internally'),
-    hrNote: sentBack ? last.note : local.hrNote,
-    hmNote: sends.length && sends[sends.length - 1].note ? sends[sends.length - 1].note : local.hmNote
-  };
-}
-
-function loadRoles() {
-  return CACHE.list.map(toRole);
+function createRole(title, owner) {
+  const roles = loadRoles();
+  const numbers = roles.map((r) => Number(r.id.split('-')[1]));
+  const id = 'RS-' + (Math.max(1040, ...numbers) + 1);
+  const role = { id: id, title: titleCase(title), owner: owner, status: 'Draft', updated: today() };
+  roles.unshift(role);
+  saveRoles(roles);
+  return role;
 }
 
 function getRole(id) {
-  const r = CACHE.list.find((x) => x.req_id === id);
-  return r ? toRole(r) : undefined;
-}
-
-// UI-only fields (route, offer, notes kept locally, seen marks). Statuses and items have their own calls below.
-function updateRole(id, changes) {
-  saveLocal(id, changes);
-  return getRole(id);
+  return loadRoles().find((r) => r.id === id);
 }
 
 const ACRONYMS = ['AI', 'ML', 'BI', 'IT', 'QA', 'UX', 'UI', 'HR', 'SRE', 'ETL', 'SQL', 'AWS', 'GCP', 'DBA'];
@@ -88,96 +53,96 @@ function titleCase(text) {
     .join(' ');
 }
 
-// ---------- API writes (async) ----------
-
-// Candidate role families for a job title: POST /roles/match (API 1.2.0). Returns { data, covered, reason }:
-// data = up to 3 candidates, best first; covered = false -> reason is the API's sentence (show the full list).
-async function matchRole(title) {
-  return api('POST', '/roles/match', { title: title });
-}
-
-async function createRole(title, roleId) {
-  const r = (await api('POST', '/requisitions', { title: titleCase(title), role_id: roleId, seniority: 'all' })).data;
-  return r.req_id;
-}
-
-// Status moves: Draft -> With HR (HM), With HR -> Draft with a note / Approved / Filled internally (HR),
-// Approved -> Sent to TA (HR), Sent to TA -> Posted (TA).
-async function moveRole(id, to, note) {
-  const r = CACHE.list.find((x) => x.req_id === id);
-  const body = { to: to, row_version: r.row_version };
-  if (note) body.note = note;
-  return (await api('POST', '/requisitions/' + id + '/transitions', body)).data;
-}
-
-// Replace the draft's items (the company standard items always stay; the API adds them).
-async function saveItems(id, items) {
-  const r = CACHE.list.find((x) => x.req_id === id);
-  const out = (await api('PUT', '/requisitions/' + id + '/items', { row_version: r.row_version, items: items })).data;
-  r.row_version = out.row_version;
-  r.updated_at = out.updated_at;
-  CACHE.full[id] = out;
-  return out;
-}
+function updateRole(id, changes) {
+    const roles = loadRoles();
+    const i = roles.findIndex((r) => r.id === id);
+    roles[i] = { ...roles[i], ...changes, updated: today() };
+    saveRoles(roles);
+    return roles[i];
+  }
+  
+  function matchRole(title) {
+    const norm = title.trim().toLowerCase().replace(/\s+/g, ' ');
+    return TITLE_TO_ROLE.find((r) => r.title_norm === norm);
+  }
+  
+  function wilson(k, n) {
+    const z = 1.96;
+    const p = k / n;
+    const denom = 1 + (z * z) / n;
+    const centre = (p + (z * z) / (2 * n)) / denom;
+    const half = (z * Math.sqrt((p * (1 - p)) / n + (z * z) / (4 * n * n))) / denom;
+    return [centre - half, centre + half];
+  }
 
 // ---------- Requirements (shared by every HM and HR page) ----------
 
-const SECTION_LABEL = {
-  needed_for_tasks: 'Needed for your tasks', common_for_role: 'Also common for this role',
-  company_standard: 'Company standard', added_by_user: 'Added by you'
-};
+function defaultItems() {
+  const out = [];
+  ROLE_TASKS.forEach((t) => {
+    out.push({ id: t.task_id, kind: 'task', label: t.task_text, tag: t.score >= 0.7 ? 'Core' : 'Optional', source: 'market', score: t.score });
+  });
+  ROLE_SKILLS.filter((s) => s.share >= 0.25).forEach((s) => {
+    const kind = GENERIC_SKILLS.includes(s.display_label) ? 'soft' : s.kind;
+    const tag = kind !== 'soft' && s.share >= 0.5 ? 'Core' : 'Optional';
+    out.push({ id: s.canonical_skill_id, kind: kind, label: s.display_label, tag: tag, source: 'market', n: s.n_postings, N: s.n_role_postings });
+  });
+  return out;
+}
 
-// The saved items of a requisition, in the API's order. There is no Core / Optional in the API: every item counts.
 function getItems(role) {
-  const full = CACHE.full[role.id];
-  return (full ? full.items : []).map((i) => ({
-    id: i.ref_id, kind: i.kind, label: i.name, section: i.section, source: i.source, reason: i.reason,
-    user_note: i.user_note, tag: 'Core'
-  }));
+  const saved = role.reqs && role.reqs.items && role.reqs.items.length ? role.reqs.items : null;
+  return saved || (matchRole(role.title) ? defaultItems() : []);
 }
 
 function coreItems(items) {
   return items.filter((it) => it.tag === 'Core');
 }
 
-// ---------- Recognition evidence and candidates (sample data from the API) ----------
-
-async function loadEvidence(id) {
-  const tries = [
-    api('GET', '/recognition/summary?req=' + encodeURIComponent(id)).then((j) => { CACHE.recog = j.data; }),
-    api('GET', '/candidates?req=' + encodeURIComponent(id)).then((j) => { CACHE.cands = j.data; })
-  ];
-  if (me().role === 'HM') {
-    tries.push(api('GET', '/intro-requests?req=' + encodeURIComponent(id)).then((j) => { CACHE.intros = j.data; }));
-  }
-  await Promise.all(tries.map((p) => p.catch((e) => console.warn(e))));
-}
+// ---------- Recognition evidence (needs js/evidence-data.js) ----------
 
 function evidenceFor(reqId) {
-  const x = ((CACHE.recog && CACHE.recog.items) || []).find((i) => i.ref_id === reqId);
-  return x ? { people: x.people, moments: x.recognitions } : { people: 0, moments: 0 };
+  const people = PEOPLE.filter((p) => p.ev[reqId]);
+  return { people: people.length, moments: people.reduce((sum, p) => sum + p.ev[reqId][1], 0) };
 }
 
-function candidatesFor() {
-  return ((CACHE.cands && CACHE.cands.candidates) || []).map((c) => ({ ...c, label: c.candidate_label }));
+function messagesFor(reqId) {
+  const out = [];
+  PEOPLE.filter((p) => p.optIn).forEach((p) => {
+    ((CAND_MSGS[p.id] || {})[reqId] || []).forEach((m) => out.push({ ...m, personId: p.id }));
+  });
+  return out;
 }
 
-function sampleLabel() {
-  return (CACHE.cands && CACHE.cands.label) || (CACHE.recog && CACHE.recog.label) ||
-    'sample data: fictional people and numbers, not measured';
+function candidatesFor(items) {
+  const core = coreItems(items);
+  return PEOPLE
+    .filter((p) => p.optIn)
+    .map((p) => {
+      const shown = core.filter((it) => p.ev[it.id]);
+      const tasks = shown.filter((it) => it.kind === 'task').length;
+      return { person: p, shown: shown, tasks: tasks, skills: shown.length - tasks,
+               moments: shown.reduce((sum, it) => sum + p.ev[it.id][1], 0) };
+    })
+    // The rule: at least 3 core requirements, with at least one task AND one skill.
+    .filter((c) => c.shown.length >= MIN_CORE_FOR_CANDIDATE && c.tasks >= 1 && c.skills >= 1)
+    // Breadth first (more core requirements), then moments to break ties.
+    .sort((a, b) => b.shown.length - a.shown.length || b.moments - a.moments)
+    .map((c, i) => ({ ...c, label: 'Candidate ' + String.fromCharCode(65 + i) }));
 }
 
-// After Send to HR the HM's pages are read-only until HR acts.
-const HR_STATUSES = ['With HR', 'Approved', 'Sent to TA', 'Posted', 'Filled internally'];
+// After Send to HR the HM's pages are read-only until HR acts or the HM recalls it.
+// Every status from With HR onwards is out of the hiring manager's hands.
+const HR_STATUSES = ['With HR', 'Approved', 'Posted internally', 'Posted', 'Filled internally'];
 // Statuses the hiring manager is told about (red count / New chip).
-const NEWS_STATUSES = ['Approved', 'Changes requested', 'Sent to TA', 'Posted', 'Filled internally'];
+const NEWS_STATUSES = ['Approved', 'Changes requested', 'Posted internally', 'Posted', 'Filled internally'];
 
 function isLocked(role) {
   return HR_STATUSES.includes(role.status);
 }
 
 function isLive(role) {
-  return role.status === 'Posted';
+  return role.status === 'Posted' || role.status === 'Posted internally';
 }
 
 function lockBanner(role) {
@@ -186,13 +151,19 @@ function lockBanner(role) {
 }
 
 // Notifications: a role is "new" when HR has acted on it and its owner has not opened it since.
+// `seen` remembers the status the HM last saw, so a later HR action makes it new again.
 function isNew(role) {
-  return NEWS_STATUSES.includes(role.status) && role.seen !== role.status;
+  const statusNews = NEWS_STATUSES.includes(role.status) && role.seen !== role.status;
+  return statusNews;
 }
 
 function markSeen(id) {
-  const r = getRole(id);
-  if (r && isNew(r)) saveLocal(id, { seen: r.status });
+  const roles = loadRoles();
+  const r = roles.find((x) => x.id === id);
+  if (r && isNew(r)) {
+    r.seen = r.status; // no date change: looking is not editing
+    saveRoles(roles);
+  }
 }
 
 function newCount(owner) {
@@ -200,25 +171,108 @@ function newCount(owner) {
 }
 
 function markAllSeen(owner) {
-  loadRoles().forEach((r) => { if (r.owner === owner && isNew(r)) saveLocal(r.id, { seen: r.status }); });
+  const roles = loadRoles();
+  roles.forEach((r) => {
+    if (r.owner === owner && isNew(r)) {
+      r.seen = r.status;
+    }
+  });
+  saveRoles(roles);
 }
 
-// ---------- Intro requests (API: the HM asks; the employee consents, simulated by the Demo Admin persona) ----------
-function introText(intro) {
-  if (intro.status === 'consented') {
-    return { cls: 's-approved', text: 'Agreed to talk' + (intro.name ? ' · ' + intro.name : '') };
-  }
-  if (intro.status === 'declined') return { cls: 's-draft', text: 'Not available right now' };
-  if (intro.status === 'expired') return { cls: 's-draft', text: 'Expired' };
-  return { cls: 's-with-hr', text: 'Intro requested · waiting for the person' };
-}
-
-function introsFor() {
-  return CACHE.intros || [];
-}
-
-// HR side: what is waiting for HR. Intros are not HR's in the API (the employee answers).
+// HR side: what is waiting for HR across all hiring managers.
 function hrQueue() {
   const roles = loadRoles();
-  return { reviews: roles.filter((r) => r.status === 'With HR' || r.status === 'Approved'), intros: [] };
+  return {
+    reviews: roles.filter((r) => r.status === 'With HR' || r.status === 'Approved')
+  };
+}
+
+// ---------- Mail (in-app, demo) ----------
+// Kept in this browser under rs_msgs. A message:
+// { thread, from, to, subject, body, when, at, read, roleCard, slots }
+// `read` is for the receiver. A few sample emails are added the first time so the inbox is not empty.
+// Meeting times to suggest: the next working days, 10:00 and 14:00. n = how many.
+function workSlots(n) {
+  const out = [];
+  const d = new Date();
+  while (out.length < n) {
+    d.setDate(d.getDate() + 1);
+    if (d.getDay() === 0 || d.getDay() === 6) continue;
+    const day = d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
+    out.push(day + ' · 10:00');
+    if (out.length < n) out.push(day + ' · 14:00');
+  }
+  return out;
+}
+
+const SAMPLE_MAIL = [
+  { thread: 's1', from: 'maya@northbeam.io', to: 'ana@northbeam.io', subject: 'Data Analyst · ready for review',
+    body: 'Hi Ana,\n\nI\'ve sent the Data Analyst role over. Budget is approved for one hire in Q1, and I\'d like someone in by March.\n\nThanks,\nMaya',
+    when: '28 Nov', at: 1, read: true },
+  { thread: 's1', from: 'ana@northbeam.io', to: 'maya@northbeam.io', subject: 'Data Analyst · ready for review',
+    body: 'Hi Maya,\n\nApproved, and I\'ve added the offer details. I\'ll get it posted this week.\n\nAna',
+    when: '2 Dec', at: 3, read: false },
+  { thread: 's2', from: 'ana@northbeam.io', to: 'maya@northbeam.io', subject: 'BI Developer · two small changes',
+    body: 'Hi Maya,\n\nBefore I approve the BI Developer role: could you pick an experience level, and say whether Power BI is core or optional?\n\nThanks,\nAna',
+    when: '1 Dec', at: 2, read: false },
+  { thread: 's3', from: 'maya@northbeam.io', to: 'amara.okafor@northbeam.io', subject: 'Data Engineer · internal opening',
+    body: 'Hi Amara,\n\nI\'m hiring a Data Engineer on my team, and you\'ve said you\'re open to internal moves. Your recognition for the billing feed and the nightly job rebuild stood out. I\'ve attached the role so you can see what it involves.\n\nWould you be up for a 20-minute chat? I\'ve suggested a few times below.\n\nThanks,\nMaya Chen\nHiring Manager · Data Platform',
+    when: '5 Dec', at: 4, read: false, roleCard: 'RS-1033', slots: workSlots(3) }
+];
+
+function loadMsgs() {
+  const saved = localStorage.getItem('rs_msgs');
+  if (saved) {
+    // Sample threads added later (like Amara's) are added to older saved mailboxes.
+    const list = JSON.parse(saved);
+    const extra = SAMPLE_MAIL.filter((m) => !list.some((x) => x.thread === m.thread));
+    if (extra.length) saveMsgs(list.concat(extra));
+    return list.concat(extra);
+  }
+  localStorage.setItem('rs_msgs', JSON.stringify(SAMPLE_MAIL));
+  return SAMPLE_MAIL.slice();
+}
+
+function saveMsgs(list) {
+  localStorage.setItem('rs_msgs', JSON.stringify(list));
+}
+
+function unreadMail(email) {
+  return loadMsgs().filter((m) => m.to === email && !m.read).length;
+}
+
+// ---------- Employees (demo) ----------
+// "Open to internal moves" is the employee's own choice, kept in this browser under rs_optin
+// ({ personId: true/false }) and applied on top of PEOPLE in evidence-data.js.
+function loadOptIns() {
+  return JSON.parse(localStorage.getItem('rs_optin') || '{}');
+}
+
+function setOptIn(personId, on) {
+  const o = loadOptIns();
+  o[personId] = on;
+  localStorage.setItem('rs_optin', JSON.stringify(o));
+  const p = PEOPLE.find((x) => x.id === personId);
+  if (p) p.optIn = on;
+}
+
+if (typeof PEOPLE !== 'undefined') {
+  const o = loadOptIns();
+  PEOPLE.forEach((p) => { if (p.id in o) p.optIn = o[p.id]; });
+}
+
+// Applications to open roles: [{ roleId, personId, on }] under rs_apps.
+function loadApps() {
+  return JSON.parse(localStorage.getItem('rs_apps') || '[]');
+}
+
+function hasApplied(roleId, personId) {
+  return loadApps().find((a) => a.roleId === roleId && a.personId === personId);
+}
+
+function addApp(roleId, personId) {
+  const list = loadApps();
+  if (!hasApplied(roleId, personId)) list.push({ roleId: roleId, personId: personId, on: today() });
+  localStorage.setItem('rs_apps', JSON.stringify(list));
 }

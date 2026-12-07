@@ -4,27 +4,22 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Look inside · Rolesmith</title>
-  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/light.css">
+  <link rel="stylesheet" href="css/theme.css">
 </head>
-<body>
+<body class="light">
   <header class="top">
     <a class="brand" href="index.html">
       <svg width="32" height="42" viewBox="8 2 66 90" fill="none" role="img" aria-label="Rolesmith home">
-        <defs>
-          <linearGradient id="rsg" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#1C4E79"/>
-            <stop offset="45%" stop-color="#2B6CA3"/>
-            <stop offset="100%" stop-color="#E07A1F"/>
-          </linearGradient>
-        </defs>
-        <g stroke="url(#rsg)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+        <g stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
           <path d="M14 84V8"/>
           <path d="M14 8h24a18 18 0 0 1 0 36H14"/>
           <path d="M32 44l19 32"/>
         </g>
-        <path d="M61 68c1.4 7.3 3.1 9 10.5 10.5-7.3 1.4-9 3.1-10.5 10.5-1.4-7.3-3.1-9-10.5-10.5 7.3-1.4 9-3.1 10.5-10.5z" fill="#F5C04A"/>
-      </svg>
+        <path d="M61 68c1.4 7.3 3.1 9 10.5 10.5-7.3 1.4-9 3.1-10.5 10.5-1.4-7.3-3.1-9-10.5-10.5 7.3-1.4 9-3.1 10.5-10.5z" class="logo-star"/>
+      </svg><span class="brand-name">Rolesmith</span>
     </a>
     <div class="who" id="who"></div>
   </header>
@@ -34,34 +29,32 @@
       <span class="side-label">This role</span>
       <nav class="stepper" id="stepper">
         <a data-step="hm-requirements"><b>1</b> Requirements</a>
-        <a data-step="hm-evidence" class="on"><b>2</b> Evidence</a>
-        <a data-step="hm-route"><b>3</b> Hiring route</a>
-        <a data-step="hm-send"><b>4</b> Send to HR</a>
+        <a data-step="hm-evidence" class="on"><b>2</b> Look inside</a>
+        <a data-step="hm-send"><b>3</b> Send to HR</a>
+        <a data-step="messages" class="step-msg"><b><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></b> Messages</a>
       </nav>
     </aside>
 
     <main class="work" id="board">
-      <span class="step-tag">Step 2 of 4</span>
+      <span class="step-tag">Step 2 of 3 <span class="sample-chip">Sample data</span></span>
       <h1>Look inside</h1>
       <p class="role-line" id="role-title"></p>
       <p class="page-sub">Recognition is evidence to read, not a score.</p>
 
-      <div class="seg" role="tablist" aria-label="Evidence view">
-        <button type="button" role="tab" data-tab="role" class="on">This role</button>
-        <button type="button" role="tab" data-tab="people">People who show it</button>
-      </div>
-
-      <div id="tab-body"></div>
+      <div id="body"></div>
 
       <div class="actions">
         <a class="btn-ghost" id="back">← Requirements</a>
-        <a class="btn-forge link-btn" id="next">Continue →</a>
       </div>
     </main>
   </div>
 
   <script src="js/data.js"></script>
-  <script src="js/api.js"></script>
-  <script>boot(['js/store.js', 'js/session.js', 'js/usermenu.js', 'js/stepper.js', 'js/evidence.js']);</script>
+  <script src="js/evidence-data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/session.js"></script>
+  <script src="js/usermenu.js"></script>
+  <script src="js/stepper.js"></script>
+  <script src="js/evidence.js"></script>
 </body>
 </html>
