@@ -188,3 +188,7 @@ body.light .startbox .btn-forge { min-height: 40px; height: 40px; padding: 0 18p
 .pick-head { margin: 0 0 10px; color: var(--ink); }
 .pick-list { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
 #new-family { max-width: 260px; }
+/* Example task wordings under each task group (one per line, small and muted). */
+.rep-tasks { display: block; margin-top: 4px; }
+.rep-task { display: block; font-size: 13px; color: var(--ink-2); padding-left: 12px; position: relative; }
+.rep-task::before { content: '·'; position: absolute; left: 2px; }
