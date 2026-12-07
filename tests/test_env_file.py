@@ -69,3 +69,31 @@ def test_missing_values_stop_naming_only_the_variables(monkeypatch, tmp_path):
     with pytest.raises(SystemExit) as e:
         m.load(FAKE)
     assert FAKE in str(e.value)
+
+
+def test_spaces_quotes_and_empty_values(monkeypatch, tmp_path, capsys):
+    lines = [f"{FAKE}= 'quoted value' ", f'{FAKE}_B =  "dq"', f"{FAKE}_C=   plain  ", f"{FAKE}_EMPTY=", f"{FAKE}_Q=''",
+             f"{FAKE}_PRESET=from-file"]
+    f = tmp_path / "x.env"
+    f.write_text(chr(10).join(lines) + chr(10))
+    for k in ("_B", "_C", "_EMPTY", "_Q"):
+        monkeypatch.delenv(FAKE + k, raising=False)
+    monkeypatch.setenv(FAKE + "_PRESET", "  ")          # a blank variable in the environment counts as unset too
+    m = _reload(monkeypatch, f)
+    m.load()
+    assert os.environ[FAKE] == "quoted value" and os.environ[FAKE + "_B"] == "dq" and os.environ[FAKE + "_C"] == "plain"
+    assert FAKE + "_EMPTY" not in os.environ and FAKE + "_Q" not in os.environ
+    assert os.environ[FAKE + "_PRESET"] == "from-file"
+    with pytest.raises(SystemExit) as e:
+        m.load(FAKE + "_EMPTY")
+    assert FAKE + "_EMPTY" in str(e.value)
+    out = capsys.readouterr()
+    assert "quoted value" not in out.out + out.err and "plain" not in out.out + out.err
+
+
+def test_only_fills_the_named_variables(monkeypatch, tmp_path):
+    f = tmp_path / "x.env"
+    f.write_text(f"{FAKE}=a" + chr(10) + f"{FAKE}_OTHER=b" + chr(10))
+    monkeypatch.delenv(FAKE + "_OTHER", raising=False)
+    _reload(monkeypatch, f).load(FAKE, only=(FAKE,))
+    assert os.environ[FAKE] == "a" and FAKE + "_OTHER" not in os.environ
