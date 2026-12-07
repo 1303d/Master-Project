@@ -32,7 +32,7 @@ matches a step of `docs/api/demo_transcript.json` (step IDs in brackets).
 Warning: run these commands in the repo folder (the one with `docker-compose.yml`).
 
 1. Start: `docker compose up -d`. Wait about 30 s. This one command starts the API and the UI.
-2. Check the API: open <http://localhost:8000/docs>. The page must list the endpoints and show version 1.1.2.
+2. Check the API: open <http://localhost:8000/docs>. The page must list the endpoints and show version 1.2.0.
    If not, read the log: `docker compose logs api`.
 3. **Before each rehearsal and before the real demo, reset the sample data** (the API can keep running):
    `docker compose exec api python scripts/reset_demo.py`. Without a reset, old drafts stay, and the candidate
@@ -64,7 +64,12 @@ next persona.
 **A. Systems / network admin, the main story**
 
 1. Open <http://localhost:3000/signin.html> and pick "Hiring Manager (sample)" [1].
-2. On "My roles", type the title "Senior Systems Administrator". Leave "Role family: best match". Click Create [2].
+   Scope check (the e2e runs it; optional in the demo): type "Pastry Chef" and click Create. The box says "This title
+   isn't covered yet. Choose the closest role from the full list." and shows all 13 roles. No draft is made. Do not
+   click a role; reload the page.
+2. On "My roles", type the title "Senior Systems Administrator". Leave "Role family: suggest from title". Click
+   Create. A box shows the candidates ("systems / network admin", "IT management / DBA") and "None of these, choose
+   from all roles". Click "systems / network admin" [2]. The UI never picks a role by itself.
    Step 1 says "Role family: systems / network admin" and lists 9 task groups, in the API's order. The 5 company
    standard skills have no Remove button.
 3. Empty state, once [3]: tick only group 2, "Advise others on the design or use of technologies". "Needed for your
@@ -95,11 +100,13 @@ next persona.
 14. Sign in as TA. Click "Mark posted" [14].
 15. Optional: sign in as HR. Avatar → Content engagement → "Systems Administrator (sample)" (sample numbers) [15].
 
-**B. Paralegal / legal assistant** [16]: as the HM, create "Litigation Paralegal". Tick groups 1 and 2 ("Prepare
+**B. Paralegal / legal assistant** [16]: as the HM, create "Litigation Paralegal" and pick
+"paralegal / legal assistant" in the box. Tick groups 1 and 2 ("Prepare
 legal or regulatory documents.", "Discuss legal matters with clients, ..."). Both have linked skills. Needed:
 legal research, legal document drafting, contract drafting. Common: organization, Microsoft Office.
 
-**C. Data scientist** [17]: as the HM, create "Data Scientist". Tick groups 1 and 3 ("Analyze data to improve
+**C. Data scientist** [17]: as the HM, create "Data Scientist" and pick "data scientist" in the box.
+Tick groups 1 and 3 ("Analyze data to improve
 operations.", "Analyze scientific or applied data using mathematical principles."). Both have linked skills.
 Group 2 has none: leave it unticked. Needed: model evaluation, machine learning, data analysis. Common: Python, SQL.
 
@@ -136,12 +143,13 @@ endpoint, click "Try it out", paste the body from the matching step of `docs/api
   role pages.
 - **Known limits from the hard-case suite** (`tests/e2e/hard_cases.yaml`, results
   `reports/integration/hard_cases_results.json`; say them if asked, and stay on the click path):
-  - **Titles outside the 13 roles get a role anyway.** "Chef" or "Truck Driver" is matched to the closest covered
-    role family. There is no "not covered" answer yet (a fix is proposed, not shipped). Use only titles from the click path.
-  - **Vague titles** ("Analyst", "Consultant") are matched to one role family without asking. Pick the role family
-    by hand in "My roles" if a title is vague.
-  - **Niche titles:** the right role family is in the API's top 3 for 21 of 22 niche titles, but the UI takes only
-    the first one (18 of 22 right). Example: "SOC Analyst" becomes data analyst. Pick the role family by hand.
+  - **Titles outside the 13 roles** ("Chef", "Truck Driver") get "This title isn't covered yet. Choose the closest
+    role from the full list." and all 13 roles (API 1.2.0; 10 of 10 test titles). The cut-off was chosen on existing
+    data, not on the test titles: about 5 in 100 real in-scope titles also get "not covered". Examples:
+    "e-Discovery Specialist", "Legal Operations Analyst", "Penetration Tester". The HM then picks from the full list.
+  - **Vague titles** ("Analyst", "Consultant") show 2-3 candidates. The HM picks one; the UI never picks by itself.
+  - **Niche titles:** the right role family is among the candidates for 21 of 22 niche titles (the miss is
+    "e-Discovery Specialist", shown as not covered). The HM picks it from the box.
   - **Duty text → task group** finds the right group in the top 3 for 5 of 11 written duties (known open bar, E10).
     The UI does not use duty search.
   - Messy input (typos, capitals, emojis, other languages, very long text, SQL or prompt-injection text) gives a

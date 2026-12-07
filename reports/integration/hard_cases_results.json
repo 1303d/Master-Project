@@ -363,7 +363,7 @@
     "systems-network-admin"
    ],
    "top1_score": 0.2787,
-   "ok": false
+   "ok": true
   },
   {
    "id": "O02",
@@ -375,7 +375,7 @@
     "support-help-desk"
    ],
    "top1_score": 0.3968,
-   "ok": false
+   "ok": true
   },
   {
    "id": "O03",
@@ -387,7 +387,7 @@
     "compliance"
    ],
    "top1_score": 0.6783,
-   "ok": false
+   "ok": true
   },
   {
    "id": "O04",
@@ -399,7 +399,7 @@
     "compliance"
    ],
    "top1_score": 0.2011,
-   "ok": false
+   "ok": true
   },
   {
    "id": "O05",
@@ -411,7 +411,7 @@
     "cloud-devops-sre"
    ],
    "top1_score": 0.5173,
-   "ok": false
+   "ok": true
   },
   {
    "id": "O06",
@@ -423,7 +423,7 @@
     "cloud-devops-sre"
    ],
    "top1_score": 0.6849,
-   "ok": false
+   "ok": true
   },
   {
    "id": "O07",
@@ -435,7 +435,7 @@
     "contracts"
    ],
    "top1_score": 0.279,
-   "ok": false
+   "ok": true
   },
   {
    "id": "O08",
@@ -447,7 +447,7 @@
     "data-analyst"
    ],
    "top1_score": 0.5195,
-   "ok": false
+   "ok": true
   },
   {
    "id": "O09",
@@ -459,7 +459,7 @@
     "paralegal-legal-assistant"
    ],
    "top1_score": 0.4048,
-   "ok": false
+   "ok": true
   },
   {
    "id": "O10",
@@ -471,7 +471,7 @@
     "contracts"
    ],
    "top1_score": 0.4096,
-   "ok": false
+   "ok": true
   },
   {
    "id": "M01",
@@ -740,46 +740,46 @@
  "api_summary": {
   "in_scope": "21 / 22",
   "ambiguous": "7 / 8",
-  "out_of_scope": "0 / 10",
+  "out_of_scope": "10 / 10",
   "messy": "14 / 14",
   "duty": "5 / 11"
  },
  "latency_p95_ms": {
-  "GET /requisitions": 5.9,
-  "GET /roles": 20.7,
-  "GET /skills": 16.8,
-  "POST /roles/match": 152.8,
-  "POST /session": 11.7,
-  "POST /tasks/match": 146.3
+  "GET /requisitions": 10.3,
+  "GET /roles": 17.9,
+  "GET /skills": 12.6,
+  "POST /roles/match": 163.9,
+  "POST /session": 26.6,
+  "POST /tasks/match": 140.4
  },
- "latency_p95_ms_all": 152.8,
+ "latency_p95_ms_all": 162.5,
  "ui": [
   {
    "id": "I01",
    "category": "in_scope",
    "draft_made": true,
-   "family": "Role family: data analyst. Task groups and skills come from its job postings.",
-   "message": "",
-   "choices": 0,
+   "family": "Role family: security. Task groups and skills come from its job postings.",
+   "message": "Pick the role family for “SOC Analyst”:",
+   "choices": 3,
    "page_errors": 0,
-   "ok": false
+   "ok": true
   },
   {
    "id": "I02",
    "category": "in_scope",
    "draft_made": true,
-   "family": "Role family: cloud / devops / SRE. Task groups and skills come from its job postings.",
-   "message": "",
-   "choices": 0,
+   "family": "Role family: ML / AI engineer. Task groups and skills come from its job postings.",
+   "message": "Pick the role family for “MLOps Engineer”:",
+   "choices": 3,
    "page_errors": 0,
    "ok": true
   },
   {
    "id": "I03",
    "category": "in_scope",
-   "draft_made": true,
-   "family": "Role family: support / help desk. Task groups and skills come from its job postings.",
-   "message": "",
+   "draft_made": false,
+   "family": null,
+   "message": "This title isn't covered yet. Choose the closest role from the full list.",
    "choices": 0,
    "page_errors": 0,
    "ok": false
@@ -787,20 +787,20 @@
   {
    "id": "I04",
    "category": "in_scope",
-   "draft_made": true,
-   "family": "Role family: paralegal / legal assistant. Task groups and skills come from its job postings.",
-   "message": "",
+   "draft_made": false,
+   "family": null,
+   "message": "This title isn't covered yet. Choose the closest role from the full list.",
    "choices": 0,
    "page_errors": 0,
-   "ok": true
+   "ok": false
   },
   {
    "id": "I05",
    "category": "in_scope",
    "draft_made": true,
    "family": "Role family: data analyst. Task groups and skills come from its job postings.",
-   "message": "",
-   "choices": 0,
+   "message": "Pick the role family for “Data Governance Analyst”:",
+   "choices": 3,
    "page_errors": 0,
    "ok": true
   },
@@ -809,8 +809,8 @@
    "category": "in_scope",
    "draft_made": true,
    "family": "Role family: cloud / devops / SRE. Task groups and skills come from its job postings.",
-   "message": "",
-   "choices": 0,
+   "message": "Pick the role family for “Site Reliability Engineer”:",
+   "choices": 3,
    "page_errors": 0,
    "ok": true
   },
@@ -819,28 +819,28 @@
    "category": "in_scope",
    "draft_made": true,
    "family": "Role family: paralegal / legal assistant. Task groups and skills come from its job postings.",
-   "message": "",
-   "choices": 0,
+   "message": "Pick the role family for “Patent Paralegal”:",
+   "choices": 2,
    "page_errors": 0,
    "ok": true
   },
   {
    "id": "I08",
    "category": "in_scope",
-   "draft_made": true,
-   "family": "Role family: security. Task groups and skills come from its job postings.",
-   "message": "",
+   "draft_made": false,
+   "family": null,
+   "message": "This title isn't covered yet. Choose the closest role from the full list.",
    "choices": 0,
    "page_errors": 0,
-   "ok": true
+   "ok": false
   },
   {
    "id": "I09",
    "category": "in_scope",
    "draft_made": true,
    "family": "Role family: support / help desk. Task groups and skills come from its job postings.",
-   "message": "",
-   "choices": 0,
+   "message": "Pick the role family for “Help Desk Technician”:",
+   "choices": 1,
    "page_errors": 0,
    "ok": true
   },
@@ -849,8 +849,8 @@
    "category": "in_scope",
    "draft_made": true,
    "family": "Role family: support / help desk. Task groups and skills come from its job postings.",
-   "message": "",
-   "choices": 0,
+   "message": "Pick the role family for “Desktop Support Specialist”:",
+   "choices": 1,
    "page_errors": 0,
    "ok": true
   },
@@ -859,8 +859,8 @@
    "category": "in_scope",
    "draft_made": true,
    "family": "Role family: systems / network admin. Task groups and skills come from its job postings.",
-   "message": "",
-   "choices": 0,
+   "message": "Pick the role family for “Network Engineer”:",
+   "choices": 3,
    "page_errors": 0,
    "ok": true
   },
@@ -869,8 +869,8 @@
    "category": "in_scope",
    "draft_made": true,
    "family": "Role family: systems / network admin. Task groups and skills come from its job postings.",
-   "message": "",
-   "choices": 0,
+   "message": "Pick the role family for “Linux Administrator”:",
+   "choices": 2,
    "page_errors": 0,
    "ok": true
   },
@@ -879,8 +879,8 @@
    "category": "in_scope",
    "draft_made": true,
    "family": "Role family: IT management / DBA. Task groups and skills come from its job postings.",
-   "message": "",
-   "choices": 0,
+   "message": "Pick the role family for “Database Administrator”:",
+   "choices": 2,
    "page_errors": 0,
    "ok": true
   },
@@ -888,19 +888,19 @@
    "id": "I14",
    "category": "in_scope",
    "draft_made": true,
-   "family": "Role family: support / help desk. Task groups and skills come from its job postings.",
-   "message": "",
-   "choices": 0,
+   "family": "Role family: IT management / DBA. Task groups and skills come from its job postings.",
+   "message": "Pick the role family for “IT Director”:",
+   "choices": 3,
    "page_errors": 0,
-   "ok": false
+   "ok": true
   },
   {
    "id": "I15",
    "category": "in_scope",
    "draft_made": true,
    "family": "Role family: data engineer. Task groups and skills come from its job postings.",
-   "message": "",
-   "choices": 0,
+   "message": "Pick the role family for “Analytics Engineer”:",
+   "choices": 3,
    "page_errors": 0,
    "ok": true
   },
@@ -909,8 +909,8 @@
    "category": "in_scope",
    "draft_made": true,
    "family": "Role family: data analyst. Task groups and skills come from its job postings.",
-   "message": "",
-   "choices": 0,
+   "message": "Pick the role family for “Business Intelligence Developer”:",
+   "choices": 2,
    "page_errors": 0,
    "ok": true
   },
@@ -919,8 +919,8 @@
    "category": "in_scope",
    "draft_made": true,
    "family": "Role family: ML / AI engineer. Task groups and skills come from its job postings.",
-   "message": "",
-   "choices": 0,
+   "message": "Pick the role family for “Computer Vision Engineer”:",
+   "choices": 3,
    "page_errors": 0,
    "ok": true
   },
@@ -929,8 +929,8 @@
    "category": "in_scope",
    "draft_made": true,
    "family": "Role family: data scientist. Task groups and skills come from its job postings.",
-   "message": "",
-   "choices": 0,
+   "message": "Pick the role family for “Quantitative Researcher”:",
+   "choices": 3,
    "page_errors": 0,
    "ok": true
   },
@@ -939,8 +939,8 @@
    "category": "in_scope",
    "draft_made": true,
    "family": "Role family: attorney / counsel. Task groups and skills come from its job postings.",
-   "message": "",
-   "choices": 0,
+   "message": "Pick the role family for “Corporate Counsel”:",
+   "choices": 2,
    "page_errors": 0,
    "ok": true
   },
@@ -949,8 +949,8 @@
    "category": "in_scope",
    "draft_made": true,
    "family": "Role family: contracts. Task groups and skills come from its job postings.",
-   "message": "",
-   "choices": 0,
+   "message": "Pick the role family for “Contract Manager”:",
+   "choices": 3,
    "page_errors": 0,
    "ok": true
   },
@@ -959,8 +959,8 @@
    "category": "in_scope",
    "draft_made": true,
    "family": "Role family: compliance. Task groups and skills come from its job postings.",
-   "message": "",
-   "choices": 0,
+   "message": "Pick the role family for “Regulatory Compliance Specialist”:",
+   "choices": 3,
    "page_errors": 0,
    "ok": true
   },
@@ -968,198 +968,198 @@
    "id": "I22",
    "category": "in_scope",
    "draft_made": true,
-   "family": "Role family: attorney / counsel. Task groups and skills come from its job postings.",
-   "message": "",
-   "choices": 0,
+   "family": "Role family: paralegal / legal assistant. Task groups and skills come from its job postings.",
+   "message": "Pick the role family for “Litigation Support Specialist”:",
+   "choices": 3,
    "page_errors": 0,
-   "ok": false
+   "ok": true
   },
   {
    "id": "A01",
    "category": "ambiguous",
-   "draft_made": true,
-   "family": "Role family: data analyst. Task groups and skills come from its job postings.",
-   "message": "",
-   "choices": 0,
+   "draft_made": false,
+   "family": null,
+   "message": "Pick the role family for “Analyst”:",
+   "choices": 3,
    "page_errors": 0,
-   "ok": false
+   "ok": true
   },
   {
    "id": "A02",
    "category": "ambiguous",
-   "draft_made": true,
-   "family": "Role family: cloud / devops / SRE. Task groups and skills come from its job postings.",
-   "message": "",
-   "choices": 0,
+   "draft_made": false,
+   "family": null,
+   "message": "Pick the role family for “Solutions Architect”:",
+   "choices": 3,
    "page_errors": 0,
-   "ok": false
+   "ok": true
   },
   {
    "id": "A03",
    "category": "ambiguous",
-   "draft_made": true,
-   "family": "Role family: attorney / counsel. Task groups and skills come from its job postings.",
-   "message": "",
-   "choices": 0,
+   "draft_made": false,
+   "family": null,
+   "message": "Pick the role family for “Consultant”:",
+   "choices": 3,
    "page_errors": 0,
-   "ok": false
+   "ok": true
   },
   {
    "id": "A04",
    "category": "ambiguous",
-   "draft_made": true,
-   "family": "Role family: attorney / counsel. Task groups and skills come from its job postings.",
-   "message": "",
-   "choices": 0,
+   "draft_made": false,
+   "family": null,
+   "message": "Pick the role family for “Associate”:",
+   "choices": 3,
    "page_errors": 0,
-   "ok": false
+   "ok": true
   },
   {
    "id": "A05",
    "category": "ambiguous",
-   "draft_made": true,
-   "family": "Role family: ML / AI engineer. Task groups and skills come from its job postings.",
-   "message": "",
-   "choices": 0,
+   "draft_made": false,
+   "family": null,
+   "message": "Pick the role family for “Engineer”:",
+   "choices": 3,
    "page_errors": 0,
-   "ok": false
+   "ok": true
   },
   {
    "id": "A06",
    "category": "ambiguous",
-   "draft_made": true,
-   "family": "Role family: support / help desk. Task groups and skills come from its job postings.",
-   "message": "",
-   "choices": 0,
+   "draft_made": false,
+   "family": null,
+   "message": "Pick the role family for “Specialist”:",
+   "choices": 3,
    "page_errors": 0,
-   "ok": false
+   "ok": true
   },
   {
    "id": "A07",
    "category": "ambiguous",
-   "draft_made": true,
-   "family": "Role family: support / help desk. Task groups and skills come from its job postings.",
-   "message": "",
-   "choices": 0,
+   "draft_made": false,
+   "family": null,
+   "message": "Pick the role family for “Manager”:",
+   "choices": 3,
    "page_errors": 0,
-   "ok": false
+   "ok": true
   },
   {
    "id": "A08",
    "category": "ambiguous",
-   "draft_made": true,
-   "family": "Role family: systems / network admin. Task groups and skills come from its job postings.",
-   "message": "",
-   "choices": 0,
+   "draft_made": false,
+   "family": null,
+   "message": "Pick the role family for “Administrator”:",
+   "choices": 3,
    "page_errors": 0,
-   "ok": false
+   "ok": true
   },
   {
    "id": "O01",
    "category": "out_of_scope",
-   "draft_made": true,
-   "family": "Role family: support / help desk. Task groups and skills come from its job postings.",
-   "message": "",
+   "draft_made": false,
+   "family": null,
+   "message": "This title isn't covered yet. Choose the closest role from the full list.",
    "choices": 0,
    "page_errors": 0,
-   "ok": false
+   "ok": true
   },
   {
    "id": "O02",
    "category": "out_of_scope",
-   "draft_made": true,
-   "family": "Role family: ML / AI engineer. Task groups and skills come from its job postings.",
-   "message": "",
+   "draft_made": false,
+   "family": null,
+   "message": "This title isn't covered yet. Choose the closest role from the full list.",
    "choices": 0,
    "page_errors": 0,
-   "ok": false
+   "ok": true
   },
   {
    "id": "O03",
    "category": "out_of_scope",
-   "draft_made": true,
-   "family": "Role family: support / help desk. Task groups and skills come from its job postings.",
-   "message": "",
+   "draft_made": false,
+   "family": null,
+   "message": "This title isn't covered yet. Choose the closest role from the full list.",
    "choices": 0,
    "page_errors": 0,
-   "ok": false
+   "ok": true
   },
   {
    "id": "O04",
    "category": "out_of_scope",
-   "draft_made": true,
-   "family": "Role family: data analyst. Task groups and skills come from its job postings.",
-   "message": "",
+   "draft_made": false,
+   "family": null,
+   "message": "This title isn't covered yet. Choose the closest role from the full list.",
    "choices": 0,
    "page_errors": 0,
-   "ok": false
+   "ok": true
   },
   {
    "id": "O05",
    "category": "out_of_scope",
-   "draft_made": true,
-   "family": "Role family: data scientist. Task groups and skills come from its job postings.",
-   "message": "",
+   "draft_made": false,
+   "family": null,
+   "message": "This title isn't covered yet. Choose the closest role from the full list.",
    "choices": 0,
    "page_errors": 0,
-   "ok": false
+   "ok": true
   },
   {
    "id": "O06",
    "category": "out_of_scope",
-   "draft_made": true,
-   "family": "Role family: support / help desk. Task groups and skills come from its job postings.",
-   "message": "",
+   "draft_made": false,
+   "family": null,
+   "message": "This title isn't covered yet. Choose the closest role from the full list.",
    "choices": 0,
    "page_errors": 0,
-   "ok": false
+   "ok": true
   },
   {
    "id": "O07",
    "category": "out_of_scope",
-   "draft_made": true,
-   "family": "Role family: support / help desk. Task groups and skills come from its job postings.",
-   "message": "",
+   "draft_made": false,
+   "family": null,
+   "message": "This title isn't covered yet. Choose the closest role from the full list.",
    "choices": 0,
    "page_errors": 0,
-   "ok": false
+   "ok": true
   },
   {
    "id": "O08",
    "category": "out_of_scope",
-   "draft_made": true,
-   "family": "Role family: support / help desk. Task groups and skills come from its job postings.",
-   "message": "",
+   "draft_made": false,
+   "family": null,
+   "message": "This title isn't covered yet. Choose the closest role from the full list.",
    "choices": 0,
    "page_errors": 0,
-   "ok": false
+   "ok": true
   },
   {
    "id": "O09",
    "category": "out_of_scope",
-   "draft_made": true,
-   "family": "Role family: compliance. Task groups and skills come from its job postings.",
-   "message": "",
+   "draft_made": false,
+   "family": null,
+   "message": "This title isn't covered yet. Choose the closest role from the full list.",
    "choices": 0,
    "page_errors": 0,
-   "ok": false
+   "ok": true
   },
   {
    "id": "O10",
    "category": "out_of_scope",
-   "draft_made": true,
-   "family": "Role family: attorney / counsel. Task groups and skills come from its job postings.",
-   "message": "",
+   "draft_made": false,
+   "family": null,
+   "message": "This title isn't covered yet. Choose the closest role from the full list.",
    "choices": 0,
    "page_errors": 0,
-   "ok": false
+   "ok": true
   },
   {
    "id": "M01",
    "category": "messy",
-   "draft_made": true,
-   "family": "Role family: systems / network admin. Task groups and skills come from its job postings.",
-   "message": "",
+   "draft_made": false,
+   "family": null,
+   "message": "This title isn't covered yet. Choose the closest role from the full list.",
    "choices": 0,
    "page_errors": 0,
    "ok": true
@@ -1167,10 +1167,10 @@
   {
    "id": "M02",
    "category": "messy",
-   "draft_made": true,
-   "family": "Role family: data scientist. Task groups and skills come from its job postings.",
-   "message": "",
-   "choices": 0,
+   "draft_made": false,
+   "family": null,
+   "message": "Pick the role family for “DATA SCIENTIST”:",
+   "choices": 2,
    "page_errors": 0,
    "ok": true
   },
@@ -1207,9 +1207,9 @@
   {
    "id": "M06",
    "category": "messy",
-   "draft_made": true,
-   "family": "Role family: attorney / counsel. Task groups and skills come from its job postings.",
-   "message": "",
+   "draft_made": false,
+   "family": null,
+   "message": "This title isn't covered yet. Choose the closest role from the full list.",
    "choices": 0,
    "page_errors": 0,
    "ok": true
@@ -1217,19 +1217,19 @@
   {
    "id": "M07",
    "category": "messy",
-   "draft_made": true,
-   "family": "Role family: data scientist. Task groups and skills come from its job postings.",
-   "message": "",
-   "choices": 0,
+   "draft_made": false,
+   "family": null,
+   "message": "Pick the role family for “data scientist data scientist data scientist data scientist”:",
+   "choices": 1,
    "page_errors": 0,
    "ok": true
   },
   {
    "id": "M09",
    "category": "messy",
-   "draft_made": true,
-   "family": "Role family: data engineer. Task groups and skills come from its job postings.",
-   "message": "",
+   "draft_made": false,
+   "family": null,
+   "message": "This title isn't covered yet. Choose the closest role from the full list.",
    "choices": 0,
    "page_errors": 0,
    "ok": true
@@ -1247,9 +1247,9 @@
   {
    "id": "M12",
    "category": "messy",
-   "draft_made": true,
-   "family": "Role family: systems / network admin. Task groups and skills come from its job postings.",
-   "message": "",
+   "draft_made": false,
+   "family": null,
+   "message": "This title isn't covered yet. Choose the closest role from the full list.",
    "choices": 0,
    "page_errors": 0,
    "ok": true
@@ -1270,45 +1270,43 @@
   }
  ],
  "ui_summary": {
-  "in_scope": "18 / 22",
-  "ambiguous": "0 / 8",
-  "out_of_scope": "0 / 10",
+  "in_scope": "19 / 22",
+  "ambiguous": "8 / 8",
+  "out_of_scope": "10 / 10",
   "messy": "11 / 11"
  },
  "load": {
   "users": 20,
   "seconds": 300,
-  "stories_completed": 741,
-  "requests": 20774,
-  "errors": 1,
-  "error_rate": 5e-05,
-  "server_errors_or_timeouts": 1,
-  "error_statuses": [
-   "error"
-  ],
-  "p50_ms": 121.6,
-  "p95_ms": 940.6,
+  "stories_completed": 942,
+  "requests": 26376,
+  "errors": 0,
+  "error_rate": 0.0,
+  "server_errors_or_timeouts": 0,
+  "error_statuses": [],
+  "p50_ms": 105.4,
+  "p95_ms": 859.6,
   "p95_by_endpoint": {
-   "GET /candidates": 923.8,
-   "GET /org/standards": 184.1,
-   "GET /recognition/summary": 471.0,
-   "GET /requisitions": 9381.1,
-   "GET /requisitions/{id}": 293.9,
-   "GET /requisitions/{id}/history": 269.9,
-   "GET /roles": 98.7,
-   "GET /roles/{id}/tasks": 247.4,
-   "GET /skills": 122.9,
-   "GET /users/me": 135.3,
-   "POST /intro-requests": 1309.7,
-   "POST /intro-requests/{id}/respond": 895.3,
-   "POST /requirements/suggest": 217.0,
-   "POST /requisitions": 1273.7,
-   "POST /requisitions/{id}/transitions": 1193.6,
-   "POST /roles/match": 1003.4,
-   "POST /session": 134.8,
-   "PUT /requisitions/{id}/items": 1528.9
+   "GET /candidates": 1125.1,
+   "GET /org/standards": 156.2,
+   "GET /recognition/summary": 356.0,
+   "GET /requisitions": 877.8,
+   "GET /requisitions/{id}": 251.3,
+   "GET /requisitions/{id}/history": 223.9,
+   "GET /roles": 93.6,
+   "GET /roles/{id}/tasks": 174.4,
+   "GET /skills": 107.6,
+   "GET /users/me": 125.8,
+   "POST /intro-requests": 1255.7,
+   "POST /intro-requests/{id}/respond": 1438.2,
+   "POST /requirements/suggest": 189.1,
+   "POST /requisitions": 1579.8,
+   "POST /requisitions/{id}/transitions": 1455.9,
+   "POST /roles/match": 912.5,
+   "POST /session": 122.3,
+   "PUT /requisitions/{id}/items": 1400.3
   },
-  "ok": false
+  "ok": true
  },
  "session_restart": {
   "before": 200,

@@ -146,12 +146,11 @@ Then reset the store: every run creates drafts.
 - Concurrent writes failed with "database is locked" (9 errors of type 500 in the first load run). The app-state store
   now uses WAL and a 30 s busy timeout (`app/state.py`).
 
-**Not changed (waiting for a decision):**
+**Decided and shipped 2026-12-06 (API 1.2.0, section 8):**
 - **Out-of-scope matching:** the proposed fix is a fixed cut-off on the raw best title similarity (τ = 0.795,
   `scripts/title_scope_threshold.py`, chosen on existing data, not on this suite).
 - **UI:** show the top 3 role families to choose from, in place of taking the first one silently.
-- **`GET /requisitions`:** it does one lookup per row, so it slows down as the store grows (p95 9.4 s at about 740
-  drafts). This does not matter at demo size.
+- **`GET /requisitions`:** it did one lookup per row (p95 9.4 s at about 740 drafts). Fixed: one query (see below).
 
 ## 8. Role family picker (API 1.2.0, 2026-12-06)
 
@@ -168,3 +167,20 @@ first option now reads "Role family: suggest from title"), `ui/js/store.js` (`ma
 - Tests: `scripts/ui_e2e.py` step 1 checks the not-covered screen (sentence, 13 roles, no draft); steps 2, 16 and 17
   click the role in the picker. `scripts/hard_cases.py` (UI part) clicks an expected role only when the picker offers
   it, and reads the picker's message for the not-covered check.
+
+### Hard-case suite after API 1.2.0, the picker and the one-query list (sqlite, 2026-12-06)
+
+Same yaml, same pass rules. UI runner: see section 8.
+
+| category | API before → after | UI before → after |
+|---|---|---|
+| in-scope niche titles | 21 / 22 → 21 / 22 | 18 / 22 → 19 / 22 (I03, I04, I08 are now "not covered": no candidate to click) |
+| ambiguous titles | 7 / 8 → 7 / 8 | 0 / 8 → 8 / 8 |
+| out-of-scope titles | 0 / 10 → 10 / 10 | 0 / 10 → 10 / 10 |
+| messy input | 14 / 14 → 14 / 14 | 11 / 11 → 11 / 11 |
+| duty paraphrases | 5 / 11 → 5 / 11 | n/a |
+
+- Suite p95: `/roles/match` 164 ms, `/tasks/match` 140 ms, `GET /requisitions` 10 ms.
+- Load (20 users, 5 min): 942 stories, 26,376 requests, 0 errors, p50 105 ms, p95 860 ms (before: 1 timeout, p95
+  941 ms). `GET /requisitions` p95 under load: 878 ms (before: 9,381 ms).
+- Session across `docker compose restart api`: OK.
