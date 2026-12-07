@@ -165,6 +165,7 @@ async function save() {
   if (locked()) return;
   updateRole(roleId, { dropped: [...dropped] });
   role = await saveItems(roleId, itemsToSave());
+  teaser();
 }
 
 async function change(fn) {
