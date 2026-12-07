@@ -17,25 +17,25 @@ const EVIDENCE_MONTHS = 12;
 const MIN_CORE_FOR_CANDIDATE = 3;
 
 const PEOPLE = [
-  { id: 'p1',  name: 'Priya Nair',      team: 'Data Platform',    optIn: true,
+  { id: 'p1',  name: 'Amara Okafor',      email: 'amara.okafor@northbeam.io', team: 'Data Platform',    optIn: true,
     ev: { T_S01: ['Independently', 2], SK_S09: ['Advanced', 2], SK_S01: ['Advanced', 1], SK_S05: ['Intermediate', 1] } },
-  { id: 'p2',  name: 'Marcus Owens',    team: 'Analytics Eng',    optIn: true,
+  { id: 'p2',  name: 'Marcus Owens',    email: 'marcus.owens@northbeam.io', team: 'Analytics Eng',    optIn: true,
     ev: { SK_S02: ['Advanced', 2], T_S03: ['Independently', 1], SK_S09: ['Intermediate', 1], SK_S13: ['Intermediate', 1] } },
-  { id: 'p3',  name: 'Lena Weber',      team: 'Cloud Ops',        optIn: true,
+  { id: 'p3',  name: 'Lena Weber',      email: 'lena.weber@northbeam.io', team: 'Cloud Ops',        optIn: true,
     ev: { T_S03: ['Independently', 1], SK_S01: ['Intermediate', 1], SK_S03: ['Intermediate', 1] } },
-  { id: 'p4',  name: 'Arjun Shah',      team: 'BI',               optIn: true,
+  { id: 'p4',  name: 'Arjun Shah',      email: 'arjun.shah@northbeam.io', team: 'BI',               optIn: true,
     ev: { SK_S02: ['Basic', 1] } },
-  { id: 'p5',  name: 'Sofia Ramos',     team: 'Data Platform',    optIn: true,
+  { id: 'p5',  name: 'Sofia Ramos',     email: 'sofia.ramos@northbeam.io', team: 'Data Platform',    optIn: true,
     ev: { T_S01: ['With support', 1], SK_S09: ['Intermediate', 1], SK_S02: ['Intermediate', 1] } },
-  { id: 'p6',  name: 'Kenji Tanaka',    team: 'ML Engineering',   optIn: true,
+  { id: 'p6',  name: 'Kenji Tanaka',    email: 'kenji.tanaka@northbeam.io', team: 'ML Engineering',   optIn: true,
     ev: { SK_S01: ['Advanced', 1], SK_S03: ['Advanced', 1] } },
-  { id: 'p7',  name: 'Hannah Brooks',   team: 'Data Platform',    optIn: false,
+  { id: 'p7',  name: 'Hannah Brooks',   email: 'hannah.brooks@northbeam.io', team: 'Data Platform',    optIn: false,
     ev: { T_S01: ['Independently', 3], SK_S09: ['Advanced', 3] } },
-  { id: 'p8',  name: 'Omar Farouk',     team: 'Support',          optIn: true,
+  { id: 'p8',  name: 'Omar Farouk',     email: 'omar.farouk@northbeam.io', team: 'Support',          optIn: true,
     ev: { T_S03: ['With support', 1] } },
-  { id: 'p9',  name: 'Grace Liu',       team: 'Finance Systems',  optIn: true,
+  { id: 'p9',  name: 'Grace Liu',       email: 'grace.liu@northbeam.io', team: 'Finance Systems',  optIn: true,
     ev: { SK_S02: ['Advanced', 1], SK_S13: ['Advanced', 1] } },
-  { id: 'p10', name: 'Diego Morales',   team: 'Platform',         optIn: true,
+  { id: 'p10', name: 'Diego Morales',   email: 'diego.morales@northbeam.io', team: 'Platform',         optIn: true,
     ev: { SK_S05: ['Advanced', 1], T_S01: ['Independently', 1], SK_S01: ['Intermediate', 1] } }
 ];
 

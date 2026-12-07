@@ -1,6 +1,6 @@
-// HR step 1 · Review and approve. Two tabs (what was asked for / candidates and intros),
+// HR step 1 · Review and approve. Two tabs (what was asked for / people inside the HM already saw),
 // then the offer, then Approve or Request changes. Read and approve live on one page.
-if (user && user.role !== 'HR') window.location.replace('hm.html');
+requireRole('HR');
 
 const roleId = new URLSearchParams(location.search).get('id');
 let role = getRole(roleId);
@@ -23,9 +23,9 @@ function askedTab() {
   return `
     ${role.hmNote ? `<div class="hr-note calm"><b>Note from ${esc(role.owner)}</b><p>${esc(role.hmNote)}</p></div>` : ''}
     <section class="panel-box summary">
+      <div class="sum-row"><span>Posting asked for</span><b>${role.route === 'Internal' ? 'Internal · employees only' : 'External · public careers page'}</b></div>
       <div class="sum-row"><span>Experience</span><b>${esc(reqs.experience || 'Not specified')}</b></div>
       <div class="sum-row"><span>Education</span><b>${esc(reqs.education || 'Not specified')}</b></div>
-      <div class="sum-row"><span>Hiring route asked for</span><b>${role.route || 'Not chosen'}</b></div>
       <div class="sum-row"><span>Recognised inside</span><b>${covered} of ${core.length} core requirements</b></div>
     </section>
     <section class="panel-box">
@@ -46,30 +46,20 @@ function askedTab() {
     </section>`;
 }
 
-// HR may see names (HR is the one who contacts people). Only opted-in people are listed.
+// The same opted-in people the hiring manager saw on Look inside, before choosing external.
 function peopleTab() {
   const cands = candidatesFor(getItems(role));
-  const intros = role.intros || [];
-  if (!cands.length) return '<section class="panel-box"><p>No one who opted in matches this role.</p></section>';
-  return cands.map((c) => {
-    const i = intros.findIndex((x) => x.personId === c.person.id);
-    const intro = intros[i];
-    return `<section class="panel-box cand">
+  if (!cands.length) return '<section class="panel-box"><p>No one open to internal moves matches this role.</p></section>';
+  return cands.map((c) => `<section class="panel-box cand">
       <div class="cand-head">
         <div>
           <h2 class="cand-name">${esc(c.person.name)}</h2>
-          <span class="muted-s">${esc(c.person.team)} · ${c.label} to the manager · shows ${c.shown.length} core requirements · ${c.moments} moments</span>
+          <span class="cand-meta">${esc(c.person.team)} · ${esc(c.person.email)}</span>
+          <span class="muted-s">Shows ${c.shown.length} core requirements · ${c.moments} moments</span>
         </div>
-        ${!intro ? '<span class="muted-s">No intro asked</span>'
-          : intro.status === 'Requested'
-            ? `<div class="intro-actions"><span class="status s-with-hr">Intro asked by ${esc(role.owner)}</span>
-                <button type="button" class="btn-mini ok" data-i="${i}" data-answer="Agreed">They agreed</button>
-                <button type="button" class="btn-mini" data-i="${i}" data-answer="Declined">They declined</button></div>`
-            : `<span class="status ${introText(intro).cls}">${intro.status === 'Agreed' ? 'Agreed · manager sees the name' : 'Declined · manager told'}</span>`}
       </div>
       <ul class="cand-list">${c.shown.map((it) => `<li><span>✓</span>${esc(it.label)} <em>${c.person.ev[it.id][0]} · ${c.person.ev[it.id][1]}×</em></li>`).join('')}</ul>
-    </section>`;
-  }).join('');
+    </section>`).join('');
 }
 
 function offerBox() {
@@ -89,7 +79,7 @@ function decideBox() {
   if (role.status !== 'With HR') {
     return role.status === 'Approved' || isLive(role) || role.status === 'Filled internally'
       ? `<a class="btn-forge link-btn" href="hr-send.html?id=${roleId}">Continue →</a>`
-      : '<a class="btn-ghost" href="hr.html">← Back to My reviews</a>';
+      : '<a class="btn-ghost" href="hr.html">← Reviews</a>';
   }
   return `<label class="sec-label" for="hr-note">Your note to ${esc(role.owner)}</label>
     <textarea id="hr-note" class="note" rows="3" maxlength="400" placeholder="Required if you request changes, e.g. which requirement to rethink"></textarea>
@@ -123,13 +113,6 @@ document.getElementById('board').addEventListener('click', (event) => {
   const t = event.target;
   if (t.dataset.tab) {
     tab = t.dataset.tab;
-    render();
-    return;
-  }
-  if (t.dataset.answer) {
-    const intros = role.intros.slice();
-    intros[Number(t.dataset.i)] = { ...intros[Number(t.dataset.i)], status: t.dataset.answer, answered: today(), seen: false };
-    role = updateRole(roleId, { intros: intros });
     render();
     return;
   }

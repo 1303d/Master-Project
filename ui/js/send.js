@@ -1,5 +1,6 @@
-// Step 4 · Send to HR: summary, then Send. While it is with HR the HM can only Recall.
-if (user && user.role !== 'HM') window.location.replace('hr.html');
+// Step 3 · Send to HR: summary, then Send. The role goes to HR whether it will be posted inside
+// (employees only) or outside (public). While it is with HR the HM can only Recall.
+requireRole('HM');
 
 const roleId = new URLSearchParams(location.search).get('id');
 let role = getRole(roleId);
@@ -11,7 +12,7 @@ function esc(text) {
 function missing() {
   const out = [];
   if (!coreItems(getItems(role)).length) out.push('at least one core requirement (step 1)');
-  if (!role.route) out.push('a hiring route (step 3)');
+  if (role.route !== 'Internal' && role.route !== 'External') out.push('“Post internally” or “Hire externally” on Look inside (step 2)');
   return out;
 }
 
@@ -20,14 +21,18 @@ function renderState() {
   if (role.status === 'With HR') {
     box.innerHTML = `<p class="lock-msg">${lockBanner(role)}</p>`;
   } else if (role.status === 'Approved') {
-    box.innerHTML = `<p class="lock-msg ok">Approved by HR. HR is now sending it out.</p>`;
+    box.innerHTML = `<p class="lock-msg ok">Approved by HR. HR is now posting it.</p>`;
+  } else if (role.status === 'Posted internally') {
+    const n = loadApps().filter((a) => a.roleId === roleId).length;
+    box.innerHTML = `<p class="lock-msg ok">Posted internally by HR on ${role.postedOn}. Employees can see it in Openings and apply.
+      ${n ? `<a href="hm-evidence.html?id=${roleId}">${n} ${n === 1 ? 'employee has' : 'employees have'} applied →</a>` : 'No applications yet.'}</p>`;
   } else if (isLive(role)) {
     box.innerHTML = `<p class="lock-msg ok">${role.status} by HR on ${role.postedOn}. <a href="ta.html?id=${roleId}">View job posting →</a></p>`;
   } else if (role.status === 'Filled internally') {
     box.innerHTML = `<p class="lock-msg ok">Filled internally. Nothing went outside.</p>`;
   } else if (role.status === 'Changes requested') {
     box.innerHTML = `<div class="hr-note"><b>HR asked for changes</b><p>${esc(role.hrNote || 'No note given.')}</p><span class="muted-s">Make the changes, then come back here and send again.</span>
-      <div class="note-actions"><a class="btn-forge small link-btn" href="hm-requirements.html?id=${roleId}">Edit requirements</a><a class="btn-ghost" href="hm-route.html?id=${roleId}">Edit hiring route</a></div></div>`;
+      <div class="note-actions"><a class="btn-forge small link-btn" href="hm-requirements.html?id=${roleId}">Edit</a><a class="btn-ghost" href="hm-evidence.html?id=${roleId}">Look inside</a></div></div>`;
   } else {
     box.innerHTML = '';
   }
@@ -38,15 +43,13 @@ function renderSummary() {
   const core = coreItems(items);
   const covered = core.filter((it) => evidenceFor(it.id).people > 0).length;
   const reqs = role.reqs || {};
-  const intros = role.intros || [];
   document.getElementById('summary').innerHTML = `
     <section class="panel-box summary">
       <div class="sum-row"><span>Experience</span><b>${esc(reqs.experience || 'Not specified')}</b></div>
       <div class="sum-row"><span>Education</span><b>${esc(reqs.education || 'Not specified')}</b></div>
       <div class="sum-row"><span>Requirements</span><b>${core.length} core · ${items.length - core.length} optional</b></div>
       <div class="sum-row"><span>Recognised inside</span><b>${covered} of ${core.length} core requirements</b></div>
-      <div class="sum-row"><span>Hiring route</span><b>${role.route || '<span class="muted-s">Not chosen</span>'}</b></div>
-      <div class="sum-row"><span>Intro requests</span><b>${intros.length ? intros.map((x) => x.label + ': ' + introText(x).text).join('<br>') : 'None'}</b></div>
+      <div class="sum-row"><span>Posting</span><b>${role.route === 'Internal' ? 'Internal · employees only' : role.route === 'External' ? 'External · public careers page' : '<span class="muted-s">Not chosen yet (step 2)</span>'}</b></div>
     </section>
     <section class="panel-box">
       <h2 class="sec-label">Core requirements</h2>
@@ -60,7 +63,7 @@ function renderSummary() {
 }
 
 function renderActions() {
-  const back = `<a class="btn-ghost" href="hm-route.html?id=${roleId}">← Back</a>`;
+  const back = `<a class="btn-ghost" href="hm-evidence.html?id=${roleId}">← Look inside</a>`;
   let main = '';
   if (role.status === 'Draft' || role.status === 'Changes requested') {
     const gaps = missing();
@@ -70,7 +73,7 @@ function renderActions() {
   } else if (role.status === 'With HR') {
     main = '<button class="btn-ghost" id="recall">Recall</button>';
   } else {
-    main = '<a class="btn-forge link-btn" href="hm.html">Back to My roles</a>';
+    main = '<a class="btn-forge link-btn" href="hm.html">My roles</a>';
   }
   document.getElementById('send-actions').innerHTML = back + main;
 }

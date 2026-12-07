@@ -14,7 +14,8 @@ function list(items) {
 
 if (!roleId) {
   // No job ID: show the careers page, every live posting.
-  const live = loadRoles().filter(isLive);
+  // Public page: internal postings (employees only) never appear here.
+  const live = loadRoles().filter((r) => r.status === 'Posted');
   box.innerHTML = `
     <span class="step-tag">Careers</span>
     <h1>Open roles</h1>
@@ -22,9 +23,9 @@ if (!roleId) {
     ${live.length ? live.map((r) => `
       <a class="job-card" href="ta.html?id=${r.id}">
         <div><b>${esc(r.title)}</b><span class="muted-s">${r.id}${r.offer ? ' · ' + esc(r.offer.loc) + ' · ' + esc(r.offer.type) : ''}</span></div>
-        <span class="job-tag">${r.status === 'Posted internally' ? 'Employees only' : 'Open to all'}</span>
+        <span class="job-tag">Open to all</span>
       </a>`).join('') : '<p class="muted-s">No open roles right now.</p>'}`;
-} else if (!role || !isLive(role)) {
+} else if (!role || role.status !== 'Posted') {
   box.innerHTML = '<h1>This posting is not live</h1><a class="back" href="ta.html">← All open roles</a>';
 } else {
   const items = getItems(role);
@@ -36,7 +37,7 @@ if (!roleId) {
   const nice = items.filter((it) => it.kind !== 'task' && it.tag !== 'Core');
   box.innerHTML = `
     <a class="back" href="ta.html">← All open roles</a>
-    <span class="step-tag">${role.status === 'Posted internally' ? 'Internal posting · employees only' : 'Job posting'} · ${role.id}</span>
+    <span class="step-tag">Job posting · ${role.id}</span>
     <h1>${esc(role.title)}</h1>
     <p class="page-sub">${esc(team)}${reqs.experience ? ' · ' + esc(reqs.experience) : ''}${reqs.education ? ' · ' + esc(reqs.education) : ''}</p>
     ${role.offer ? `<p class="offer-line">${esc(role.offer.loc)} · ${esc(role.offer.type)}${role.offer.min ? ' · ' + esc(role.offer.min) + ' – ' + esc(role.offer.max) + ' per year' : ''}</p>` : ''}

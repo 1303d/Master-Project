@@ -1,50 +1,50 @@
-// HR step 2 · Send it. Internal / External / Both, starting from what the HM asked for.
-//   Internal -> Posted internally (employees only)
-//   External -> Posted (public job posting)
-//   Both     -> Posted internally first; then "Filled inside" or "Not filled: post externally"
-if (user && user.role !== 'HR') window.location.replace('hm.html');
+// HR step 2 · Post it, the way the hiring manager asked: inside (employees only, shown in
+// their Openings) or outside (public careers page). An internal posting can later be marked
+// filled internally, or also posted outside.
+requireRole('HR');
 
 const roleId = new URLSearchParams(location.search).get('id');
 let role = getRole(roleId);
-let pick = role ? role.postType || role.route || 'Both' : 'Both';
-
-const HOW = {
-  Internal: 'Employees only.',
-  External: 'Public job posting.',
-  Both: 'Employees first, then outside.'
-};
 
 function render() {
   const box = document.getElementById('body');
-  const link = `<a href="ta.html?id=${roleId}">View the posting →</a> · <a href="hr-engage.html?id=${roleId}">Engagement →</a>`;
+  const link = `<a href="ta.html?id=${roleId}">View the posting →</a>`;
 
   if (role.status === 'With HR' || role.status === 'Changes requested' || role.status === 'Draft') {
     box.innerHTML = `<section class="panel-box"><h2 class="sec-label">Approve it first</h2>
       <p class="muted-s">Sending out opens once the role is approved in step 1.</p>
-      <a class="btn-ghost" href="hr-review.html?id=${roleId}">← Review and approve</a></section>`;
+      <a class="btn-ghost" href="hr-review.html?id=${roleId}">← Review</a></section>`;
     return;
   }
 
   if (role.status === 'Approved') {
+    const o = role.offer || {};
+    const core = coreItems(getItems(role));
+    const inside = role.route === 'Internal';
     box.innerHTML = `
-      <p class="muted-s">${esc(role.owner)} asked for: <b>${role.route || 'not chosen'}</b></p>
-      <div class="route-grid">${['Internal', 'External', 'Both'].map((k) => `
-        <button type="button" class="route ${pick === k ? 'on' : ''}" data-pick="${k}"><b>${k}</b><span>${HOW[k]}</span></button>`).join('')}
-      </div>
+      <section class="panel-box summary">
+        <h2 class="sec-label">${inside ? 'Internal posting · employees only' : 'Public job posting'}</h2>
+        <div class="sum-row"><span>Role</span><b>${esc(role.title)}</b></div>
+        <div class="sum-row"><span>Hiring manager</span><b>${esc(role.owner)}</b></div>
+        <div class="sum-row"><span>Location</span><b>${esc(o.loc || 'Not set')}${o.type ? ' · ' + esc(o.type) : ''}</b></div>
+        <div class="sum-row"><span>Salary</span><b>${o.min && o.max ? esc(o.min) + ' – ' + esc(o.max) : 'Not shown'}</b></div>
+        <div class="sum-row"><span>Core requirements</span><b>${core.length}</b></div>
+      </section>
       <div class="actions">
         <a class="btn-ghost" href="hr-review.html?id=${roleId}">← Back</a>
-        <button class="btn-forge" id="send-out">Send it</button>
+        <button class="btn-forge" id="${inside ? 'post-inside' : 'send-out'}">${inside ? 'Post internally' : 'Post externally'}</button>
       </div>`;
     return;
   }
 
   if (role.status === 'Posted internally') {
-    box.innerHTML = `<p class="lock-msg ok">Posted internally on ${role.postedOn}. ${link}</p>
-      ${role.postType === 'Both' ? `<section class="panel-box"><h2 class="sec-label">Did someone inside take it?</h2>
+    const n = loadApps().filter((a) => a.roleId === roleId).length;
+    box.innerHTML = `<p class="lock-msg ok">Posted internally on ${role.postedOn}. Employees see it in Openings. ${n ? `${n} applied so far.` : 'No applications yet.'}</p>
+      <section class="panel-box"><h2 class="sec-label">Filled by someone inside?</h2>
         <div class="actions left">
-          <button class="btn-ghost" id="filled">Yes: mark filled internally</button>
-          <button class="btn-forge" id="go-external">No: post externally</button>
-        </div></section>` : `<section class="panel-box"><div class="actions left"><button class="btn-ghost" id="filled">Mark filled internally</button></div></section>`}`;
+          <button class="btn-ghost" id="filled">Mark filled</button>
+          <button class="btn-forge" id="go-external">Post externally</button>
+        </div></section>`;
     return;
   }
 
@@ -61,14 +61,16 @@ function esc(text) {
 }
 
 document.getElementById('board').addEventListener('click', (event) => {
-  const t = event.target.closest('[data-pick], #send-out, #filled, #go-external');
+  const t = event.target.closest('#send-out, #post-inside, #filled, #go-external');
   if (!t) return;
-  if (t.dataset.pick) { pick = t.dataset.pick; render(); return; }
   if (t.id === 'send-out') {
-    role = updateRole(roleId, { postType: pick, status: pick === 'External' ? 'Posted' : 'Posted internally', postedOn: today() });
+    role = updateRole(roleId, { postType: 'External', status: 'Posted', postedOn: today() });
+  }
+  if (t.id === 'post-inside') {
+    role = updateRole(roleId, { postType: 'Internal', status: 'Posted internally', postedOn: today() });
   }
   if (t.id === 'filled') role = updateRole(roleId, { status: 'Filled internally', postedOn: today() });
-  if (t.id === 'go-external') role = updateRole(roleId, { status: 'Posted', postedOn: today() });
+  if (t.id === 'go-external') role = updateRole(roleId, { postType: 'Both', status: 'Posted', postedOn: today() });
   render();
 });
 

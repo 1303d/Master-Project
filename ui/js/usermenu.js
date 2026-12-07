@@ -8,9 +8,13 @@
       return;
     }
   
+    // The logo goes to each person's home; employees never land on the front page.
+    const brand = document.querySelector('.brand');
+    if (brand && me.role === 'EMP') brand.href = 'employee.html';
+
     const initials = me.name.split(' ').map((w) => w[0]).join('').slice(0, 2).toUpperCase();
-    const home = me.role === 'HM' ? 'hm.html' : 'hr.html';
-    const homeLabel = me.role === 'HM' ? 'My roles' : 'My reviews';
+    const home = { HM: 'hm.html', HR: 'hr.html', EMP: 'employee.html' }[me.role] || 'index.html';
+    const homeLabel = { HM: 'My roles', HR: 'My reviews', EMP: 'Home' }[me.role] || 'Home';
 
     // Roles HR approved or sent back that the HM has not opened yet. Self-contained so it also
     // works on the front page, which does not load store.js.
@@ -18,15 +22,13 @@
     if (me.role === 'HM') {
       const saved = localStorage.getItem('rs_roles');
       const roles = saved ? JSON.parse(saved) : (typeof SAMPLE_ROLES !== 'undefined' ? SAMPLE_ROLES : []);
-      count = roles.filter((r) => r.owner === me.name && (
-        (['Approved', 'Changes requested', 'Posted internally', 'Posted', 'Filled internally'].includes(r.status) && r.seen !== r.status) ||
-        (r.intros || []).some((x) => x.status !== 'Requested' && !x.seen))).length;
+      count = roles.filter((r) => r.owner === me.name &&
+        ['Approved', 'Changes requested', 'Posted internally', 'Posted', 'Filled internally'].includes(r.status) && r.seen !== r.status).length;
     } else if (me.role === 'HR') {
-      // HR: roles waiting for review + intro requests not yet answered.
+      // HR: roles waiting for review or for sending.
       const saved = localStorage.getItem('rs_roles');
       const roles = saved ? JSON.parse(saved) : [];
-      count = roles.filter((r) => r.status === 'With HR' || r.status === 'Approved').length +
-        roles.reduce((n, r) => n + (r.intros || []).filter((x) => x.status === 'Requested').length, 0);
+      count = roles.filter((r) => r.status === 'With HR' || r.status === 'Approved').length;
     }
     // Pages with the role sidebar already have "My roles" (and its count) there, so the
     // header menu then shows only the name and Sign out. Elsewhere My roles lives in the menu.
@@ -36,11 +38,13 @@
       `<a role="menuitem" href="${home}">${homeLabel}${count ? ` <span class="badge inline">${count} new</span>` : ''}</a>`;
   
     box.innerHTML = `
+      ${typeof WORKSPACE !== 'undefined' ? `<span class="workspace"><b>${WORKSPACE}</b> workspace</span>` : ''}
       <button class="avatar" id="avatar" aria-haspopup="menu" aria-expanded="false" title="${me.name}">${initials}${badge}</button>
       <div class="menu" id="menu" role="menu" hidden>
         <div class="menu-head"><b>${me.name}</b><span>${me.title}</span></div>
         ${menuHome}
-        ${me.role === 'HR' ? '<a role="menuitem" href="hr-engage.html">Content engagement</a>' : ''}
+        ${me.role === 'HR' ? '<a role="menuitem" href="hr-dashboard.html">Workforce dashboard</a>' : ''}
+        <a role="menuitem" href="messages.html">Messages</a>
         <button role="menuitem" id="signout">Sign out</button>
       </div>`;
   
@@ -66,6 +70,15 @@
       window.location.href = 'signin.html';
     });
   })();
+
+// Demo footer: the company and people are fictional; credit the capstone honestly.
+(function () {
+  const f = document.createElement('footer');
+  f.className = 'demo-foot';
+  f.textContent = 'Demo workspace · Northbeam Systems is a fictional company and people · ' +
+    'Capstone project · Northeastern University × Workhuman';
+  document.body.appendChild(f);
+})();
 
 // Safari keeps a frozen copy of the last page for the Back button. Reload it so counts are fresh.
 window.addEventListener('pageshow', (event) => {

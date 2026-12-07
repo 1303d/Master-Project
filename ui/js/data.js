@@ -8,9 +8,14 @@ const NEWS = [
   { tag: 'Recruiting', title: 'AI Is Reshaping Recruiter Skills and Training', note: 'SHRM · 5 Nov 2026', url: 'https://www.shrm.org/mena/topics-tools/news/talent-acquisition/ai-reshaping-recruiter-skills-training' },
   { tag: 'TA', title: "Job candidates' AI usage is obscuring their viability, report finds", note: 'HR Dive · 19 Nov 2026', url: 'https://www.hrdive.com/news/job-candidates-ai-usage-is-obscuring-their-viability-report-finds/875232/' }
 ];
+// Demo workspace: Northbeam Systems is a fictional company; its people are fictional too.
+const WORKSPACE = 'Northbeam Systems';
 const USERS = [
-  { email: 'maya@nwh.com', password: 'demo', name: 'Maya Chen', role: 'HM', title: 'Hiring Manager · Data Platform', home: 'hm.html' },
-  { email: 'ana@nwh.com',  password: 'demo', name: 'Ana D.',    role: 'HR', title: 'HR Partner',                     home: 'hr.html' }
+  { email: 'maya@northbeam.io', password: 'demo', name: 'Maya Chen', role: 'HM', title: 'Hiring Manager · Data Platform', home: 'hm.html' },
+  { email: 'ana@northbeam.io',  password: 'demo', name: 'Ana D.',    role: 'HR', title: 'HR Partner',                     home: 'hr.html' },
+  // Employees: personId links to PEOPLE in evidence-data.js. Amara is open to internal moves; Hannah is not.
+  { email: 'amara.okafor@northbeam.io',    password: 'demo', name: 'Amara Okafor',    role: 'EMP', title: 'Employee · Data Platform', home: 'employee.html', personId: 'p1' },
+  { email: 'hannah.brooks@northbeam.io', password: 'demo', name: 'Hannah Brooks', role: 'EMP', title: 'Employee · Data Platform', home: 'employee.html', personId: 'p7' }
 ];
 
 
@@ -32,7 +37,57 @@ const SAMPLE_ROLES = [
       { id: 'DA_S6', kind: 'soft', label: 'Communication', tag: 'Optional', source: 'market', n: 88, N: 180 }
     ] } },
   { id: 'RS-1036', title: 'BI Developer', owner: 'Maya Chen', status: 'Changes requested', updated: '1 Dec',
-    hrNote: 'Please pick an experience level, and say whether Power BI is core or optional.' }
+    hrNote: 'Please pick an experience level, and say whether Power BI is core or optional.' },
+  // A live posting, so employees have something to browse. Requirements come from the market data.
+  { id: 'RS-1033', title: 'Data Engineer', owner: 'Maya Chen', dept: 'Data Platform', status: 'Posted', updated: '3 Dec', seen: 'Posted',
+    route: 'External', sent: '27 Nov', reviewed: '1 Dec', postType: 'External', postedOn: '3 Dec',
+    offer: { loc: 'Boston, MA', type: 'Hybrid', min: '$120,000', max: '$145,000' },
+    reqs: { experience: '3–5 years', education: "Bachelor's or equivalent experience" } },
+  // Live roles from other departments (their leads are in workforce-data.js), so employees have
+  // openings to filter. Internal ones are for employees only and never reach the public careers page.
+  { id: 'RS-1028', title: 'Analytics Engineer', owner: 'Rahul Mehta', dept: 'Analytics Engineering', status: 'Posted internally', seen: 'Posted internally',
+    updated: '21 Nov', route: 'Internal', sent: '19 Nov', reviewed: '20 Nov', postType: 'Internal', postedOn: '21 Nov',
+    offer: { loc: 'Remote (US)', type: 'Remote', min: '$110,000', max: '$130,000' },
+    reqs: { experience: '2–4 years', education: "Bachelor's or equivalent experience", items: [
+      { id: 'AE_T1', kind: 'task', label: 'Build and test data models that reporting runs on', tag: 'Core', source: 'market' },
+      { id: 'AE_T2', kind: 'task', label: 'Agree metric definitions with analysts', tag: 'Core', source: 'market' },
+      { id: 'SK_S02', kind: 'tool', label: 'SQL', tag: 'Core', source: 'market' },
+      { id: 'SK_S08', kind: 'tool', label: 'dbt', tag: 'Core', source: 'market' },
+      { id: 'SK_S13', kind: 'concept', label: 'Data quality', tag: 'Core', source: 'market' },
+      { id: 'SK_S01', kind: 'tool', label: 'Python', tag: 'Optional', source: 'market' },
+      { id: 'SK_S06', kind: 'tool', label: 'Snowflake', tag: 'Optional', source: 'market' }
+    ] } },
+  { id: 'RS-1030', title: 'Site Reliability Engineer', owner: 'Daniel Kim', dept: 'Cloud Ops', status: 'Posted', seen: 'Posted',
+    updated: '28 Nov', route: 'External', sent: '25 Nov', reviewed: '27 Nov', postType: 'External', postedOn: '28 Nov',
+    offer: { loc: 'Boston, MA', type: 'On-site', min: '$130,000', max: '$155,000' },
+    reqs: { experience: '4–6 years', education: "Bachelor's or equivalent experience", items: [
+      { id: 'SR_T1', kind: 'task', label: 'Keep production services up and respond to incidents', tag: 'Core', source: 'market' },
+      { id: 'SR_T2', kind: 'task', label: 'Automate deployments and infrastructure', tag: 'Core', source: 'market' },
+      { id: 'SK_S04', kind: 'tool', label: 'AWS', tag: 'Core', source: 'market' },
+      { id: 'SK_S01', kind: 'tool', label: 'Python', tag: 'Core', source: 'market' },
+      { id: 'SK_S07', kind: 'tool', label: 'Kafka', tag: 'Optional', source: 'market' }
+    ] } },
+  { id: 'RS-1031', title: 'ML Engineer', owner: 'Aisha Bello', dept: 'ML Engineering', status: 'Posted internally', seen: 'Posted internally',
+    updated: '24 Oct', route: 'Internal', sent: '21 Oct', reviewed: '23 Oct', postType: 'Internal', postedOn: '24 Oct',
+    offer: { loc: 'New York, NY', type: 'Hybrid', min: '$135,000', max: '$160,000' },
+    reqs: { experience: '3–5 years', education: "Bachelor's or Master's in a quantitative field", items: [
+      { id: 'ML_T1', kind: 'task', label: 'Train and evaluate models on company data', tag: 'Core', source: 'market' },
+      { id: 'T_S01', kind: 'task', label: 'Design and build pipelines that move data from source systems into the warehouse', tag: 'Core', source: 'market' },
+      { id: 'SK_S01', kind: 'tool', label: 'Python', tag: 'Core', source: 'market' },
+      { id: 'SK_S03', kind: 'tool', label: 'Apache Spark', tag: 'Core', source: 'market' },
+      { id: 'SK_S09', kind: 'concept', label: 'Data pipelines', tag: 'Core', source: 'market' },
+      { id: 'SK_S05', kind: 'tool', label: 'Apache Airflow', tag: 'Optional', source: 'market' }
+    ] } },
+  { id: 'RS-1034', title: 'Finance Data Analyst', owner: 'Nina Patel', dept: 'Finance Systems', status: 'Posted internally', seen: 'Posted internally',
+    updated: '2 Dec', route: 'Internal', sent: '28 Nov', reviewed: '1 Dec', postType: 'Internal', postedOn: '2 Dec',
+    offer: { loc: 'Remote (US)', type: 'Remote', min: '$90,000', max: '$110,000' },
+    reqs: { experience: '2–4 years', education: "Bachelor's in finance, economics or similar", items: [
+      { id: 'FD_T1', kind: 'task', label: 'Build month-end reports for finance', tag: 'Core', source: 'market' },
+      { id: 'FD_T2', kind: 'task', label: 'Reconcile billing and revenue data', tag: 'Core', source: 'market' },
+      { id: 'SK_S02', kind: 'tool', label: 'SQL', tag: 'Core', source: 'market' },
+      { id: 'SK_S13', kind: 'concept', label: 'Data quality', tag: 'Core', source: 'market' },
+      { id: 'SK_S15', kind: 'soft', label: 'Communication', tag: 'Optional', source: 'market' }
+    ] } }
 ];
 
 

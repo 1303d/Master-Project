@@ -1,4 +1,4 @@
-if (user && user.role !== 'HM') window.location.replace('hr.html');
+requireRole('HM');
 
 const TITLE_OK = /^[A-Za-z][A-Za-z .&\/-]*$/;
 const tbody = document.getElementById('roles-body');

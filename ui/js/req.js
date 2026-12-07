@@ -1,4 +1,4 @@
-if (user && user.role !== 'HM') window.location.replace('hr.html');
+requireRole('HM');
 
 const roleId = new URLSearchParams(location.search).get('id');
 const role = getRole(roleId);

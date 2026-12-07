@@ -1,4 +1,6 @@
 const signedIn = JSON.parse(localStorage.getItem('rs_user'));
+// Employees do not use the front page (it is for starting roles): their home is the feed.
+if (signedIn && signedIn.role === 'EMP') window.location.replace('employee.html');
 
 const form = document.getElementById('start-form');
 const input = document.getElementById('job-title');
@@ -48,9 +50,9 @@ track.innerHTML = set + set;
 chip.textContent =  NEWS_SNAPSHOT_AT;
 // HR does not start roles here: the title box becomes a link to what is waiting for HR.
 if (signedIn && signedIn.role === 'HR') {
-  const roles = JSON.parse(localStorage.getItem('rs_roles') || '[]');
-  const waiting = roles.filter((r) => r.status === 'With HR' || r.status === 'Approved').length +
-    roles.reduce((n, r) => n + (r.intros || []).filter((x) => x.status === 'Requested').length, 0);
+  const saved = localStorage.getItem('rs_roles');
+  const roles = saved ? JSON.parse(saved) : (typeof SAMPLE_ROLES !== 'undefined' ? SAMPLE_ROLES : []);
+  const waiting = roles.filter((r) => r.status === 'With HR' || r.status === 'Approved').length;
   form.hidden = true;
   const cta = document.getElementById('hr-cta');
   cta.hidden = false;
@@ -59,3 +61,4 @@ if (signedIn && signedIn.role === 'HR') {
     ? `<b>${waiting}</b> work to do <span>Review →</span>`
     : 'No work to do right now <span>My reviews →</span>';
 }
+

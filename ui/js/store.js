@@ -4,7 +4,17 @@ function loadRoles() {
   const saved = localStorage.getItem(STORE_KEY);
   if (!saved) return SAMPLE_ROLES.slice();
   // Fields added to the sample data later (like hrNote) fill in for older saved copies.
-  return JSON.parse(saved).map((r) => ({ ...(SAMPLE_ROLES.find((s) => s.id === r.id) || {}), ...r }));
+  let roles = JSON.parse(saved).map((r) => ({ ...(SAMPLE_ROLES.find((s) => s.id === r.id) || {}), ...r }));
+  // Sample roles added later (like the live RS-1033) are added once to older saved copies.
+  // rs_seeded remembers which sample ids were already offered, so a deleted one stays deleted.
+  const seeded = JSON.parse(localStorage.getItem('rs_seeded') || '[]');
+  const add = SAMPLE_ROLES.filter((s) => !seeded.includes(s.id) && !roles.some((r) => r.id === s.id));
+  localStorage.setItem('rs_seeded', JSON.stringify(SAMPLE_ROLES.map((s) => s.id).concat(seeded.filter((id) => !SAMPLE_ROLES.some((s) => s.id === id)))));
+  if (add.length) {
+    roles = roles.concat(add);
+    saveRoles(roles);
+  }
+  return roles;
 }
 
 function saveRoles(roles) {
@@ -144,7 +154,7 @@ function lockBanner(role) {
 // `seen` remembers the status the HM last saw, so a later HR action makes it new again.
 function isNew(role) {
   const statusNews = NEWS_STATUSES.includes(role.status) && role.seen !== role.status;
-  return statusNews || answeredUnseen(role);
+  return statusNews;
 }
 
 function markSeen(id) {
@@ -152,7 +162,6 @@ function markSeen(id) {
   const r = roles.find((x) => x.id === id);
   if (r && isNew(r)) {
     r.seen = r.status; // no date change: looking is not editing
-    (r.intros || []).forEach((x) => { if (x.status !== 'Requested') x.seen = true; });
     saveRoles(roles);
   }
 }
@@ -166,33 +175,104 @@ function markAllSeen(owner) {
   roles.forEach((r) => {
     if (r.owner === owner && isNew(r)) {
       r.seen = r.status;
-      (r.intros || []).forEach((x) => { if (x.status !== 'Requested') x.seen = true; });
     }
   });
   saveRoles(roles);
-}
-
-// ---------- Intro requests ----------
-// Requested (HM asks) -> Agreed or Declined (HR, after asking the person).
-// The HM sees a name only when the status is Agreed.
-function introText(intro) {
-  if (intro.status === 'Agreed') {
-    const p = PEOPLE.find((x) => x.id === intro.personId);
-    return { cls: 's-approved', text: 'Agreed to talk · ' + p.name + ', ' + p.team };
-  }
-  if (intro.status === 'Declined') return { cls: 's-draft', text: 'Not available right now' };
-  return { cls: 's-with-hr', text: 'Intro requested · with HR' };
-}
-
-function answeredUnseen(role) {
-  return (role.intros || []).some((x) => x.status !== 'Requested' && !x.seen);
 }
 
 // HR side: what is waiting for HR across all hiring managers.
 function hrQueue() {
   const roles = loadRoles();
   return {
-    reviews: roles.filter((r) => r.status === 'With HR' || r.status === 'Approved'),
-    intros: roles.flatMap((r) => (r.intros || []).map((x, i) => ({ ...x, index: i, role: r }))).filter((x) => x.status === 'Requested')
+    reviews: roles.filter((r) => r.status === 'With HR' || r.status === 'Approved')
   };
+}
+
+// ---------- Mail (in-app, demo) ----------
+// Kept in this browser under rs_msgs. A message:
+// { thread, from, to, subject, body, when, at, read, roleCard, slots }
+// `read` is for the receiver. A few sample emails are added the first time so the inbox is not empty.
+// Meeting times to suggest: the next working days, 10:00 and 14:00. n = how many.
+function workSlots(n) {
+  const out = [];
+  const d = new Date();
+  while (out.length < n) {
+    d.setDate(d.getDate() + 1);
+    if (d.getDay() === 0 || d.getDay() === 6) continue;
+    const day = d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
+    out.push(day + ' · 10:00');
+    if (out.length < n) out.push(day + ' · 14:00');
+  }
+  return out;
+}
+
+const SAMPLE_MAIL = [
+  { thread: 's1', from: 'maya@northbeam.io', to: 'ana@northbeam.io', subject: 'Data Analyst · ready for review',
+    body: 'Hi Ana,\n\nI\'ve sent the Data Analyst role over. Budget is approved for one hire in Q1, and I\'d like someone in by March.\n\nThanks,\nMaya',
+    when: '28 Nov', at: 1, read: true },
+  { thread: 's1', from: 'ana@northbeam.io', to: 'maya@northbeam.io', subject: 'Data Analyst · ready for review',
+    body: 'Hi Maya,\n\nApproved, and I\'ve added the offer details. I\'ll get it posted this week.\n\nAna',
+    when: '2 Dec', at: 3, read: false },
+  { thread: 's2', from: 'ana@northbeam.io', to: 'maya@northbeam.io', subject: 'BI Developer · two small changes',
+    body: 'Hi Maya,\n\nBefore I approve the BI Developer role: could you pick an experience level, and say whether Power BI is core or optional?\n\nThanks,\nAna',
+    when: '1 Dec', at: 2, read: false },
+  { thread: 's3', from: 'maya@northbeam.io', to: 'amara.okafor@northbeam.io', subject: 'Data Engineer · internal opening',
+    body: 'Hi Amara,\n\nI\'m hiring a Data Engineer on my team, and you\'ve said you\'re open to internal moves. Your recognition for the billing feed and the nightly job rebuild stood out. I\'ve attached the role so you can see what it involves.\n\nWould you be up for a 20-minute chat? I\'ve suggested a few times below.\n\nThanks,\nMaya Chen\nHiring Manager · Data Platform',
+    when: '5 Dec', at: 4, read: false, roleCard: 'RS-1033', slots: workSlots(3) }
+];
+
+function loadMsgs() {
+  const saved = localStorage.getItem('rs_msgs');
+  if (saved) {
+    // Sample threads added later (like Amara's) are added to older saved mailboxes.
+    const list = JSON.parse(saved);
+    const extra = SAMPLE_MAIL.filter((m) => !list.some((x) => x.thread === m.thread));
+    if (extra.length) saveMsgs(list.concat(extra));
+    return list.concat(extra);
+  }
+  localStorage.setItem('rs_msgs', JSON.stringify(SAMPLE_MAIL));
+  return SAMPLE_MAIL.slice();
+}
+
+function saveMsgs(list) {
+  localStorage.setItem('rs_msgs', JSON.stringify(list));
+}
+
+function unreadMail(email) {
+  return loadMsgs().filter((m) => m.to === email && !m.read).length;
+}
+
+// ---------- Employees (demo) ----------
+// "Open to internal moves" is the employee's own choice, kept in this browser under rs_optin
+// ({ personId: true/false }) and applied on top of PEOPLE in evidence-data.js.
+function loadOptIns() {
+  return JSON.parse(localStorage.getItem('rs_optin') || '{}');
+}
+
+function setOptIn(personId, on) {
+  const o = loadOptIns();
+  o[personId] = on;
+  localStorage.setItem('rs_optin', JSON.stringify(o));
+  const p = PEOPLE.find((x) => x.id === personId);
+  if (p) p.optIn = on;
+}
+
+if (typeof PEOPLE !== 'undefined') {
+  const o = loadOptIns();
+  PEOPLE.forEach((p) => { if (p.id in o) p.optIn = o[p.id]; });
+}
+
+// Applications to open roles: [{ roleId, personId, on }] under rs_apps.
+function loadApps() {
+  return JSON.parse(localStorage.getItem('rs_apps') || '[]');
+}
+
+function hasApplied(roleId, personId) {
+  return loadApps().find((a) => a.roleId === roleId && a.personId === personId);
+}
+
+function addApp(roleId, personId) {
+  const list = loadApps();
+  if (!hasApplied(roleId, personId)) list.push({ roleId: roleId, personId: personId, on: today() });
+  localStorage.setItem('rs_apps', JSON.stringify(list));
 }
