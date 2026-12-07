@@ -578,3 +578,49 @@ def test_withdrawal_hides_the_name_everywhere_at_once_and_reconsent_is_per_requi
     consent_on(r2, lab2[0])                                            # requisition 2 needs its own consent
     assert name_seen(who, "hm", r2, name) == hm_req1
     assert name_seen(who, "hr", r2, name) == set()                     # HR opt-in still withdrawn
+
+
+def test_requisition_list_is_one_query_whatever_the_row_count(store, monkeypatch):
+    """GET /requisitions: the number of SQL statements does not grow with the rows (it was one lookup per row), and
+    every persona sees the same list as the per-row rule (load_req) gives."""
+    from fastapi import HTTPException
+    from app import write
+    seen = []
+    real = state.connect
+
+    def counting(*a, **k):
+        c = real(*a, **k)
+        c.set_trace_callback(lambda sql: seen.append(sql))
+        return c
+    monkeypatch.setattr(write.state, "connect", counting)
+    who = {k: login(u) for k, u in (("hm", "u-hm"), ("hr", "u-hr"), ("ta", "u-ta"))}
+
+    def statements(k):
+        seen.clear()
+        r = who[k].get("/requisitions")
+        assert r.status_code == 200
+        return len([s for s in seen if s.lstrip().lower().startswith("select")]), r.json()["data"]
+
+    def new_draft():
+        assert who["hm"].post("/requisitions", json={"title": "Query Count Check", "role_id": "data-scientist",
+                                                     "seniority": "all"}).status_code == 201
+    before = {k: statements(k)[0] for k in who}
+    for _ in range(15):
+        new_draft()
+    after = {k: statements(k) for k in who}
+    assert {k: v[0] for k, v in after.items()} == before, (before, after)
+    with sqlite3.connect(store) as c:                                 # the same rows as the per-row visibility rule
+        c.row_factory = sqlite3.Row
+        for k in who:
+            ids = [x["req_id"] for x in c.execute("select req_id from requisitions order by created_at, req_id")]
+            uid = {"hm": "u-hm", "hr": "u-hr", "ta": "u-ta"}[k]
+            row = c.execute("select org_id from users where user_id = ?", (uid,)).fetchone()
+            roles = {x[0] for x in c.execute("select role from user_roles where user_id = ?", (uid,))}
+            usr = {"user_id": uid, "org_id": row["org_id"], "roles": roles}
+            want = []
+            for i in ids:
+                try:
+                    want.append(write.load_req(c, usr, i)["req_id"])
+                except HTTPException:
+                    pass
+            assert [x["req_id"] for x in after[k][1]] == want, k

@@ -845,6 +845,7 @@
   },
   "/requisitions": {
    "get": {
+    "description": "One query for any number of rows (2026-12-06; it was one lookup per row). Same visibility as load_req.",
     "operationId": "list_reqs_requisitions_get",
     "responses": {
      "200": {

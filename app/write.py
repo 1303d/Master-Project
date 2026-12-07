@@ -263,14 +263,13 @@ def create_req(body: ReqIn, u: dict = Depends(me), c: sqlite3.Connection = Depen
 
 @router.get("/requisitions")
 def list_reqs(u: dict = Depends(me), c: sqlite3.Connection = Depends(db)):
-    rows = c.execute("select * from requisitions where org_id = ? order by created_at, req_id", (u["org_id"],))
-    out = []
-    for x in rows:
-        try:
-            out.append(req_view(c, u, load_req(c, u, x["req_id"]), items=False))
-        except HTTPException:
-            continue
-    return envelope(out, "app_state")
+    """One query for any number of rows (2026-12-06; it was one lookup per row). Same visibility as load_req."""
+    ta = sorted(TA_VISIBLE)
+    rows = c.execute(
+        "select * from requisitions where org_id = ? and (? or (? and owner_user_id = ?) or "
+        f"(? and status in ({','.join('?' * len(ta))}))) order by created_at, req_id",
+        (u["org_id"], "hr" in u["roles"], "hiring_manager" in u["roles"], u["user_id"], "ta" in u["roles"], *ta))
+    return envelope([req_view(c, u, x, items=False) for x in rows], "app_state")
 
 
 @router.get("/requisitions/{req_id}")

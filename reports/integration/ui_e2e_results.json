@@ -1,17 +1,17 @@
 [
  {
   "step": 1,
-  "name": "HM signs in (persona picker)",
+  "name": "HM signs in (persona picker); a title not covered shows the API sentence and all 13 roles",
   "ok": true,
   "error": null,
-  "screenshot": "01-hm-signs-in-persona-picker.png"
+  "screenshot": "01-hm-signs-in-persona-picker-a-title-not-covered-shows-the-api.png"
  },
  {
   "step": 2,
-  "name": "HM creates the draft; role page lists all 9 displayed task groups in API order",
+  "name": "HM searches the title, picks the role family from the candidates; role page lists all 9 displayed task groups in API order",
   "ok": true,
   "error": null,
-  "screenshot": "02-hm-creates-the-draft-role-page-lists-all-9-displayed-task-gr.png"
+  "screenshot": "02-hm-searches-the-title-picks-the-role-family-from-the-candida.png"
  },
  {
   "step": 3,
