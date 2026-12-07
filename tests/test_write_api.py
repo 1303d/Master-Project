@@ -201,7 +201,7 @@ def test_users_me_and_personas(who):
     me = who["hr"].get("/users/me").json()
     assert me["data"]["roles"] == ["hr"] and me["provenance"] == "sample"
     p = who["hm"].get("/personas").json()["data"]
-    assert {x["role"] for x in p} == {"hiring_manager", "hr", "ta", "admin"}
+    assert {x["role"] for x in p} == {"hiring_manager", "hr", "ta", "admin", "employee"}   # 1.3.0: + employee
 
 
 # ---------------------------------------------------------------- drafts

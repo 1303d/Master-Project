@@ -15,8 +15,8 @@ const USERS = [
   { email: 'maya@northbeam.io', password: 'demo', name: 'Maya Chen', role: 'HM', title: 'Hiring Manager · Data Platform', home: 'hm.html', apiUser: 'u-hm' },
   { email: 'ana@northbeam.io',  password: 'demo', name: 'Ana D.',    role: 'HR', title: 'HR Partner',                     home: 'hr.html', apiUser: 'u-hr' },
   // Employees: personId links to PEOPLE in evidence-data.js. Amara is open to internal moves; Hannah is not.
-  { email: 'amara.okafor@northbeam.io',    password: 'demo', name: 'Amara Okafor',    role: 'EMP', title: 'Employee · Data Platform', home: 'employee.html', personId: 'p1' },
-  { email: 'hannah.brooks@northbeam.io', password: 'demo', name: 'Hannah Brooks', role: 'EMP', title: 'Employee · Data Platform', home: 'employee.html', personId: 'p7' }
+  { email: 'amara.okafor@northbeam.io',    password: 'demo', name: 'Amara Okafor',    role: 'EMP', title: 'Employee · Data Platform', home: 'employee.html', personId: 'p1', apiUser: 'u-emp' },
+  { email: 'hannah.brooks@northbeam.io', password: 'demo', name: 'Hannah Brooks', role: 'EMP', title: 'Employee · Data Platform', home: 'employee.html', personId: 'p7', apiUser: 'u-emp' }
 ];
 
 

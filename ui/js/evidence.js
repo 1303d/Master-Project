@@ -106,7 +106,17 @@ const ROUTES = {
   External: { title: 'Hire externally', text: 'HR sets the offer and posts the role on the public careers page.' }
 };
 
-function routeBlock(gaps) {
+// Her headline: how many core requirements recognition covers. The core requirements nobody shows yet go in a
+// collapsed list, not in the headline (real roles have many more core skills than her sample).
+function gapLine(core, gaps) {
+  if (!core.length) return '';
+  return `<p class="gap-head"><b>${core.length - gaps.length} of ${core.length}</b> core requirements recognised inside.</p>` +
+    (gaps.length ? `<details class="gap-list"><summary>Not seen in recognition yet (${gaps.length})</summary>
+      <ul>${gaps.map((it) => `<li>${esc(it.label)} <small>${it.kind === 'task' ? 'task' : 'skill'}</small></li>`).join('')}</ul>
+    </details>` : '');
+}
+
+function routeBlock(core, gaps) {
   const locked = isLocked(role);
   const chosen = ROUTES[role.route];
   if (chosen) {
@@ -121,7 +131,8 @@ function routeBlock(gaps) {
   }
   return `<section class="panel-box route-box">
       <h2 class="sec-label">Next step</h2>
-      <p class="muted-s">${gaps.length ? 'No one inside shows ' + gaps.map((it) => esc(it.label)).join(', ') + ' yet. ' : ''}Message the people above directly, or post the role so more people can find it.</p>
+      ${gapLine(core, gaps)}
+      <p class="muted-s">Message the people above directly, or post the role so more people can find it.</p>
       <div class="route-opts">
         ${Object.entries(ROUTES).map(([k, r]) => `<button type="button" class="route-opt" data-route="${k}" ${locked ? 'disabled' : ''}>
           <b>${r.title} →</b><span>${r.text}</span></button>`).join('')}
@@ -133,7 +144,7 @@ function render() {
   const core = coreItems(getItems(role));
   const gaps = core.filter((it) => evidenceFor(it.id).people === 0);
   document.getElementById('body').innerHTML =
-    candidatesBlock(core) + routeBlock(gaps);
+    candidatesBlock(core) + routeBlock(core, gaps);
 }
 
 document.getElementById('board').addEventListener('click', (event) => {

@@ -3,7 +3,7 @@ Free, local, deterministic (fixed seed, fixed timestamps, fixed IDs). Refuses to
 
   python scripts/migrate_app.py && python scripts/seed_sample_app.py   # env APP_STATE_DB overrides the file
 
-Everything written here has provenance 'sample': 1 org, 4 personas (HM, HR, TA, admin), 30 people (names end in
+Everything written here has provenance 'sample': 1 org, 5 personas (HM, HR, TA, admin, employee), 30 people (names end in
 "(sample)"), 300 recognition events on real skills / IWA groups of each person's role, HR opt-in consent for every
 third person, 3 sample requisitions in the demo roles (systems / network admin: Posted with its status history;
 paralegal / legal assistant: Draft; data scientist: With HR), and engagement for the Posted one.
@@ -29,7 +29,8 @@ T0 = "2026-12-05T00:00:00Z"
 AVOID_ROLES = {"contracts", "compliance", "security"}       # checklist E18
 ORG = "org-sample"
 USERS = [("u-hm", "Hiring Manager (sample)", "hiring_manager"), ("u-hr", "HR Partner (sample)", "hr"),
-         ("u-ta", "Talent Acquisition (sample)", "ta"), ("u-admin", "Demo Admin (sample)", "admin")]
+         ("u-ta", "Talent Acquisition (sample)", "ta"), ("u-admin", "Demo Admin (sample)", "admin"),
+         ("u-emp", "Employee (sample)", "employee")]    # 1.3.0: read-only, posted roles only (migration 0007)
 FIRST = ["Alex", "Blake", "Casey", "Dana", "Eli", "Frankie", "Gray", "Harper", "Indy", "Jules", "Kai", "Lane", "Morgan",
          "Noel", "Oakley", "Parker", "Quinn", "Reese", "Sage", "Tatum"]
 LAST = ["Ashford", "Brookline", "Calder", "Dunmore", "Everly", "Fairwood", "Glenhart", "Holloway", "Ingram", "Jessop"]

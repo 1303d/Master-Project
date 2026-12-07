@@ -191,7 +191,7 @@ def test_tags_default_by_section_and_stored_choice(who):
 
 
 # ---------------------------------------------------------------- migration 0006 keeps existing data
-def test_0006_upgrade_keeps_requisitions_items_and_log(tmp_path):
+def test_0006_0007_upgrade_keeps_requisitions_items_log_and_roles(tmp_path):
     old = tmp_path / "mig"
     old.mkdir()
     for f in state.MIGRATIONS.glob("000[1-5]_*.sql"):
@@ -202,6 +202,7 @@ def test_0006_upgrade_keeps_requisitions_items_and_log(tmp_path):
     c = state.connect(p)
     c.execute("insert into orgs values ('o', 'O', 'sample', ?)", (t,))
     c.execute("insert into users values ('u', 'o', 'U', null, 'sample', ?)", (t,))
+    c.execute("insert into user_roles values ('u', 'hiring_manager')")
     c.execute("insert into requisitions values ('q', 'o', 'u', 'T', 'r', 'all', 'v1', 'With HR', 2, 'user', ?, ?)",
               (t, t))
     c.execute("insert into requisition_items (item_id, req_id, kind, ref_id, source, section, reason, position) "
@@ -209,7 +210,7 @@ def test_0006_upgrade_keeps_requisitions_items_and_log(tmp_path):
     c.execute("insert into requisition_status_log values ('l', 'q', 1, 'Draft', 'With HR', 'u', null, ?)", (t,))
     c.commit()
     c.close()
-    assert state.migrate(p) == ["0006_v13_statuses_details"]
+    assert state.migrate(p) == ["0006_v13_statuses_details", "0007_employee_persona"]
     c = state.connect(p)
     try:
         assert tuple(c.execute("select status, row_version, details from requisitions").fetchone()) == \
@@ -217,6 +218,8 @@ def test_0006_upgrade_keeps_requisitions_items_and_log(tmp_path):
         assert c.execute("select count(*) from requisition_items").fetchone()[0] == 1      # not cascaded away
         assert c.execute("select count(*) from requisition_status_log").fetchone()[0] == 1
         assert c.execute("select tag from requisition_items").fetchone()[0] is None
+        assert c.execute("select role from user_roles").fetchall()[0][0] == "hiring_manager"   # kept by 0007
+        c.execute("insert into user_roles values ('u', 'employee')")                   # 0007: new role accepted
         c.execute("update requisitions set status = 'Posted internally'")                 # new status accepted
         c.commit()
         with pytest.raises(Exception):

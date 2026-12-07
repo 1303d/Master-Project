@@ -4,6 +4,61 @@ Branch `ui-integration`, made from tag `demo-2026-12-11` (API 1.1.2), with `ui/`
 (`0e8f2b5`). Nothing is merged, and nothing was pushed to your branches. Run it with
 `docker compose up -d`: the API is at <http://localhost:8000>, and the UI is at <http://localhost:3000>.
 
+## 0. UI v2 (branch `ui-integration-v2`, API 1.3.0), 2026-12-07: please check
+
+Your redesign from `feature/ui` (`7478b25`), imported unchanged in commit `9b86a31`, then wired to the API. Plan and
+decisions: `docs/ui_v2_plan.md`. Nothing merged; nothing pushed to your branches. Sections 1-8 below describe the
+first integration (`ui-integration`); this section lists what changed for v2.
+
+### 0.1 For you to check
+
+1. **Task ids mapped to real task groups by meaning** (`ui/js/evidence-keymap.js`). Your tasks are finer than the
+   API's task groups, so each was matched by what its messages' highlighted words describe:
+   - `T_S01` build pipelines into the warehouse → `4.A.3.b.2.f` "Develop operational or technical procedures or
+     standards." (its example tasks are about developing data pipelines)
+   - `T_S02` data models (your task gap) → `4.A.2.b.2.f` "Design databases." (still a gap: nobody shows it)
+   - `T_S03` monitor data quality, fix failures → `4.A.3.b.6.h` "Maintain operational records." (its example tasks
+     are about the health of data connections and pipelines)
+   Skills map one to one (Python, SQL, Spark, ...). Streaming data and problem solving have no clean match (unused).
+   Your `evidence-data.js` is unchanged; the map is applied when it loads.
+2. **Changed numbers** (real Data Engineer page, demo ticks the 3 groups above):
+   - Core requirements: 23 (3 task groups + 18 "Needed" skills + Python and SQL marked Core by the HM), not 7.
+   - Python and SQL are "Also common for this role" on the real page, so they start Optional. The demo HM marks
+     them Core; without that only one person passes your candidate rule.
+   - Candidates: **Marcus Owens is Candidate A** (4 core shown: he also shows data quality, which is "Needed" on the
+     real page), then Amara Okafor (3) and Sofia Ramos (3). Hannah Brooks is counted, never named.
+   - Built-in gaps: task group "Design databases." and the skill data modeling (your ETL gap is not on the real page).
+   - Look inside headline: "6 of 23 core requirements recognised inside"; the 17 others are in a collapsed list
+     "Not seen in recognition yet". Each candidate's own "gaps" number is unchanged (core minus shown).
+   Checked by `scripts/check_sample_evidence.py` (your README 6.8 checks; also a test).
+3. **Screen changes from decision D3** (market data: reason sentences only): step 1 has no share bars, percentages
+   or intervals; each skill shows the API's reason line. Task groups come first ("Tasks"), then the four skill
+   sections (Needed for your tasks, Also common for this role, Company standard, Added by you). Your Core/Optional
+   tag, stats tiles and teaser stay. Recognition counts on Look inside stay.
+4. **Employee view**: employees sign in as one read-only API persona (`u-emp`, shared by Amara and Hannah; the browser
+   keeps who signed in). It sees posted roles only, so the openings show "Hiring manager" and "Hiring manager's team"
+   instead of the owner's name and team (the API does not give owner names to employees). Applications, mail and
+   the opt-in switch stay in the browser (your sample layer).
+5. Small items: "Design databases." keeps the API's full stop inside sentences; step 3 note: the HR offer salary is
+   optional (both or neither), as in your form.
+
+### 0.2 Files changed since your import (`git diff 9b86a31 -- ui`)
+
+| File | Change |
+|---|---|
+| all pages (`*.html`) | script tags → `js/api.js` + `boot([...])` (loads the API data, then your scripts); `evidence-keymap.js` after `evidence-data.js` |
+| `signin.html`, `js/auth.js` | sign-in also opens the API session of the persona (`apiUser`); line "Demo sign-in, not security" |
+| `js/data.js` | `apiUser` on Maya (`u-hm`), Ana (`u-hr`), Amara and Hannah (`u-emp`) |
+| `js/api.js` | `boot()`, API base, errors, persona → your user; employees skip the status history (closed to them) |
+| `js/store.js` | same function names; roles, items, statuses, details from the API; your mail / opt-in / applications part unchanged |
+| `js/usermenu.js` | sign-out also ends the API session |
+| `hm.html`, `js/hm.js` | role family picker and "not covered yet" box (API `/roles/match`) |
+| `hm-requirements.html`, `js/req.js` | task groups + four sections with reasons; your tag, stats and teaser; experience and education saved to the API |
+| `js/evidence.js` | route saved to the API; core coverage headline and collapsed gap list |
+| `js/send.js`, `js/review.js`, `js/hrsend.js` | send / recall / request changes / approve (+ offer) / post / filled are API status moves |
+| `js/evidence-keymap.js` (new) | your ids → real ids (0.1) |
+| `css/theme.css` | a block at the end for the new elements, in your tokens |
+
 ## 1. Why the changes
 
 Before, every screen ran on sample data in `localStorage`, and nothing called the API (your README, section 5).

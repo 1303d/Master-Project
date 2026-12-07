@@ -42,16 +42,19 @@ function showApiError(err) {
     : 'Cannot reach the API at ' + API_BASE + '. Is it running?';
 }
 
-const ROLE_OF = { hiring_manager: 'HM', hr: 'HR', ta: 'TA', admin: 'ADMIN' };
+const ROLE_OF = { hiring_manager: 'HM', hr: 'HR', ta: 'TA', admin: 'ADMIN', employee: 'EMP' };
 const HOME_OF = { HM: 'hm.html', HR: 'hr.html', EMP: 'employee.html', TA: 'ta.html', ADMIN: 'signin.html' };
 
 // The signed-in user in Priyanka's shape ({name, role, title, email, personId}): her demo user (js/data.js USERS)
 // for the API persona, so her names and mail addresses stay. An API persona with no demo user keeps its API name.
+// Her employees (Amara, Hannah) share one read-only API persona (u-emp), so the one signed in here is kept.
 function uiUser(me) {
-  const u = USERS.find((x) => x.apiUser === me.user_id);
+  const local = JSON.parse(localStorage.getItem('rs_user') || 'null');
+  const u = (local && USERS.find((x) => x.email === local.email && x.apiUser === me.user_id)) ||
+    USERS.find((x) => x.apiUser === me.user_id);
   const role = u ? u.role : ROLE_OF[me.roles.find((r) => ROLE_OF[r])] || 'HM';
   return { name: u ? u.name : me.display_name, role: role, title: u ? u.title : me.display_name,
-           email: u ? u.email : '', user_id: me.user_id };
+           email: u ? u.email : '', personId: u ? u.personId : undefined, user_id: me.user_id };
 }
 
 function loadScripts(list) {
@@ -65,14 +68,10 @@ function loadScripts(list) {
 }
 
 // opts.public: the page also works without a session (front page, sign-in).
+// opts.allItems: load the items of every listed role (employee openings, mail), not only the ?id= one.
 async function boot(scripts, opts) {
   opts = opts || {};
   try {
-    const local = JSON.parse(localStorage.getItem('rs_user') || 'null');
-    if (local && local.role === 'EMP') {           // employees: browser sample data only (no API persona yet)
-      await loadScripts(scripts);
-      return;
-    }
     try {
       CACHE.me = (await api('GET', '/users/me')).data;
     } catch (e) {
@@ -85,15 +84,19 @@ async function boot(scripts, opts) {
       CACHE.personas = (await api('GET', '/personas')).data;   // API names -> her demo names (store.js)
       if (role !== 'ADMIN') {
         CACHE.list = (await api('GET', '/requisitions')).data;
-        // owner and HR's note come from the status history (TA gets it without names or notes)
-        await Promise.all(CACHE.list.map(async (r) => {
-          CACHE.history[r.req_id] = (await api('GET', '/requisitions/' + r.req_id + '/history')).data;
-        }));
+        // owner and HR's note come from the status history (TA gets it without names or notes; the employee
+        // persona gets none: posted roles only, 403)
+        if (role !== 'EMP') {
+          await Promise.all(CACHE.list.map(async (r) => {
+            CACHE.history[r.req_id] = (await api('GET', '/requisitions/' + r.req_id + '/history')).data;
+          }));
+        }
       }
       const id = new URLSearchParams(location.search).get('id');
-      if (id && CACHE.list.some((r) => r.req_id === id)) {
-        CACHE.full[id] = (await api('GET', '/requisitions/' + id)).data;
-      }
+      const want = opts.allItems ? CACHE.list.map((r) => r.req_id) : CACHE.list.some((r) => r.req_id === id) ? [id] : [];
+      await Promise.all(want.map(async (rid) => {
+        CACHE.full[rid] = (await api('GET', '/requisitions/' + rid)).data;
+      }));
     } else {
       localStorage.removeItem('rs_user');
       if (!opts.public) { location.replace('signin.html'); return; }

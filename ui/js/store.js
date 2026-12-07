@@ -33,7 +33,7 @@ function shortId(id) {
   return /^[0-9a-f]{8}-/.test(id) ? 'RS-' + id.slice(0, 4).toUpperCase() : id;
 }
 
-function me() {
+function signedInUser() {
   return JSON.parse(localStorage.getItem('rs_user') || 'null') || {};
 }
 
@@ -57,7 +57,7 @@ function toRole(r) {
   return {
     ...localFor(r.req_id),
     id: r.req_id, title: r.title, roleId: r.role_id, seniority: r.seniority,
-    owner: r.owned_by_me ? me().name : demoName(sends[0] && sends[0].by) || 'Hiring manager',
+    owner: r.owned_by_me ? signedInUser().name : demoName(sends[0] && sends[0].by) || 'Hiring manager',
     ownedByMe: r.owned_by_me, status: r.status, rowVersion: r.row_version,
     updated: day(r.updated_at), sent: at('With HR'), reviewed: at('Approved') || at('Changes requested'),
     postedOn: at('Posted') || at('Posted internally') || at('Filled internally'),

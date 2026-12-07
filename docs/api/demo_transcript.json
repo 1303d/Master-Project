@@ -17,6 +17,11 @@
      "role": "admin"
     },
     {
+     "user_id": "u-emp",
+     "display_name": "Employee (sample)",
+     "role": "employee"
+    },
+    {
      "user_id": "u-hm",
      "display_name": "Hiring Manager (sample)",
      "role": "hiring_manager"

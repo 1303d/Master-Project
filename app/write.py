@@ -129,6 +129,16 @@ def me(request: Request, c: sqlite3.Connection = Depends(db)) -> dict:
     return {"user_id": uid, "org_id": row["org_id"], "display_name": row["display_name"], "roles": roles}
 
 
+EMP_VISIBLE = {"Posted internally", "Posted"}   # 1.3.0: all the employee persona may see
+
+
+def staff(u: dict = Depends(me)) -> dict:
+    """Every write-side endpoint except the requisition list / read and /users/me: the employee persona gets 403."""
+    if "employee" in u["roles"]:
+        raise HTTPException(403, "not allowed for the employee persona (posted roles only)")
+    return u
+
+
 def forbid(u: dict, *roles: str):
     if u["roles"] & set(roles):
         raise HTTPException(403, "not allowed for this role")
@@ -140,7 +150,8 @@ def load_req(c, u, req_id: str) -> sqlite3.Row:
     ok = x is not None and (
         ("hr" in u["roles"]) or
         ("hiring_manager" in u["roles"] and x["owner_user_id"] == u["user_id"]) or
-        ("ta" in u["roles"] and x["status"] in TA_VISIBLE))
+        ("ta" in u["roles"] and x["status"] in TA_VISIBLE) or
+        ("employee" in u["roles"] and x["status"] in EMP_VISIBLE))
     if not ok:
         raise HTTPException(404, f"unknown requisition {req_id}")
     return x
@@ -165,7 +176,8 @@ def req_view(c, u, x, items: bool = True) -> dict:
         rows = c.execute("select * from requisition_items where req_id = ? order by position", (x["req_id"],))
         out["items"] = [{"kind": i["kind"], "ref_id": i["ref_id"], "name": ref_name(i["kind"], i["ref_id"]),
                          "source": i["source"], "section": i["section"], "reason": i["reason"],
-                         "user_note": i["user_note"], "position": i["position"],
+                         "user_note": None if "employee" in u["roles"] else i["user_note"],   # HM's own words
+                         "position": i["position"],
                          "tag": i["tag"] or DEFAULT_TAG["task" if i["kind"] == "task" else i["section"]]}
                         for i in rows]
     return out
@@ -283,7 +295,7 @@ class ItemsIn(BaseModel):
 
 
 @router.post("/requisitions", status_code=201)
-def create_req(body: ReqIn, u: dict = Depends(me), c: sqlite3.Connection = Depends(db)):
+def create_req(body: ReqIn, u: dict = Depends(staff), c: sqlite3.Connection = Depends(db)):
     if "hiring_manager" not in u["roles"]:
         raise HTTPException(403, "only a hiring manager creates requisitions")
     title = clean(body.title, "title", 200)
@@ -308,11 +320,13 @@ def create_req(body: ReqIn, u: dict = Depends(me), c: sqlite3.Connection = Depen
 @router.get("/requisitions")
 def list_reqs(u: dict = Depends(me), c: sqlite3.Connection = Depends(db)):
     """One query for any number of rows (2026-12-06; it was one lookup per row). Same visibility as load_req."""
-    ta = sorted(TA_VISIBLE)
+    ta, emp = sorted(TA_VISIBLE), sorted(EMP_VISIBLE)
     rows = c.execute(
         "select * from requisitions where org_id = ? and (? or (? and owner_user_id = ?) or "
-        f"(? and status in ({','.join('?' * len(ta))}))) order by created_at, req_id",
-        (u["org_id"], "hr" in u["roles"], "hiring_manager" in u["roles"], u["user_id"], "ta" in u["roles"], *ta))
+        f"(? and status in ({','.join('?' * len(ta))})) or (? and status in ({','.join('?' * len(emp))}))) "
+        "order by created_at, req_id",
+        (u["org_id"], "hr" in u["roles"], "hiring_manager" in u["roles"], u["user_id"], "ta" in u["roles"], *ta,
+         "employee" in u["roles"], *emp))
     return envelope([req_view(c, u, x, items=False) for x in rows], "app_state")
 
 
@@ -342,7 +356,7 @@ def editable(c, u, req_id):
 
 
 @router.patch("/requisitions/{req_id}")
-def patch_req(req_id: str, body: ReqPatch, u: dict = Depends(me), c: sqlite3.Connection = Depends(db)):
+def patch_req(req_id: str, body: ReqPatch, u: dict = Depends(staff), c: sqlite3.Connection = Depends(db)):
     x = editable(c, u, req_id)
     check_version(x, body.row_version)
     title = clean(body.title, "title", 200) if body.title is not None else x["title"]
@@ -367,7 +381,7 @@ OFFER_STATUSES = {"With HR", "Approved", "Posted internally"}
 
 
 @router.patch("/requisitions/{req_id}/details")
-def patch_details(req_id: str, body: DetailsIn, u: dict = Depends(me), c: sqlite3.Connection = Depends(db)):
+def patch_details(req_id: str, body: DetailsIn, u: dict = Depends(staff), c: sqlite3.Connection = Depends(db)):
     """1.3.0: experience, education, route (owning HM, Draft or Changes requested) and offer (HR, With HR, Approved or
     Posted internally). Stored as one JSON object on the requisition."""
     x = load_req(c, u, req_id)
@@ -412,7 +426,7 @@ def patch_details(req_id: str, body: DetailsIn, u: dict = Depends(me), c: sqlite
 
 
 @router.put("/requisitions/{req_id}/items")
-def put_items(req_id: str, body: ItemsIn, u: dict = Depends(me), c: sqlite3.Connection = Depends(db)):
+def put_items(req_id: str, body: ItemsIn, u: dict = Depends(staff), c: sqlite3.Connection = Depends(db)):
     from app.main import SuggestIn, boolish, requirements_suggest
     x = editable(c, u, req_id)
     check_version(x, body.row_version)
@@ -486,7 +500,7 @@ class MoveIn(BaseModel):
 
 
 @router.post("/requisitions/{req_id}/transitions")
-def move(req_id: str, body: MoveIn, u: dict = Depends(me), c: sqlite3.Connection = Depends(db)):
+def move(req_id: str, body: MoveIn, u: dict = Depends(staff), c: sqlite3.Connection = Depends(db)):
     x = load_req(c, u, req_id)
     rule = MOVES.get((x["status"], body.to))
     if rule is None:
@@ -511,7 +525,7 @@ def move(req_id: str, body: MoveIn, u: dict = Depends(me), c: sqlite3.Connection
 
 
 @router.get("/requisitions/{req_id}/history")
-def history(req_id: str, u: dict = Depends(me), c: sqlite3.Connection = Depends(db)):
+def history(req_id: str, u: dict = Depends(staff), c: sqlite3.Connection = Depends(db)):
     load_req(c, u, req_id)
     rows = c.execute("select l.*, u.display_name from requisition_status_log l join users u on u.user_id = l.by_user_id "
                      "where req_id = ? order by seq", (req_id,)).fetchall()
@@ -548,7 +562,7 @@ def events_for(c, org_id, refs):
 
 
 @router.get("/recognition/summary")
-def recognition_summary(req: str = Query(..., max_length=100), u: dict = Depends(me),
+def recognition_summary(req: str = Query(..., max_length=100), u: dict = Depends(staff),
                         c: sqlite3.Connection = Depends(db)):
     _, refs = recognition_req(c, u, req)
     ev = events_for(c, u["org_id"], refs)
@@ -579,7 +593,7 @@ def person_name(c, person_ref):
 
 
 @router.get("/candidates")
-def candidates(req: str = Query(..., max_length=100), u: dict = Depends(me), c: sqlite3.Connection = Depends(db)):
+def candidates(req: str = Query(..., max_length=100), u: dict = Depends(staff), c: sqlite3.Connection = Depends(db)):
     x, refs = recognition_req(c, u, req)
     ev = events_for(c, u["org_id"], refs)
     score = {}
@@ -638,7 +652,7 @@ def intro_view(c, u, x) -> dict:
 
 
 @router.post("/intro-requests", status_code=201)
-def create_intro(body: IntroIn, u: dict = Depends(me), c: sqlite3.Connection = Depends(db)):
+def create_intro(body: IntroIn, u: dict = Depends(staff), c: sqlite3.Connection = Depends(db)):
     forbid(u, "ta")
     if "hiring_manager" not in u["roles"]:
         raise HTTPException(403, "only the owning hiring manager requests an intro")
@@ -671,7 +685,7 @@ def create_intro(body: IntroIn, u: dict = Depends(me), c: sqlite3.Connection = D
 
 
 @router.get("/intro-requests")
-def list_intros(req: str = Query(..., max_length=100), u: dict = Depends(me), c: sqlite3.Connection = Depends(db)):
+def list_intros(req: str = Query(..., max_length=100), u: dict = Depends(staff), c: sqlite3.Connection = Depends(db)):
     forbid(u, "ta", "admin")
     x = load_req(c, u, req)
     if not is_owner(u, x):                          # TODO(privacy-Q7): HR does not see the HM's intro requests
@@ -681,7 +695,7 @@ def list_intros(req: str = Query(..., max_length=100), u: dict = Depends(me), c:
 
 
 @router.get("/intro-requests/pending")
-def pending_intros(u: dict = Depends(me), c: sqlite3.Connection = Depends(db)):
+def pending_intros(u: dict = Depends(staff), c: sqlite3.Connection = Depends(db)):
     """Admin persona acting as the person (demo only, labelled simulated). TODO(privacy-Q5)."""
     if "admin" not in u["roles"]:
         raise HTTPException(403, "admin persona only (simulates the person)")
@@ -693,7 +707,7 @@ def pending_intros(u: dict = Depends(me), c: sqlite3.Connection = Depends(db)):
 
 
 @router.post("/intro-requests/{intro_id}/respond")
-def respond(intro_id: str, body: RespondIn, u: dict = Depends(me), c: sqlite3.Connection = Depends(db)):
+def respond(intro_id: str, body: RespondIn, u: dict = Depends(staff), c: sqlite3.Connection = Depends(db)):
     if "admin" not in u["roles"]:                   # TODO(privacy-Q5): simulated consent, admin persona only
         raise HTTPException(403, "admin persona only (simulates the person)")
     x = c.execute("select i.* from intro_requests i join requisitions r using (req_id) where intro_id = ? and "
@@ -713,7 +727,7 @@ def respond(intro_id: str, body: RespondIn, u: dict = Depends(me), c: sqlite3.Co
 
 
 @router.post("/consent/withdraw")
-def withdraw(body: WithdrawIn, u: dict = Depends(me), c: sqlite3.Connection = Depends(db)):
+def withdraw(body: WithdrawIn, u: dict = Depends(staff), c: sqlite3.Connection = Depends(db)):
     if "admin" not in u["roles"]:                   # TODO(privacy-Q5)
         raise HTTPException(403, "admin persona only (simulates the person)")
     q = ("update consent set withdrawn_at = ? where person_ref = ? and scope = ? and withdrawn_at is null and "
@@ -729,7 +743,7 @@ def withdraw(body: WithdrawIn, u: dict = Depends(me), c: sqlite3.Connection = De
 
 # ---------------------------------------------------------------- sample engagement
 @router.get("/engagement")
-def engagement(req: str = Query(..., max_length=100), u: dict = Depends(me), c: sqlite3.Connection = Depends(db)):
+def engagement(req: str = Query(..., max_length=100), u: dict = Depends(staff), c: sqlite3.Connection = Depends(db)):
     forbid(u, "ta", "admin")                        # TODO(privacy-Q2): TA gets no engagement data
     load_req(c, u, req)
     rows = c.execute("select metric, period, value from engagement_metrics where req_id = ? order by metric, period",
@@ -757,12 +771,12 @@ def standards_view(c, org_id: str) -> dict:
 
 
 @router.get("/org/standards")
-def get_standards(u: dict = Depends(me), c: sqlite3.Connection = Depends(db)):
+def get_standards(u: dict = Depends(staff), c: sqlite3.Connection = Depends(db)):
     return envelope(standards_view(c, u["org_id"]), "app_state")
 
 
 @router.put("/org/standards")
-def put_standards(body: StandardsIn, u: dict = Depends(me), c: sqlite3.Connection = Depends(db)):
+def put_standards(body: StandardsIn, u: dict = Depends(staff), c: sqlite3.Connection = Depends(db)):
     if "admin" not in u["roles"]:
         raise HTTPException(403, "only the admin changes the company standard list")
     known = read_repo().skills().index

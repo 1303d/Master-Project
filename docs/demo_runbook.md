@@ -41,7 +41,8 @@ Warning: run these commands in the repo folder (the one with `docker-compose.yml
 1. Start: `docker compose up -d`. Wait about 35 s (Supabase: the API loads the serving data from Oregon at start, about
    11 s). This one command starts the API and the UI. Check the backend: `docker compose logs api` shows
    `backend: supabase` (or `backend: sqlite` in the fallback).
-2. Check the API: open <http://localhost:8000/docs>. The page must list the endpoints and show version 1.2.0.
+2. Check the API: open <http://localhost:8000/docs>. The page must list the endpoints and show version 1.3.0
+   (`ui-integration-v2`; 1.2.0 on `ui-integration`).
    If not, read the log: `docker compose logs api`.
 3. **Before each rehearsal and before the real demo, reset the sample data** (the API can keep running).
    Warning: on Supabase the data is shared by the whole team. **Only the demo runner resets it**:
@@ -81,60 +82,53 @@ Dec 11. Drafts made on Supabase are not in the local copy; the reset gives the s
    over).
 6. Back to Supabase later: `docker compose down`, `Remove-Item Env:DB_BACKEND`, `docker compose up -d`.
 
-## 2. Click path through the UI (three demo roles)
+## 2. Click path through the UI (UI v2, Data Engineer; three browsers)
 
-The 17 steps match `python scripts/ui_e2e.py` (step numbers in brackets). That script runs this exact path in a
-browser, so it is the rehearsal check. To switch persona, click the avatar (top right) → Sign out, then pick the
-next persona.
+Draft for branch `ui-integration-v2` (Priyanka's redesign on API 1.3.0). Until the freeze (Dec 10, 12:00) passes,
+the demo uses `ui-integration` and its own runbook. `python scripts/ui_e2e.py` will run this path (being updated).
+Use three browser windows (or profiles), one per person: requirements, status, route, offer and the employee's view
+come from the API, so every window sees them. Applications, mail and the employee's "Open to internal moves" switch
+stay in each browser (sample layer, labelled "Sample data").
 
-**A. Systems / network admin, the main story**
+Honest line about the role (decision D4): Data Engineer has 209 postings; the task groups shown on its page are less
+stable than our bar (shown-group stability 0.68 against 0.70), while the full set of its groups passes (0.74).
 
-1. Open <http://localhost:3000/signin.html> and pick "Hiring Manager (sample)" [1].
-   Scope check (the e2e runs it; optional in the demo): type "Pastry Chef" and click Create. The box says "This title
-   isn't covered yet. Choose the closest role from the full list." and shows all 13 roles. No draft is made. Do not
-   click a role; reload the page.
-2. On "My roles", type the title "Senior Systems Administrator". Leave "Role family: suggest from title". Click
-   Create. A box shows the candidates ("systems / network admin", "IT management / DBA") and "None of these, choose
-   from all roles". Click "systems / network admin" [2]. The UI never picks a role by itself.
-   Step 1 says "Role family: systems / network admin" and lists 9 task groups, in the API's order. The 5 company
-   standard skills have no Remove button.
-3. Empty state, once [3]: tick only group 2, "Advise others on the design or use of technologies". "Needed for your
-   tasks" shows the sentence "No skill stands out for this task group specifically. The skills under “Also common
-   for this role” cover it." There is no "0 skills" count. Untick it.
-4. Tick groups 1, 3 and 4: "Set up computer systems, networks, or other information systems", "Resolve computer
-   problems", "Maintain electronic, computer, or other technical equipment" [4]. Show the four sections:
-   - Needed for your tasks: network design, VPN, LAN, VMware, and more.
-   - Also common for this role: collaboration, firewalls.
-   - Company standard: communication and 4 more.
-   Point at the reason line under each skill. No percentages anywhere.
-5. Under "Added by you", search "ansible" and click Add for Ansible. Its reason is "Added by you.". Remove one
-   common skill (firewalls) [5].
-6. Click Continue (step 2, Evidence). Show the "Sample data" label. Open "People who show it": Candidate A, B, C,
-   with no names. Click "Ask for an intro" on Candidate A [6].
-7. Click Continue (step 3): pick "Both". Click Continue (step 4): Send to HR [7].
-8. Sign in as "HR Partner (sample)". Click Review. Type the note "Please confirm the network skills." Click
-   "Request changes" [8].
-9. Sign in as the HM. "My roles" shows "Changes requested" with a New chip. Open it. Step 4 shows HR's note. Click
-   "Send again" [9].
-10. Sign in as HR. Open Review. Show the "Candidates and intros" tab (sample). Back on "What was asked for", type the
-    offer location "Boston, MA". Click Approve, then Continue, then "Send it to TA" [10].
-11. Sign in as "Talent Acquisition (sample)". The role is listed. Open it: the status history has no names and no
-    notes [11].
-12. Sign in as "Demo Admin (sample)". The screen says it **simulates the employee**. Click Consent [12].
-13. Sign in as the HM. Open the role, then Evidence, then "People who show it". Candidate A now shows the name
-    "Parker Glenhart (sample)". B and C stay labelled [13].
-14. Sign in as TA. Click "Mark posted" [14].
-15. Optional: sign in as HR. Avatar → Content engagement → "Systems Administrator (sample)" (sample numbers) [15].
+**HM window: Maya Chen** (`maya@northbeam.io`, password `demo`)
 
-**B. Paralegal / legal assistant** [16]: as the HM, create "Litigation Paralegal" and pick
-"paralegal / legal assistant" in the box. Tick groups 1 and 2 ("Prepare
-legal or regulatory documents.", "Discuss legal matters with clients, ..."). Both have linked skills. Needed:
-legal research, legal document drafting, contract drafting. Common: organization, Microsoft Office.
+1. On "My roles", type "Data Engineer" and click Create. The box lists the closest role families. Click
+   "data engineer". Step 1 opens with 6 task groups, in the API's order.
+2. Tick 3 task groups: "Develop operational or technical procedures or standards.", "Design databases." and
+   "Maintain operational records.". The skills appear in four sections, each with its reason line. "Maintain
+   operational records." has no skill of its own: the box says so in a sentence. No percentages anywhere.
+3. **Mark Python and SQL as Core.** Both are under "Also common for this role", so they start as Optional. Set the
+   Core/Optional tag of each to Core. Say why: Core or Optional is the hiring manager's choice, and only Core
+   requirements count when the next screen looks for people inside (her rule: at least 3 core requirements shown,
+   including a task and a skill). Without this step only one person qualifies.
+4. Pick Experience "3–5 years". The stats tiles show tasks and skills with their core / optional split.
+5. Click Continue (step 2, Look inside). Three candidates are named: **Marcus Owens is Candidate A** (4 core
+   requirements: he also shows data quality), then Amara Okafor and Sofia Ramos. The headline reads "6 of 23 core
+   requirements recognised inside"; the rest are in the collapsed list "Not seen in recognition yet". Hannah Brooks is
+   counted but never named (she is not open to internal moves).
+6. Click "Post internally". Step 3: click Send to HR.
 
-**C. Data scientist** [17]: as the HM, create "Data Scientist" and pick "data scientist" in the box.
-Tick groups 1 and 3 ("Analyze data to improve
-operations.", "Analyze scientific or applied data using mathematical principles."). Both have linked skills.
-Group 2 has none: leave it unticked. Needed: model evaluation, machine learning, data analysis. Common: Python, SQL.
+**HR window: Ana D.** (`ana@northbeam.io`, `demo`)
+
+7. Open the role from "My reviews". Type the note "Please add the cloud tasks." Click Request changes.
+
+**HM window**
+
+8. "My roles" shows "Changes requested". Open the role: step 1 shows HR's note. Go to step 3 and click Send again.
+
+**HR window**
+
+9. Open Review. Offer: location "Boston, MA", salary optional. Click Approve. On the next screen click "Post internally".
+
+**Employee window: Amara Okafor** (`amara.okafor@northbeam.io`, `demo`)
+
+10. The feed and Openings list "Data Engineer", Employees only, with her match ("3/23 core"). The employee login can
+    only read posted roles: no drafts, no candidates, no recognition of others, no history.
+
+(Steps for applications, mail and the HR dashboard follow when those pages are wired.)
 
 ## 3. If something fails
 
