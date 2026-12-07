@@ -1,4 +1,4 @@
-"""Browser end-to-end check of the demo story through the UI (docs/demo_runbook.md click path, API v1.1.2).
+"""Browser end-to-end check of the demo story through the UI (docs/demo_runbook.md click path, API v1.2.0).
 
 Needs the API and the UI running (docker compose up -d) and a freshly reset demo store
 (docker compose exec api python scripts/reset_demo.py). Free and local; no paid calls.
@@ -76,10 +76,20 @@ class Story:
             box.check() if on else box.uncheck()
         self.p.wait_for_load_state("networkidle")
 
-    def create(self, title):
+    def search(self, title):
         self.go("hm.html")
+        self.p.wait_for_load_state("networkidle")
         self.p.fill("#new-title", title)
         self.p.click("#new-role button[type=submit]")
+        self.p.wait_for_selector("#pick:not([hidden]) .pick-role")
+        self.no_percent()
+
+    def create(self, title, role_id):
+        """API 1.2.0 picker: the title search shows the candidates and "None of these"; the HM clicks the role."""
+        self.search(title)
+        assert "None of these" in self.p.locator("#pick-none").inner_text(), "no 'None of these' choice"
+        assert 1 <= self.p.locator("[data-candidate-role]").count() <= 3
+        self.p.click(f"[data-candidate-role][data-role='{role_id}']")
         self.p.wait_for_url(re.compile(r"hm-requirements\.html\?id="))
         self.p.wait_for_load_state("networkidle")
         self.p.wait_for_selector("input[data-group]")
@@ -111,17 +121,21 @@ def run(ui, api):
         def a1():
             s.sign_in("Hiring Manager (sample)")
             expect(page).to_have_url(re.compile(r"hm\.html"))
-        s.step("HM signs in (persona picker)", a1)
+            s.search("Pastry Chef")                                    # API 1.2.0: not covered -> sentence + all roles
+            expect(page.locator("#pick .pick-head")).to_contain_text("isn't covered yet")
+            assert page.locator("[data-any-role]").count() == 13 and page.locator("[data-candidate-role]").count() == 0
+            expect(page).to_have_url(re.compile(r"hm\.html"))         # no draft made
+        s.step("HM signs in (persona picker); a title not covered shows the API sentence and all 13 roles", a1)
 
         def a2():
-            st["sys"] = s.create("Senior Systems Administrator")
+            st["sys"] = s.create("Senior Systems Administrator", "systems-network-admin")
             st["groups"] = s.role_page("systems-network-admin")
             expect(page.locator("#match")).to_contain_text("systems / network admin")
             assert page.locator("input[data-group]").count() == len(st["groups"]) == 9
             cs = page.locator("#sec-company_standard .req-item")
             assert cs.count() == 5 and page.locator("#sec-company_standard [data-remove]").count() == 0
             s.check_sections(st["groups"])
-        s.step("HM creates the draft; role page lists all 9 displayed task groups in API order", a2)
+        s.step("HM searches the title, picks the role family from the candidates; role page lists all 9 displayed task groups in API order", a2)
 
         def a3():
             g2 = st["groups"][EMPTY_PREVIEW - 1]["iwa_id"]
@@ -279,7 +293,7 @@ def run(ui, api):
                                     ("C", "Data Scientist", "data-scientist")):
             def other(title=title, role_id=role_id):
                 s.sign_in("Hiring Manager (sample)")
-                s.create(title)
+                s.create(title, role_id)
                 groups = s.role_page(role_id)
                 for i in TICK[role_id]:
                     s.tick(groups[i - 1]["iwa_id"])

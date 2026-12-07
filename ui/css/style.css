@@ -957,3 +957,7 @@ a.btn-mini { display: inline-block; text-decoration: none; }
 .persona { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: left; width: 100%; }
 .persona span { color: var(--muted-dark); font-size: 13px; }
 .sample-line { color: var(--muted-dark); font-size: 13px; }
+/* role family picker after a title search (API 1.2.0) */
+.pickbox { margin: 0 0 18px; padding: 12px 14px; border: 1px solid rgba(43, 108, 163, .35); border-radius: 10px; }
+.pick-head { margin: 0 0 10px; }
+.pick-list { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }

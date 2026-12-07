@@ -39,10 +39,29 @@ tbody.addEventListener('click', (event) => {
   }
 });
 
-// New draft: the role family is the best match for the title (POST /roles/match) unless the HM picks one.
-async function start(title) {
+// New draft (API 1.2.0): the HM always picks the role family. A title search shows the candidates (never auto-picks);
+// a title the API marks covered = false shows its sentence and all roles. Both offer "None of these".
+const pick = document.getElementById('pick');
+let ALL_ROLES = [];
+
+function esc(t) {
+  return String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+}
+
+function showPicker(title, heading, roles, withNone) {
+  pick.hidden = false;
+  const attr = withNone ? 'data-candidate-role' : 'data-any-role';   // candidates vs the full list
+  pick.innerHTML = `<p class="pick-head">${heading}</p>
+    <div class="pick-list">${roles.map((r) =>
+      `<button type="button" class="btn-ghost pick-role" data-role="${r.role_id}" ${attr}>${esc(r.role_group)}</button>`).join('')}</div>
+    ${withNone ? '<button type="button" class="link-mini" id="pick-none">None of these, choose from all roles</button>' : ''}`;
+  pick.querySelectorAll('.pick-role').forEach((b) => b.addEventListener('click', () => create(title, b.dataset.role)));
+  const none = document.getElementById('pick-none');
+  if (none) none.addEventListener('click', () => showPicker(title, 'Choose the role family from all roles:', ALL_ROLES, false));
+}
+
+async function create(title, family) {
   try {
-    const family = document.getElementById('new-family').value || (await matchRole(title))[0].role_id;
     const id = await createRole(title, family);
     window.location.href = 'hm-requirements.html?id=' + id;
   } catch (e) {
@@ -50,7 +69,25 @@ async function start(title) {
   }
 }
 
-api('GET', '/roles').then((j) => {
+async function start(title) {
+  const family = document.getElementById('new-family').value;
+  if (family) return create(title, family);          // the HM chose it in the list: an explicit pick
+  await rolesLoaded;
+  try {
+    const m = await matchRole(title);
+    const safe = esc(title);
+    if (m.covered === false) {
+      showPicker(title, esc(m.reason), ALL_ROLES, false);   // the full list is already "all roles"
+    } else {
+      showPicker(title, `Pick the role family for “${safe}”:`, m.data, true);
+    }
+  } catch (e) {
+    showApiError(e);
+  }
+}
+
+const rolesLoaded = api('GET', '/roles').then((j) => {
+  ALL_ROLES = j.data;
   document.getElementById('new-family').innerHTML += j.data.map((r) =>
     `<option value="${r.role_id}">${r.role_group}</option>`).join('');
 }).catch(showApiError);
@@ -68,8 +105,8 @@ newForm.addEventListener('submit', (event) => {
 const pending = localStorage.getItem('rs_title');
 if (pending) {
   localStorage.removeItem('rs_title');
+  newTitle.value = pending;
   start(pending);
-} else {
-  render();
-  renderNew();
 }
+render();
+renderNew();

@@ -27,7 +27,7 @@ The API display rules (`docs/frontend_api_guide.md` section 4) changed these par
 | sign-in | `signin.html`, `js/auth.js` | `USERS` email/password (mock) | `GET /personas`, `POST /session`, `GET /users/me` |
 | sign out | `js/usermenu.js` | clear localStorage | `DELETE /session` |
 | front page | `js/app.js` | `rs_roles` count | `hrQueue()` from the API list |
-| My roles (HM) | `hm.html`, `js/hm.js` | `createRole()` in localStorage | `GET /roles` (role family list), `POST /roles/match` (best match), `POST /requisitions` |
+| My roles (HM) | `hm.html`, `js/hm.js` | `createRole()` in localStorage | `GET /roles` (role family list), `POST /roles/match` (candidates to pick from, API 1.2.0), `POST /requisitions` |
 | Step 1 requirements | `hm-requirements.html`, `js/req.js` | `ROLE_TASKS`, `ROLE_SKILLS`, `SKILL_EVIDENCE`, share %, Wilson interval | `GET /roles/{id}/tasks`, `POST /requirements/suggest`, `PUT /requisitions/{id}/items`, `GET /skills?q=`, `GET /skills/{id}/why` |
 | Step 2 evidence | `js/evidence.js` | `PEOPLE`, `CAND_MSGS`, `EXTRA_REC` (fictional) | `GET /recognition/summary`, `GET /candidates`, `GET /intro-requests`, `POST /intro-requests` |
 | Step 3 route | `js/route.js` | route + intros in localStorage | route stays local; candidate count and intros from the API |
@@ -152,3 +152,19 @@ Then reset the store: every run creates drafts.
 - **UI:** show the top 3 role families to choose from, in place of taking the first one silently.
 - **`GET /requisitions`:** it does one lookup per row, so it slows down as the store grows (p95 9.4 s at about 740
   drafts). This does not matter at demo size.
+
+## 8. Role family picker (API 1.2.0, 2026-12-06)
+
+The UI no longer picks the role family by itself. Files: `ui/js/hm.js`, `ui/hm.html` (one `#pick` box, the list's
+first option now reads "Role family: suggest from title"), `ui/js/store.js` (`matchRole` returns the whole response),
+`ui/css/style.css` (3 rules at the end).
+- **Title search:** "Create" with "suggest from title" calls `POST /roles/match` and shows its candidates (up to 3)
+  as buttons, plus "None of these, choose from all roles" (shows all 13). The draft is made only when the HM clicks a
+  role. No scores are shown.
+- **Not covered** (`covered: false`): the box shows the API's sentence as is, and all 13 roles to choose from. The
+  "None of these" link is left out on this screen, because the list is already the full list.
+- **Explicit choice:** a family picked in the list before "Create" still makes the draft directly.
+- A title typed on the front page (`rs_title`) now opens the same picker; it used to make a draft at once.
+- Tests: `scripts/ui_e2e.py` step 1 checks the not-covered screen (sentence, 13 roles, no draft); steps 2, 16 and 17
+  click the role in the picker. `scripts/hard_cases.py` (UI part) clicks an expected role only when the picker offers
+  it, and reads the picker's message for the not-covered check.

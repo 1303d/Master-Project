@@ -90,9 +90,10 @@ function titleCase(text) {
 
 // ---------- API writes (async) ----------
 
-// The role family for a job title: POST /roles/match, best match first.
+// Candidate role families for a job title: POST /roles/match (API 1.2.0). Returns { data, covered, reason }:
+// data = up to 3 candidates, best first; covered = false -> reason is the API's sentence (show the full list).
 async function matchRole(title) {
-  return (await api('POST', '/roles/match', { title: title })).data;
+  return api('POST', '/roles/match', { title: title });
 }
 
 async function createRole(title, roleId) {

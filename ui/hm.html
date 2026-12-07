@@ -35,10 +35,11 @@
 
     <form class="startbox" id="new-role">
       <input type="text" id="new-title" maxlength="60" autocomplete="off" placeholder="New role: type a job title, e.g. Data Scientist">
-      <select id="new-family" class="select" aria-label="Role family"><option value="">Role family: best match</option></select>
+      <select id="new-family" class="select" aria-label="Role family"><option value="">Role family: suggest from title</option></select>
       <button type="submit" class="btn-forge">Create</button>
     </form>
     <p class="form-msg err" id="new-msg" role="alert"></p>
+    <section class="pickbox" id="pick" hidden aria-live="polite"></section>
 
     <div class="table-head"><span class="muted-s" id="new-note"></span><button type="button" class="btn-mini" id="mark-read" hidden>Mark all as read</button></div>
     <table class="table">

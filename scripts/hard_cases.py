@@ -131,6 +131,9 @@ def run_api(cases, base, log):
 
 
 # ---------------------------------------------------------------- UI cases
+NOT_COVERED = re.compile(r"not covered|isn.t covered", re.I)   # "not covered" message (the API 1.2.0 sentence)
+
+
 def run_ui(cases, ui, api):
     from playwright.sync_api import sync_playwright
     SHOTS.mkdir(parents=True, exist_ok=True)
@@ -149,26 +152,35 @@ def run_ui(cases, ui, api):
         p.get_by_role("button", name=re.compile("Hiring Manager")).click()
         p.wait_for_url(re.compile(r"hm\.html"))
 
-        def create(case_id, title):
+        def create(case_id, title, pick=()):
+            """UI 1.2.0: a title search shows a picker (never a draft by itself). pick = role_ids the case expects:
+            when the picker offers one, click it (the HM's choice), then the draft's family is checked as before."""
             n_err = len(errors)
             p.goto(ui + "/hm.html")
             p.wait_for_load_state("networkidle")
             p.fill("#new-title", title)
             p.click("#new-role button[type=submit]")
             try:
+                p.wait_for_selector("#pick:not([hidden]), #new-msg:not(:empty), #api-error", timeout=15000)
+            except Exception:
+                pass
+            choices = p.locator("[data-candidate-role]").count()
+            msg = " ".join(p.locator("#new-msg, #api-error, #pick .pick-head").all_inner_texts()).strip()
+            offered = [x for x in pick if p.locator(f"[data-candidate-role][data-role='{x}']").count()]
+            if offered:
+                p.click(f"[data-candidate-role][data-role='{offered[0]}']")
+            try:
                 p.wait_for_url(re.compile(r"hm-requirements\.html\?id="), timeout=8000)
                 p.wait_for_selector("#match:not(:empty)", timeout=15000)
                 made, family = True, p.locator("#match").inner_text()
             except Exception:
                 made, family = False, None
-            msg = " ".join(p.locator("#new-msg, #api-error").all_inner_texts()).strip()
-            choices = p.locator("[data-candidate-role]").count()
             p.screenshot(path=str(SHOTS / f"{case_id}.png"), full_page=True)
             return {"draft_made": made, "family": family, "message": msg[:120], "choices": choices,
                     "page_errors": len(errors) - n_err}
 
         for c in cases["in_scope"]:
-            r = create(c["id"], c["title"])
+            r = create(c["id"], c["title"], c["expected"])
             ok = r["draft_made"] and any(f"Role family: {roles[e]}." in (r["family"] or "") for e in c["expected"])
             out.append({"id": c["id"], "category": "in_scope", **r, "ok": ok and not r["page_errors"]})
         for c in cases["ambiguous"]:
@@ -178,7 +190,8 @@ def run_ui(cases, ui, api):
         for c in cases["out_of_scope"]:
             r = create(c["id"], c["title"])
             out.append({"id": c["id"], "category": "out_of_scope", **r,
-                        "ok": not r["draft_made"] and "not covered" in r["message"].lower() and not r["page_errors"]})
+                        "ok": not r["draft_made"] and NOT_COVERED.search(r["message"]) is not None
+                        and not r["page_errors"]})
         for c in cases["messy"]:
             if c["endpoint"] != "title":
                 continue
