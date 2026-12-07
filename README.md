@@ -8,6 +8,78 @@ It helps HR teams decide which skills a role really needs, shows how often emplo
 
 ---
 
+## Run and test the demo
+
+For teammates: run the demo on your own Windows laptop and try to break it, in about 20 minutes plus the first
+build. The demo script for Friday 2026-12-11 is [docs/demo_runbook.md](docs/demo_runbook.md).
+
+**Which data?** You test on **SQLite**, a local copy that only you see (`DB_BACKEND=sqlite`). The shared demo on
+Friday runs on **Supabase** (team data in the cloud). Only the demo runner uses and resets Supabase.
+
+**You need:** Git, [Docker Desktop](https://www.docker.com/products/docker-desktop/) (running), about 5 GB of free
+disk, and internet for the first build (about 15 minutes). No keys and no paid services.
+
+### 1. Get the code and the data file (once)
+
+1. Open PowerShell in the folder where you keep projects.
+2. Run `git clone https://github.com/1303d/Master-Project.git taxonomy-demo`.
+3. Run `cd taxonomy-demo`, then `git checkout ui-integration`.
+4. Download `serving_v1.sqlite` and `SHA256SUMS.txt` from the team's private Google Drive folder
+   `taxonomy-share/demo-2026-12-11/`. Warning: the file holds masked quotes from job postings. Never put it in git.
+5. Run `mkdir data\serving`, then move both files into `data\serving\`.
+6. Check the file. This must print `True`:
+   ```powershell
+   (Get-FileHash data\serving\serving_v1.sqlite).Hash -eq (Get-Content data\serving\SHA256SUMS.txt).Split(" ")[0]
+   ```
+   `False` means a broken download: download it again.
+
+### 2. Start, reset, open, stop
+
+Warning: set SQLite in **every new PowerShell window** before `docker compose up`. Without it, the API looks for
+Supabase and stops with "DB_BACKEND=supabase needs SUPABASE_DB_URL".
+
+1. Run `$env:DB_BACKEND = "sqlite"`.
+2. Start: `docker compose up -d`. The first time it builds (about 15 minutes). Later starts take about 30 s.
+3. Check: `docker compose logs api` shows `backend: sqlite`, and <http://localhost:8000/docs> shows version 1.2.0.
+4. Reset the sample data: `docker compose exec api python scripts/reset_demo.py`.
+5. Open <http://localhost:3000> (use `localhost`, not `127.0.0.1`). After a reset, also clear the browser data
+   once: press F12, open Console, run `localStorage.clear()`, then reload.
+6. Stop: `docker compose down`.
+
+**If Docker fails:** use Python 3.11 without Docker. See "Fallback if Docker fails" in
+[docs/demo_runbook.md](docs/demo_runbook.md) section 1 (`scripts\run_demo.ps1`). Set `$env:DB_BACKEND = "sqlite"`
+first there too.
+
+### 3. Test checklist (about 20 minutes)
+
+Do a reset (step 2.4) before you start.
+
+1. **Demo path (10 min):** follow the three roles in [docs/demo_runbook.md](docs/demo_runbook.md) section 2:
+   hiring manager, then employee, then admin. Each step says what you must see.
+2. **Try to break it (7 min).** On the hiring manager page, type each title as a new role:
+   - `Chef` and `Nurse`: "This title isn't covered yet. Choose the closest role from the full list." and all 13 roles.
+   - `SOC Analyst`: a short list of candidate roles; you pick one. The app never picks by itself.
+   - `Analyst`: 2–3 candidates; you pick one.
+   - An empty title, a very long title (type to the 60-character limit), and a typo (`Data Scientsit`): a clear message or
+     a sensible answer, never a blank page or a crash.
+   - Refresh the page in the middle of a step: your work so far is still there, or the page says what to do.
+   - Switch personas in the middle of a flow (avatar top right → Sign out, pick another persona), then switch back.
+   - Restart the API while the page is open: `docker compose restart api`. Wait 30 s and continue.
+3. **Display checks (3 min), on every page you saw:**
+   - No percentages anywhere.
+   - A reason under every skill.
+   - "(sample)" after every person's name, and "simulated" on the consent step.
+   - No person's name before that person gave consent (before consent you see "Candidate A", "Candidate B", ...).
+
+### 4. Report a problem
+
+Send it to the team chat with:
+1. The step (for example "checklist 2, title Chef").
+2. What happened, and what you expected.
+3. A screenshot. Warning: keep screenshots on your laptop and in the chat. Never commit them to git.
+
+---
+
 ## What it does
 
 | | Product | What the user gets |
@@ -68,7 +140,7 @@ pip install -r requirements.txt
 python scripts/load_supabase_v2.py --dry-run   # rebuilds and checks all tables locally
 ```
 
-Raw postings and run outputs are not in git (see [Data and licences](#data-and-licences)). Docker setup is in progress.
+Raw postings and run outputs are not in git (see [Data and licences](#data-and-licences)). To run the demo app, see [Run and test the demo](#run-and-test-the-demo).
 See [`docs/for_priyanka.md`](docs/for_priyanka.md) for database access and the dashboard views.
 
 ---
