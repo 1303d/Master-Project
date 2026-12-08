@@ -19,6 +19,7 @@ import json
 import re
 import statistics
 import subprocess
+import sys
 import threading
 import time
 from collections import defaultdict
@@ -314,6 +315,9 @@ def summary(results):
 
 
 if __name__ == "__main__":
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import egress_guard
+    allow_egress = egress_guard.take_flag()
     ap = argparse.ArgumentParser()
     ap.add_argument("--api", default="http://localhost:8000")
     ap.add_argument("--ui", default="http://localhost:3000")
@@ -322,6 +326,7 @@ if __name__ == "__main__":
     ap.add_argument("--load-seconds", type=int, default=300)
     ap.add_argument("--restart-cmd", default=None)
     a = ap.parse_args()
+    egress_guard.check_api(a.api, allow_egress, "hard cases (and load test)")
     ui_api = a.api
     # Python on Windows waits ~2 s per new connection to "localhost" (it tries IPv6 ::1 first; Docker listens on
     # 127.0.0.1 only). Browsers do not (measured 19 ms). So the Python client talks to 127.0.0.1; the UI keeps a.api.

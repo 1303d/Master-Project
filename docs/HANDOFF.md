@@ -1,5 +1,19 @@
 # HANDOFF — Section B Skill Taxonomy
 
+## ⚠ For the deploy session (2026-12-07): Supabase egress
+
+Supabase egress went over the free quota (6.8 of 5 GB this cycle; it resets Dec 20). Until the team says otherwise:
+- **The Azure API must use the cached-per-release startup** (`app/repository.py` `cached_supabase_repository`, the
+  default on `DB_BACKEND=supabase` since this fix). Ship `serving_v1.sqlite` with the image or a mounted volume
+  (`SERVING_DB`). At start the API reads only the one-row `serving.release` (a few KB) and stops with a clear error on
+  a checksum mismatch. **Never set `SERVING_FULL_LOAD=1` on Azure**: it downloads ~97 MB at every start, and Azure
+  restarts containers often.
+- **Never run test suites, e2e, hard cases, load tests, backups or `load_supabase.py --verify` against Supabase from
+  Azure** (or from anywhere, without the team's OK). They need `--allow-supabase-egress` now; do not add it in CI or
+  start scripts.
+- Health probes: use a path that does not touch the app state (for example `/roles`; on `auth-approval`, `/health`).
+Details: docs/demo_runbook.md, "Supabase egress".
+
 ## ▶ RESUME HERE (2026-11-18, late) — Sprint 3–4 CLOSED; next = skill relationships (decisions open)
 **Privacy cleanup (2026-11-18):** 8 files with raw posting text are now **local-only** (untracked, in `.gitignore`,
 and removed from all git history with filter-repo): `data/gold/gold_example.xlsx`,
