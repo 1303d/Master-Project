@@ -35,3 +35,73 @@ def pytest_sessionfinish(session, exitstatus):
         state.drop_pg_schema(s)
     from app import pg
     pg.close_pools()
+
+
+# AUTH_MODE=supabase (branch auth-approval): the full suite also runs with the sign-in gate on:
+#   $env:AUTH_MODE = "supabase"; python -m pytest -q
+# - Every API request gets an approved test token, signed with a throwaway local key (no Supabase Auth, no e-mail).
+#   The suite user is approved here without a user_access row (each test makes its own store); the real approval
+#   path is tested in tests/test_auth_supabase.py and scripts/ui_auth_e2e.py.
+# - Tests that sign in as a persona (POST /session) are skipped with a reason: persona sign-in is off in this mode by
+#   design. They run in the default mode (AUTH_MODE=personas).
+import pytest  # noqa: E402
+
+AUTH_SUPABASE = os.getenv("AUTH_MODE", "").strip().lower() == "supabase"
+PERSONA_MODULES = {"test_api_contract", "test_api_v13", "test_employee_persona", "test_reasons_standards",
+                   "test_session_restart", "test_write_api",
+                   "test_warmup"}       # a subprocess without the test key; the warm-up does not depend on the mode
+OWN_AUTH_MODULES = {"test_auth_supabase", "test_auth_scripts"}
+SUITE_SUB = "00000000-0000-4000-8000-00000000a001"
+if AUTH_SUPABASE:
+    os.environ["SUPABASE_URL"] = "https://suite-test.supabase.co"      # never the real project in tests
+    os.environ["SUPABASE_ANON_KEY"] = "suite-test-anon"
+
+
+def pytest_collection_modifyitems(config, items):
+    if not AUTH_SUPABASE:
+        return
+    skip = pytest.mark.skip(reason="persona sign-in is off in AUTH_MODE=supabase; runs in AUTH_MODE=personas")
+    for it in items:
+        if it.module.__name__.rsplit(".", 1)[-1] in PERSONA_MODULES:
+            it.add_marker(skip)
+
+
+_SUITE = {"on": False, "key": None}
+
+
+def _suite_token() -> str:
+    import time
+    import jwt
+    t = int(time.time())
+    return jwt.encode({"sub": SUITE_SUB, "role": "authenticated", "aud": "authenticated", "iat": t, "exp": t + 3600,
+                       "iss": os.environ["SUPABASE_URL"] + "/auth/v1"}, _SUITE["key"], algorithm="ES256")
+
+
+if AUTH_SUPABASE:                          # the token is added when a request is sent (clients made at module level too)
+    from fastapi.testclient import TestClient
+    _send = TestClient.request
+
+    def _request(self, method, url, **kw):
+        if _SUITE["on"] and "authorization" not in {k.lower() for k in self.headers} |                 {k.lower() for k in (kw.get("headers") or {})}:
+            kw["headers"] = {**(kw.get("headers") or {}), "Authorization": "Bearer " + _suite_token()}
+        return _send(self, method, url, **kw)
+    TestClient.request = _request
+
+
+@pytest.fixture(autouse=True)
+def _suite_user(request, monkeypatch):
+    if not AUTH_SUPABASE or request.module.__name__.rsplit(".", 1)[-1] in OWN_AUTH_MODULES:
+        yield
+        return
+    from cryptography.hazmat.primitives.asymmetric import ec
+    from app import auth
+    if _SUITE["key"] is None:
+        _SUITE["key"] = ec.generate_private_key(ec.SECP256R1())
+    monkeypatch.setattr(auth, "_test_key", _SUITE["key"].public_key())
+    real_row = auth.access_row
+    monkeypatch.setattr(auth, "access_row", lambda c, uid, create=False: (
+        {"auth_user_id": uid, "status": "approved", "role": "hr", "person_id": None} if uid == SUITE_SUB
+        else real_row(c, uid, create)))
+    _SUITE["on"] = True
+    yield
+    _SUITE["on"] = False

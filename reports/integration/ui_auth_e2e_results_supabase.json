@@ -1,5 +1,5 @@
 {
- "backend": "sqlite",
+ "backend": "supabase",
  "access": [
   {
    "step": 1,

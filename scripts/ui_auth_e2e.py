@@ -7,8 +7,8 @@ user calling the API directly, admin-only rules, approve / revoke / delete, forg
 posted roles only. Part 2: the 3-browser demo story (scripts/ui_e2e.py, 16 steps) with the demo accounts.
 
   python scripts/ui_auth_e2e.py [--backend sqlite|supabase] [--ui http://localhost:3000] [--api-port 8000]
---backend supabase uses APP_STATE_SCHEMA (default app_state_auth; it must be made with migrate_app.py first and is
-reset with seed_sample_app.py --reset here). Needs the UI served on --ui. Free; no paid calls.
+--backend supabase uses APP_STATE_SCHEMA (default app_state_auth, never app_state or app_state_v2): it is reset with
+scripts/reset_demo.py's reset (drop, the migration runner, the seed). Back up first (scripts/backup_supabase.py). Needs the UI served on --ui. Free; no paid calls.
 Writes reports/integration/ui_auth_e2e_results.json (no e-mail addresses, no posting text) and screenshots to
 reports/integration/ui_auth_e2e/ (local only, gitignored).
 """
@@ -39,6 +39,8 @@ def store_env(backend: str, tmp: Path) -> dict:
     env.update(HF_HUB_OFFLINE="1", DB_BACKEND=backend)
     if backend == "sqlite":
         env["APP_STATE_DB"] = str(tmp / "app_state.sqlite")
+    else:
+        env["APP_STATE_SCHEMA"] = os.getenv("APP_STATE_SCHEMA") or "app_state_auth"
     return env
 
 
@@ -50,10 +52,10 @@ def setup_store(env: dict, fake_url: str):
     os.environ.update(env)
     if env["DB_BACKEND"] == "sqlite":
         assert seed_sample_app.seed(Path(env["APP_STATE_DB"]))["seeded"]
-    else:
+    else:                                      # this branch's own schema: drop, migration runner, seed
+        import reset_demo
         assert state.pg_schema() not in ("app_state", "app_state_v2"), "never the shared or v2 schema"
-        subprocess.run([sys.executable, "scripts/seed_sample_app.py", "--reset", "--confirm-shared"], cwd=ROOT,
-                       env=env, check=True, capture_output=True)
+        reset_demo.reset(confirm_shared=True)
     c = state.connect()
     try:
         d.run(c, d.AuthAdmin(fake_url, "fake-service"), PASSWORD)
