@@ -136,6 +136,28 @@ Tick groups 1 and 3 ("Analyze data to improve
 operations.", "Analyze scientific or applied data using mathematical principles."). Both have linked skills.
 Group 2 has none: leave it unticked. Needed: model evaluation, machine learning, data analysis. Common: Python, SQL.
 
+## 2c. Supabase egress (free tier: 5 GB a month; over quota until Dec 20, 2026)
+
+**Why.** Egress is data sent out of Supabase. Before the fix, every API start on `DB_BACKEND=supabase` downloaded all
+15 serving tables (about 372,000 rows, ~97 MB). A full test suite on Supabase starts the API about 6 times
+(~0.6 GB), a load test sends thousands of app-state requests (~0.15 GB), and a full backup reads everything twice.
+Deleting data does not reduce egress.
+
+**Now.**
+- The API serves from the local release file `data/serving/serving_v1.sqlite` on both backends. On Supabase it reads
+  only the one-row `serving.release` (a few KB) and checks the file's checksum. On a mismatch or a missing file it
+  stops with the reason. `SERVING_FULL_LOAD=1` forces the old full download (~97 MB): only when a new release is
+  loaded and the local file cannot be updated. The app state stays live in Supabase.
+- Test, check and load scripts refuse to run against Supabase without `--allow-supabase-egress`: `pytest` (when
+  `DB_BACKEND=supabase`), `scripts/ui_e2e.py`, `hard_cases.py` (also the load test), `demo_flow.py`,
+  `check_sample_evidence.py`, `backup_supabase.py`, `load_supabase.py`, `load_supabase_v2.py`,
+  `check_serving_release.py` (and `ui_auth_e2e.py --backend supabase` on `auth-approval`). Scripts that drive a
+  running API ask it first: every answer has the header `X-Data-Backend`.
+- SQLite test runs make zero Supabase connections (the database URL is not loaded; a test checks it).
+- Use `DB_BACKEND=sqlite` for all development and testing. Supabase only for: the release check, the demo
+  rehearsal and the demo, each with the team's OK.
+
+
 ## 3. If something fails
 
 | symptom | fix |

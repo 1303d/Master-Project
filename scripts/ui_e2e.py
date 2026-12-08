@@ -308,10 +308,14 @@ def run(ui, api):
 
 
 if __name__ == "__main__":
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import egress_guard
+    allow_egress = egress_guard.take_flag()
     ap = argparse.ArgumentParser()
     ap.add_argument("--ui", default="http://localhost:3000")
     ap.add_argument("--api", default="http://localhost:8000")
     a = ap.parse_args()
+    egress_guard.check_api(a.api, allow_egress, "UI e2e")
     res = run(a.ui, a.api)
     RESULTS.write_text(json.dumps(res, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     steps = [r for r in res if "step" in r]

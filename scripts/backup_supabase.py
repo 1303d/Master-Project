@@ -114,4 +114,8 @@ def main():
 
 
 if __name__ == "__main__":
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import egress_guard
+    if not egress_guard.take_flag():
+        raise SystemExit(f"STOP: backup (pg_dump + CSV of every table) uses Supabase egress. {egress_guard.WHY}")
     main()
