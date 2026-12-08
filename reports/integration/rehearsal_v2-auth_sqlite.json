@@ -1,0 +1,114 @@
+{
+ "option": "v2-auth",
+ "branch": "auth-approval",
+ "backend": "sqlite",
+ "steps": [
+  {
+   "step": "1 reset the demo store",
+   "ok": true,
+   "seconds": 14.4,
+   "detail": "store reset, demo accounts approved"
+  },
+  {
+   "step": "2 start the API and warm up",
+   "ok": true,
+   "seconds": 12.1,
+   "detail": "API up in 12 s; warm-up 9.0 s; serving: sqlite"
+  },
+  {
+   "step": "3 the 3-browser click path",
+   "ok": true,
+   "seconds": 37.3,
+   "detail": "16 of 16 steps, 3 browser windows, 0 page errors"
+  },
+  {
+   "step": "4 final reset (clean store for the demo)",
+   "ok": true,
+   "seconds": 34.5,
+   "detail": "store reset, demo accounts approved"
+  }
+ ],
+ "click_path": [
+  {
+   "step": 1,
+   "name": "Maya signs in (a wrong password is refused); 'Pastry Chef' is not covered, no draft",
+   "ok": true
+  },
+  {
+   "step": 2,
+   "name": "Create 'Data Engineer', pick the role family; 6 task groups in the API's order",
+   "ok": true
+  },
+  {
+   "step": 3,
+   "name": "Tick 3 task groups: four sections, a reason under every skill, the empty-group sentence",
+   "ok": true
+  },
+  {
+   "step": 4,
+   "name": "Mark Python and SQL Core, pick experience; all kept after a reload (API)",
+   "ok": true
+  },
+  {
+   "step": 5,
+   "name": "Look inside: Marcus, Amara, Sofia named; Hannah never; '6 of 23 core'; gaps collapsed",
+   "ok": true
+  },
+  {
+   "step": 6,
+   "name": "Send blocked before a route; Post internally; Send; Recall; Send again",
+   "ok": true
+  },
+  {
+   "step": 7,
+   "name": "Amara (employee window) signs in; the role With HR is not visible to her",
+   "ok": true
+  },
+  {
+   "step": 8,
+   "name": "Ana: Request changes needs a note; with the note the role is 'Changes requested'",
+   "ok": true
+  },
+  {
+   "step": 9,
+   "name": "Maya sees 'Changes requested' and HR's note; Send again",
+   "ok": true
+  },
+  {
+   "step": 10,
+   "name": "Ana: Approve needs a location and both salaries; approved with the offer; Post internally",
+   "ok": true
+  },
+  {
+   "step": 11,
+   "name": "Amara sees the opening ('Employees only'); history, candidates, recognition are closed (403)",
+   "ok": true
+  },
+  {
+   "step": 12,
+   "name": "Same browser (sample layer): Amara applies; Maya gets the mail, sees 'Applied' and '1 employee'",
+   "ok": true
+  },
+  {
+   "step": 13,
+   "name": "Same browser (her opt-in, D2): Amara switches off; Maya sees 2 names and 'more would fit'; back on",
+   "ok": true
+  },
+  {
+   "step": 14,
+   "name": "Ana marks it filled; the full status history is in the API",
+   "ok": true
+  },
+  {
+   "step": 15,
+   "name": "Amara's openings no longer list the filled role",
+   "ok": true
+  },
+  {
+   "step": 16,
+   "name": "Access: Amara opening My roles goes to her feed; signed out, the employee page goes to sign-in",
+   "ok": true
+  }
+ ],
+ "emails_in_api_log": 0
+}

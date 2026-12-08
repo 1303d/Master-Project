@@ -148,6 +148,8 @@ def make_handler(fa: FakeAuth):
                     return self.send(204)
                 if p.startswith("/auth/v1/admin/users") and key == SERVICE:
                     uid = p.rsplit("/", 1)[1] if p.count("/") == 5 else None
+                    if method == "GET" and not uid:
+                        return self.send(200, {"users": [{"id": u["id"], "email": e} for e, u in fa.users.items()]})
                     if method == "POST" and not uid:
                         email = b["email"].lower()
                         if email in fa.users:

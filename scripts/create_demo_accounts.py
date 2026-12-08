@@ -54,12 +54,20 @@ class AuthAdmin:
         self.url = url.rstrip("/") + "/auth/v1/admin/users"
         self.http = http or httpx.Client(timeout=30, headers={"apikey": key, "Authorization": "Bearer " + key})
 
+    def find_in_auth(self, email: str) -> str | None:
+        """The user id from the Auth admin user list (when the database lookup is not available)."""
+        r = self.http.get(self.url, params={"per_page": 1000})
+        if r.status_code != 200:
+            return None
+        users = r.json().get("users", []) if isinstance(r.json(), dict) else r.json()
+        return next((u["id"] for u in users if (u.get("email") or "").lower() == email), None)
+
     def upsert(self, email: str, password: str, find) -> str:
         """Create a confirmed user, or (if the e-mail exists) set its password and confirm it. Returns the user id."""
         r = self.http.post(self.url, json={"email": email, "password": password, "email_confirm": True})
         if r.status_code in (200, 201):
             return r.json()["id"]
-        uid = find(email)
+        uid = find(email) or self.find_in_auth(email)
         if r.status_code not in (400, 409, 422) or uid is None:
             raise SystemExit(f"Supabase Auth refused account {email.split('@')[0]}…: HTTP {r.status_code}")
         r = self.http.put(f"{self.url}/{uid}", json={"password": password, "email_confirm": True})
