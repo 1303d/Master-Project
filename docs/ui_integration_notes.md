@@ -101,7 +101,7 @@ The API display rules (`docs/frontend_api_guide.md` section 4) changed these par
 | HR review | `js/review.js` | share %, people by name | items by section with reasons; `GET /candidates` (names only for opted-in people); transitions With HR → Draft (note required) / → Approved |
 | HR send | `js/hrsend.js` | Posted internally / Posted | transition Approved → Sent to TA, or → Filled internally (with a note) |
 | TA | `ta.html`, `js/ta.js` | public careers page from localStorage | TA persona: `GET /requisitions`, history (no names or notes), transition Sent to TA → Posted |
-| Demo admin | `admin.html`, `js/admin.js` (new) | – | `GET /intro-requests/pending`, `POST /intro-requests/{id}/respond`; the screen says "simulated" |
+| Demo admin | `consent.html`, `js/consent.js` (was admin.html; auth-approval: admin.html is the Access page) | – | `GET /intro-requests/pending`, `POST /intro-requests/{id}/respond`; the screen says "simulated" |
 | Engagement | `js/engage.js`, `js/engagement-data.js` | synthetic | **still synthetic**, labelled "Sample data" (only the seed works with API IDs now) |
 
 **Before the change:** every call was mocked, and none called an endpoint that does not exist. These display rules
@@ -111,7 +111,7 @@ sentence; Core/Optional re-sorting. "(sample)" names and the "simulated" consent
 ## 3. Files changed
 
 New:
-- `ui/js/api.js`, `ui/admin.html`, `ui/js/admin.js`
+- `ui/js/api.js`, `ui/consent.html`, `ui/js/consent.js`
 - `scripts/ui_e2e.py` (browser test)
 - this file
 
