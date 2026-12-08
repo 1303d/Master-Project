@@ -7,6 +7,9 @@ Needs the API and the UI running (docker compose up -d) and a freshly reset demo
 (docker compose exec api python scripts/reset_demo.py). Free and local; no paid calls.
 
   python scripts/ui_e2e.py [--ui http://localhost:3000] [--api http://localhost:8000]
+  python scripts/ui_e2e.py --accounts    # AUTH_MODE=supabase: the same story with the example.com demo accounts
+                                         # (scripts/create_demo_accounts.py; password from DEMO_ACCOUNT_PASSWORD,
+                                         # never printed). scripts/ui_auth_e2e.py runs it against a fake Auth server.
 
 Writes one screenshot per step to reports/integration/ui_e2e/ (local only, gitignored: the role pages show real
 task wordings) and the per-step result to reports/integration/ui_e2e_results.json (committed; no text from postings).
@@ -33,14 +36,19 @@ CANDIDATES = ["Marcus Owens", "Amara Okafor", "Sofia Ramos"]    # her candidate 
 PERCENT = re.compile(r"\d\s?%")
 USERS = {"hm": ("maya@northbeam.io", "hm.html"), "hr": ("ana@northbeam.io", "hr.html"),
          "amara": ("amara.okafor@northbeam.io", "employee.html"), "hannah": ("hannah.brooks@northbeam.io", "employee.html")}
+ACCOUNTS = {"hm": "maya@example.com", "hr": "ana@example.com", "amara": "amara@example.com",   # demo accounts
+            "hannah": "hannah@example.com"}
 
 
 class Story:
-    def __init__(self, browser, ui, api):
+    def __init__(self, browser, ui, api, password=None):
         self.ui, self.api, self.results, self.n, self.errors = ui, api, [], 0, []
+        self.password = password                   # None: persona sign-in (password "demo"); else demo accounts
         self.w = {}
         for k in ("hm", "hr", "emp"):                  # three windows: separate cookies and browser storage
-            p = browser.new_context(viewport={"width": 1280, "height": 900}).new_page()
+            ctx = browser.new_context(viewport={"width": 1280, "height": 900})
+            ctx.add_init_script(f"localStorage.setItem('rs_api', {json.dumps(api)})")
+            p = ctx.new_page()
             p.on("pageerror", lambda e, k=k: self.errors.append(f"{k}: {e}"))
             self.w[k] = p
         self.rid = None
@@ -66,13 +74,17 @@ class Story:
         p.goto(self.ui + "/" + path)
         p.wait_for_load_state("networkidle")
 
-    def sign_in(self, p, who, password="demo"):
+    def sign_in(self, p, who, password=None):
         email, home = USERS[who]
+        if self.password:
+            email = ACCOUNTS[who]
+        right = password is None
+        password = password or self.password or "demo"
         self.go(p, "signin.html")
         p.fill("#email", email)
         p.fill("#password", password)
         p.click("#signin-form button[type=submit]")
-        if password == "demo":
+        if right:
             p.wait_for_url(re.compile(re.escape(home)))
             p.wait_for_load_state("networkidle")
 
@@ -98,19 +110,22 @@ class Story:
         p.wait_for_load_state("networkidle")
 
     def role_page(self):
-        with urllib.request.urlopen(f"{self.api}/roles/{ROLE}/tasks?seniority=all") as r:
+        req = urllib.request.Request(f"{self.api}/roles/{ROLE}/tasks?seniority=all")
+        if self.password:                      # AUTH_MODE=supabase: market endpoints need an approved sign-in too
+            req.add_header("Authorization", "Bearer " + self.w["hm"].evaluate("authToken()"))
+        with urllib.request.urlopen(req) as r:
             d = json.load(r)["data"]
         return [g["iwa_id"] for g in d["groups"]
                 if g["common"] is True or (g["common"] == "Pending" and g["share"] >= d["common_share"])]
 
 
-def run(ui, api):
+def run(ui, api, password=None):
     SHOTS.mkdir(parents=True, exist_ok=True)
     for f in SHOTS.glob("*.png"):
         f.unlink()
     with sync_playwright() as pw:
         browser = pw.chromium.launch()
-        s = Story(browser, ui, api)
+        s = Story(browser, ui, api, password)
 
         def s1(p):                                                          # sign-in, scope check (I1)
             s.sign_in(p, "hm", password="wrong")
@@ -334,8 +349,16 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--ui", default="http://localhost:3000")
     ap.add_argument("--api", default="http://localhost:8000")
+    ap.add_argument("--accounts", action="store_true", help="sign in with the demo accounts (AUTH_MODE=supabase)")
     a = ap.parse_args()
-    res = run(a.ui, a.api)
+    pw = None
+    if a.accounts:
+        import os
+        sys.path.insert(0, str(ROOT / "src"))
+        import env_file
+        env_file.load("DEMO_ACCOUNT_PASSWORD", only=("DEMO_ACCOUNT_PASSWORD",))
+        pw = os.environ["DEMO_ACCOUNT_PASSWORD"]
+    res = run(a.ui, a.api, pw)
     RESULTS.write_text(json.dumps(res, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     steps = [r for r in res if "step" in r]
     print(f"{sum(r['ok'] for r in steps)} of {len(steps)} steps passed; page errors: {len(res[-1]['page_errors'])}")
