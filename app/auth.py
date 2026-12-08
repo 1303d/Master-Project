@@ -56,12 +56,28 @@ def config() -> dict:
     site = (os.getenv("AUTH_SITE_URL") or cfg["site_url"]).rstrip("/")
     out = {"mode": mode(), "pending_days": cfg["pending_days"]}
     if mode() == "supabase":
+        load_public()
         out.update(supabase_url=supabase_url(), anon_key=os.getenv("SUPABASE_ANON_KEY", ""), site_url=site,
                    confirm_url=f"{site}/{cfg['confirm_path']}", reset_url=f"{site}/{cfg['reset_path']}")
     return out
 
 
+PUBLIC_VARS = ("SUPABASE_URL", "SUPABASE_ANON_KEY")    # the only secrets-file names the API reads for sign-in
+
+
+def load_public() -> None:
+    """Fill SUPABASE_URL and SUPABASE_ANON_KEY from the secrets file (src/env_file.py) when unset. Never the service
+    role key: the API does not need it (it verifies tokens with the public JWKS and manages users through the DB)."""
+    if all(os.getenv(k, "").strip() for k in PUBLIC_VARS):
+        return
+    import sys
+    sys.path.insert(0, str(ROOT / "src"))
+    import env_file
+    env_file.load(only=PUBLIC_VARS)
+
+
 def supabase_url() -> str:
+    load_public()
     u = os.getenv("SUPABASE_URL", "").rstrip("/")
     if not u:
         raise RuntimeError("AUTH_MODE=supabase needs SUPABASE_URL")
