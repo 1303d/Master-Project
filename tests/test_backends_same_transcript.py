@@ -39,6 +39,8 @@ def story(backend: str) -> list:
     return json.loads(line[len("TRANSCRIPT"):])
 
 
+@pytest.mark.skipif("--allow-supabase-egress" not in sys.argv,
+                    reason="runs the story on Supabase (~100 MB egress): needs --allow-supabase-egress")
 @pytest.mark.skipif(not os.getenv("SUPABASE_DB_URL"), reason="no SUPABASE_DB_URL (local sqlite-only setup)")
 @pytest.mark.skipif(not (ROOT / "data/serving/serving_v1.sqlite").exists(), reason="serving DB not built")
 def test_same_demo_story_same_transcript_on_sqlite_and_supabase():

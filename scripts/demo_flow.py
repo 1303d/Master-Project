@@ -193,7 +193,11 @@ def numeric_fields(steps) -> dict:
 
 
 if __name__ == "__main__":
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import egress_guard
+    allow_egress = egress_guard.take_flag()
     if len(sys.argv) == 3 and sys.argv[1] == "--url":
+        egress_guard.check_api(sys.argv[2], allow_egress, "demo flow")
         live = normalise(run(sys.argv[2]))
         saved = json.loads((ROOT / "docs/api/demo_transcript.json").read_text(encoding="utf-8"))
         same = live == saved
@@ -202,6 +206,7 @@ if __name__ == "__main__":
             diff = [a["step"] for a, b in zip(live, saved) if a != b]
             print("first differing steps:", diff[:5])
         sys.exit(0 if same else 1)
+    egress_guard.check_local(allow_egress, "demo flow (in-process API)")
     with tempfile.TemporaryDirectory() as d:
         steps = fresh_run(Path(d))
     out = ROOT / "docs/api/demo_transcript.json"

@@ -170,7 +170,7 @@ endpoints too. Role rules stay (the employee sees posted roles only).
 2. Authentication → Providers → Email: keep it on, with "Confirm email" on.
 3. Secrets file (`%USERPROFILE%\secrets\taxonomy.env`, never in the repo): `SUPABASE_URL`, `SUPABASE_ANON_KEY`,
    `SUPABASE_SERVICE_ROLE_KEY` (scripts only; the API never gets it) and `DEMO_ACCOUNT_PASSWORD`.
-4. Back up first: `python scripts/backup_supabase.py --schemas app_state app_state_v2 --out data\supabase_backup_<date>`
+4. Back up first (only with the team's OK: it costs egress, section 2c): `python scripts/backup_supabase.py --allow-supabase-egress --schemas app_state app_state_v2 --out data\supabase_backup_<date>`
    (it must end with "all_match: True").
 5. Make the schema with the migration runner only: `$env:APP_STATE_SCHEMA = "app_state_auth"; python scripts/reset_demo.py --confirm-shared`
    (drops and rebuilds `app_state_auth` only: migrations 0001-0008, then the sample data).
@@ -199,7 +199,8 @@ access row and the sign-in account). Pending accounts not approved within 14 day
 `ana@example.com` (window 2) and `amara@example.com` (window 3), password `DEMO_ACCOUNT_PASSWORD`. Then show the
 access story: a new sign-up in a private window lands on the waiting page; approve it on the Access page; reload.
 `python scripts/ui_auth_e2e.py` runs all of this locally against a fake Auth server (12 access steps, the 16-step
-story, the hard-case UI part); `--backend supabase` uses `app_state_auth` (back up first).
+story, the hard-case UI part); `--backend supabase --allow-supabase-egress` uses `app_state_auth` (team's OK
+   and a backup first; section 2c).
 
 **Live forgot-password.** On `forgot.html`, enter the extra account's address. Open the mail, click the link, set a
 new password on `reset-password.html`, sign in. Supabase's built-in mailer sends only a few mails per hour.
@@ -218,6 +219,28 @@ in Supabase Auth, unused.
 | Everyone lands on the waiting page after a reset | The reset emptied the access table: run `create_demo_accounts.py` again. |
 | "Sign in again (…)" / 401 bad_token | The session expired or belongs to another project: sign out and in. |
 | No confirmation or reset mail | The built-in mailer's hourly limit: wait, or use the demo accounts (no mail needed). |
+
+## 2c. Supabase egress (free tier: 5 GB a month; over quota until Dec 20, 2026)
+
+**Why.** Egress is data sent out of Supabase. Before the fix, every API start on `DB_BACKEND=supabase` downloaded all
+15 serving tables (about 372,000 rows, ~97 MB). A full test suite on Supabase starts the API about 6 times
+(~0.6 GB), a load test sends thousands of app-state requests (~0.15 GB), and a full backup reads everything twice.
+Deleting data does not reduce egress.
+
+**Now.**
+- The API serves from the local release file `data/serving/serving_v1.sqlite` on both backends. On Supabase it reads
+  only the one-row `serving.release` (a few KB) and checks the file's checksum. On a mismatch or a missing file it
+  stops with the reason. `SERVING_FULL_LOAD=1` forces the old full download (~97 MB): only when a new release is
+  loaded and the local file cannot be updated. The app state stays live in Supabase.
+- Test, check and load scripts refuse to run against Supabase without `--allow-supabase-egress`: `pytest` (when
+  `DB_BACKEND=supabase`), `scripts/ui_e2e.py`, `hard_cases.py` (also the load test), `demo_flow.py`,
+  `check_sample_evidence.py`, `backup_supabase.py`, `load_supabase.py`, `load_supabase_v2.py`,
+  `check_serving_release.py` (and `ui_auth_e2e.py --backend supabase` on `auth-approval`). Scripts that drive a
+  running API ask it first: every answer has the header `X-Data-Backend`.
+- SQLite test runs make zero Supabase connections (the database URL is not loaded; a test checks it).
+- Use `DB_BACKEND=sqlite` for all development and testing. Supabase only for: the release check, the demo
+  rehearsal and the demo, each with the team's OK.
+
 
 ## 3. If something fails
 

@@ -115,4 +115,8 @@ def main() -> int:
 
 
 if __name__ == "__main__":
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import egress_guard
+    allow_egress = egress_guard.take_flag()
+    egress_guard.check_local(allow_egress, "sample-evidence check (in-process API)")
     sys.exit(main())

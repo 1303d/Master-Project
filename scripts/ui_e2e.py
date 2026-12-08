@@ -346,11 +346,15 @@ def run(ui, api, password=None):
 
 
 if __name__ == "__main__":
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import egress_guard
+    allow_egress = egress_guard.take_flag()
     ap = argparse.ArgumentParser()
     ap.add_argument("--ui", default="http://localhost:3000")
     ap.add_argument("--api", default="http://localhost:8000")
     ap.add_argument("--accounts", action="store_true", help="sign in with the demo accounts (AUTH_MODE=supabase)")
     a = ap.parse_args()
+    egress_guard.check_api(a.api, allow_egress, "UI e2e")
     pw = None
     if a.accounts:
         import os
