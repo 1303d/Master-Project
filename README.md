@@ -23,7 +23,8 @@ disk, and internet for the first build (about 15 minutes). No keys and no paid s
 
 1. Open PowerShell in the folder where you keep projects.
 2. Run `git clone https://github.com/1303d/Master-Project.git taxonomy-demo`.
-3. Run `cd taxonomy-demo`, then `git checkout ui-integration`.
+3. Run `cd taxonomy-demo`, then `git checkout ui-integration-v2` (Priyanka's redesign, API 1.3.0; today's demo
+   UI is `ui-integration`, API 1.2.0).
 4. Download `serving_v1.sqlite` and `SHA256SUMS.txt` from the team's private Google Drive folder
    `taxonomy-share/demo-2026-12-11/`. Warning: the file holds masked quotes from job postings. Never put it in git.
 5. Run `mkdir data\serving`, then move both files into `data\serving\`.
@@ -40,10 +41,16 @@ Supabase and stops with "DB_BACKEND=supabase needs SUPABASE_DB_URL".
 
 1. Run `$env:DB_BACKEND = "sqlite"`.
 2. Start: `docker compose up -d`. The first time it builds (about 15 minutes). Later starts take about 30 s.
-3. Check: `docker compose logs api` shows `backend: sqlite`, and <http://localhost:8000/docs> shows version 1.2.0.
+3. Check: `docker compose logs api` shows `backend: sqlite`, and <http://localhost:8000/docs> shows version 1.3.0.
 4. Reset the sample data: `docker compose exec api python scripts/reset_demo.py`.
 5. Open <http://localhost:3000> (use `localhost`, not `127.0.0.1`). After a reset, also clear the browser data
    once: press F12, open Console, run `localStorage.clear()`, then reload.
+   Sign in (demo sign-in, not security: the password is checked in the browser, and each login opens the matching
+   API persona). Password `demo` for all:
+   - `maya@northbeam.io`: hiring manager (API persona `u-hm`)
+   - `ana@northbeam.io`: HR (`u-hr`)
+   - `amara.okafor@northbeam.io` (open to internal moves) and `hannah.brooks@northbeam.io` (not open): employees
+     (`u-emp`, read-only: posted roles only)
 6. Stop: `docker compose down`.
 
 **If Docker fails:** use Python 3.11 without Docker. See "Fallback if Docker fails" in
@@ -54,8 +61,8 @@ first there too.
 
 Do a reset (step 2.4) before you start.
 
-1. **Demo path (10 min):** follow the three roles in [docs/demo_runbook.md](docs/demo_runbook.md) section 2:
-   hiring manager, then employee, then admin. Each step says what you must see.
+1. **Demo path (10 min):** follow [docs/demo_runbook.md](docs/demo_runbook.md) section 2 in three browser windows
+   (hiring manager, HR, employee). Each step says what you must see. `python scripts/ui_e2e.py` runs the same path.
 2. **Try to break it (7 min).** On the hiring manager page, type each title as a new role:
    - `Chef` and `Registered Nurse`: "This title isn't covered yet. Choose the closest role from the full list." and
      all 13 roles.
@@ -66,13 +73,14 @@ Do a reset (step 2.4) before you start.
    - An empty title, a very long title (type to the 60-character limit), and a typo (`Data Scientsit`): a clear message or
      a sensible answer, never a blank page or a crash.
    - Refresh the page in the middle of a step: your work so far is still there, or the page says what to do.
-   - Switch personas in the middle of a flow (avatar top right → Sign out, pick another persona), then switch back.
+   - Switch people in the middle of a flow (avatar top right → Sign out, sign in as someone else), then switch back.
    - Restart the API while the page is open: `docker compose restart api`. Wait 30 s and continue.
 3. **Display checks (3 min), on every page you saw:**
-   - No percentages anywhere.
+   - No percentages on role, requirement and candidate pages (the HR dashboard keeps its sample percentages,
+     labelled "Sample data").
    - A reason under every skill.
-   - "(sample)" after every person's name, and "simulated" on the consent step.
-   - No person's name before that person gave consent (before consent you see "Candidate A", "Candidate B", ...).
+   - "Sample data" on every page that shows recognition, people or workforce numbers.
+   - Only people who turned on "Open to internal moves" are named (Hannah never is); others are counted only.
 
 ### 4. Report a problem
 
