@@ -148,7 +148,20 @@ def run(ui, api):
                 assert items.nth(i).locator(".reason").inner_text().strip(), "a skill without its reason"
             assert p.locator(f"#sec-needed_for_tasks .empty-note[data-empty='{EMPTY_GROUP}']").count() == 1
             s.no_percent(p)
-        s.step("Tick 3 task groups: four sections, a reason under every skill, the empty-group sentence", "hm", s3)
+            for _ in range(300):                                                # skill hint by keyboard (API 1.3.1):
+                p.keyboard.press("Tab")                                         # Tab until a skill name has focus
+                if p.evaluate("document.activeElement.matches('.has-hint')"):
+                    break
+            else:
+                raise AssertionError("no skill name with a hint is reachable by Tab")
+            sid = p.evaluate("document.activeElement.dataset.hint")
+            tip = p.locator(f"#hint-{sid}")
+            tip.wait_for(state="visible", timeout=3000)
+            assert 0 < len(tip.inner_text().split()) <= 15, "hint missing or longer than 15 words"
+            p.keyboard.press("Escape")
+            tip.wait_for(state="hidden", timeout=3000)
+        s.step("Tick 3 task groups: four sections, a reason under every skill, the empty-group sentence; "
+               "a skill hint opens by keyboard", "hm", s3)
 
         def s4(p):                                                          # Core/Optional, experience, kept
             for sk in DEMO_CORE:

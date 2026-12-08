@@ -6,19 +6,19 @@
   {
    "step": "1 reset the demo store",
    "ok": true,
-   "seconds": 2.8,
+   "seconds": 2.7,
    "detail": "store reset"
   },
   {
    "step": "2 start the API and warm up",
    "ok": true,
    "seconds": 12.2,
-   "detail": "API up in 12 s; warm-up 8.6 s; serving: sqlite; first match 0.04 s"
+   "detail": "API up in 12 s; warm-up 8.4 s; serving: sqlite; first match 0.03 s"
   },
   {
    "step": "3 the demo click path",
    "ok": true,
-   "seconds": 35.6,
+   "seconds": 35.1,
    "detail": "16 of 16 steps, 3 browser windows, 0 page errors"
   },
   {
@@ -41,7 +41,7 @@
   },
   {
    "step": 3,
-   "name": "Tick 3 task groups: four sections, a reason under every skill, the empty-group sentence",
+   "name": "Tick 3 task groups: four sections, a reason under every skill, the empty-group sentence; a skill hint opens by keyboard",
    "ok": true
   },
   {

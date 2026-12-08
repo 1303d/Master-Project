@@ -4,7 +4,7 @@
 API without the UI; use it only for the API-only fallback (section 3), on SQLite only (section 2c).
 
 **`ui-integration` (today's demo): use one browser on one laptop.** Hiring route, offer, experience and education are
-stored in the browser only there. **`ui-integration-v2`:** they are in the API (1.3.0); only applications, mail and
+stored in the browser only there. **`ui-integration-v2`:** they are in the API (1.3.1); only applications, mail and
 the employee's opt-in switch stay in the browser (section 2).
 
 **Backend: the demo runs on Supabase** (`DB_BACKEND=supabase`, the default): the shared team data, so it needs
@@ -45,7 +45,7 @@ Warning: run these commands in the repo folder (the one with `docker-compose.yml
    (about 10 s): the language model is then loaded, so the first title search is fast.
    Backup if that line is missing: before the audience arrives, sign in as Maya and search any title once (the
    first search loads the model, about 10 s).
-2. Check the API: open <http://localhost:8000/docs>. The page must list the endpoints and show version 1.3.0
+2. Check the API: open <http://localhost:8000/docs>. The page must list the endpoints and show version 1.3.1
    (`ui-integration-v2`; 1.2.0 on `ui-integration`).
    If not, read the log: `docker compose logs api`.
 3. **Before each rehearsal and before the real demo, reset the sample data** (the API can keep running).

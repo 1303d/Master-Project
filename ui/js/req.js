@@ -60,12 +60,22 @@ function shown(section) {
   }).map((x) => ({ ...x, user_note: (added.find((a) => a.skill_id === x.skill_id) || {}).user_note }));
 }
 
+// Skill hint: one line from the API (ESCO or the reviewed glossary); no hint -> plain name, nothing made up.
+// Shown on hover, keyboard focus (tabindex) and tap (click toggles .tip-open); Escape closes it.
+function nameWithHint(x) {
+  const chip = x.link_scope === 'all_roles' ? ' <small class="kind-chip">across roles</small>' : '';
+  if (!x.short_description) return `<span class="req-name">${esc(x.name)}${chip}</span>`;
+  const hid = 'hint-' + x.skill_id;
+  return `<span class="req-name has-hint" tabindex="0" data-hint="${x.skill_id}" aria-describedby="${hid}">${esc(x.name)}${chip}</span>` +
+    `<span class="tip hint-pop" role="tooltip" id="${hid}">${esc(x.short_description)}</span>`;
+}
+
 function skillRow(x, section) {
   const canRemove = !locked() && section !== 'company_standard';
   return `<div class="req-item" data-skill="${x.skill_id}">
     <div class="req-line">
       ${tagSelect('skill', x.skill_id, section)}
-      <span class="req-name">${esc(x.name)}${x.link_scope === 'all_roles' ? ' <small class="kind-chip">across roles</small>' : ''}</span>
+      ${nameWithHint(x)}
       <button type="button" class="btn-mini" data-why="${x.skill_id}">${openId === x.skill_id ? 'Hide' : 'Details'}</button>
       ${canRemove ? `<button type="button" class="btn-mini danger" data-remove="${x.skill_id}" data-sec="${section}">Remove</button>` : ''}
     </div>
@@ -208,6 +218,9 @@ board.addEventListener('change', (event) => {
 
 board.addEventListener('click', async (event) => {
   const t = event.target;
+  const h = t.closest && t.closest('[data-hint]');
+  board.querySelectorAll('.has-hint.tip-open').forEach((el) => { if (el !== h) el.classList.remove('tip-open'); });
+  if (h) h.classList.toggle('tip-open');
   if (t.dataset.why) {
     const id = t.dataset.why;
     openId = openId === id ? null : id;
@@ -215,7 +228,9 @@ board.addEventListener('click', async (event) => {
     if (openId && !whyText[id]) {
       try {
         const w = (await api('GET', '/skills/' + id + '/why?role=' + encodeURIComponent(role.roleId))).data;
-        whyText[id] = `<p>${esc(w.summary || '')}</p>` +
+        const src = w.description_source === 'esco' ? 'ESCO, European Commission (CC BY 4.0)' : 'project glossary';
+        whyText[id] = (w.description ? `<p class="hint-full">${esc(w.description)} <small class="muted-s">Source: ${src}.</small></p>` : '') +
+          `<p>${esc(w.summary || '')}</p>` +
           (w.quote && w.quote !== 'Pending' ? `<blockquote>“${esc(w.quote)}”</blockquote>` : '');
       } catch (e) {
         whyText[id] = '<p class="muted-s">No details for this skill.</p>';
@@ -327,3 +342,12 @@ if (!role) {
 } else {
   init();
 }
+
+board.addEventListener('keydown', (event) => {
+  if (event.key !== 'Escape') return;
+  board.querySelectorAll('.has-hint').forEach((el) => { el.classList.remove('tip-open'); el.classList.add('tip-hide'); });
+});
+board.addEventListener('focusout', (event) => {
+  const el = event.target.closest && event.target.closest('.has-hint');
+  if (el) el.classList.remove('tip-open', 'tip-hide');
+});

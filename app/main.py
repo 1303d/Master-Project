@@ -21,12 +21,12 @@ from pydantic import BaseModel, Field, field_validator
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "src")]
-from app import reasons, rules  # noqa: E402
+from app import hints, reasons, rules  # noqa: E402
 from app.repository import SQLiteRepository  # noqa: E402
 
 PENDING = "Pending"
 WARMUP_TITLE = "data engineer"   # fixed internal title for the startup warm-up (no user data)
-API_VERSION = "1.3.0"   # API contract version: docs/api/openapi_v1.json (tests/test_api_contract.py); bump on any change
+API_VERSION = "1.3.1"   # API contract version: docs/api/openapi_v1.json (tests/test_api_contract.py); bump on any change
 @asynccontextmanager
 async def lifespan(_app):
     """Load the read side once at startup (serving data is read-only per release); print where from and how long."""
@@ -133,7 +133,7 @@ def skill_item(r, skill_id, **extra):
     s = r.skills().loc[skill_id]
     topic = None if s.topic_id == "-1" else s.topic_id                 # label -1 is never a group
     return {"skill_id": skill_id, "name": s.skill_name, "esco_id": s.esco_id or None, "topic_id": topic,
-            "topic_membership": s.label, **{k: val(v) for k, v in extra.items()}}
+            "topic_membership": s.label, **hints.hint(skill_id), **{k: val(v) for k, v in extra.items()}}
 
 
 # ---------------------------------------------------------------- endpoints
@@ -342,7 +342,7 @@ def skill_why(skill_id: str, role: str | None = None, r: SQLiteRepository = Depe
         found = sum(int(d[d.skill_id == skill_id].n_found.sum()) for (g, s), d in r._rss.items() if s == "all")
         of, groups = int(r.settings()["open_postings"]), []
     q = r.evidence(skill_id, rg or "all")
-    return env(r, {**skill_item(r, skill_id), "role_id": role, "found_in": found, "of_postings": of,
+    return env(r, {**skill_item(r, skill_id), "description": hints.full_description(skill_id), "role_id": role, "found_in": found, "of_postings": of,
                    "summary": f"found in {found} of {of} postings", "quote": q or PENDING,
                    "linked_iwa_groups": groups})
 

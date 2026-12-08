@@ -1,7 +1,13 @@
 # Frontend API guide (demo, Friday 2026-12-11)
 
-For: the React frontend. API contract **v1.3.0** (`docs/api/openapi_v1.json`; live docs at `/docs`).
+For: the React frontend. API contract **v1.3.1** (`docs/api/openapi_v1.json`; live docs at `/docs`).
 
+> **Changed in 1.3.1** (additive): every skill item (`/requirements/suggest`, `/skills`, `/skills/{id}/why`) has
+> `short_description` (one line, at most 15 words; `null` = no hint, show nothing) and `description_source`
+> (`esco`, `glossary` or `null`). `/skills/{id}/why` also has `description` (the full ESCO text, else the glossary
+> line). Source: `config/skill_glossary.yaml` (entries "needs review" until approved). Show the hint as a tooltip
+> on hover, keyboard focus and tap; ESCO text needs the credit "ESCO, European Commission, CC BY 4.0".
+>
 > **Changed in 1.3.0** (for Priyanka's UI v2, `docs/ui_v2_plan.md` part B; additive, 1.2.x requests still work):
 > - **Statuses:** two new ones, `Changes requested` and `Posted internally`. New moves (`POST …/transitions`):
 >   HR `With HR → Changes requested` (note required); HM `Changes requested → With HR`; HM **Recall**
