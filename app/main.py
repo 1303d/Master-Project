@@ -32,8 +32,9 @@ async def lifespan(_app):
     import time
     from app import state
     t = time.perf_counter()
-    repo()
-    print(f"serving data loaded from {state.backend()} in {time.perf_counter() - t:.1f} s", flush=True)
+    src = getattr(repo(), "source", None) or ("Supabase (full load, SERVING_FULL_LOAD=1)"
+                                              if state.backend() == "supabase" else "sqlite")
+    print(f"serving data loaded from {src} in {time.perf_counter() - t:.1f} s", flush=True)
     yield
     if state.backend() == "supabase":
         from app import pg
@@ -43,6 +44,16 @@ async def lifespan(_app):
 app = FastAPI(title="Taxonomy serving API", version=API_VERSION, lifespan=lifespan,
               description="Read side (taxonomy facts and statistics) and write side (demo app state, sample data). "
                           "Guide: docs/frontend_api_guide.md")
+
+
+@app.middleware("http")
+async def data_backend_header(request, call_next):
+    """Header X-Data-Backend: sqlite | supabase on every answer, so test and load scripts can refuse to run against
+    Supabase without --allow-supabase-egress (scripts/egress_guard.py). A header: not part of the OpenAPI contract."""
+    from app import state
+    resp = await call_next(request)
+    resp.headers["X-Data-Backend"] = state.backend()
+    return resp
 
 
 def cors_origins() -> list[str]:
@@ -60,11 +71,12 @@ if cors_origins():
 
 @lru_cache(maxsize=1)
 def repo() -> SQLiteRepository:
-    """The read side, loaded once (DB_BACKEND: supabase = schema serving in Supabase, sqlite = the local file)."""
+    """The read side, loaded once. sqlite: the local file. supabase: the same local release file, checked against the
+    one-row serving.release in Supabase (no full download; app/repository.py cached_supabase_repository)."""
     from app import state
     if state.backend() == "supabase":
-        from app.repository import SupabaseRepository
-        return SupabaseRepository()
+        from app.repository import cached_supabase_repository
+        return cached_supabase_repository()
     return SQLiteRepository()
 
 

@@ -9,12 +9,13 @@ unset ANTHROPIC_API_KEY
 if [ "$#" -gt 0 ]; then exec "$@"; fi
 DB_BACKEND="${DB_BACKEND:-supabase}"
 export DB_BACKEND
-if [ "$DB_BACKEND" = "sqlite" ]; then
-  if [ ! -f "$SERVING_DB" ]; then
-    echo "STOP: $SERVING_DB not found. Put serving_v1.sqlite in data/serving/ of the repo folder (docs/demo_runbook.md, step 0)." >&2
-    exit 1
-  fi
-elif [ -z "$SUPABASE_DB_URL" ]; then
+# Both backends serve from the local release file (supabase: checked against the one-row serving.release, no full
+# download: Supabase egress). SERVING_FULL_LOAD=1 is the explicit, costly exception (~97 MB per start).
+if [ ! -f "$SERVING_DB" ] && [ "$SERVING_FULL_LOAD" != "1" ]; then
+  echo "STOP: $SERVING_DB not found. Put serving_v1.sqlite in data/serving/ of the repo folder (docs/demo_runbook.md, step 0)." >&2
+  exit 1
+fi
+if [ "$DB_BACKEND" != "sqlite" ] && [ -z "$SUPABASE_DB_URL" ]; then
   echo "STOP: DB_BACKEND=supabase needs SUPABASE_DB_URL (python scripts/make_app_env.py on the demo laptop)." >&2
   echo "      For local testing without keys: set DB_BACKEND=sqlite, then docker compose up -d (README)." >&2
   exit 1
