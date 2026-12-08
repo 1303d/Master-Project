@@ -1,7 +1,7 @@
 # Demo runbook (Friday 2026-12-11)
 
 **Demo with the UI: check out the branch `ui-integration`** (step 0.1). The tag `demo-2026-12-11` holds the tested
-API without the UI; use it only for the API-only fallback (section 3).
+API without the UI; use it only for the API-only fallback (section 3), on SQLite only (section 2c).
 
 **`ui-integration` (today's demo): use one browser on one laptop.** Hiring route, offer, experience and education are
 stored in the browser only there. **`ui-integration-v2`:** they are in the API (1.3.0); only applications, mail and
@@ -237,6 +237,9 @@ Deleting data does not reduce egress.
   `check_sample_evidence.py`, `backup_supabase.py`, `load_supabase.py`, `load_supabase_v2.py`,
   `check_serving_release.py` (and `ui_auth_e2e.py --backend supabase` on `auth-approval`). Scripts that drive a
   running API ask it first: every answer has the header `X-Data-Backend`.
+- **The tag `demo-2026-12-11` is SQLite-only.** It predates this fix: on `DB_BACKEND=supabase` it downloads all
+  serving tables (~97 MB) at every start, and its scripts have no guard. Never run it with
+  `DB_BACKEND=supabase`: set `$env:DB_BACKEND = "sqlite"` before starting it (section 1b), every time.
 - SQLite test runs make zero Supabase connections (the database URL is not loaded; a test checks it).
 - Use `DB_BACKEND=sqlite` for all development and testing. Supabase only for: the release check, the demo
   rehearsal and the demo, each with the team's OK.
