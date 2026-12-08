@@ -2,6 +2,7 @@
 (scripts/fake_supabase_auth.py), a fresh app-state store with the demo accounts, and the API on --api-port in
 AUTH_MODE=supabase. Nothing goes to Supabase Auth and no e-mail is sent (links come from the fake server's outbox).
 
+Part 3: the hard-case UI part (scripts/hard_cases.py run_ui) signed in as the Maya demo account.
 Part 1, access (12 steps): sign-up with the privacy notice, confirm, the waiting page (no data, no menus), a pending
 user calling the API directly, admin-only rules, approve / revoke / delete, forgot and reset password, employees see
 posted roles only. Part 2: the 3-browser demo story (scripts/ui_e2e.py, 16 steps) with the demo accounts.
@@ -9,7 +10,7 @@ posted roles only. Part 2: the 3-browser demo story (scripts/ui_e2e.py, 16 steps
   python scripts/ui_auth_e2e.py [--backend sqlite|supabase] [--ui http://localhost:3000] [--api-port 8000]
 --backend supabase uses APP_STATE_SCHEMA (default app_state_auth, never app_state or app_state_v2): it is reset with
 scripts/reset_demo.py's reset (drop, the migration runner, the seed). Back up first (scripts/backup_supabase.py). Needs the UI served on --ui. Free; no paid calls.
-Writes reports/integration/ui_auth_e2e_results.json (no e-mail addresses, no posting text) and screenshots to
+Writes reports/integration/ui_auth_e2e_results_<backend>.json (no e-mail addresses, no posting text) and screenshots to
 reports/integration/ui_auth_e2e/ (local only, gitignored).
 """
 from __future__ import annotations
@@ -28,7 +29,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "src"), str(ROOT / "scripts")]
 SHOTS = ROOT / "reports/integration/ui_auth_e2e"
-RESULTS = ROOT / "reports/integration/ui_auth_e2e_results.json"
+RESULTS = ROOT / "reports/integration"                # ui_auth_e2e_results_<backend>.json
 EMAIL = re.compile(r"[\w.+-]+@[\w-]+\.[\w.-]+")
 NEWBIE = "newcomer@example.com"
 PASSWORD = "Demo-" + os.urandom(6).hex()          # this run only: never printed, never stored
@@ -287,16 +288,24 @@ def main() -> int:
             browser.close()
         print("-- part 2: the 3-browser demo story with the demo accounts")
         part2 = ui_e2e.run(a.ui, api, PASSWORD)
+        print("-- part 3: hard-case UI part (scripts/hard_cases.py) as maya@example.com")
+        import hard_cases
+        import yaml
+        part3 = hard_cases.run_ui(yaml.safe_load(hard_cases.CASES.read_text(encoding="utf-8")), a.ui, api,
+                                  ("maya@example.com", PASSWORD))
+        hard = hard_cases.summary(part3)
+        print("hard cases UI:", hard)
     finally:
         proc.terminate()
         proc.wait(timeout=30)
         log.close()
         srv.shutdown()
     leaks = len(EMAIL.findall((tmp / "api.log").read_text(encoding="utf-8")))
-    out = {"backend": a.backend, "access": part1, "demo_story": part2, "emails_in_api_log": leaks}
+    out = {"backend": a.backend, "access": part1, "demo_story": part2, "hard_cases_ui": hard,
+           "hard_cases_ui_page_errors": len(part3[-1]["errors"]), "emails_in_api_log": leaks}
     text = json.dumps(out, indent=1, ensure_ascii=False)
     assert not EMAIL.search(text.replace("@example.com", "")), "an e-mail address in the results"
-    RESULTS.write_text(text + "\n", encoding="utf-8")
+    (RESULTS / f"ui_auth_e2e_results_{a.backend}.json").write_text(text + "\n", encoding="utf-8")
     steps = [r for r in part1 + part2 if "step" in r]
     errs = part1[-1]["page_errors"] + part2[-1]["page_errors"]
     print(f"{sum(r['ok'] for r in steps)} of {len(steps)} steps passed; page errors: {len(errs)}; "

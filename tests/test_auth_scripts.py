@@ -86,3 +86,14 @@ def test_cleanup_script(store, capsys):
     assert cleanup_pending.main(["--dry-run"]) == 0 and "1 pending" in capsys.readouterr().out
     assert cleanup_pending.main([]) == 0 and "Deleted 1" in capsys.readouterr().out
     assert store.execute("select 1 from user_access where auth_user_id = ?", (old,)).fetchone() is None
+
+
+def test_the_api_never_gets_the_service_role_key():
+    import make_app_env
+    assert "SUPABASE_SERVICE_ROLE_KEY" not in make_app_env.AUTH_VARS
+    for f in list((ROOT / "app").glob("*.py")) + [ROOT / "docker-compose.yml", ROOT / "Dockerfile",
+                                                   ROOT / "scripts/docker_entrypoint.sh"]:
+        if f.exists():
+            assert "SERVICE_ROLE" not in f.read_text(encoding="utf-8"), f.name
+    from app import auth
+    assert auth.PUBLIC_VARS == ("SUPABASE_URL", "SUPABASE_ANON_KEY")
