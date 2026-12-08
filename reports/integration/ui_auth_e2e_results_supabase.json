@@ -234,5 +234,12 @@
    "page_errors": []
   }
  ],
+ "hard_cases_ui": {
+  "in_scope": "19 / 22",
+  "ambiguous": "8 / 8",
+  "out_of_scope": "10 / 10",
+  "messy": "11 / 11"
+ },
+ "hard_cases_ui_page_errors": 0,
  "emails_in_api_log": 0
 }
