@@ -41,7 +41,10 @@ Warning: run these commands in the repo folder (the one with `docker-compose.yml
 
 1. Start: `docker compose up -d`. Wait about 35 s (Supabase: the API loads the serving data from Oregon at start, about
    11 s). This one command starts the API and the UI. Check the backend: `docker compose logs api` shows
-   `backend: supabase` (or `backend: sqlite` in the fallback).
+   `backend: supabase` (or `backend: sqlite` in the fallback). Wait for the line `warm-up title match done in ...`
+   (about 10 s): the language model is then loaded, so the first title search is fast.
+   Backup if that line is missing: before the audience arrives, sign in as Maya and search any title once (the
+   first search loads the model, about 10 s).
 2. Check the API: open <http://localhost:8000/docs>. The page must list the endpoints and show version 1.3.0
    (`ui-integration-v2`; 1.2.0 on `ui-integration`).
    If not, read the log: `docker compose logs api`.

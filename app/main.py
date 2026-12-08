@@ -25,6 +25,7 @@ from app import reasons, rules  # noqa: E402
 from app.repository import SQLiteRepository  # noqa: E402
 
 PENDING = "Pending"
+WARMUP_TITLE = "data engineer"   # fixed internal title for the startup warm-up (no user data)
 API_VERSION = "1.3.0"   # API contract version: docs/api/openapi_v1.json (tests/test_api_contract.py); bump on any change
 @asynccontextmanager
 async def lifespan(_app):
@@ -34,6 +35,9 @@ async def lifespan(_app):
     t = time.perf_counter()
     repo()
     print(f"serving data loaded from {state.backend()} in {time.perf_counter() - t:.1f} s", flush=True)
+    t = time.perf_counter()                 # warm-up: load the language model now, not on the first user's search
+    roles_match(TitleIn(title=WARMUP_TITLE), repo())
+    print(f"warm-up title match done in {time.perf_counter() - t:.1f} s", flush=True)
     yield
     if state.backend() == "supabase":
         from app import pg
