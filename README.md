@@ -53,6 +53,15 @@ Supabase and stops with "DB_BACKEND=supabase needs SUPABASE_DB_URL".
      (`u-emp`, read-only: posted roles only)
 6. Stop: `docker compose down`.
 
+**Sign-in modes** (branch `auth-approval`, API 1.4.0). The API picks one at startup with `AUTH_MODE`:
+- `personas` (default): the demo sign-in above.
+- `supabase`: real accounts. Create one on "Create an account" (sign-in page), confirm the e-mail, then wait until
+  an admin approves you; until then you see only a waiting page, and the API answers 403 `access_pending`. "Forgot
+  password?" sends a reset link. Demo accounts on example.com (`maya@`, `ana@`, `amara@`, `hannah@`, `admin@`) are
+  made by `scripts/create_demo_accounts.py`. We store only your e-mail (in Supabase Auth) and your access status;
+  pending accounts are deleted after 14 days; ask the admin to delete yours. Setup, approving users and switching
+  back: [docs/demo_runbook.md](docs/demo_runbook.md) section 2b.
+
 **If Docker fails:** use Python 3.11 without Docker. See "Fallback if Docker fails" in
 [docs/demo_runbook.md](docs/demo_runbook.md) section 1 (`scripts\run_demo.ps1`). Set `$env:DB_BACKEND = "sqlite"`
 first there too.

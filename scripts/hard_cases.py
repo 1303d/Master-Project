@@ -134,12 +134,12 @@ def run_api(cases, base, log):
 NOT_COVERED = re.compile(r"not covered|isn.t covered", re.I)   # "not covered" message (the API 1.2.0 sentence)
 
 
-def run_ui(cases, ui, api):
+def run_ui(cases, ui, api, account=None):
+    """account = (email, password): AUTH_MODE=supabase, sign in with that demo account (scripts/ui_auth_e2e.py)."""
     from playwright.sync_api import sync_playwright
     SHOTS.mkdir(parents=True, exist_ok=True)
     for f in SHOTS.glob("*.png"):
         f.unlink()
-    roles = {r["role_id"]: r["role_group"] for r in requests.get(api + "/roles", timeout=TIMEOUT).json()["data"]}
     out = []
     with sync_playwright() as pw:
         b = pw.chromium.launch()
@@ -149,10 +149,12 @@ def run_ui(cases, ui, api):
         errors = []
         p.on("pageerror", lambda e: errors.append(str(e)))
         p.goto(ui + "/signin.html")                         # UI v2: her sign-in form (Maya = API persona u-hm)
-        p.fill("#email", "maya@northbeam.io")
-        p.fill("#password", "demo")
+        p.fill("#email", account[0] if account else "maya@northbeam.io")
+        p.fill("#password", account[1] if account else "demo")
         p.click("#signin-form button[type=submit]")
         p.wait_for_url(re.compile(r"hm\.html"))
+        p.wait_for_load_state("networkidle")
+        roles = {r["role_id"]: r["role_group"] for r in p.evaluate("api('GET', '/roles').then((r) => r.data)")}
 
         def create(case_id, title, pick=()):
             """UI 1.2.0: a title search shows a picker (never a draft by itself). pick = role_ids the case expects:

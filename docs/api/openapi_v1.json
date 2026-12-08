@@ -66,6 +66,38 @@
     "title": "DetailsIn",
     "type": "object"
    },
+   "GrantIn": {
+    "additionalProperties": false,
+    "properties": {
+     "person_id": {
+      "anyOf": [
+       {
+        "maxLength": 20,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "her sample person (employees only)",
+      "title": "Person Id"
+     },
+     "role": {
+      "enum": [
+       "hiring_manager",
+       "hr",
+       "employee"
+      ],
+      "title": "Role",
+      "type": "string"
+     }
+    },
+    "required": [
+     "role"
+    ],
+    "title": "GrantIn",
+    "type": "object"
+   },
    "HTTPValidationError": {
     "properties": {
      "detail": {
@@ -587,10 +619,277 @@
  "info": {
   "description": "Read side (taxonomy facts and statistics) and write side (demo app state, sample data). Guide: docs/frontend_api_guide.md",
   "title": "Taxonomy serving API",
-  "version": "1.3.0"
+  "version": "1.4.0"
  },
  "openapi": "3.1.0",
  "paths": {
+  "/admin/users": {
+   "get": {
+    "operationId": "list_users_admin_users_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "status",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "enum": [
+          "pending",
+          "approved",
+          "revoked"
+         ],
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Status"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "List Users",
+    "tags": [
+     "admin"
+    ]
+   }
+  },
+  "/admin/users/{auth_user_id}": {
+   "delete": {
+    "description": "Delete completely: the access row and the Supabase Auth user. The internal user row (role label only, no\npersonal data) stays when it owns requisitions; its roles are removed so it can never act again.",
+    "operationId": "delete_user_admin_users__auth_user_id__delete",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "auth_user_id",
+      "required": true,
+      "schema": {
+       "title": "Auth User Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Delete User",
+    "tags": [
+     "admin"
+    ]
+   }
+  },
+  "/admin/users/{auth_user_id}/approve": {
+   "post": {
+    "operationId": "approve_admin_users__auth_user_id__approve_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "auth_user_id",
+      "required": true,
+      "schema": {
+       "title": "Auth User Id",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/GrantIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Approve",
+    "tags": [
+     "admin"
+    ]
+   }
+  },
+  "/admin/users/{auth_user_id}/revoke": {
+   "post": {
+    "operationId": "revoke_admin_users__auth_user_id__revoke_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "auth_user_id",
+      "required": true,
+      "schema": {
+       "title": "Auth User Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Revoke",
+    "tags": [
+     "admin"
+    ]
+   }
+  },
+  "/admin/users/{auth_user_id}/role": {
+   "post": {
+    "operationId": "change_role_admin_users__auth_user_id__role_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "auth_user_id",
+      "required": true,
+      "schema": {
+       "title": "Auth User Id",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/GrantIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Change Role",
+    "tags": [
+     "admin"
+    ]
+   }
+  },
+  "/auth/config": {
+   "get": {
+    "description": "Public sign-in settings for the browser (mode; in supabase mode the project URL, the anon key and where the\nconfirmation and reset links land). Open in every mode: it holds nothing secret.",
+    "operationId": "auth_config_auth_config_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Auth Config"
+   }
+  },
+  "/auth/me": {
+   "get": {
+    "description": "Who am I (open path). supabase mode: verifies the token, makes the access row 'pending' on the first sign-in,\nand returns the caller's own access status. Never product data.",
+    "operationId": "auth_me_auth_me_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Auth Me"
+   }
+  },
   "/candidates": {
    "get": {
     "operationId": "candidates_candidates_get",
@@ -701,6 +1000,23 @@
      }
     },
     "summary": "Engagement"
+   }
+  },
+  "/health": {
+   "get": {
+    "description": "Liveness only: no data, open in every mode.",
+    "operationId": "health_health_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Health"
    }
   },
   "/intro-requests": {

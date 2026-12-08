@@ -113,6 +113,7 @@ data/app_state/
 # UI e2e screenshots: role pages show real task wordings (local only)
 reports/integration/ui_e2e/
 reports/integration/hard_cases_ui/
+reports/integration/ui_auth_e2e/
 
 # Supabase backups (full table exports incl. posting text): never commit
 data/supabase_backup_*/

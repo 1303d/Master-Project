@@ -63,7 +63,9 @@
   
     document.getElementById('signout').addEventListener('click', () => {
       localStorage.removeItem('rs_user');
-      const out = typeof api === 'function' ? api('DELETE', '/session').catch(() => null) : Promise.resolve();
+      const account = typeof AUTH_CFG !== 'undefined' && AUTH_CFG && AUTH_CFG.mode === 'supabase';
+      const out = account ? sbSignOut()                       // AUTH_MODE=supabase: end the Supabase session
+        : typeof api === 'function' ? api('DELETE', '/session').catch(() => null) : Promise.resolve();
       out.then(() => { window.location.href = 'signin.html'; });   // ends the API session too
     });
   })();

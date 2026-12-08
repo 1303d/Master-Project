@@ -13,8 +13,9 @@ sys.path[:0] = [{root!r}, {src!r}]
 from fastapi.testclient import TestClient
 from app.main import app
 c = TestClient(app)
-assert c.get("/roles").status_code == 200
-assert c.post("/roles/match", json={{"title": "Data Scientist"}}).status_code == 200
+ok = 401 if os.getenv("AUTH_MODE") == "supabase" else 200     # supabase: the sign-in gate answers (no token here)
+assert c.get("/roles").status_code == ok
+assert c.post("/roles/match", json={{"title": "Data Scientist"}}).status_code == ok
 assert "ANTHROPIC_API_KEY" not in os.environ, "the app loaded the paid key"
 print("ok")
 """

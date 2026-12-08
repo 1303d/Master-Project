@@ -3,44 +3,56 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Simulated consent · Rolesmith</title>
-  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <title>Access · Rolesmith</title>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/light.css">
+  <link rel="stylesheet" href="css/theme.css">
 </head>
-<body>
+<body class="light">
   <header class="top">
     <a class="brand" href="index.html">
       <svg width="32" height="42" viewBox="8 2 66 90" fill="none" role="img" aria-label="Rolesmith home">
-        <defs>
-          <linearGradient id="rsg" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#1C4E79"/>
-            <stop offset="45%" stop-color="#2B6CA3"/>
-            <stop offset="100%" stop-color="#E07A1F"/>
-          </linearGradient>
-        </defs>
-        <g stroke="url(#rsg)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+        <g stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
           <path d="M14 84V8"/>
           <path d="M14 8h24a18 18 0 0 1 0 36H14"/>
           <path d="M32 44l19 32"/>
         </g>
-        <path d="M61 68c1.4 7.3 3.1 9 10.5 10.5-7.3 1.4-9 3.1-10.5 10.5-1.4-7.3-3.1-9-10.5-10.5 7.3-1.4 9-3.1 10.5-10.5z" fill="#F5C04A"/>
-      </svg>
+        <path d="M61 68c1.4 7.3 3.1 9 10.5 10.5-7.3 1.4-9 3.1-10.5 10.5-1.4-7.3-3.1-9-10.5-10.5 7.3-1.4 9-3.1 10.5-10.5z" class="logo-star"/>
+      </svg><span class="brand-name">Rolesmith</span>
     </a>
     <div class="who" id="who"></div>
   </header>
   <main class="page" id="board">
-    <span class="step-tag">Demo admin <span class="sample-chip">simulated</span></span>
-    <h1>Simulated employee consent</h1>
-    <p class="lock-msg">This screen <b>simulates the employee</b>. In the real product, the employee answers an intro
-      request in their own app. Here the Demo Admin answers for a sample person.</p>
-    <section class="panel-box">
-      <h2 class="sec-label">Intro requests waiting for an answer</h2>
-      <div id="pending"></div>
-      <p class="form-msg ok" id="done-msg"></p>
+    <h1>Access</h1>
+    <p class="lock-msg" id="personas-note" hidden>Access approval exists only when the API runs with
+      <code>AUTH_MODE=supabase</code>. In the persona demo, use <a href="consent.html">Simulated consent</a>.</p>
+
+    <section class="panel-box" id="pending-box" hidden>
+      <h2 class="sec-label">Waiting for approval <small id="pending-count"></small></h2>
+      <p class="muted-s">New accounts wait here. Accounts not approved within <span id="pending-days">14</span> days are
+        deleted automatically. Give each account one role; an employee also needs their sample person.</p>
+      <table class="table flat access-table">
+        <thead><tr><th>Email</th><th>Signed up</th><th>Role</th><th>Person (employees)</th><th></th></tr></thead>
+        <tbody id="pending-body"></tbody>
+      </table>
     </section>
+
+    <section class="panel-box" id="users-box" hidden>
+      <h2 class="sec-label">Accounts</h2>
+      <table class="table flat access-table">
+        <thead><tr><th>Email</th><th>Status</th><th>Role</th><th>Person (employees)</th><th></th></tr></thead>
+        <tbody id="users-body"></tbody>
+      </table>
+      <p class="muted-s">The admin account is not listed for changes: it is made once with
+        <code>scripts/create_first_admin.py</code>. "Delete" removes the access row and the sign-in account.</p>
+    </section>
+    <p class="form-msg ok" id="done-msg" role="status"></p>
   </main>
+
   <script src="js/data.js"></script>
+  <script src="js/evidence-data.js"></script>
   <script src="js/api.js"></script>
-  <script>boot(['js/store.js', 'js/session.js', 'js/usermenu.js', 'js/admin.js']);</script>
+  <script>boot(['js/store.js', 'js/session.js', 'js/usermenu.js', 'js/admin.js'], { admin: true });</script>
 </body>
 </html>

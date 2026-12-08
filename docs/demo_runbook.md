@@ -7,6 +7,9 @@ API without the UI; use it only for the API-only fallback (section 3).
 stored in the browser only there. **`ui-integration-v2`:** they are in the API (1.3.0); only applications, mail and
 the employee's opt-in switch stay in the browser (section 2).
 
+**`auth-approval` (API 1.4.0):** real accounts with admin approval, `AUTH_MODE=supabase` (section 2b). Personas stay
+the default; use it in the demo only if all checks are green by Dec 10, 12:00.
+
 **Backend: the demo runs on Supabase** (`DB_BACKEND=supabase`, the default): the shared team data, so it needs
 internet. **If the internet is down, switch to SQLite** (section 1b): the same demo, local data, no network.
 Only the demo runner resets the shared Supabase data, with `--confirm-shared`. Teammates test on SQLite (README).
@@ -148,6 +151,74 @@ stable than our bar (shown-group stability 0.68 against 0.70), while the full se
 `python scripts/ui_e2e.py` runs steps 1-13 (16 checks) in three browser windows; steps 12-13 run in the HM window.
 
 
+## 2b. Real sign-in with access approval (branch `auth-approval`, `AUTH_MODE=supabase`)
+
+**Freeze rule:** this goes into the demo only if every check is green by **Dec 10, 12:00**. Otherwise the demo runs
+personas (section 2), which stays the default. API 1.4.0; its own Supabase schema `app_state_auth` (never the shared
+`app_state`).
+
+**What changes.** People sign in with a real account (Supabase Auth, e-mail confirmed). New accounts wait for an
+admin. A pending or revoked account sees one page: "Your account is waiting for access. Contact your admin to use
+Rolesmith." Every API endpoint except `/health`, `/auth/me` and `/auth/config` needs an approved account, the market
+endpoints too. Role rules stay (the employee sees posted roles only).
+
+**One-time setup (demo laptop).**
+
+1. Supabase dashboard → Authentication → URL Configuration: Site URL `http://localhost:3000`; Redirect URLs
+   `http://localhost:3000/auth-confirmed.html` and `http://localhost:3000/reset-password.html`. (Netlify later: add
+   its URLs there, and set `AUTH_SITE_URL`.)
+2. Authentication → Providers → Email: keep it on, with "Confirm email" on.
+3. Secrets file (`%USERPROFILE%\secrets\taxonomy.env`, never in the repo): `SUPABASE_URL`, `SUPABASE_ANON_KEY`,
+   `SUPABASE_SERVICE_ROLE_KEY` (scripts only; the API never gets it) and `DEMO_ACCOUNT_PASSWORD`.
+4. Back up first: `python scripts/backup_supabase.py --schemas app_state app_state_v2 --out data\supabase_backup_<date>`
+   (it must end with "all_match: True").
+5. Make the schema with the migration runner only: `$env:APP_STATE_SCHEMA = "app_state_auth"; python scripts/reset_demo.py --confirm-shared`
+   (drops and rebuilds `app_state_auth` only: migrations 0001-0008, then the sample data).
+6. `python scripts/make_app_env.py` (adds the Auth URL and the anon key to the API's own file; never the service key).
+7. Demo accounts: `python scripts/create_demo_accounts.py`. It makes `maya@example.com` (hiring manager),
+   `ana@example.com` (HR), `amara@example.com` (employee, p1), `hannah@example.com` (employee, p7) and
+   `admin@example.com` (admin), confirmed and approved. No e-mail is sent. The password is `DEMO_ACCOUNT_PASSWORD`;
+   it is never printed. Run it again after step 5 (a reset empties the access table, not the Auth accounts).
+8. Optional, live forgot-password demo: `python scripts/create_demo_accounts.py --extra-email <your real address>`
+   (hiring manager by default). Only this account ever gets e-mail, and only when you ask for a reset link.
+
+**First admin (outside the demo accounts).** Sign up on `signup.html`, confirm the e-mail, then run
+`python scripts/create_first_admin.py --email <address>` once. It refuses when an admin exists. There is no other way
+to make an admin; the admin page never grants the admin role.
+
+**Start.** `$env:AUTH_MODE = "supabase"; docker compose up -d` (Python fallback: set the same variable before
+`run_demo.ps1`). `docker compose logs api` shows the warm-up line. Open <http://localhost:3000/signin.html>: it shows
+"Forgot password?" and "Create an account".
+
+**Approving users.** Sign in as `admin@example.com`: the Access page opens. "Waiting for approval" lists new
+accounts with their e-mail (read from Supabase Auth, not stored by us). Choose a role; an employee also needs their
+sample person (p1-p10). Click Approve. Under "Accounts": change a role (Save role), Revoke, or Delete (removes the
+access row and the sign-in account). Pending accounts not approved within 14 days are deleted by the nightly job.
+
+**3-browser demo with real logins.** Same click path as section 2, but sign in with `maya@example.com` (window 1),
+`ana@example.com` (window 2) and `amara@example.com` (window 3), password `DEMO_ACCOUNT_PASSWORD`. Then show the
+access story: a new sign-up in a private window lands on the waiting page; approve it on the Access page; reload.
+`python scripts/ui_auth_e2e.py` runs all of this locally against a fake Auth server (12 access steps, the 16-step
+story, the hard-case UI part); `--backend supabase` uses `app_state_auth` (back up first).
+
+**Live forgot-password.** On `forgot.html`, enter the extra account's address. Open the mail, click the link, set a
+new password on `reset-password.html`, sign in. Supabase's built-in mailer sends only a few mails per hour.
+
+**Nightly cleanup.** `python scripts/cleanup_pending.py` (try `--dry-run` first). Windows Task Scheduler, daily:
+`schtasks /Create /SC DAILY /ST 02:00 /TN RolesmithCleanup /TR "<python.exe> C:\master-integration\scripts\cleanup_pending.py"`
+(the task needs `DB_BACKEND=supabase` and `APP_STATE_SCHEMA=app_state_auth` in the user's environment).
+
+**Switch back to personas.** `$env:AUTH_MODE = "personas"; docker compose up -d` (or close the window that set it:
+personas is the default). Nothing else changes: the persona sign-in and section 2 work as before. The accounts stay
+in Supabase Auth, unused.
+
+| symptom (`AUTH_MODE=supabase`) | fix |
+|---|---|
+| Sign-in says "Confirm your email first" | Open the confirmation link in the mail. Demo accounts are confirmed already: run step 7 again. |
+| Everyone lands on the waiting page after a reset | The reset emptied the access table: run `create_demo_accounts.py` again. |
+| "Sign in again (…)" / 401 bad_token | The session expired or belongs to another project: sign out and in. |
+| No confirmation or reset mail | The built-in mailer's hourly limit: wait, or use the demo accounts (no mail needed). |
+
 ## 3. If something fails
 
 | symptom | fix |
@@ -160,7 +231,7 @@ stable than our bar (shown-group stability 0.68 against 0.70), while the full se
 | `docker compose` says it cannot connect / "error during connect" | Docker Desktop is not running: start it, wait for "running", try again. |
 | The UI says "Cannot reach the API" | `docker compose ps` must show `api` and `ui` running; open <http://localhost:8000/docs>. |
 | UI shows old route, offer or roles after a reset | Clear the browser data: F12 → Console → `localStorage.clear()`, reload. |
-| A screen shows 401 / "not signed in" | Pick the persona again. Sessions survive `docker compose restart` and a `run_demo.ps1` restart. |
+| A screen shows 401 / "not signed in" | `AUTH_MODE=supabase`: see section 2b. Personas: pick the persona again. Sessions survive `docker compose restart` and a `run_demo.ps1` restart. |
 | Old drafts, no company standard list, or odd data | The demo store is stale: `docker compose exec api python scripts/reset_demo.py` (Supabase: add `--confirm-shared`, demo runner only; fallback: `reset_demo.ps1`), then sign in again. |
 | Browser console shows a CORS error | Open the frontend on `localhost`, not `127.0.0.1`. If its port is not 5173 or 3000: `$env:CORS_ORIGINS = "http://localhost:<port>"; docker compose up -d` (it recreates the container; the data stays). A Vite proxy avoids CORS. |
 | `/docs` does not open | `docker compose logs api` shows the error. Fallback: "Python 3.11 not found": set `$env:TAXONOMY_PYTHON` to `python.exe`. |
