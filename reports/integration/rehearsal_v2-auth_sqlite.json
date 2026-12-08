@@ -6,25 +6,25 @@
   {
    "step": "1 reset the demo store",
    "ok": true,
-   "seconds": 14.4,
+   "seconds": 14.2,
    "detail": "store reset, demo accounts approved"
   },
   {
    "step": "2 start the API and warm up",
    "ok": true,
    "seconds": 12.1,
-   "detail": "API up in 12 s; warm-up 9.0 s; serving: sqlite"
+   "detail": "API up in 12 s; warm-up 8.7 s; serving: sqlite"
   },
   {
-   "step": "3 the 3-browser click path",
+   "step": "3 the demo click path",
    "ok": true,
-   "seconds": 37.3,
+   "seconds": 37.6,
    "detail": "16 of 16 steps, 3 browser windows, 0 page errors"
   },
   {
    "step": "4 final reset (clean store for the demo)",
    "ok": true,
-   "seconds": 34.5,
+   "seconds": 34.6,
    "detail": "store reset, demo accounts approved"
   }
  ],

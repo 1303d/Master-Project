@@ -245,6 +245,49 @@ Deleting data does not reduce egress.
   rehearsal and the demo, each with the team's OK.
 
 
+## 5. Freeze checklist (decision Dec 10, 12:00)
+
+Three options. Pick the first one whose list is all green at 12:00. Everything here except the last two commands of
+each day runs on SQLite (no Supabase egress). The two Supabase steps need the team's OK (section 2c).
+
+| option | branch | sign-in | Supabase store |
+|---|---|---|---|
+| A `v2-auth` | `auth-approval` | real accounts, admin approval (`AUTH_MODE=supabase`) | `app_state_auth` |
+| B `v2` | `ui-integration-v2` | personas (her demo form) | `app_state_v2` |
+| C `v1` | `ui-integration` (the fallback) | personas | `app_state` (shared) |
+
+**Must be green.**
+- All options: `python scripts/rehearse.py --option <A/B/C>` on SQLite ends "REHEARSAL GREEN" (4 of 4 steps) on the
+  demo laptop; `python -m pytest -q` passes on SQLite; `python scripts/check_serving_release.py
+  --allow-supabase-egress` says "match" (done Dec 7: match).
+- A also: `$env:AUTH_MODE = "supabase"; python -m pytest -q` passes; `python scripts/ui_auth_e2e.py` 28 of 28;
+  Supabase dashboard settings done and `SUPABASE_SERVICE_ROLE_KEY` + `DEMO_ACCOUNT_PASSWORD` in the secrets file
+  (section 2b); Priyanka reviewed PR #5 and Dhanush merged it into `ui-integration-v2` (or the demo runs from
+  `auth-approval`).
+- A and B: Priyanka reviewed PR #4 (`ui-integration-v2`); the Core rule is confirmed (or the current one is kept).
+- C: nothing more (it is the tested fallback).
+
+**Dec 10, after the decision (option X = v2-auth, v2 or v1; Python 3.11, PowerShell, from the repo folder):**
+1. `git checkout <branch of X>`, then `git pull`.
+2. Start the UI only: `docker compose up -d ui` (or `python -m http.server 3000 --directory ui` in its own window).
+3. Rehearsal on SQLite: `python scripts/rehearse.py --option X` → "REHEARSAL GREEN".
+4. With the team's OK, the rehearsal on Supabase (~15-20 MB of egress):
+   `python scripts/rehearse.py --option X --backend supabase --allow-supabase-egress` → "REHEARSAL GREEN". It ends
+   with a reset, so the Supabase store is clean for the demo (A: the demo accounts are approved again).
+5. `docker compose down` (stops the UI).
+
+**Dec 11, the demo (with the team's OK; ~15 MB of egress):**
+1. `git checkout <branch of X>`.
+2. `$env:DB_BACKEND = "supabase"` (A also: `$env:AUTH_MODE = "supabase"`), then `docker compose up -d`.
+3. `docker compose logs api` must show "serving data loaded from local cache serving_v1.sqlite, matches Supabase
+   release v1" (and, on A and B, the warm-up line). A "STOP: checksum mismatch" means the local file is not the
+   release: do not set `SERVING_FULL_LOAD`; switch to SQLite (step 6).
+4. Open <http://localhost:3000>. Click path: section 2 (B), section 2b with the demo accounts (A), or one browser (C).
+5. After the demo: `docker compose down`.
+6. If Supabase fails (no internet, 402 over quota, errors): section 1b, `$env:DB_BACKEND = "sqlite"`, then
+   `docker compose up -d` and `docker compose exec api python scripts/reset_demo.py`. Same click path, local data.
+   (A on SQLite needs Supabase Auth for sign-in: use B or C on SQLite instead.)
+
 ## 3. If something fails
 
 | symptom | fix |
