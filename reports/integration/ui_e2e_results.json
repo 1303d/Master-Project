@@ -1,122 +1,131 @@
 [
  {
   "step": 1,
-  "name": "HM signs in (persona picker); a title not covered shows the API sentence and all 13 roles",
+  "window": "hm",
+  "name": "Maya signs in (a wrong password is refused); 'Pastry Chef' is not covered, no draft",
   "ok": true,
   "error": null,
-  "screenshot": "01-hm-signs-in-persona-picker-a-title-not-covered-shows-the-api.png"
+  "screenshot": "01-maya-signs-in-a-wrong-password-is-refused-pastry-chef-is-not.png"
  },
  {
   "step": 2,
-  "name": "HM searches the title, picks the role family from the candidates; role page lists all 9 displayed task groups in API order",
+  "window": "hm",
+  "name": "Create 'Data Engineer', pick the role family; 6 task groups in the API's order",
   "ok": true,
   "error": null,
-  "screenshot": "02-hm-searches-the-title-picks-the-role-family-from-the-candida.png"
+  "screenshot": "02-create-data-engineer-pick-the-role-family-6-task-groups-in-t.png"
  },
  {
   "step": 3,
-  "name": "Empty-state preview: tick only group 2, the API sentence replaces the skill list",
+  "window": "hm",
+  "name": "Tick 3 task groups: four sections, a reason under every skill, the empty-group sentence",
   "ok": true,
   "error": null,
-  "screenshot": "03-empty-state-preview-tick-only-group-2-the-api-sentence-repla.png"
+  "screenshot": "03-tick-3-task-groups-four-sections-a-reason-under-every-skill-.png"
  },
  {
   "step": 4,
-  "name": "Tick groups 1, 3, 4: four sections with reasons (needed, common, company standard)",
+  "window": "hm",
+  "name": "Mark Python and SQL Core, pick experience; all kept after a reload (API)",
   "ok": true,
   "error": null,
-  "screenshot": "04-tick-groups-1-3-4-four-sections-with-reasons-needed-common-c.png"
+  "screenshot": "04-mark-python-and-sql-core-pick-experience-all-kept-after-a-re.png"
  },
  {
   "step": 5,
-  "name": "Add Ansible (Added by you), drop one skill; company standard cannot be removed",
+  "window": "hm",
+  "name": "Look inside: Marcus, Amara, Sofia named; Hannah never; '6 of 23 core'; gaps collapsed",
   "ok": true,
   "error": null,
-  "screenshot": "05-add-ansible-added-by-you-drop-one-skill-company-standard-can.png"
+  "screenshot": "05-look-inside-marcus-amara-sofia-named-hannah-never-6-of-23-co.png"
  },
  {
   "step": 6,
-  "name": "Step 2: recognition and candidates (sample label, no names); intro request for the first candidate",
+  "window": "hm",
+  "name": "Send blocked before a route; Post internally; Send; Recall; Send again",
   "ok": true,
   "error": null,
-  "screenshot": "06-step-2-recognition-and-candidates-sample-label-no-names-intr.png"
+  "screenshot": "06-send-blocked-before-a-route-post-internally-send-recall-send.png"
  },
  {
   "step": 7,
-  "name": "Steps 3-4: hiring route, then Send to HR",
+  "window": "emp",
+  "name": "Amara (employee window) signs in; the role With HR is not visible to her",
   "ok": true,
   "error": null,
-  "screenshot": "07-steps-3-4-hiring-route-then-send-to-hr.png"
+  "screenshot": "07-amara-employee-window-signs-in-the-role-with-hr-is-not-visib.png"
  },
  {
   "step": 8,
-  "name": "HR reviews and sends it back with a note",
+  "window": "hr",
+  "name": "Ana: Request changes needs a note; with the note the role is 'Changes requested'",
   "ok": true,
   "error": null,
-  "screenshot": "08-hr-reviews-and-sends-it-back-with-a-note.png"
+  "screenshot": "08-ana-request-changes-needs-a-note-with-the-note-the-role-is-c.png"
  },
  {
   "step": 9,
-  "name": "HM sees the note (Changes requested) and sends again",
+  "window": "hm",
+  "name": "Maya sees 'Changes requested' and HR's note; Send again",
   "ok": true,
   "error": null,
-  "screenshot": "09-hm-sees-the-note-changes-requested-and-sends-again.png"
+  "screenshot": "09-maya-sees-changes-requested-and-hr-s-note-send-again.png"
  },
  {
   "step": 10,
-  "name": "HR approves, then sends it to TA",
+  "window": "hr",
+  "name": "Ana: Approve needs a location and both salaries; approved with the offer; Post internally",
   "ok": true,
   "error": null,
-  "screenshot": "10-hr-approves-then-sends-it-to-ta.png"
+  "screenshot": "10-ana-approve-needs-a-location-and-both-salaries-approved-with.png"
  },
  {
   "step": 11,
-  "name": "TA sees the role and the short status history (no names, no notes)",
+  "window": "emp",
+  "name": "Amara sees the opening ('Employees only'); history, candidates, recognition are closed (403)",
   "ok": true,
   "error": null,
-  "screenshot": "11-ta-sees-the-role-and-the-short-status-history-no-names-no-no.png"
+  "screenshot": "11-amara-sees-the-opening-employees-only-history-candidates-rec.png"
  },
  {
   "step": 12,
-  "name": "Demo Admin consents for the employee (screen says simulated)",
+  "window": "hm",
+  "name": "Same browser (sample layer): Amara applies; Maya gets the mail, sees 'Applied' and '1 employee'",
   "ok": true,
   "error": null,
-  "screenshot": "12-demo-admin-consents-for-the-employee-screen-says-simulated.png"
+  "screenshot": "12-same-browser-sample-layer-amara-applies-maya-gets-the-mail-s.png"
  },
  {
   "step": 13,
-  "name": "HM sees that candidate's name (sample), the others stay labelled",
+  "window": "hm",
+  "name": "Same browser (her opt-in, D2): Amara switches off; Maya sees 2 names and 'more would fit'; back on",
   "ok": true,
   "error": null,
-  "screenshot": "13-hm-sees-that-candidate-s-name-sample-the-others-stay-labelle.png"
+  "screenshot": "13-same-browser-her-opt-in-d2-amara-switches-off-maya-sees-2-na.png"
  },
  {
   "step": 14,
-  "name": "TA marks it Posted",
+  "window": "hr",
+  "name": "Ana marks it filled; the full status history is in the API",
   "ok": true,
   "error": null,
-  "screenshot": "14-ta-marks-it-posted.png"
+  "screenshot": "14-ana-marks-it-filled-the-full-status-history-is-in-the-api.png"
  },
  {
   "step": 15,
-  "name": "Optional: engagement panel (sample data label)",
+  "window": "emp",
+  "name": "Amara's openings no longer list the filled role",
   "ok": true,
   "error": null,
-  "screenshot": "15-optional-engagement-panel-sample-data-label.png"
+  "screenshot": "15-amara-s-openings-no-longer-list-the-filled-role.png"
  },
  {
   "step": 16,
-  "name": "B. paralegal-legal-assistant: tick groups [1, 2], all have linked skills",
+  "window": "emp",
+  "name": "Access: Amara opening My roles goes to her feed; signed out, the employee page goes to sign-in",
   "ok": true,
   "error": null,
-  "screenshot": "16-b-paralegal-legal-assistant-tick-groups-1-2-all-have-linked-.png"
- },
- {
-  "step": 17,
-  "name": "C. data-scientist: tick groups [1, 3], all have linked skills",
-  "ok": true,
-  "error": null,
-  "screenshot": "17-c-data-scientist-tick-groups-1-3-all-have-linked-skills.png"
+  "screenshot": "16-access-amara-opening-my-roles-goes-to-her-feed-signed-out-th.png"
  },
  {
   "page_errors": []

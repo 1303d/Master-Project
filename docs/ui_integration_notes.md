@@ -45,7 +45,14 @@ first integration (`ui-integration`); this section lists what changed for v2.
 5. Small items: "Design databases." keeps the API's full stop inside sentences; step 3 note: the HR offer salary is
    optional (both or neither), as in your form.
 
-### 0.2 Files changed since your import (`git diff 9b86a31 -- ui`)
+### 0.2 Checks run on v2 (local, sqlite, 2026-12-07)
+
+- `scripts/ui_e2e.py` (rewritten for v2: HM, HR and employee windows; your I1-I30 flow): 16 / 16, no page errors.
+- Hard-case suite, same yaml (`scripts/hard_cases.py`, sign-in now through your form): API 21/22, 7/8, 10/10,
+  14/14, duty 5/11; UI 19/22, 8/8, 10/10, 11/11, no page errors: the same as before v2 (section 8).
+- `scripts/check_sample_evidence.py` (your 6.8 checks): all pass.
+
+### 0.3 Files changed since your import (`git diff 9b86a31 -- ui`)
 
 | File | Change |
 |---|---|

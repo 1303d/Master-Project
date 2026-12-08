@@ -148,8 +148,10 @@ def run_ui(cases, ui, api):
         p = ctx.new_page()
         errors = []
         p.on("pageerror", lambda e: errors.append(str(e)))
-        p.goto(ui + "/signin.html")
-        p.get_by_role("button", name=re.compile("Hiring Manager")).click()
+        p.goto(ui + "/signin.html")                         # UI v2: her sign-in form (Maya = API persona u-hm)
+        p.fill("#email", "maya@northbeam.io")
+        p.fill("#password", "demo")
+        p.click("#signin-form button[type=submit]")
         p.wait_for_url(re.compile(r"hm\.html"))
 
         def create(case_id, title, pick=()):
