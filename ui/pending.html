@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Waiting for access · Rolesmith</title>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/theme.css">
+</head>
+<body>
+  <header class="top">
+    <span class="brand">
+      <svg width="32" height="42" viewBox="8 2 66 90" fill="none" role="img" aria-label="Rolesmith home">
+        <g stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 84V8"/>
+          <path d="M14 8h24a18 18 0 0 1 0 36H14"/>
+          <path d="M32 44l19 32"/>
+        </g>
+        <path d="M61 68c1.4 7.3 3.1 9 10.5 10.5-7.3 1.4-9 3.1-10.5 10.5-1.4-7.3-3.1-9-10.5-10.5 7.3-1.4 9-3.1 10.5-10.5z" class="logo-star"/>
+      </svg><span class="brand-name">Rolesmith</span>
+    </span>
+  </header>
+
+  <main class="hero signin" id="account-area" data-page="pending">
+    <canvas class="bg-net" id="bg-net" aria-hidden="true"></canvas>
+    <div class="card" id="pending-card">
+      <h1>Waiting for access</h1>
+      <p class="card-sub" id="pending-text">Your account is waiting for access. Contact your admin to use Rolesmith.</p>
+      <button type="button" class="btn-forge full" id="pending-signout">Sign out</button>
+    </div>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/account.js"></script>
+  <footer class="demo-foot">Demo workspace · Northbeam Systems is a fictional company and people · Capstone project · Northeastern University × Workhuman</footer>
+  <script src="js/network-bg.js"></script>
+  <script>startNetwork(document.getElementById('bg-net'), { area: document.getElementById('account-area'), density: 14000 });</script>
+</body>
+</html>

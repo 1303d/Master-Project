@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create an account · Rolesmith</title>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/theme.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="index.html">
+      <svg width="32" height="42" viewBox="8 2 66 90" fill="none" role="img" aria-label="Rolesmith home">
+        <g stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 84V8"/>
+          <path d="M14 8h24a18 18 0 0 1 0 36H14"/>
+          <path d="M32 44l19 32"/>
+        </g>
+        <path d="M61 68c1.4 7.3 3.1 9 10.5 10.5-7.3 1.4-9 3.1-10.5 10.5-1.4-7.3-3.1-9-10.5-10.5 7.3-1.4 9-3.1 10.5-10.5z" class="logo-star"/>
+      </svg><span class="brand-name">Rolesmith</span>
+    </a>
+  </header>
+
+  <main class="hero signin" id="account-area" data-page="signup">
+    <canvas class="bg-net" id="bg-net" aria-hidden="true"></canvas>
+    <form class="card" id="signup-form">
+      <h1>Create an account</h1>
+      <p class="card-sub">An admin approves new accounts before you can use Rolesmith.</p>
+      <div class="field">
+        <label for="email">Email</label>
+        <input type="email" id="email" autocomplete="username" required>
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <input type="password" id="password" autocomplete="new-password" minlength="8" required>
+      </div>
+      <div class="field">
+        <label for="password2">Repeat the password</label>
+        <input type="password" id="password2" autocomplete="new-password" minlength="8" required>
+      </div>
+      <section class="privacy-note" id="privacy-note">
+        <h2>Privacy</h2>
+        <p><b>What we store:</b> your email address and your access status (pending, approved or revoked, and the
+          role an admin gives you). Your password and email stay in our sign-in service (Supabase Auth); our own tables
+          hold only an account number and the access status.</p>
+        <p><b>Why:</b> to let you sign in, and to let an admin approve your access.</p>
+        <p><b>How long:</b> an account that is not approved within <span class="pending-days">14</span> days is
+          deleted automatically.</p>
+        <p><b>Deletion:</b> to delete your account at any time, ask your Rolesmith admin.</p>
+      </section>
+      <button type="submit" class="btn-forge full">Create account</button>
+      <p class="form-msg err" id="account-msg" role="alert"></p>
+      <p class="form-msg ok" id="account-ok" role="status"></p>
+      <p class="account-links"><a href="signin.html">I have an account: sign in</a></p>
+    </form>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/account.js"></script>
+  <footer class="demo-foot">Demo workspace · Northbeam Systems is a fictional company and people · Capstone project · Northeastern University × Workhuman</footer>
+  <script src="js/network-bg.js"></script>
+  <script>startNetwork(document.getElementById('bg-net'), { area: document.getElementById('account-area'), density: 14000 });</script>
+</body>
+</html>
