@@ -48,7 +48,7 @@ import pytest  # noqa: E402
 
 AUTH_SUPABASE = os.getenv("AUTH_MODE", "").strip().lower() == "supabase"
 PERSONA_MODULES = {"test_api_contract", "test_api_v13", "test_employee_persona", "test_reasons_standards",
-                   "test_session_restart", "test_write_api",
+                   "test_session_restart", "test_write_api", "test_demo_flow", "test_backends_same_transcript",
                    "test_warmup"}       # a subprocess without the test key; the warm-up does not depend on the mode
 OWN_AUTH_MODULES = {"test_auth_supabase", "test_auth_scripts"}
 SUITE_SUB = "00000000-0000-4000-8000-00000000a001"
