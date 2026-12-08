@@ -1,6 +1,15 @@
 # Frontend API guide (demo, Friday 2026-12-11)
 
-For: the React frontend. API contract **v1.3.0** (`docs/api/openapi_v1.json`; live docs at `/docs`).
+For: the React frontend. API contract **v1.4.0** (`docs/api/openapi_v1.json`; live docs at `/docs`).
+
+> **Changed in 1.4.0** (branch `auth-approval`; additive; nothing changes in the default `AUTH_MODE=personas`):
+> - `GET /health` (liveness), `GET /auth/config` (sign-in settings for the browser), `GET /auth/me` (who am I).
+> - `AUTH_MODE=supabase`: send `Authorization: Bearer <Supabase access token>` on every call. Without an approved
+>   account every endpoint except those three answers `401` `{"detail": {"code": "not_signed_in" | "bad_token"}}` or
+>   `403` `{"detail": {"code": "access_pending" | "access_revoked"}}` (market endpoints included). `/session` and
+>   `/personas` answer 403. Role rules are unchanged.
+> - Admin only: `GET /admin/users`, `POST /admin/users/{id}/approve` and `/role` (`{role: hiring_manager | hr |
+>   employee, person_id}`; employees need `person_id`), `POST /admin/users/{id}/revoke`, `DELETE /admin/users/{id}`.
 
 > **Changed in 1.3.0** (for Priyanka's UI v2, `docs/ui_v2_plan.md` part B; additive, 1.2.x requests still work):
 > - **Statuses:** two new ones, `Changes requested` and `Posted internally`. New moves (`POST …/transitions`):

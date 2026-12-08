@@ -17,7 +17,7 @@ SERVING_DB = ROOT / "data/serving/serving_v1.sqlite"
 needs_db = pytest.mark.skipif(not SERVING_DB.exists(), reason="serving DB not built (python scripts/build_serving_db.py)")
 APP_TABLES = {"orgs", "users", "user_roles", "requisitions", "requisition_items", "requisition_status_log", "people",
               "recognition_events", "consent", "candidate_labels", "intro_requests", "engagement_metrics",
-              "org_standard_skills"}
+              "org_standard_skills", "user_access"}   # user_access: 0008 (auth-approval)
 
 
 def tables(p):
@@ -44,7 +44,7 @@ def test_migrations_apply_in_order_then_noop(tmp_path):
     p = tmp_path / "a.sqlite"
     assert state.migrate(p) == ["0001_app_core", "0002_requisitions", "0003_people_sample", "0004_engagement_sample",
                                 "0005_company_standard", "0006_v13_statuses_details",
-                                "0007_employee_persona"]
+                                "0007_employee_persona", "0008_user_access"]
     assert state.migrate(p) == []
     assert APP_TABLES | {"schema_migrations"} == tables(p)
 
@@ -67,7 +67,7 @@ def test_0005_upgrades_a_1_0_store_and_keeps_its_rows(tmp_path):
     c.commit()
     c.close()
     assert state.migrate(p) == ["0005_company_standard", "0006_v13_statuses_details",
-                                  "0007_employee_persona"]  # 0006, 0007: API 1.3.0
+                                  "0007_employee_persona", "0008_user_access"]  # 0006-0008: API 1.3-1.4
     c = state.connect(p)
     assert [tuple(r) for r in c.execute("select reason, user_note from requisition_items").fetchall()] ==         [("old text", None)]
     c.close()

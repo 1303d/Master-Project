@@ -210,7 +210,7 @@ def test_0006_0007_upgrade_keeps_requisitions_items_log_and_roles(tmp_path):
     c.execute("insert into requisition_status_log values ('l', 'q', 1, 'Draft', 'With HR', 'u', null, ?)", (t,))
     c.commit()
     c.close()
-    assert state.migrate(p) == ["0006_v13_statuses_details", "0007_employee_persona"]
+    assert state.migrate(p) == ["0006_v13_statuses_details", "0007_employee_persona", "0008_user_access"]
     c = state.connect(p)
     try:
         assert tuple(c.execute("select status, row_version, details from requisitions").fetchone()) == \

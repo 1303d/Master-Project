@@ -121,6 +121,13 @@ def clean(text: str | None, field: str, limit: int) -> str | None:
 
 
 def me(request: Request, c: sqlite3.Connection = Depends(db)) -> dict:
+    from app import auth
+    if auth.mode() == "supabase":            # the gate (app/main.py) verified the token and the approved access row
+        a = getattr(request.state, "auth", None)
+        if a is None:
+            raise HTTPException(401, "not signed in")
+        return {"user_id": auth.internal_id(a["sub"]), "org_id": DEFAULT_ORG, "display_name": auth.ROLE_LABEL[a["role"]],
+                "roles": {a["role"]}, "person_id": a["person_id"]}
     uid = verify(request.cookies.get(COOKIE))
     row = c.execute("select * from users where user_id = ?", (uid,)).fetchone() if uid else None
     if row is None:
@@ -210,14 +217,21 @@ class LoginIn(BaseModel):
     user_id: str = Field(min_length=1, max_length=100)
 
 
-@router.get("/personas")
+def personas_only():
+    """Persona sign-in exists only in AUTH_MODE=personas."""
+    from app import auth
+    if auth.mode() != "personas":
+        raise HTTPException(403, "persona sign-in is off (AUTH_MODE=supabase): sign in with your account")
+
+
+@router.get("/personas", dependencies=[Depends(personas_only)])
 def personas(c: sqlite3.Connection = Depends(db)):
     rows = c.execute("select u.user_id, u.display_name, r.role from users u join user_roles r using (user_id) "
                      "where u.provenance = 'sample' order by u.user_id").fetchall()
     return envelope([dict(x) for x in rows], "sample")
 
 
-@router.post("/session")
+@router.post("/session", dependencies=[Depends(personas_only)])
 def login(body: LoginIn, response: Response, c: sqlite3.Connection = Depends(db)):
     if c.execute("select 1 from users where user_id = ?", (body.user_id,)).fetchone() is None:
         raise HTTPException(422, "unknown persona")

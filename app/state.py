@@ -49,14 +49,14 @@ def backend() -> str:
 
 
 def pg_schema(path: Path | str | None = None) -> str:
-    """The Postgres schema of a store: APP_STATE_SCHEMA (default app_state_v2 on branch ui-integration-v2); per path
-    only in tests. API 1.3.0 adds migration 0006, which API 1.2.0 (branch ui-integration, the current demo and its
+    """The Postgres schema of a store: APP_STATE_SCHEMA (default app_state_auth on branch auth-approval, which adds
+    migration 0008; app_state_v2 on ui-integration-v2); per path only in tests. API 1.3.0 adds migration 0006, which API 1.2.0 (branch ui-integration, the current demo and its
     deployment) cannot run on: its inserts are positional. So v2 never touches the shared schema app_state until the
     team switches the demo to v2 (then set APP_STATE_SCHEMA=app_state, or change this default)."""
     if os.getenv("APP_STATE_PG_PER_PATH") == "1":
         import hashlib
         return "t_" + hashlib.sha1(str(Path(path or db_path()).resolve()).lower().encode()).hexdigest()[:12]
-    return os.getenv("APP_STATE_SCHEMA", "app_state_v2")
+    return os.getenv("APP_STATE_SCHEMA", "app_state_auth")
 
 
 def exists(path: Path | str | None = None) -> bool:

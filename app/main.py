@@ -26,7 +26,7 @@ from app.repository import SQLiteRepository  # noqa: E402
 
 PENDING = "Pending"
 WARMUP_TITLE = "data engineer"   # fixed internal title for the startup warm-up (no user data)
-API_VERSION = "1.3.0"   # API contract version: docs/api/openapi_v1.json (tests/test_api_contract.py); bump on any change
+API_VERSION = "1.4.0"   # API contract version: docs/api/openapi_v1.json (tests/test_api_contract.py); bump on any change
 @asynccontextmanager
 async def lifespan(_app):
     """Load the read side once at startup (serving data is read-only per release); print where from and how long."""
@@ -49,6 +49,66 @@ app = FastAPI(title="Taxonomy serving API", version=API_VERSION, lifespan=lifesp
                           "Guide: docs/frontend_api_guide.md")
 
 
+@app.middleware("http")
+async def auth_gate(request, call_next):
+    """AUTH_MODE=supabase: every request except the open paths (app/auth.py OPEN_PATHS) needs a valid token of an
+    approved user (401 not_signed_in / bad_token, 403 access_pending / access_revoked). Market endpoints included.
+    AUTH_MODE=personas: nothing changes. Added before CORS, so CORS wraps it (refusals keep their CORS headers)."""
+    from app import auth
+    if auth.mode() != "supabase" or request.method == "OPTIONS" or request.url.path in auth.OPEN_PATHS:
+        return await call_next(request)
+    from fastapi.concurrency import run_in_threadpool
+    from fastapi.responses import JSONResponse
+
+    def check():
+        from app import state
+        c = state.connect()
+        try:
+            return auth.require_approved(c, auth.bearer(request.headers))
+        finally:
+            c.close()
+    try:
+        request.state.auth = await run_in_threadpool(check)
+    except auth.AuthError as e:
+        return JSONResponse(e.body(), status_code=e.status)
+    return await call_next(request)
+
+
+@app.get("/health")
+def health():
+    """Liveness only: no data, open in every mode."""
+    return {"ok": True}
+
+
+@app.get("/auth/config")
+def auth_config():
+    """Public sign-in settings for the browser (mode; in supabase mode the project URL, the anon key and where the
+    confirmation and reset links land). Open in every mode: it holds nothing secret."""
+    from app import auth
+    return auth.config()
+
+
+@app.get("/auth/me")
+def auth_me(request: Request):
+    """Who am I (open path). supabase mode: verifies the token, makes the access row 'pending' on the first sign-in,
+    and returns the caller's own access status. Never product data."""
+    from fastapi.responses import JSONResponse
+    from app import auth, state
+    if auth.mode() != "supabase":
+        return {"mode": "personas"}
+    try:
+        claims = auth.verify(auth.bearer(request.headers))
+    except auth.AuthError as e:
+        return JSONResponse(e.body(), status_code=e.status)
+    c = state.connect()
+    try:
+        row = auth.access_row(c, claims["sub"], create=True)
+    finally:
+        c.close()
+    return {"mode": "supabase", "auth_user_id": claims["sub"], "email": claims.get("email"), "status": row["status"],
+            "role": row["role"], "person_id": row["person_id"]}
+
+
 def cors_origins() -> list[str]:
     """Allowed browser origins, from env CORS_ORIGINS (comma-separated), e.g.
     "http://localhost:5173,http://localhost:3000" (set by scripts/run_demo.ps1). Unset = no cross-origin access."""
@@ -59,7 +119,7 @@ def cors_origins() -> list[str]:
 if cors_origins():
     from fastapi.middleware.cors import CORSMiddleware
     app.add_middleware(CORSMiddleware, allow_origins=cors_origins(), allow_credentials=True,
-                       allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE"], allow_headers=["Content-Type"])
+                       allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE"], allow_headers=["Content-Type", "Authorization"])
 
 
 @lru_cache(maxsize=1)
@@ -346,5 +406,7 @@ def skills_search(q: str = Query(..., min_length=2, max_length=100), limit: int 
 
 # ---------------------------------------------------------------- write side (app state; docs/write_side_plan.md)
 from app.write import router as _write_router  # noqa: E402
+from app.admin import router as _admin_router  # noqa: E402
 
 app.include_router(_write_router)
+app.include_router(_admin_router)
