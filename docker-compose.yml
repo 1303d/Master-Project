@@ -22,6 +22,7 @@ services:
     environment:
       # from your shell (never committed); empty = the defaults below
       DB_BACKEND: ${DB_BACKEND:-supabase}        # supabase (shared demo data) or sqlite (local fallback, no network)
+      SERVING_FULL_LOAD: ${SERVING_FULL_LOAD:-}  # empty: serve the local release file (checked); 1 = full download (~97 MB)
       APP_SESSION_SECRET: ${APP_SESSION_SECRET:-}
       CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000,http://localhost:5173}   # the ui service below
       AUTH_MODE: ${AUTH_MODE:-personas}          # personas (demo sign-in) or supabase (real accounts, approval)
