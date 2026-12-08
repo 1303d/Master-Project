@@ -159,3 +159,70 @@ class SupabaseRepository(TableRepository):
             if not c.execute("select 1 from pg_namespace where nspname = %s", (schema,)).fetchone():
                 raise RuntimeError(f"schema {schema} not in Supabase: run python scripts/load_supabase.py --serving")
             self._load(lambda t: read_pg_table(c, schema, t))
+
+
+# ------------------------------------------------- DB_BACKEND=supabase: local cache per release (Supabase egress)
+# The free tier limits egress (5 GB a month). A full load (SupabaseRepository) sends ~372k rows, ~97 MB, at every
+# start. So at startup the API reads only the one-row table serving.release (a few KB with the connection) and checks
+# that its sqlite_sha256 equals the local copy of the same release (data/serving/serving_v1.sqlite, SERVING_DB).
+# Match: the API serves from the local file. No row, no file or a different checksum: the API stops with the reason.
+# It never falls back silently: a full load from Supabase needs SERVING_FULL_LOAD=1 (the explicit flag; uvicorn has
+# no app flags). The app state stays live in Supabase.
+
+class ServingReleaseMismatch(RuntimeError):
+    pass
+
+
+def file_sha256(p: Path) -> str:
+    import hashlib
+    h = hashlib.sha256()
+    with Path(p).open("rb") as f:
+        for b in iter(lambda: f.read(1 << 20), b""):
+            h.update(b)
+    return h.hexdigest()
+
+
+def read_release(schema: str | None = None) -> dict:
+    """The one row of <schema>.release from Supabase (taxonomy_version, sqlite_sha256). A few KB of egress."""
+    import psycopg
+    from app import pg
+    schema = pg.check_schema(schema or os.getenv("SERVING_SCHEMA", "serving"))
+    with psycopg.connect(pg.url(), connect_timeout=20) as c:
+        c.execute("set default_transaction_read_only = on")
+        row = c.execute(f'select taxonomy_version, sqlite_sha256 from "{schema}".release').fetchone()
+    if row is None:
+        raise LookupError(f"{schema}.release has no row")
+    return {"taxonomy_version": row[0], "sqlite_sha256": row[1]}
+
+
+def full_load_allowed() -> bool:
+    return os.getenv("SERVING_FULL_LOAD", "").strip() == "1"
+
+
+def cached_supabase_repository(path: Path | str | None = None, schema: str | None = None) -> TableRepository:
+    """DB_BACKEND=supabase read side: the local release file, checked against serving.release (see above)."""
+    path = Path(path or os.getenv("SERVING_DB", DEFAULT_DB))
+    fix = ("Fix: put the current release file at SERVING_DB (default data/serving/serving_v1.sqlite; it must match "
+           "Supabase serving.release), or start once with SERVING_FULL_LOAD=1 to load all serving tables from Supabase "
+           "(~97 MB of egress).")
+    try:
+        rel = read_release(schema)
+    except Exception as e:
+        if full_load_allowed():
+            return SupabaseRepository(schema)
+        raise ServingReleaseMismatch(f"STOP: cannot read serving.release from Supabase ({type(e).__name__}: "
+                                     f"{str(e)[:120]}). No full load without SERVING_FULL_LOAD=1. {fix}") from None
+    if not path.exists():
+        problem = f"the local release file {path} is missing"
+    else:
+        local = file_sha256(path)
+        problem = None if local == rel["sqlite_sha256"] else (
+            f"checksum mismatch: local {path.name} sha256 {local[:12]}… vs Supabase serving.release "
+            f"{rel['taxonomy_version']} sha256 {rel['sqlite_sha256'][:12]}…")
+    if problem is None:
+        r = SQLiteRepository(path)
+        r.source = f"local cache {path.name}, matches Supabase release {rel['taxonomy_version']} ({rel['sqlite_sha256'][:12]}…)"
+        return r
+    if full_load_allowed():
+        return SupabaseRepository(schema)
+    raise ServingReleaseMismatch(f"STOP: {problem}. No full load without SERVING_FULL_LOAD=1. {fix}")
