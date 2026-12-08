@@ -7,7 +7,8 @@ Free, no paid calls. Same file on the three demo branches; the option must match
   v1         ui-integration       personas                   app_state (the shared one: the freeze fallback)
 
 Steps: 1 reset the demo store; 2 start the API (Python, uvicorn) and check the warm-up (first title match < 1 s);
-3 the 3-browser click path (scripts/ui_e2e.py; v2-auth signs in with the demo accounts); 4 final reset, so the store
+3 the click path (scripts/ui_e2e.py: 3 browser windows on v2 and v2-auth, which signs in with the demo
+accounts; 1 window on v1); 4 final reset, so the store
 is clean for the demo (v2-auth: demo accounts approved again).
 
   python scripts/rehearse.py --option v2                       # SQLite (default): local, no network
@@ -193,8 +194,10 @@ def main() -> int:
             res["click_path"] = [{"step": r["step"], "name": r["name"], "ok": r["ok"]} for r in steps]
             if not all(r["ok"] for r in steps) or errs:
                 raise SystemExit(f"{sum(r['ok'] for r in steps)} of {len(steps)} steps; page errors {len(errs)}")
-            return f"{len(steps)} of {len(steps)} steps, 3 browser windows, 0 page errors"
-        step("3 the 3-browser click path", click_path)
+            where = ("1 browser window (v1 keeps route and offer in the browser: one window, as its runbook says)"
+                     if a.option == "v1" else "3 browser windows")
+            return f"{len(steps)} of {len(steps)} steps, {where}, 0 page errors"
+        step("3 the demo click path", click_path)
     finally:
         if proc:
             proc.terminate()
