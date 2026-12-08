@@ -52,7 +52,7 @@ def test_sqlite_api_run_opens_no_outside_connection(tmp_path):
     import seed_sample_app
     db = tmp_path / "app_state.sqlite"
     env = {k: v for k, v in os.environ.items() if k != "ANTHROPIC_API_KEY"}
-    env.update(DB_BACKEND="sqlite", APP_STATE_DB=str(db), HF_HUB_OFFLINE="1",
+    env.update(DB_BACKEND="sqlite", APP_STATE_DB=str(db), HF_HUB_OFFLINE="1", AUTH_MODE="personas",   # persona probe
                SUPABASE_DB_URL="postgresql://u:p@db.egress-probe.invalid:5432/postgres")   # must never be used
     os.environ["APP_STATE_DB"], old = str(db), os.environ.get("APP_STATE_DB")
     try:

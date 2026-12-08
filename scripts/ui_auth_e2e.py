@@ -7,7 +7,7 @@ Part 1, access (12 steps): sign-up with the privacy notice, confirm, the waiting
 user calling the API directly, admin-only rules, approve / revoke / delete, forgot and reset password, employees see
 posted roles only. Part 2: the 3-browser demo story (scripts/ui_e2e.py, 16 steps) with the demo accounts.
 
-  python scripts/ui_auth_e2e.py [--backend sqlite|supabase] [--ui http://localhost:3000] [--api-port 8000]
+  python scripts/ui_auth_e2e.py [--backend sqlite|supabase --allow-supabase-egress] [--ui http://localhost:3000] [--api-port 8000]
 --backend supabase uses APP_STATE_SCHEMA (default app_state_auth, never app_state or app_state_v2): it is reset with
 scripts/reset_demo.py's reset (drop, the migration runner, the seed). Back up first (scripts/backup_supabase.py). Needs the UI served on --ui. Free; no paid calls.
 Writes reports/integration/ui_auth_e2e_results_<backend>.json (no e-mail addresses, no posting text) and screenshots to
@@ -262,7 +262,12 @@ def main() -> int:
     ap.add_argument("--ui", default="http://localhost:3000")
     ap.add_argument("--api-port", type=int, default=8000)
     ap.add_argument("--fake-port", type=int, default=9999)
+    import egress_guard
+    allow_egress = egress_guard.take_flag()
     a = ap.parse_args()
+    if a.backend == "supabase" and not allow_egress:
+        raise SystemExit(f"STOP: --backend supabase resets app_state_auth and runs the API on Supabase. "
+                         f"{egress_guard.WHY}")
     import fake_supabase_auth
     import ui_e2e
     from playwright.sync_api import sync_playwright
