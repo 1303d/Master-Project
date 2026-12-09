@@ -99,9 +99,12 @@ Dhanush Manoharan · Priyanka Raj Rajendran · Lochan Enugula. Built with Claude
 
 ## Data and licences
 
-- **Job postings:** [LinkedIn Job Postings (2023 - 2024)](https://www.kaggle.com/datasets/arshkon/linkedin-job-postings)
-  on Kaggle, licence CC BY-SA 4.0 (as listed in the dataset's Kaggle metadata). Raw text is never committed; evidence
-  quotes are masked for contacts and company names.
+- **Job postings:** "LinkedIn Job Postings (2023 - 2024)" by Arsh Koneru (Kaggle user `arshkon`),
+  <https://www.kaggle.com/datasets/arshkon/linkedin-job-postings>, licensed under
+  [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) (as listed in the dataset's Kaggle metadata).
+  We changed it: cleaned, sampled 2,000 postings, and extracted skills and tasks. Any derived dataset we publish
+  uses the same licence, CC BY-SA 4.0. Raw text is never committed; evidence quotes are masked for contacts and
+  company names.
 - **O\*NET 31.0:** this project uses information from the O\*NET 31.0 Database by the U.S. Department of Labor,
   Employment and Training Administration (USDOL/ETA), used under the CC BY 4.0 license. O\*NET® is a trademark of
   USDOL/ETA. The project changed the information; USDOL/ETA has not approved, endorsed or tested these changes. See
