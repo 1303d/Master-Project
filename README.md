@@ -178,6 +178,30 @@ Each sprint is also a [GitHub Release](https://github.com/1303d/Master-Project/r
 
 ---
 
+## Branches and tags (2026-12-08)
+
+**`main` is the source of truth.** It holds the pipeline, the API, UI v1 and v2 (with Priyanka's 8 Dec fixes),
+Docker and the hosted demo (merged from `ui-integration-v2` via PR #7, merge commit `3aaad97`). Work on a branch
+and open a pull request into `main`; `.github/CODEOWNERS`: `ui/` = @PriyankaRajRajendran, the rest = @1303d.
+
+| branch | state |
+|---|---|
+| `main` | source of truth; Netlify and the Azure API deploy from here |
+| `ui-integration-v2` | merged into `main` (PR #7); kept until after the demo |
+| `ui-integration` | UI v1 fallback, tag `fallback-v1`; not in `main` |
+| `auth-approval` | Supabase sign-in + admin approval, PR #5 into `main`, post-demo |
+| `feature/ui` | Priyanka's UI work; not in `main` |
+| `feature/integration`, `docker-demo`, `docker-setup`, `feature/backend-serving`, `feature/task-taxonomy`, `feature/skill-stability`, `ci/demo-keepalive` | merged into `main` |
+| `feature/task-extraction-validation`, `feature/sprint4-gold-validation-intrusion-v2`, `sprint3/skill-preparation-embeddings` | older work; see their history |
+
+| tag | points at |
+|---|---|
+| `demo-2026-12-11` | the frozen demo build |
+| `fallback-v1` | head of `ui-integration` (UI v1 fallback) |
+| `sprint1` … `sprint4`, `sprint4-v1-archive`, `rebase-v1` | sprint milestones |
+
+No branch is deleted before the demo.
+
 ## Repository layout
 
 ```
