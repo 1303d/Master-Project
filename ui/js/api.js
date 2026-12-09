@@ -6,11 +6,27 @@
 // The Netlify build (netlify.toml) replaces the default below with '/api' (Netlify proxies it to the hosted API).
 const API_BASE = localStorage.getItem('rs_api') || 'http://localhost:8000';
 
-// Hosted demo: the API wants an access code (header X-Access-Code). Asked once, kept in this browser.
+// Hosted demo: the API wants an access code (header X-Access-Code), kept in this browser.
+// An access link (page URL with #access=CODE or ?access=CODE) saves the code, then removes it from the address bar.
+// Without a saved code the pop-up asks once; a code the API rejects (401) is cleared.
+function getCode() { try { return localStorage.getItem('rs_access'); } catch (e) { return null; } }
+function setCode(c) { try { localStorage.setItem('rs_access', c); } catch (e) { /* storage blocked */ } }
+function clearCode() { try { localStorage.removeItem('rs_access'); } catch (e) { /* storage blocked */ } }
+(function takeAccessLink() {
+  const url = new URL(window.location.href);
+  const hash = new URLSearchParams(url.hash.slice(1));
+  const code = (url.searchParams.get('access') || hash.get('access') || '').trim();
+  if (!url.searchParams.has('access') && !hash.has('access')) return;
+  if (code) setCode(code);
+  url.searchParams.delete('access');
+  if (hash.has('access')) { hash.delete('access'); url.hash = hash.toString(); }
+  history.replaceState(history.state, '', url.pathname + url.search + url.hash);
+})();
 function accessHeaders() {
-  const code = localStorage.getItem('rs_access');
+  const code = getCode();
   return code ? { 'X-Access-Code': code } : {};
 }
+let codeAsked = false;                           // the pop-up shows at most once per page
 
 const CACHE = { me: null, list: [], full: {}, history: {}, personas: [] };
 
@@ -22,7 +38,7 @@ class ApiError extends Error {
 }
 
 async function api(method, path, body, retried) {
-  const sent = localStorage.getItem('rs_access');
+  const sent = getCode();
   const res = await fetch(API_BASE + path, {
     method: method,
     credentials: 'include',                       // the session cookie
@@ -31,12 +47,14 @@ async function api(method, path, body, retried) {
   });
   let j = null;
   try { j = await res.json(); } catch (e) { /* empty body */ }
-  if (res.status === 401 && j && j.detail === 'access code required' && !retried) {
-    const now = localStorage.getItem('rs_access');     // another call asked meanwhile: use that, ask only once
-    const code = now && now !== sent ? now : window.prompt('Access code for this demo:');
-    if (code) {
-      localStorage.setItem('rs_access', code.trim());
-      return api(method, path, body, true);
+  if (res.status === 401 && j && j.detail === 'access code required') {
+    const now = getCode();
+    if (now && now !== sent && !retried) return api(method, path, body, true);   // another call got a new code meanwhile
+    if (sent && now === sent) clearCode();                                        // the API rejected this code
+    if (!retried && !codeAsked) {
+      codeAsked = true;
+      const code = (window.prompt('Access code for this demo:') || '').trim();
+      if (code) { setCode(code); return api(method, path, body, true); }
     }
   }
   if (!res.ok) throw new ApiError(res.status, j && j.detail !== undefined ? j.detail : res.statusText);

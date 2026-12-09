@@ -90,4 +90,6 @@ def test_admin_reset_needs_the_token(client, monkeypatch):
 def test_ui_asks_for_the_code_once_and_sends_it():
     js = (ROOT / "ui/js/api.js").read_text(encoding="utf-8")
     assert "'X-Access-Code'" in js and "rs_access" in js and "window.prompt" in js
-    assert "now !== sent" in js                                          # parallel 401s: one prompt only
+    assert "now !== sent" in js and "codeAsked" in js                    # parallel 401s: one prompt only
+    assert "history.replaceState" in js and "'access'" in js             # access link, removed from the address bar
+    assert "clearCode()" in js                                           # a rejected code is not kept
