@@ -1,10 +1,13 @@
-# Netlify (branch deploy of ui-integration-v2): Priyanka's plain HTML/CSS/JS UI, no build step of its own.
+# Netlify (production branch: main): Priyanka's plain HTML/CSS/JS UI, no build step of its own.
 # The build only (1) points the UI at "/api" and (2) writes ui/_redirects so Netlify proxies /api/* to the hosted API
 # (Azure Container Apps). Same-site for the browser, so the session cookie works in every browser (Safari included).
 # Set the site's environment variable API_URL (Builds scope) to the API's https address, without a trailing slash.
 # No secret lives here or in the UI: visitors type the access code once (ui/js/api.js).
 [build]
   publish = "ui"
+  # Credits: each production deploy costs about 15. Build only when ui/ or this file changed since the last built
+  # commit (exit 0 = skip). A retry of the same commit, or an unknown last commit, always builds.
+  ignore = '[ "$CACHED_COMMIT_REF" != "$COMMIT_REF" ] && git diff --quiet "$CACHED_COMMIT_REF" "$COMMIT_REF" -- ui/ netlify.toml'
   command = """
     test -n "$API_URL" || { echo "STOP: set API_URL in the Netlify site's environment variables"; exit 1; }
     sed -i "s#|| 'http://localhost:8000'#|| '/api'#" ui/js/api.js
