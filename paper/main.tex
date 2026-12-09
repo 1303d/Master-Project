@@ -1,0 +1,552 @@
+% Section B final report. Every number has a "% src:" comment with its repo file (and line where stable).
+% Paths are relative to the repository root. Build: tectonic main.tex
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage[T1]{fontenc}
+\usepackage{cite}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+
+\newcommand{\onet}{O*NET}
+
+\begin{document}
+
+\title{Stability over Scores: Turning Job Postings into an Evidence-Grounded Skill and Task Map}
+
+\author{
+\IEEEauthorblockN{Dhanush Manoharan, Priyanka Raj Rajendran, Lochan Enugula}
+\IEEEauthorblockA{Northeastern University, Boston, MA, USA\\
+\{author1, author2, author3\}@northeastern.edu}
+}
+
+\maketitle
+
+\begin{abstract}
+We turn 2,000 job postings in three sectors (AI/Data, IT, Legal) into skills, tasks, a task--skill map and a product
+that drafts role requirements. Each main modelling choice was decided by a rule written before its result. An LLM
+extracts skills with an exact evidence quote; on 30 held-out postings it reaches F1 0.80 (strict) and 0.85
+(lenient) against LLM-made labels, scored once. Resampling shows that our own clusters are fragile: 140 of 343
+skill topics have no stable core, and 69\% of home-made task families dissolve when 20\% of the data is removed.
+We therefore treat skill topics as a browsing aid and anchor tasks to fixed \onet{} work activities, which raises
+role-page stability from 0.74 to 0.87. A within-posting task--skill map passes its stability bar (0.725 vs.\ 0.70),
+but it is thin rather than noisy: 34 of 100 displayed task groups have no link, and four pre-registered fixes failed.
+The product, Rolesmith, shows reasons instead of scores and does not learn from live use.
+\end{abstract}
+% src: 0.80/0.85 data/eval/LOG.md:178; 140/343 reports/stability/2026-11-27-membership/summary.md:17;
+% src: 69% (0.6872) reports/task_taxonomy/tasks_v1_families/summary.md:11; 0.87/0.74 reports/task_taxonomy/tasks_v1_groups/summary.md:12;
+% src: 0.725 reports/integration/map_stability.json:35; 34/100 reports/integration/shrinkage_results.json:15
+
+\begin{IEEEkeywords}
+skill extraction, task taxonomy, large language models, cluster stability, O*NET, ESCO, pre-registration
+\end{IEEEkeywords}
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners=2pt, align=center, font=\scriptsize, inner sep=3pt, minimum height=9mm, text width=22mm},
+  ok/.style={box, fill=black!6},
+  weak/.style={box, dashed},
+  ar/.style={-{Stealth[length=1.8mm]}, thin},
+  lab/.style={font=\tiny\itshape, text=black!70, align=center},
+  node distance=4mm and 4.5mm]
+\node[box] (post) {\textbf{2,000 postings}\\3 sectors, 13 roles\\Kaggle, 2024};
+\node[ok, above right=1mm and 6mm of post] (sx) {\textbf{Skill extraction}\\v9a + Sonnet 5.5\\evidence quote, F1 0.80};
+\node[ok, right=of sx] (er) {\textbf{Entity resolution}\\11,839 $\to$ 10,954\\skills};
+\node[weak, right=of er] (cl) {\textbf{Topics + tools}\\343 topics $\to$ 481 nodes\\140 with no core};
+\node[ok, below right=1mm and 6mm of post] (tx) {\textbf{Task extraction}\\v3.1, codebook R1--R20\\run-to-run 0.96};
+\node[ok, right=of tx] (iwa) {\textbf{\onet{} IWA groups}\\255 IWAs used\\role page 0.87};
+\node[weak, right=of iwa] (map) {\textbf{Task--skill map}\\lift + 200 bootstraps\\0.725, but thin};
+\node[ok, right=12mm of map, yshift=6.5mm] (api) {\textbf{Serving API}\\FastAPI, no LLM\\p95 359\,ms};
+\node[ok, right=of api] (ui) {\textbf{Rolesmith UI}\\4 sections, reasons\\Recognition-to-Role};
+\draw[ar] (post) -- (sx); \draw[ar] (post) -- (tx);
+\draw[ar] (sx) -- (er); \draw[ar] (er) -- (cl);
+\draw[ar] (tx) -- (iwa); \draw[ar] (iwa) -- (map);
+\draw[ar] (er.south) -- node[lab, left, pos=0.45] {same posting,\\same sentence} (map.north west);
+\draw[ar] (map.east) -- (api.west); \draw[ar] (cl.east) -- node[lab, above, sloped] {browse only} (api.west);
+\draw[ar] (api) -- (ui);
+\end{tikzpicture}
+\caption{Pipeline with the key check of each step. Both layers come from the same postings, and a link never crosses
+postings. Shaded boxes passed their checks; dashed boxes are weak (topics: no stable core, used for browsing only;
+map: stable but thin).}
+\label{fig:pipeline}
+\end{figure*}
+
+\section{Introduction}
+Workforce taxonomies such as ESCO~\cite{esco} and \onet{}~\cite{onet} describe work in fixed terms, while job
+postings describe it in the words of each employer. This paper reports a 15-week capstone project at Northeastern
+University (``Taxonomy of Work'', Section~B) with Workhuman as industry partner. The brief asks for an end-to-end
+path from postings to skills, to tasks, to a task--skill map, and finally to a tool that answers ``what does this
+role or initiative need?''. Another team (Section~A) built a task taxonomy. Our Section~B team decided not to reuse
+it: we built our own task layer on the same 2,000 postings, so that tasks and skills match per posting. Fig.~\ref{fig:pipeline} shows the whole pipeline.
+% src: README.md:11-12; CLAUDE.md:12 (course, partner, 15 weeks)
+% src (intrusion, related work): reports/intrusion_final/intrusion_test_30.xlsx (answer column empty)
+
+Our guiding rule, set by the course, was \emph{stability over scores}: a layer is only useful if it survives
+resampling, a second embedding model, or a rerun of the LLM. Every decision rule was logged before its result,
+in the spirit of pre-registration~\cite{nosek}. Our contributions are:
+\begin{itemize}
+\item an evidence-quoted LLM skill extractor whose prompt and model were chosen by pre-registered rules;
+\item a resampling audit showing that home-made skill topics and task families are unstable, and that fixed
+\onet{} activities are a better task backbone;
+\item a within-posting task--skill map, with four failed fixes reported as null results;
+\item a deployed product that shows reasons instead of scores and has no live learning.
+\end{itemize}
+% src: docs/HANDOFF_2026-12-05.md:49 ("Stability over scores (the professor's priority)")
+
+\section{Related Work}
+ESCO~\cite{esco}, \onet{}~\cite{onet,onet31} and Lightcast Open Skills~\cite{lightcast} are the reference
+vocabularies. Skill extraction from postings has moved from span tagging (SkillSpan~\cite{skillspan}; survey
+in~\cite{khaouja}) to LLM prompting~\cite{nguyen2024}, which handles implicit skills but needs checks for
+invented items; we ask for a verbatim evidence quote for every skill. For grouping we use sentence
+embeddings~\cite{sbert,bge,minilm}, UMAP~\cite{umap}, HDBSCAN~\cite{hdbscan} and Ward linkage~\cite{ward}.
+Cluster stability follows Hennig's resampling bands~\cite{hennig}, with bootstrap intervals~\cite{efron}.
+Links are scored by lift~\cite{brin1997}, and we test empirical-Bayes shrinkage~\cite{dumouchel}.
+Initiatives are scored with nDCG~\cite{ndcg}. Topic quality is often judged by word intrusion~\cite{chang2009};
+we prepared such a test, but its final run has no answers yet, so we report resampling stability instead.
+Most skill-extraction work reports span-level F1 on one labelled set. Our focus differs in three ways: we report
+how each layer behaves under resampling and model swaps, we fix every decision rule before its result, and we
+carry the evidence quote from the posting all the way to the product screen. Sculley et al.~\cite{sculley} warn that systems that learn from
+their own outputs create hidden feedback loops, which shapes our serving design.
+
+\section{Data and Evaluation Protocol}
+\textbf{Corpus.} We use the Kaggle \emph{LinkedIn Job Postings (2023--2024)} dataset~\cite{kaggle} (CC~BY-SA~4.0):
+123,849 US postings listed between 24 March and 20 April 2024. Duplicates (16,320), missing (7) and short (636)
+texts are tagged, not dropped. From a pool of 4,143 postings of 800--8,000 characters, we sample 2,000 postings: IT
+667, Legal 667, AI/Data 666. Regular expressions on the title assign 13 role groups; these range from 10 postings
+(contracts) to 399 (attorney), see Table~\ref{tab:roles}.
+% src: README.md:102-106 (licence); docs/sprints/sprint-2/sprint2_final_report.md:20-21 (123,849; dates);
+% src: docs/HANDOFF.md:654 (16,320 / 7 / 636); data/eval/LOG.md:139-142 (2,000 split, pool 4,143);
+% src: scripts/sample_gold_3sectors.py:22-62 (13 role groups); reports/stability/2026-12-03-flip/summary.md:36-48 (10, 399)
+
+\begin{table}[t]
+\centering
+\caption{The 13 role groups: postings in the sample and role-page stability of the task--skill map (median top-5 Jaccard)}
+\label{tab:roles}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}llrr|llrr@{}}
+\toprule
+Sector & Role & $n$ & Stab. & Sector & Role & $n$ & Stab. \\
+\midrule
+AI/Data & data analyst & 228 & 0.75 & IT & sysadmin/network & 181 & 0.83 \\
+AI/Data & data engineer & 210 & 0.74 & IT & help desk & 168 & 0.85 \\
+AI/Data & data scientist & 127 & 0.73 & IT & security & 151 & 0.66 \\
+AI/Data & ML/AI engineer & 101 & 0.81 & IT & cloud/DevOps/SRE & 116 & 0.79 \\
+Legal & attorney/counsel & 399 & 0.69 & IT & IT mgmt/DBA & 51 & 0.69 \\
+Legal & paralegal & 208 & 0.70 & & & & \\
+Legal & compliance & 50 & 0.69 & & \multicolumn{3}{l}{All 343 units: 0.725 (bar 0.70)} \\
+Legal & contracts & 10 & 0.49 & & & & \\
+\bottomrule
+\end{tabular}
+\end{table}
+% src: n = reports/stability/2026-12-03-flip/summary.md:36-48; Stab. = reports/integration/map_stability.json:41-56 (a_per_role_median), :35 (0.725)
+
+\textbf{Evaluation set and protocol.} A separate set of 180 postings holds 150 development postings and 30
+held-out ``surprise'' postings (10 per sector), frozen by hash. Each comparison has a rule in
+\texttt{data/eval/LOG.md} written before any result: a bootstrap CI decides, and ties go to the cheaper or
+simpler option. One deviation matters: no human labelled the held-out set, so its gold labels were made by two
+LLMs (GPT and Claude) under fixed labelling rules. The GPT labels are primary because they come from a different
+model family than the extractor. The two labellers agree at F1 0.77 strict and 0.84 lenient (Legal 0.64 and 0.76).
+An earlier human gold set (100 postings) showed only 0.63 strict agreement between two humans, which is one reason we
+moved to rule-based LLM labels with fixed protocols.
+
+\textbf{Earlier iterations.} In the first sprints a free open model (Qwen3.8 27B) extracted skills at test F1 0.66
+strict and 0.74 lenient against the human gold set, about the same as Claude Haiku~5.5 (0.66 and 0.75). Humans had
+added 44\% of the development gold skills (301 of 684) to the LLM suggestions, which showed how much single-pass
+extraction misses. These results motivated the stronger extractor, the evidence quote and the frozen protocol
+described here.
+% src: docs/sprints/sprint-2/sprint2_final_report.md:13,46,89-90
+
+\textbf{Reproducibility.} Every LLM call is cached on disk under a key made of the model, the prompt and the text,
+and every run is logged with its batch identifier and cost. Contact details are masked before any posting text
+is shown to labellers or shared. LLM spend on the evaluation key had a hard stop at \$25, and the whole pipeline cost about
+\$38.50.
+% src: docs/HANDOFF.md:169-170; data/eval/FROZEN.txt:4-7 (180 = 150 + 30, frozen)
+% src: data/eval/LOG.md:166-172 (deviation, GPT primary, agreement 0.77/0.84, Legal 0.64/0.76)
+% src: docs/sprints/sprint-2/sprint2_final_report.md:37-42 (100 postings; human-human strict 0.63)
+% src: CLAUDE.md (cache key rule, masking); data/eval/SPEND.md:3 (budget $25); README.md:59 (about $38.50)
+
+
+
+\section{Skills}
+\textbf{Extraction and model choice.} The extractor returns atomic skills, each with an exact quote from the
+posting. Table~\ref{tab:choice} lists the decision chain. Prompts v8 and v9 were equal within the CI, so v9 won
+on secondary grounds. We rejected Claude Haiku~5.5 on run-to-run stability (Legal 0.50 vs.\ 0.83 for Sonnet)
+without the planned human review; this is a logged deviation. Opus~5.5 was more stable (0.908 vs.\ 0.85) but
+not better on blind review and twice the cost, so the tie went to Sonnet~5.5. Prompt v9a, which fixes the errors of a v9 review (routine tasks, generic
+law phrases and traits listed as skills; evidence not copied exactly), beat v9 on a pre-registered net-benefit rule. The locked setup is v9a with Sonnet~5.5. On the 150 development postings, v9a lists fewer items than v9
+(3,281 vs.\ 3,577) at the same run-to-run Jaccard (0.846). A mechanical leakage check found no five-word sequence
+of the prompt in any evaluation posting.
+% src: data/eval/LOG.md:40-44 (v8=v9), :69-71 (Haiku), :132-135 (lock, 0.846); reports/eval180/model_compare_v9.md:7-11,23
+% src: prompts/v9a_CHANGES.md (v9a changes); reports/eval180/v9_vs_v9a_summary.md:12 (3,577 vs 3,281); data/eval/LOG.md:89-91 (leakage check)
+
+\begin{table}[t]
+\centering
+\caption{Pre-registered choices and the held-out score}
+\label{tab:choice}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Comparison & Result (95\% CI) & Decision \\
+\midrule
+Prompt v8 vs.\ v9 & $\Delta$wrong $+0.03$ ($-0.09$, $0.15$) & equal $\to$ v9 \\
+Haiku vs.\ Sonnet & repeat agreement 0.69 vs.\ 0.85 & Sonnet (deviation) \\
+Opus vs.\ Sonnet & wrong 0.41 vs.\ 0.30 ($-0.38$, $0.15$) & tie $\to$ Sonnet \\
+Prompt v9 vs.\ v9a & net benefit $+200$ ($+21$, $+379$) & v9a \\
+\midrule
+\multicolumn{3}{@{}l}{Held-out, 30 postings, GPT gold: F1 strict / lenient} \\
+\quad All (P 0.78, R 0.81) & 0.80 / 0.85 & scored once \\
+\quad AI/Data $\cdot$ IT $\cdot$ Legal & 0.82/0.87 $\cdot$ 0.83/0.88 $\cdot$ 0.70/0.77 & \\
+\quad Claude gold $\cdot$ agreed gold & 0.79/0.84 $\cdot$ 0.77/0.79 & sensitivity \\
+\bottomrule
+\end{tabular}
+\end{table}
+% src: v8/v9 reports/eval180/score_review_review_sample_150_BLIND.md:10; Haiku/Sonnet reports/eval180/model_compare_v9.md:23
+% src: Opus/Sonnet reports/eval180/score_review_review_opus_vs_sonnet_PRIMARY_BLIND.md:10,14; v9/v9a data/eval/LOG.md:127-128
+% src: held-out reports/eval180/surprise_score_surprise_v9a_claude-sonnet-5-5_2026-11-17__gold_gpt.md:11,17-19
+% src: Claude/agreed gold ...__gold_claude.md:11, ...__gold_agreed_strict.md:11
+
+\textbf{Held-out score.} On the 30 held-out postings, scored once, F1 is 0.80 strict and 0.85 lenient. Legal is
+weakest. Against the stricter ``agreed'' gold, recall is 0.91 but precision only 0.67: the extractor lists more
+skills than both labellers agree on. The 2,000-posting batch gave 39,821 skill mentions for \$9.42.
+% src: data/eval/LOG.md:178 (scored once); ...__gold_agreed_strict.md:11 (P 0.67, R 0.91); data/eval/LOG.md:154 (39,821; $9.42)
+
+\textbf{Entity resolution and references.} Normalisation reduces 12,053 surface keys to 11,839 skills. An LLM
+judge of 3,812 candidate pairs then merges 885 names in 727 groups, which leaves 10,954 unique skills; 176 larger groups (486 names) were held back for review rather than merged.
+Of these, 41.2\% (65.9\% of mentions) match ESCO or \onet{}; adding Lightcast names raises this to 59\% (80\%).
+Only 14 skills are judged traits. The 41\% that match no reference are not mostly noise: in a random sample of
+100, an LLM review found 79 real skills, 11 noise items and 10 unclear cases.
+% src: data/eval/LOG.md:183 (12,053 -> 11,839), :337-340 (3,812 pairs, 885, 727, 10,954), :195-208 (41.2/65.9, 14 traits, 59/80); :339 (176 groups, 486 names); :258-259 (79/11/10)
+
+\textbf{Topics and their stability.} We embed ``name: evidence'' (a pre-set rule rejected a ``name: sentence'' variant, 35.4\% of topics
+flagged as mixed) with bge-small-en-v1.5 (384 dimensions), reduce it
+with UMAP to 10 dimensions, and cluster with HDBSCAN (minimum size 10). This gives 343 topics with 23.9\% noise and a
+Ward hierarchy with 80, 25 and 8 groups at its three upper levels. A tool layer separates vendor products, which gives 296 concept topics and 185 tool nodes (481
+nodes, 17 vendor sub-families). Across 117 resampling runs, a new seed keeps 166 of 343 topics at Jaccard
+$\geq 0.75$. Dropping 20\% of skills keeps only 39 (median 0.51), and swapping the embedding model keeps 35. The structure is real, not an artefact: on shuffled
+embeddings the same pipeline gives a mean seed Jaccard of 0.13 against 0.69 for the real topics. UMAP's neighbourhood
+size is the most sensitive setting. Of
+8,342 topic members, 35\% are core, 43\% edge and 22\% loose; 140 of 343 topics have no core member at all. Where a core exists, it is very stable (subset Jaccard 0.905,
+against 0.570 for all members): the problem is the loose fringe that each run pulls in. A sweep
+over settings shows no stability peak. We conclude that topics are a browsing aid only. The product instead
+uses per-role skill lists, whose Core cut-off (0.25) we chose with a 1,000-resample flip test.
+% src: docs/skill_stability_decisions.md:7 (bge-small, 384); data/eval/LOG.md:251-252 (35.4% rejected), :341-343 (343, 23.9%); :420,423 (296+185=481)
+% src: reports/sprint4_3s_er_final/tools_v2_report.md:5 (17 sub-families); reports/sprint4_3s_er_final/summary.md:3 (Ward)
+% src: reports/stability/2026-11-27/summary.md:5,12,13,15 (117 runs, null 0.13 vs 0.69, 166, 39, 0.51, MiniLM 35, n_neighbors)
+% src: reports/stability/2026-11-27-membership/summary.md:25-26 (0.570 vs 0.905)
+% src: reports/stability/2026-11-27-membership/summary.md:11,17 (35/43/22 of 8,342; 140/343)
+% src: reports/stability/2026-11-27-sweep/summary.md:7-8 (no peak); reports/stability/2026-12-03-flip/summary.md:6 (0.25)
+
+\section{Tasks}
+\textbf{Extraction.} Tasks are extracted by Sonnet~5.5 under a frozen 20-rule codebook (R1--R20). Sonnet beat Haiku
+under a fixed rule (tuning F1 0.90 vs.\ 0.83). The full run used prompt v3.1; for future runs, v3.1.1 is the same
+prompt with the completeness retry turned off. On 148 tuning tasks, strict P/R/F1 is 0.92/0.89/0.90, and the
+responsibility label is right for 98\%. A strict match needs the same evidence and the same main verb. A sealed test set
+of 12 postings is not yet scored, so we report no test score. Run-to-run strict F1 between two runs on 100 postings
+is 0.96 (CI 0.94--0.97). A completeness gate flagged 102 of 1,988 postings (5.1\%) as having too few tasks, and one retry fixed only one
+of them; most flags were the counter over-counting duty sentences, so the retry is off in v3.1.1. After removing
+3,645 exact duplicates and merging 2,498 near-duplicate pairs (same verb, object cosine $\geq 0.9$), the run yields
+22,337 usable task rows and 16,777 unique tasks for \$16.91.
+% src: docs/task_codebook_R1_R20.md:1-2; reports/task_extraction_v3/2026-12-03-round2/summary.md:41-44,64-67 (0.9041; 0.9038 vs 0.8326)
+% src: reports/task_extraction_v3/full2000/summary.md:4,9-10,45-46 (v3.1, $16.91, 0.9586 CI 0.9449-0.9711); scripts/extract_full_v3_1.py:46 (v3.1.1)
+% src: docs/task_extraction_eval_plan.md:141-146 (sealed E14-E25); reports/task_taxonomy/tasks_v1/summary.md:8,11,12 (22,337; 16,777; 3,645; 2,498)
+% src: reports/task_extraction_v3/2026-12-03-round2/summary.md:43 (responsibility 0.9773); full2000/summary.md:38-39 (102, 5.1%, retry 1); docs/HANDOFF_2026-12-05.md:28 (over-counting)
+
+\textbf{Home-made families fail.} HDBSCAN groups the tasks into 422 families. Over 20 subsamples of 80\%, their
+median Jaccard is 0.39, and 68.7\% of the families dissolve (Jaccard $<0.50$).
+% src: reports/task_taxonomy/tasks_v1_families/summary.md:11; src/task_taxonomy/families.py:6 (bands)
+
+\textbf{\onet{} anchoring.} We therefore map each task to one of the 332 Intermediate Work Activities (IWAs) of
+\onet{}~31.0~\cite{onet31}, using an ensemble of bge-small and MiniLM. A task is scored against all 2,087 detailed activities (DWAs); an
+IWA's score is the mean of its top three DWAs, plus a small prior (+0.05) when a DWA belongs to an occupation of the
+role group. This variant had the best chance-corrected stability (0.593 vs.\ 0.553 without the top-three rule).
+Tasks that fit no IWA well (the lowest 10\% of scores, 1,684 unique tasks) are kept as 68 ``emerging''
+clusters for review instead of being forced into a group. The tasks use 255 distinct IWAs; the largest general activity is \emph{Documenting/Recording Information}
+(14.5\% of unique tasks). In a fair test
+with rules fixed in advance (Table~\ref{tab:iwa}), IWA groups beat consensus clusters on role-page stability and
+coverage. Consensus clusters keep more single mentions in their group. The role page is what users see, so IWA
+groups won.
+% src: reports/task_taxonomy/2026-12-04-onet-v3/summary.md:42,113 (ensemble, 332 IWAs, 2,087 DWAs); :37-42,56,63 (+0.05 prior, top-3 DWAs, V8 0.593 vs V7 0.553)
+% src: reports/task_taxonomy/tasks_v1/summary.md:20 (255), :24 (Documenting 0.1447), :36-37 (1,684 tasks, 68 clusters)
+
+\begin{table}[t]
+\centering
+\caption{Task backbone: \onet{} IWA groups (A) vs.\ consensus clusters (B)}
+\label{tab:iwa}
+\scriptsize
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Pre-registered metric & A: IWA & B: consensus & Winner \\
+\midrule
+Role-page stability (top-10 overlap) & \textbf{0.87} & 0.74 & A \\
+Coverage (mentions in groups $\geq$5 postings) & \textbf{0.99} & 0.62 & A \\
+Mentions keeping their group & 0.65 & \textbf{0.76} & B \\
+\bottomrule
+\end{tabular}
+\end{table}
+% src: reports/task_taxonomy/tasks_v1_groups/summary.md:12-20 (0.8702/0.7353; 0.9919/0.622; 0.6486/0.7634)
+
+\textbf{The weak step.} Assigning one task to one IWA is fragile. When one of the two embedding models is dropped,
+top-1 agreement is only 0.63 (chance-corrected 0.63). Word-sense errors also appear: ``pipelines'' maps to
+plumbing, ``containers'' to watercraft, and ``client'' to patients. They affect 39 role--IWA pairs (65 mentions,
+0.3\%), and none of them is displayed.
+% src: reports/task_taxonomy/tasks_v1/summary.md:126 (0.6326 / 0.6315); PROJECT_CHECKLIST.md:82; reports/integration/iwa_out_of_domain.csv
+
+\section{Task--Skill Map}
+\textbf{Linking.} A skill links to a task only when its evidence quote overlaps the sentence that holds the task in
+the same posting; a link never crosses postings. For an IWA group $g$ and a skill $s$,
+$\mathrm{lift}(g,s)=P(s\mid g)/P(s)$ over postings. A link is kept when it has support $\geq 5$, lift $>1$, and
+lift $>1$ in at least 90\% of 200 bootstrap resamples~\cite{efron}. The product shows role-level links first, then
+cross-role links for skills seen in at least three postings of the role. This raises the median share of a role's
+top-10 groups with a link from 0.2 to 0.7. Across all postings there are 59,313 explicit task--skill links, and
+69\% of task rows have at least one. Yet only 133 task--skill pairs reach a support of five, which is why links
+are kept at the group level.
+% src: src/task_taxonomy/task_skill.py:3-5 (definition), :22 (5, 0.90, 200); src/task_taxonomy/full_v1.py:74 (lift)
+% src: reports/task_taxonomy/tasks_v1/summary.md:112-114 (59,313; 0.6947; 133 pairs support>=5)
+% src: app/rules.py:4-7; reports/integration/map_eval_plan.md:19-21; reports/integration/link_rule_metrics.json:3-4 (0.2 -> 0.7)
+
+\textbf{Stability.} A separate test draws 20 subsamples of 80\% of postings and compares each unit's top-5 skills.
+The median Jaccard is 0.725 (role-level 0.73, cross-role 0.74), above the 0.70 bar. On the groups actually displayed,
+it is 0.68 (secondary, no bar). Roles differ widely: from 0.49 (contracts, 10 postings) to 0.85 (help desk).
+% src: reports/integration/map_eval_plan.md:26,33,39; reports/integration/map_stability.json:19,27,35; map_followups.json (displayed_only 0.6846); map_stability.json:47,53 (0.4917, 0.8458)
+
+\textbf{Finding: thin, not noisy.} A displayed group has a median of one link, and 34 of 100 displayed groups have
+none. All 15 links that \onet{} data can check agree with it. Four fixes, each with a rule fixed in advance, did not
+help (Table~\ref{tab:fixes}). ESCO-level skills were more stable but lost 21\% of coverage (limit 10\%). Vendor
+families changed nothing, because only 13.5\% of skills map to one. Hyper-lift and empirical-Bayes
+shrinkage~\cite{dumouchel} lost almost half the linked groups. Shrinkage on top of the 90\% bootstrap rule counts
+the uncertainty twice, so these fixes discard thin links instead of adding evidence. The map needs more evidence
+per link, not a better score. A precision check is prepared but not yet done: a blind sheet of 115 real links and 20
+decoys, with bars fixed in advance (role-level precision $\geq 0.80$; decoys judged relevant $\leq 0.20$, otherwise
+the labels are void).
+% src: reports/integration/shrinkage_results.json (a: median 1.0, 66 linked; onet_check 15/15)
+% src: reports/integration/skill_level_results.json (b: 0.1354; c: 0.7304, drop 0.2121); PROJECT_CHECKLIST.md:91-92
+% src: reports/integration/map_eval_plan.md:51-67 (label sheet, bars); PROJECT_CHECKLIST.md:81 (waiting for labels)
+
+\begin{table}[t]
+\centering
+\caption{Fixes for the thin map (displayed groups, rules fixed in advance)}
+\label{tab:fixes}
+\scriptsize
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Variant & Stability & Groups linked & Eligible \\
+\midrule
+Baseline (lift + bootstrap) & 0.68 & 66/100 & --- \\
+ESCO level-3 skills & 0.73 & coverage $-21$\% & no \\
+Vendor families & 0.68 & 66/100 & no change \\
+Hyper-lift ($\delta=0.99$) & 0.63 & 37/100 & no \\
+Empirical Bayes (Gamma--Poisson) & 0.59 & 35/100 & no \\
+\bottomrule
+\end{tabular}
+\end{table}
+% src: reports/integration/shrinkage_results.json (a 0.6846, 66; b 0.625, 37, drop 0.4394; c 0.5917, 35, drop 0.4697)
+% src: reports/integration/skill_level_results.json (b 0.6846, 66; c 0.7304, drop 0.2121, eligible false)
+
+\section{Matching Typed Text and Initiatives}
+Users type a title or a duty. Paraphrased titles reach the same role in 0.91 of 65 cases (bar 0.90, pass). For
+duties, a cosine-weighted vote over the 10 nearest tasks raises top-1 IWA agreement from 0.43 to 0.55, below
+the 0.70 bar (top-3 0.74), so the UI does not use duty matching. When two paraphrased duties go through the whole serving path, the final
+skill lists still agree well (Jaccard 0.85 over 200 pairs), because most skills come from the role, not from the
+duty; the task-linked part alone agrees less (0.61). Fifty control pairs of different duties all give different
+results. A ``not covered'' cut-off, set at the 5th
+percentile of in-scope scores and never tuned on tests, keeps 95\% of in-scope titles and catches 91\% of
+out-of-scope ones. On a 65-case hard-case suite fixed before any run, the API passes 57 (out-of-scope 10/10,
+duties 5/11) and the UI passes 48 of 51. Table~\ref{tab:serving} lists the serving checks and Fig.~\ref{fig:checks} places them next to the stability results.
+
+\begin{table}[t]
+\centering
+\caption{Serving checks (bars fixed before each run)}
+\label{tab:serving}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Check & Bar & Result & \\
+\midrule
+Paraphrased title $\to$ same role (65) & 0.90 & 0.91 & pass \\
+Paraphrased duty $\to$ same IWA, top-1 (100, test) & 0.70 & 0.55 (top-3 0.74) & fail \\
+Final skill list, paraphrased duties (200) & 0.70 & Jaccard 0.85 & pass \\
+Different duties $\to$ different result (50) & 0.90 & 1.00 & pass \\
+Hard cases, API: in-scope / ambiguous & --- & 21/22 $\cdot$ 7/8 & \\
+\quad out-of-scope / messy / duty & --- & 10/10 $\cdot$ 14/14 $\cdot$ 5/11 & \\
+Endpoint median, in process & 300\,ms & $\leq$ 28.5\,ms & pass \\
+Live p95, 20 users, keep-alive & 1\,s & 359\,ms & pass \\
+Live p95, new connection per request & 1\,s & 1,635\,ms & fail \\
+\bottomrule
+\end{tabular}
+\end{table}
+% src: reports/integration/serving_checks.json:3-6 (title), :48-50 (skill-list bar 0.70), :54-58 (control 1.0, bar 0.9), :61-72 (latency <= 28.5 ms, bar 300)
+% src: reports/integration/duty_rule_test.json:6-7 (0.55, 0.74); docs/HANDOFF_2026-12-05.md:216 (0.851 = current API)
+% src: reports/integration/hard_cases_results.json:740-745 (21/22, 7/8, 10/10, 14/14, 5/11); reports/integration/azure_live_checks.json:31-38,68-77
+% src: reports/integration/serving_checks.json:3-6 (0.9077, 65, 0.9); duty_r0_test.json:6 (0.43); duty_rule_test.json:6-7 (0.55, 0.74)
+% src: docs/HANDOFF_2026-12-05.md:216-217 (0.851, 0.607); reports/integration/serving_checks.json:54 (control)
+% src: reports/integration/title_scope_threshold.json:2-7 (tau 0.7953; 0.9498; 0.912); README.md:79 (UI does not use it)
+% src: tests/e2e/hard_cases.yaml:1-18 (65 cases, fixed 2026-12-06); reports/integration/hard_cases_results.json:740-745,1272-1276
+
+The brief's end goal is a business initiative, for example ``forecast demand for our top 500 products to reduce
+stockouts and overstock in our warehouses''. On 20 held-out initiatives (10 more were used for tuning) with
+LLM-made labels, scored once, the system reaches task nDCG@10 0.254 and skill nDCG@10 only 0.051 (Legal 0.000).
+Generic \onet{} activities lack the specificity of a real initiative, and only 31 of 189 gold skills lie inside the
+returned topics. On the 10 development initiatives, a direct path from the initiative text to skill embeddings scored far better
+than the task path (skill nDCG@10 0.490 vs.\ 0.221). The pre-registered rule would choose it, but we paused before
+applying it, and the test set is already used, so this stays a development result. Initiative matching remains
+open.
+% src: data/gold/initiatives_30.csv (I06, test split; 10 dev + 20 test); reports/initiatives/test_score.md:1-4,13 (20, scored once, LLM gold, 0.254 / 0.051, Legal 0.000); data/eval/LOG.md:535-538 (31 of 189)
+% src: reports/initiatives/direct_dev_compare.md:7-8 (0.221 vs 0.490); data/eval/LOG.md:565,573-575 (rule would pick direct-only; not applied)
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  scale only axis, width=0.56\columnwidth, height=5.6cm,
+  xmin=0.3, xmax=1.05, ymin=0.4, ymax=9.6,
+  xlabel={value (Jaccard, overlap or agreement)}, xlabel style={font=\scriptsize},
+  ytick={1,...,9}, yticklabel style={font=\scriptsize}, xticklabel style={font=\scriptsize},
+  yticklabels={{Duty\textrightarrow{}IWA top-1},{Title\textrightarrow{}role},{Map: displayed groups},{Map: all units},{Task\textrightarrow{}IWA model swap},{Role page: IWA groups},{Role page: consensus},{Task families (80\%)},{Skill topics (80\%)}},
+  xmajorgrids, grid style={black!12}, axis line style={black!50}, tick style={black!50},
+  clip=false]
+% measured values; filled = meets bar, open = misses bar, diamond = no bar
+\addplot[only marks, mark=*, mark size=2.2pt, black] coordinates {(0.9077,2) (0.725,4)};
+\addplot[only marks, mark=o, mark size=2.2pt, black, thick] coordinates {(0.55,1) (0.39,8) (0.51,9)};
+\addplot[only marks, mark=diamond*, mark size=2.6pt, black!55] coordinates {(0.6846,3) (0.6326,5) (0.8702,6) (0.7353,7)};
+% bars (vertical ticks)
+\addplot[only marks, mark=|, mark size=4pt, very thick, black] coordinates {(0.70,1) (0.90,2) (0.70,4) (0.75,8) (0.75,9)};
+\node[font=\tiny, anchor=west] at (axis cs:0.565,1) {0.55};
+\node[font=\tiny, anchor=west] at (axis cs:0.925,2) {0.91};
+\node[font=\tiny, anchor=east] at (axis cs:0.67,3) {0.68};
+\node[font=\tiny, anchor=east] at (axis cs:0.69,4) {0.725};
+\node[font=\tiny, anchor=west] at (axis cs:0.645,5) {0.63};
+\node[font=\tiny, anchor=west] at (axis cs:0.89,6) {0.87};
+\node[font=\tiny, anchor=west] at (axis cs:0.75,7) {0.74};
+\node[font=\tiny, anchor=east] at (axis cs:0.375,8) {0.39};
+\node[font=\tiny, anchor=east] at (axis cs:0.495,9) {0.51};
+\end{axis}
+\end{tikzpicture}
+\caption{Stability and matching checks. Filled dot: meets its bar; open dot: misses it; gray diamond: no bar;
+vertical tick: the bar (pre-registered, or Hennig's 0.75 ``stable'' band for clusters).}
+\label{fig:checks}
+\end{figure}
+% src: values as in the sections above; Skill topics 0.51 reports/stability/2026-11-27/summary.md:13;
+% src: Hennig 0.75 band reports/stability/2026-11-27/summary.md:5; task families 0.3903 tasks_v1_families/summary.md:11
+
+\section{Product: Rolesmith}
+\textbf{Flow.} A hiring manager types a title, picks the role family, and sees the \onet{} task groups found in
+real postings for that role. The skills appear in four sections: \emph{Needed for your tasks}, \emph{Also common for
+this role}, \emph{Company standard} (five ESCO-mapped communication skills), and \emph{Added by you}. Every
+suggestion states its reason, and no percentages are shown. HR then reviews the role, sets the offer, and
+approves it or asks for changes, before posting it internally or externally.
+% src: README.md:18-24; docs/ui_integration_notes.md:80; PROJECT_CHECKLIST.md:85; docs/HANDOFF_2026-12-05.md:55
+
+\textbf{Recognition-to-Role.} After defining a role, the hiring manager can look inside the company: recognition
+evidence shows which employees already do that work. Only employees who opt in are named; the others are only
+counted (Fig.~\ref{fig:ui}). All people and recognition records are fictional sample data (Northbeam Systems), labelled as such. Names stay
+hidden from the hiring manager until consent exists, and recognition is shown as evidence to read, never as a
+score. Applications and the ``open to internal moves'' switch are kept in the browser only in this demo.
+% src: README.md:5,12,21-22,81-82; docs/write_side_plan.md:255-258 (consent, provenance = 'sample')
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_look_inside.png}
+\caption{Recognition-to-Role (``Look inside''), sample data. Recognition is shown as evidence per requirement
+(task or skill, level, number of moments), not as a match score. Both people are fictional.}
+\label{fig:ui}
+\end{figure}
+% src: docs/media/rolesmith-demo.gif (frame at 16 s, cropped; sample data, no posting text, no e-mails, no news strip)
+
+\textbf{No live learning.} If a recommender is rewarded for the answers users accept, it learns to stop offering
+the other options. Its outputs then shape its own future training data, a hidden feedback loop in the sense of
+Sculley et al.~\cite{sculley}. The right requirements for a
+role are often subjective and situational, so this narrowing would be a real harm. Rolesmith therefore does not
+learn from what recruiters accept. Postings stay the source of truth, and data ships in versioned releases about
+every two months. As built, every response carries its \texttt{taxonomy\_version}, and each requisition is pinned
+to the version it was created with. Usage may at most enter a release as a reviewed hint, and alternatives stay
+visible. A per-release diversity check that blocks narrowing (no list dominated by one topic, vendor or
+activity) is designed but not yet implemented.
+% src: docs/HANDOFF_2026-12-05.md:56 (no live learning, ~every 2 months); app/main.py:6,254 (taxonomy_version in every response)
+% src: app/write.py:193,306 (requisition pinned); docs/backend_serving_design.md:226 (diversity check, "Tests to build later")
+
+\textbf{Stack and operations.} A FastAPI service reads the serving tables from PostgreSQL on Azure, and a static UI
+runs on Netlify. The API never calls an LLM; embeddings run locally. A local SQLite build is the fallback. The API contract is versioned (currently 1.3.2) and checked by tests,
+the embedding model is pinned to one revision inside the image, and the demo release is a git tag. Because the
+demo API is open, each browser is limited to 600 requests and 60 writes per minute (5,000 per IP). We
+left Supabase because of its free-tier egress limit: each API start downloaded about 97\,MB, and one billing cycle
+used 6.8 of 5\,GB. On Azure, a 300-second load test with 20 users (35,140 requests, 0 errors) gives a client p95 of
+359\,ms and a server p95 of 261\,ms, under the 1\,s bar. This holds with keep-alive connections; without
+them, the client p95 is 1,635\,ms. The test suite passes 554 tests on PostgreSQL, and the UI end-to-end test passes
+all 16 steps. A cold start takes 18\,s. Supabase had also been slower (load p95 2.9\,s), but that came from
+the distance between Boston and its Oregon region (each app-state query is a round trip), not from Supabase itself.
+% src: README.md:91-92; docs/demo_runbook.md:7-8,19,225-230 (stack, SQLite fallback, no LLM)
+% src: app/main.py:29 (1.3.2); docs/releases/demo-2026-12-11.md:15-18 (pinned revision, tag); docs/demo_runbook.md:249-253 (rate limits)
+% src: docs/HANDOFF.md:28 (6.8 of 5 GB); docs/demo_runbook.md:154-156 (~97 MB per start)
+% src: reports/integration/azure_live_checks.json:68-77 (359.1, 261.3, 35,140, 0 errors, 20 users, 300 s); :31-38 (1,635); :4-15,161 (554, 16/16); :47 (18 s)
+% src: docs/HANDOFF_2026-12-05.md:306-309 (2.9 s, Boston -> Oregon round trips)
+
+\section{Discussion}
+Three lessons generalise. First, \emph{measure stability before quality}. Our topic and task clusters looked
+sensible when inspected, and only resampling showed that most of them do not survive. A fixed external backbone
+(\onet{} IWAs) traded a little per-task fidelity for much more stable role pages, and the role page is what users
+see. Second, \emph{pre-registration changes what you report}. Rules written in advance turned four
+plausible fixes for the thin map into clear null results, and they turned two prompts that seemed different into a
+measured tie. Logging deviations (LLM gold instead of human gold; Haiku rejected without its planned review) keeps
+those choices visible to the reader. Third, \emph{a thin signal needs more evidence, not a cleverer score}. Every
+shrinkage or smoothing method we tried removed thin links without any evidence that they were wrong, so the next step is to gather
+evidence per link (an LLM linker that must quote the posting) rather than to re-weight the links we have.
+
+\section{Limitations}
+\begin{itemize}
+\item \emph{Thin evidence per link.} A displayed group has a median of one link, and 34 of 100 groups have none.
+The product says so on screen (``no skill stands out for this task group'') and falls back to the role's common
+skills.
+\item \emph{LLM-made labels.} The held-out skill gold and the initiative gold were made by LLMs, and the task tuning
+set is the one the codebook was written from. We use a different model family as the primary labeller and report the other labels as a
+sensitivity check, but human gold is still needed. The task test set is sealed, and the 135-row precision sheet for
+the map is not yet labelled.
+\item \emph{Legal is weakest.} Its held-out F1 is 0.70, its labellers agree least, and the contracts role has only
+10 postings and a map stability of 0.49. Demo roles were chosen among the stable ones.
+\item \emph{Rank stability.} Only 55\% of displayed skills stay in a role's top five in at least 80\% of
+resamples, so the order within a section should not be read as a ranking.
+\item \emph{Sample people and data window.} The people in the demo are fictional, so consent is simulated. The
+postings are US LinkedIn postings listed in one month of 2024.
+\end{itemize}
+% src: reports/integration/shrinkage_results.json (a); reports/integration/map_label_sheet.csv + PROJECT_CHECKLIST.md:81 (135 rows, waiting)
+% src: reports/eval180/...__gold_gpt.md:19 (Legal 0.70); reports/integration/map_stability.json:47 (contracts 0.4917)
+% src: reports/integration/map_stability.json:161 (0.5474); README.md:81-82 (fictional, simulated consent)
+% src: docs/task_extraction_eval_plan.md:128 (codebook written from E01-E13 errors)
+% src: docs/releases/demo-2026-12-11.md:3 (empty-section sentence, API 1.1.2); PROJECT_CHECKLIST.md:83 (demo roles by stability); data/eval/LOG.md:170 (Legal agreement)
+
+\section{Conclusion and Future Work}
+Evidence-quoted extraction, fixed \onet{} activities and per-role skill lists survive resampling. Home-made
+clusters and duty matching do not, so the product uses them only for browsing or not at all. The task--skill map
+is stable but thin, and scoring tricks cannot fix a lack of evidence. Next steps are LLM linking with an evidence
+quote and a stated/inferred label (a planned 50-posting pilot), human gold for the sealed task test, and real,
+consented recognition data with the industry partner.
+% src: PROJECT_CHECKLIST.md:89 (E24 LLM linking pilot, not run)
+
+\section*{AI-Use Disclosure}
+We used Claude Code (Anthropic) to write and test code and to draft and edit this paper. Claude models
+extracted the skills and tasks, and Claude and GPT models produced the LLM-made evaluation labels and reviews
+described above. The authors made all design
+decisions, fixed every decision rule before its result, and checked each reported number against the project
+repository.
+
+\section*{Acknowledgment}
+We thank [Instructor Name] for guidance throughout the course, and Workhuman, our industry partner, for the
+problem and feedback. Rolesmith is a student project and not a Workhuman product. Task data use \onet{}~31.0
+(USDOL/ETA, CC~BY~4.0); USDOL/ETA has not approved, endorsed or tested these changes.
+% src: docs/onet_attribution.md:3-7
+
+\IEEEtriggeratref{14}
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\end{document}
