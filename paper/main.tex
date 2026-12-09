@@ -27,19 +27,26 @@
 
 \begin{document}
 
-\title{Stability over Scores: Turning Job Postings into an Evidence-Grounded Skill and Task Map}
+\title{Rolesmith: Stability over Scores in Turning Job Postings into Skill and Task Maps}
 
 \author{
 \IEEEauthorblockN{Dhanush Manoharan, Priyanka Raj Rajendran, Lochan Enugula}
 \IEEEauthorblockA{Northeastern University, Boston, MA, USA\\
-manoharan.d@northeastern.edu, rajendran.priy@northeastern.edu, enugula.l@northeastern.edu}
+manoharan.d@northeastern.edu, rajendran.priy@northeastern.edu, enugula.l@northeastern.edu}\\[0.4ex]
+\IEEEauthorblockN{Course instructor: Prof. Xuemin Jin}
+\IEEEauthorblockA{x.jin@northeastern.edu}\\[0.4ex]
+\IEEEauthorblockA{IE 7945 Taxonomy of Work (Graduate Capstone), Section B,
+College of Engineering, Northeastern University}
 }
+% src: README.md:11 ("graduate capstone (IE 7945 Taxonomy of Work, Section B)"); "College of Engineering" and the
+% src: instructor e-mail as given by the authors (not in the repo)
 
 \maketitle
 
 \begin{abstract}
 We turn 2,000 job postings in three sectors (AI/Data, IT, Legal) into skills, tasks, a task--skill map and a product
-that drafts role requirements. Each main modelling choice was decided by a rule written before its result. An LLM
+that drafts role requirements. Our principle is \emph{stability over scores}: a layer counts only if it survives resampling and reruns, and each
+main modelling choice was decided by a rule written before its result. An LLM
 extracts skills with an exact evidence quote; on 30 held-out postings it reaches F1 0.80 (strict) and 0.85
 (lenient) against LLM-made labels, scored once. Resampling shows that our own clusters are fragile: 140 of 343
 skill topics have no stable core, and 69\% of home-made task families dissolve when 20\% of the data is removed.
@@ -589,7 +596,7 @@ problem and feedback. Rolesmith is a student project and not a Workhuman product
 (USDOL/ETA, CC~BY~4.0); USDOL/ETA has not approved, endorsed or tested these changes.
 % src: docs/onet_attribution.md:3-7
 
-\IEEEtriggeratref{14}
+% (column-balance trigger removed: the page now ends inside the references)
 \bibliographystyle{IEEEtran}
 \bibliography{refs}
 
