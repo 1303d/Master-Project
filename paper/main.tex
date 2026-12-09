@@ -20,7 +20,7 @@
 \definecolor{oiGray}{HTML}{999999}
 \usepackage{pgfplots}
 \pgfplotsset{compat=1.17}
-\usepackage[hidelinks]{hyperref}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black]{hyperref}
 \usepackage{url}
 
 \newcommand{\onet}{O*NET}
@@ -120,9 +120,8 @@ in the spirit of pre-registration~\cite{nosek}. Our contributions are:
 \end{itemize}
 
 \textbf{Code and demo availability.} Live demo: \url{https://rolesmith-app.netlify.app} (fictional sample data;
-access code available from the authors on request). Code: available from the authors on request.
-% NOTE: switch to the public snapshot link (1303d/rolesmith) only if it is published before submission.
-% src: README.md:7 (live demo URL); git remote origin (repo URL); docs/demo_runbook.md:235 (access code shared privately)
+access code available from the authors on request). Code: \url{https://github.com/1303d/Master-Project}.
+% src: README.md:7 (live demo URL); git remote origin (repo URL, public since 2026-12); README.md:100-106 (dataset credit, derived data same licence); docs/demo_runbook.md:235 (access code shared privately)
 % src: docs/paper_sources.md S2 (HANDOFF_2026-12-05.md:49) ("Stability over scores (the professor's priority)")
 
 \section{Related Work}
@@ -140,7 +139,7 @@ before its result, and we carry the evidence quote from the posting to the produ
 their own outputs create hidden feedback loops, which shapes our serving design.
 
 \section{Data and Evaluation Protocol}
-\textbf{Corpus.} We use the Kaggle \emph{LinkedIn Job Postings (2023--2024)} dataset~\cite{kaggle} (CC~BY-SA~4.0):
+\textbf{Corpus.} We use the Kaggle \emph{LinkedIn Job Postings (2023--2024)} dataset by Arsh Koneru~\cite{kaggle} (CC~BY-SA~4.0; our derived data use the same licence):
 123,849 US postings listed between 24 March and 20 April 2024. Duplicates (16,320), missing (7) and short (636)
 texts are tagged, not dropped. From a pool of 4,143 postings of 800--8,000 characters, we sample 2,000 postings: IT
 667, Legal 667, AI/Data 666. Regular expressions on the title assign 13 role groups; these range from 10 postings
