@@ -341,9 +341,9 @@ pop-up shows or the code stays in the address bar. 2026-12-08: e2e 16/16, UI har
 0.5-1.1 s (median, one user; a page waits for ~10 steps in series, each ~65 ms; the server needs 4-32 ms per call).
 Reset afterwards.
 
-**GitHub Action `demo-keepalive`** (`.github/workflows/demo-keepalive.yml`): `/health` every 10 minutes and the
-nightly reset. Scheduled workflows run only from the default branch, so the file must also be on `main` (team OK
-needed). Add the secret: GitHub, the repository, Settings, Secrets and variables, Actions, New repository secret:
+**GitHub Action `demo-keepalive`** (`.github/workflows/demo-keepalive.yml`): `/health` once an hour (at :30; monitoring
+only) and the nightly reset at 08:00 UTC. Scheduled workflows run only from the default branch (`main`). Private
+repo: each job counts as at least 1 Actions minute (about 25 a day, of the free 2,000 a month). Add the secret: GitHub, the repository, Settings, Secrets and variables, Actions, New repository secret:
 name `RESET_TOKEN`, value = `RESET_TOKEN` from the secrets file. Then tab Variables, New repository variable:
 `DEMO_API_URL` = the API address.
 
@@ -354,8 +354,8 @@ name `RESET_TOKEN`, value = `RESET_TOKEN` from the secrets file. Then tab Variab
 | 2026-12-12 | `ACCESS_CODE_REQUIRED=true` and restart (above); `/roles` without the code = 401; share the `#access=` link again | [ ] |
 | 2026-12-12 | min replicas 0 and pause the keep-warm (below; this also pauses the nightly reset) | [ ] |
 
-**Dec 12 (after the demo week): scale to zero and pause the keep-warm** (otherwise the 10-minute pings keep a
-scale-to-zero app awake about half the time, which costs more than min 1):
+**Dec 12 (after the demo week): scale to zero and pause the keep-warm** (otherwise the hourly pings wake a
+scale-to-zero app once an hour):
 ```
 az containerapp update -n taxonomy-demo-api -g taxonomy-demo-rg --min-replicas 0
 gh workflow disable demo-keepalive        # or GitHub, Actions, demo-keepalive, "..." menu, Disable workflow
