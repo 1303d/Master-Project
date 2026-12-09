@@ -1,17 +1,16 @@
 # Demo runbook (Friday 2026-12-11)
 
-**Demo with the UI: check out the branch `ui-integration`** (step 0.1). The tag `demo-2026-12-11` holds the tested
-API without the UI; use it only for the API-only fallback (section 3), on SQLite only (section 2c).
+**The demo runs from `main` on Azure:** <https://rolesmith-app.netlify.app> (UI on Netlify, API on Azure Container
+Apps, Azure Database for PostgreSQL). Setup, live checks, credits and the Dec 12 steps: section 6. Click path: section 2,
+in three browser windows (hiring manager, HR, employee).
 
-**`ui-integration` (today's demo): use one browser on one laptop.** Hiring route, offer, experience and education are
-stored in the browser only there. **`ui-integration-v2`:** they are in the API (1.3.2); only applications, mail and
-the employee's opt-in switch stay in the browser (section 2).
+**Fallback: local Docker on SQLite** (`DB_BACKEND=sqlite`, sections 0, 1 and 1b; teammates: docs/RUNNING.md). The same
+demo on local data, with no network. If the hosted demo is not green by Dec 10, 12:00, the demo runs this way. Stay on
+`main`. The tag `demo-2026-12-11` holds the tested API without the UI; use it only for the API-only fallback (section 3).
 
-**Backend: the demo runs on Supabase** (`DB_BACKEND=supabase`, the default): the shared team data, so it needs
-internet. **If the internet is down, switch to SQLite** (section 1b): the same demo, local data, no network.
-Only the demo runner resets the shared Supabase data, with `--confirm-shared`. Teammates test on SQLite (README).
-
-**Hosted demo (Azure Postgres + Container Apps + Netlify, no Supabase egress limit): section 6.**
+**Supabase is not on the demo path** (free-tier egress limit, section 2c). It is kept as it is for sign-in later. Where
+sections 0 and 1 still mention Supabase or `--confirm-shared`, skip that: on the fallback, set
+`$env:DB_BACKEND = "sqlite"` before `docker compose up -d`.
 
 **Build the Docker image on the demo laptop before Dec 11.** The first build takes about 15 minutes and needs
 internet.
@@ -23,7 +22,7 @@ matches a step of `docs/api/demo_transcript.json` (step IDs in brackets).
 ## 0. One-time setup on a new machine
 
 1. Get the code: `git clone https://github.com/1303d/Master-Project.git taxonomy-demo`, then `cd taxonomy-demo`,
-   then `git checkout ui-integration` (API-only fallback: `git checkout demo-2026-12-11`).
+   and stay on `main` (API-only fallback: `git checkout demo-2026-12-11`).
 2. Get the data file. It is **not in git**, because it holds masked quotes from job postings.
    - File: `serving_v1.sqlite` (80 MB), in the team's private Google Drive folder `taxonomy-share/demo-2026-12-11/`.
    - Put it here: `data\serving\serving_v1.sqlite` in the repo folder. Create the `data\serving` folder first:
@@ -90,13 +89,13 @@ Dec 11. Drafts made on Supabase are not in the local copy; the reset gives the s
 
 ## 2. Click path through the UI (UI v2, Data Engineer; three browsers)
 
-Draft for branch `ui-integration-v2` (Priyanka's redesign on API 1.3.0). Until the freeze (Dec 10, 12:00) passes,
-the demo uses `ui-integration` and its own runbook. `python scripts/ui_e2e.py` will run this path (being updated).
+The click path on `main` (Priyanka's UI v2, API 1.3.2): the same on the hosted demo and on the local SQLite fallback.
+`python scripts/ui_e2e.py` runs this path (16/16 live through rolesmith-app.netlify.app on 2026-12-08).
 Use three browser windows (or profiles), one per person: requirements, status, route, offer and the employee's view
 come from the API, so every window sees them. Applications, mail and the employee's "Open to internal moves" switch
 stay in each browser (sample layer, labelled "Sample data").
 
-Honest line about the role (decision D4): Data Engineer has 209 postings; the task groups shown on its page are less
+Honest line about the role (decision D4): Data Engineer has 209 postings (`roles.n_postings` in `serving_v1.sqlite`; the UI sample list in `ui/js/data.js` says 210); the task groups shown on its page are less
 stable than our bar (shown-group stability 0.68 against 0.70), while the full set of its groups passes (0.74).
 
 **HM window: Maya Chen** (`maya@northbeam.io`, password `demo`)
@@ -221,13 +220,13 @@ each day runs on SQLite (no Supabase egress). The two Supabase steps need the te
 ## 6. Hosted demo (Azure; branch `main`)
 
 **Source of truth: `main`** (since 2026-12-08, PR #7). Netlify and the API image build from `main`; the branch and
-tag map is in README.md, "Branches and tags".
+tag map is in docs/REPO_MAP.md.
 
 **What and why.** The hosted demo uses **Azure Database for PostgreSQL** (Flexible Server, B1MS, 32 GB, Canada
 Central), not Supabase: Supabase's free tier allows 5 GB of egress a month and went over it in December (section 2c).
 Supabase is kept as it is (nothing deleted or copied out of it); it will host sign-in (Supabase Auth) later.
 The API runs on **Azure Container Apps** (Canada Central, 1 vCPU / 2 GiB, `DB_BACKEND=postgres`, `AUTH_MODE=personas`),
-the UI on **Netlify** (a branch deploy of `ui-integration-v2`; Netlify forwards `/api/*` to the API, so the browser sees
+the UI on **Netlify** (the production deploy of `main`; Netlify forwards `/api/*` to the API, so the browser sees
 one site). Region: West US 2, East US and East US 2 refuse Postgres for this subscription, and its policy allows only
 Canada Central, North Central US, Belgium Central, Germany West Central and Sweden Central; Canada Central is the
 closest to Boston and fine for Ireland. Subscription: **Azure for Students only** (never SPS Shared Services; never
@@ -353,6 +352,8 @@ name `RESET_TOKEN`, value = `RESET_TOKEN` from the secrets file. Then tab Variab
 |---|---|---|
 | 2026-12-12 | `ACCESS_CODE_REQUIRED=true` and restart (above); `/roles` without the code = 401; share the `#access=` link again | [ ] |
 | 2026-12-12 | min replicas 0 and pause the keep-warm (below; this also pauses the nightly reset) | [ ] |
+| after the demo | change the code default `DB_BACKEND` from `supabase` to `sqlite` (`app/state.py`; a code change, so a PR) | [ ] |
+| after the demo | show a one-line dataset credit on the live site (Kaggle LinkedIn Job Postings, CC BY-SA 4.0); a `ui/` change, so Priyanka approves it | [ ] |
 
 **Dec 12 (after the demo week): scale to zero and pause the keep-warm** (otherwise the hourly pings wake a
 scale-to-zero app once an hour):

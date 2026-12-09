@@ -2,7 +2,7 @@
 
 For: the team (who reads or resets Supabase) and whoever maintains the backend. Free: no paid calls.
 Since 2026-12-06 the demo API runs on Supabase by default (`DB_BACKEND=supabase`); SQLite stays as the fallback
-(`DB_BACKEND=sqlite`, same code paths). Runbook: `docs/demo_runbook.md`. Teammates test on SQLite (README).
+(`DB_BACKEND=sqlite`, same code paths). Runbook: `docs/demo_runbook.md`. Teammates test on SQLite (docs/RUNNING.md).
 
 ## Schemas
 
@@ -60,5 +60,5 @@ team (checked: writers, reviewers and sources were all Section B).
    v_related_suggestions, v_role_skill_frequency, v_skill_evidence, v_title_to_role, v_vendor_families.
 3. Restore if ever needed: `pg_restore` of `full.dump` into a database with the `vector` extension.
 
-Note: `scripts/load_supabase_v2.py` (README "Quick start") still writes the old v2 tables to `public`; run it only
+Note: `scripts/load_supabase_v2.py` (the old README "Quick start", removed 2026-12-09) still writes the old v2 tables to `public`; run it only
 with `--dry-run`.

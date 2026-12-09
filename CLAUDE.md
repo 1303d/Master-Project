@@ -18,7 +18,7 @@ Current phase: **Sprint 4 — Hierarchy, naming, ESCO evaluation** (Sprint 3 don
 initiative, return ranked tasks and skills with supporting postings.
 
 ## Folder structure (this folder: `C:\master`; git repo, remote `origin` on GitHub, branch `main`)
-Newer parts (pipeline, Supabase, UI, tests) are listed in README.md "Live pipeline" and docs/HANDOFF.md.
+Newer parts (pipeline, Supabase, UI, tests) are in README.md ("How it works"), docs/REPO_MAP.md (folders, branches) and docs/HANDOFF.md.
 | Path | Purpose |
 |---|---|
 | `src/download_data.py` | Downloads Kaggle `arshkon/linkedin-job-postings` via kagglehub into `data/raw/linkedin/` (no login needed) |
