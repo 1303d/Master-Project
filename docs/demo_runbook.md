@@ -218,7 +218,10 @@ each day runs on SQLite (no Supabase egress). The two Supabase steps need the te
    `docker compose up -d` and `docker compose exec api python scripts/reset_demo.py`. Same click path, local data.
    (A on SQLite needs Supabase Auth for sign-in: use B or C on SQLite instead.)
 
-## 6. Hosted demo (Azure; branch `ui-integration-v2`)
+## 6. Hosted demo (Azure; branch `main`)
+
+**Source of truth: `main`** (since 2026-12-08, PR #7). Netlify and the API image build from `main`; the branch and
+tag map is in README.md, "Branches and tags".
 
 **What and why.** The hosted demo uses **Azure Database for PostgreSQL** (Flexible Server, B1MS, 32 GB, Canada
 Central), not Supabase: Supabase's free tier allows 5 GB of egress a month and went over it in December (section 2c).
@@ -231,7 +234,7 @@ closest to Boston and fine for Ireland. Subscription: **Azure for Students only*
 upgrade). Every resource is in `taxonomy-demo-rg` with the tag `project=taxonomy-demo`.
 
 **Live URLs** (no codes here; the access code is `ACCESS_CODE` in the secrets file, shared with visitors privately):
-- UI: <https://rolesmith-app.netlify.app> (Netlify, builds `ui-integration-v2`).
+- UI: <https://rolesmith-app.netlify.app> (Netlify, builds `main`).
 - **Share the access link** (privately; the code is never written in a file or report):
   `https://rolesmith-app.netlify.app/#access=<ACCESS_CODE>`. The page saves the code in the browser and removes
   it from the address bar at once. Use `#access=`, not `?access=` (also accepted): the part after `#` never reaches a
@@ -305,12 +308,13 @@ Logs must show "serving data loaded from local cache serving_v1.sqlite, matches 
 
 **Netlify (once; Netlify site settings).**
 1. Add new site, Import an existing project, GitHub, this repository.
-2. Branch to deploy: `ui-integration-v2`. Base directory: empty. Build command and publish directory: leave empty
+2. Branch to deploy: `main`. Base directory: empty. Build command and publish directory: leave empty
    (`netlify.toml` sets them: publish `ui`).
 3. Site configuration, Environment variables, Add: `API_URL` = the API address above (no trailing slash), scope Builds.
-4. Site configuration, Build & deploy, Branches and deploy contexts: Production branch `ui-integration-v2` (or keep
-   `main` and add `ui-integration-v2` under Branch deploys, "Let me add individual branches"); Deploy Previews:
-   "Don't deploy pull requests".
+4. Production branch = `main`: Site configuration, Build & deploy, Continuous deployment, Branches and deploy
+   contexts, Configure: Production branch `main`; Branch deploys "Deploy only the production branch"; Deploy
+   Previews "Don't deploy pull requests"; Save. Then Deploys, Trigger deploy, Deploy site, and check the deploy
+   line says `main@<commit>`.
 5. Site configuration, Access & security, Visitor access: no site protection (or "Non-production deploys only").
    Netlify's team login would hide the whole site, `/api` included; the access code is the gate.
 6. Deploys, Trigger deploy. Then tell the API the exact site origin (CORS; set 2026-12-08):

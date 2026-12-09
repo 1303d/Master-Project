@@ -1,5 +1,12 @@
 # HANDOFF — Section B Skill Taxonomy
 
+## ▶ Source of truth: `main` (2026-12-08)
+
+`ui-integration-v2` was merged into `main` (PR #7, merge commit `3aaad97`; PR #6 workflow too). PRs #2-#4 closed
+("Merged into main via #7"); #1 shows merged (its commits were inside #7); #5 (auth) targets `main`, post-demo. Tags:
+`demo-2026-12-11` kept, `fallback-v1` = head of `ui-integration`. CODEOWNERS: `ui/` Priyanka, the rest 1303d.
+Branch and tag map: README.md, "Branches and tags". No branch deleted yet.
+
 ## ▶ Hosted demo on Azure (2026-12-08)
 
 The hosted demo database is **Azure Database for PostgreSQL** (`taxonomy-demo-pg`, B1MS, 32 GB, Canada Central,
