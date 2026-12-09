@@ -140,4 +140,29 @@ async function boot(scripts, opts) {
     if (!opts.public) return;
   }
   await loadScripts(scripts);
+  watchForChanges();
+}
+
+// Pages read the API once, when they open. When someone else changes a role (HR posts it, the HM sends it),
+// a window that was already open would keep showing the old status. So when this tab comes back into view,
+// ask for the list again (one call) and reload the page if any role changed. Not while the user is typing.
+function listSignature(list) {
+  return (list || []).map((r) => r.req_id + ':' + r.status + ':' + r.row_version).sort().join('|');
+}
+function typing() {
+  return [...document.querySelectorAll('textarea, input[type=text], input[type=search], input:not([type])')]
+    .some((el) => el.value !== el.defaultValue);
+}
+let lastCheck = 0;
+function watchForChanges() {
+  if (!CACHE.me || uiUser(CACHE.me).role === 'ADMIN') return;
+  const seen = listSignature(CACHE.list);
+  document.addEventListener('visibilitychange', async () => {
+    if (document.visibilityState !== 'visible' || Date.now() - lastCheck < 5000) return;
+    lastCheck = Date.now();
+    try {
+      const now = (await api('GET', '/requisitions')).data;
+      if (listSignature(now) !== seen && !typing()) location.reload();
+    } catch (e) { /* offline or signed out: keep the page as it is */ }
+  });
 }

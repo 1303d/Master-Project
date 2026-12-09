@@ -22,7 +22,7 @@ if (!roleId) {
     <p class="page-sub">${live.length} open ${live.length === 1 ? 'role' : 'roles'}</p>
     ${live.length ? live.map((r) => `
       <a class="job-card" href="ta.html?id=${r.id}">
-        <div><b>${esc(r.title)}</b><span class="muted-s">${r.id}${r.offer ? ' · ' + esc(r.offer.loc) + ' · ' + esc(r.offer.type) : ''}</span></div>
+        <div><b>${esc(r.title)}</b><span class="muted-s">${shortId(r.id)}${r.offer ? ' · ' + esc(r.offer.loc) + ' · ' + esc(r.offer.type) : ''}</span></div>
         <span class="job-tag">Open to all</span>
       </a>`).join('') : '<p class="muted-s">No open roles right now.</p>'}`;
 } else if (!role || role.status !== 'Posted') {
@@ -37,7 +37,7 @@ if (!roleId) {
   const nice = items.filter((it) => it.kind !== 'task' && it.tag !== 'Core');
   box.innerHTML = `
     <a class="back" href="ta.html">← All open roles</a>
-    <span class="step-tag">Job posting · ${role.id}</span>
+    <span class="step-tag">Job posting · ${shortId(role.id)}</span>
     <h1>${esc(role.title)}</h1>
     <p class="page-sub">${esc(team)}${reqs.experience ? ' · ' + esc(reqs.experience) : ''}${reqs.education ? ' · ' + esc(reqs.education) : ''}</p>
     ${role.offer ? `<p class="offer-line">${esc(role.offer.loc)} · ${esc(role.offer.type)}${role.offer.min ? ' · ' + esc(role.offer.min) + ' – ' + esc(role.offer.max) + ' per year' : ''}</p>` : ''}

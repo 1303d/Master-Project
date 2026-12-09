@@ -207,3 +207,65 @@ body.light .startbox .btn-forge { min-height: 40px; height: 40px; padding: 0 18p
 .req-name.has-hint:hover + .hint-pop, .req-name.has-hint:focus + .hint-pop, .req-name.has-hint.tip-open + .hint-pop { display: block; }
 .req-name.has-hint.tip-hide + .hint-pop { display: none; }
 .why .hint-full { color: inherit; }
+
+/* =====================================================================
+   Corrections, 8 Dec (Priyanka): full-width work area + premium polish
+   in her own style (Geist, warm neutrals, one coral accent). Her tokens only.
+   ===================================================================== */
+
+/* #5 Full width: the work area fills the space next to the sidebar (it was capped at 1040px and left-aligned).
+   Capped at 1400px and centred so lines stay readable on very wide screens. */
+body.light .work { max-width: 1400px; width: 100%; margin: 0 auto; padding: 40px clamp(24px, 4vw, 64px) 72px; gap: 20px; }
+body.light .work .startbox { max-width: none; }
+body.light .page { max-width: 1400px; padding-left: clamp(24px, 4vw, 64px); padding-right: clamp(24px, 4vw, 64px); }
+
+/* #8 Page titles: bigger and tighter, like the front-page headline. */
+.work h1, body.light .work h1 { font-size: clamp(32px, 2.6vw, 40px); letter-spacing: -.035em; line-height: 1.1; }
+body.light .role-line { font-size: 17px; letter-spacing: -.01em; }
+
+/* #8 Cards: rounder, hairline warm border, very soft depth. */
+body.light .panel-box, body.light .table, body.light .pickbox { border-radius: 16px; border: 1px solid var(--line); box-shadow: 0 1px 2px rgba(18, 17, 16, .04), 0 8px 24px rgba(18, 17, 16, .04); }
+body.light .table.flat { border: none; box-shadow: none; }
+
+/* #8 Tables: taller rows, warm hover, times never wrap. */
+body.light .table td { padding-top: 14px; padding-bottom: 14px; }
+body.light .table tbody tr:hover { background: #FBF8F4; }
+body.light .table time { white-space: nowrap; color: var(--ink-2); }
+
+/* #8 Sidebar: the active item reads as a soft coral pill. */
+.side .stepper a.on { background: rgba(255, 107, 74, .12); color: #FFFFFF; box-shadow: inset 2px 0 0 var(--accent); }
+.side .stepper a { transition: background-color .15s ease, color .15s ease; }
+
+/* #8 Inputs: the same coral focus glow as the front page's title box. */
+body.light .input:focus, body.light .select:focus, body.light .note:focus, body.light .startbox:focus-within {
+  outline: none; border-color: var(--accent); box-shadow: 0 0 0 4px rgba(255, 107, 74, .14);
+}
+
+/* #8 Buttons: a small lift on hover (no motion for people who turn it off). */
+body.light .btn-forge { transition: transform .15s ease, box-shadow .15s ease; }
+body.light .btn-forge:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(255, 107, 74, .28); }
+
+/* #1 HR review: the job posting preview. */
+.posting-preview { display: flex; flex-direction: column; gap: 10px; }
+.posting-preview .pp-title { margin: 0; font: 600 24px/1.2 var(--head); letter-spacing: -.02em; color: var(--ink); }
+.posting-preview h3.sec-label { margin: 12px 0 0; }
+.posting-preview .sum-list { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+.posting-preview .sum-list li::marker { color: var(--accent); }
+
+@media (prefers-reduced-motion: reduce) {
+  body.light .btn-forge, .side .stepper a { transition: none; }
+  body.light .btn-forge:hover:not(:disabled) { transform: none; }
+}
+
+/* #7 Old palette leftovers: borders and the "calm" note still used the earlier blue on light pages.
+   Border colour only (no new borders), so layouts stay the same. */
+body.light :is(.add-row select, .att-role, .btn-mini, .cand-list li, .cand-tabs button, .mom-filter button, .card, .cc-nums,
+  .chip, .em-ico, .em-optin, .extra, .field input, .fp-role, .fp-tag, .input, .intro-row, .job-card, .mail-card, .mail-field,
+  .mom, .mom-tag, .mom-value, .moment, .msg-reply, .msg-search, .note, .op-bar, .op-facts, .op-filters input, .op-filters select,
+  .op-item, .rail-news, .rail-row, .reply-grid textarea, .req-item, .req-row, .route, .route-opt, .seg, .select, .stat, .sum-row) {
+  border-color: var(--line);
+}
+body.light :is(.fp-role, .op-item, .route-opt, .job-card):hover { border-color: rgba(255, 107, 74, .45); }
+body.light .hr-note.calm { background: #F7F5F1; border-color: var(--line); }
+/* The review page's blocks sit in one wrapper: keep the page's 20px rhythm inside it. */
+#tab-body { display: flex; flex-direction: column; gap: 20px; }

@@ -29,8 +29,35 @@ function today() {
 }
 
 // Short form of a requisition ID for the screen (the full ID stays in links).
+// UUIDs -> RS-7024; the seeded sample IDs (S-REQ-3) -> RS-S03, so every list uses one format.
 function shortId(id) {
-  return /^[0-9a-f]{8}-/.test(id) ? 'RS-' + id.slice(0, 4).toUpperCase() : id;
+  if (/^[0-9a-f]{8}-/.test(id)) return 'RS-' + id.slice(0, 4).toUpperCase();
+  const s = /^S-REQ-(\d+)$/.exec(id || '');
+  return s ? 'RS-S' + s[1].padStart(2, '0') : id;
+}
+
+// Relative time for lists: just now · 27 min ago · 3 h ago · Yesterday · 4 Dec. iso = API timestamp.
+function relTime(iso) {
+  if (!iso) return '';
+  const t = new Date(iso);
+  if (isNaN(t)) return '';
+  const mins = Math.floor((Date.now() - t) / 60000);
+  if (mins < 1) return 'just now';
+  if (mins < 60) return mins + ' min ago';
+  if (mins < 24 * 60) return Math.floor(mins / 60) + ' h ago';
+  const y = new Date(); y.setDate(y.getDate() - 1);
+  if (t.toDateString() === y.toDateString()) return 'Yesterday';
+  return day(iso);
+}
+
+// Full date and time in the viewer's own time zone, for the hover text: "8 Dec 2026, 14:32".
+function fullTime(iso) {
+  return iso ? new Date(iso).toLocaleString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '';
+}
+
+// One list cell: relative time, exact time on hover.
+function timeCell(iso, fallback) {
+  return iso ? `<time datetime="${iso}" title="${fullTime(iso)}">${relTime(iso)}</time>` : (fallback || '');
 }
 
 function signedInUser() {
@@ -56,6 +83,7 @@ function toRole(r) {
   const h = CACHE.history[r.req_id] || [];
   const lastTo = (to) => h.filter((y) => y.to === to).pop();
   const at = (to) => { const x = lastTo(to); return x ? day(x.at) : ''; };
+  const atIso = (to) => { const x = lastTo(to); return x ? x.at : ''; };
   const sends = h.filter((x) => x.to === 'With HR');
   const asked = lastTo('Changes requested');
   const d = r.details || {};
@@ -66,8 +94,9 @@ function toRole(r) {
     id: r.req_id, title: r.title, roleId: r.role_id, seniority: r.seniority,
     owner: r.owned_by_me ? signedInUser().name : demoName(sends[0] && sends[0].by) || demoHiringManager(),
     ownedByMe: r.owned_by_me, status: r.status, rowVersion: r.row_version,
-    updated: day(r.updated_at), sent: at('With HR'), reviewed: at('Approved') || at('Changes requested'),
-    postedOn: at('Posted') || at('Posted internally') || at('Filled internally'),
+    updated: day(r.updated_at), updatedAt: r.updated_at || '', sentAt: atIso('With HR'), sent: at('With HR'), reviewed: at('Approved') || at('Changes requested'),
+    // The employee persona gets no history: fall back to the last update, so Openings does not say "Today" for all.
+    postedOn: at('Posted') || at('Posted internally') || at('Filled internally') || (h.length ? '' : day(r.updated_at)),
     hrNote: asked ? asked.note : '',
     hmNote: sends.length ? sends[sends.length - 1].note || '' : '',
     route: d.route || '', offer: d.offer,

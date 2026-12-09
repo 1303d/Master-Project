@@ -11,12 +11,14 @@ function statusClass(status) {
 }
 
 function render() {
-  const mine = loadRoles().filter((r) => r.ownedByMe);
+  // Newest first, so the role worked on last is on top.
+  const mine = loadRoles().filter((r) => r.ownedByMe)
+    .sort((a, b) => String(b.updatedAt).localeCompare(String(a.updatedAt)));
   tbody.innerHTML = mine.map((r) => `
     <tr>
       <td><a href="${r.status === 'Draft' || r.status === 'Changes requested' ? 'hm-requirements' : 'hm-send'}.html?id=${r.id}">${shortId(r.id)} · ${r.title}</a></td>
       <td><span class="${statusClass(r.status)}">${r.status}</span>${isNew(r) ? ` <span class="new-chip">New</span> <button type="button" class="link-mini" data-read="${r.id}">Mark read</button>` : ''}</td>
-      <td>${r.updated}</td>
+      <td>${timeCell(r.updatedAt, r.updated)}</td>
     </tr>`).join('');
 }
 

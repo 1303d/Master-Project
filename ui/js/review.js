@@ -1,65 +1,42 @@
-// HR step 1 · Review and approve. Two tabs (what was asked for / people inside the HM already saw),
-// then the offer, then Approve or Request changes. Read and approve live on one page.
+// HR step 1 · Review and approve. HR sees the role the way the job posting will show it (what you will do,
+// what you need, nice to have), then the offer, then Approve or Request changes. No people, no recognition
+// numbers and no market shares here: HR approves the posting, not the people (decided with Priyanka, 8 Dec).
 requireRole('HR');
 
 const roleId = new URLSearchParams(location.search).get('id');
 let role = getRole(roleId);
-let tab = 'asked';
 
 function esc(text) {
   return String(text).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 }
 
-function share(it) {
-  return it.n ? Math.round((it.n / it.N) * 100) + '%' : 'added by manager';
+function bullets(items) {
+  return '<ul class="sum-list">' + items.map((it) => `<li>${esc(it.label)}</li>`).join('') + '</ul>';
 }
 
-function askedTab() {
+// The posting preview: the same three blocks as the job posting (ta.js), built from the hiring manager's items.
+function postingPreview() {
   const items = getItems(role);
-  const core = coreItems(items);
-  const optional = items.filter((it) => it.tag !== 'Core');
   const reqs = role.reqs || {};
-  const covered = core.filter((it) => evidenceFor(it.id).people > 0).length;
+  const tasks = items.filter((it) => it.kind === 'task');
+  const must = items.filter((it) => it.kind !== 'task' && it.tag === 'Core');
+  const nice = items.filter((it) => it.kind !== 'task' && it.tag !== 'Core');
   return `
     ${role.hmNote ? `<div class="hr-note calm"><b>Note from ${esc(role.owner)}</b><p>${esc(role.hmNote)}</p></div>` : ''}
     <section class="panel-box summary">
       <div class="sum-row"><span>Posting asked for</span><b>${role.route === 'Internal' ? 'Internal · employees only' : 'External · public careers page'}</b></div>
       <div class="sum-row"><span>Experience</span><b>${esc(reqs.experience || 'Not specified')}</b></div>
       <div class="sum-row"><span>Education</span><b>${esc(reqs.education || 'Not specified')}</b></div>
-      <div class="sum-row"><span>Recognised inside</span><b>${covered} of ${core.length} core requirements</b></div>
     </section>
-    <section class="panel-box">
-      <h2 class="sec-label">Core requirements <small>read-only · the hiring manager owns these</small></h2>
-      <table class="table flat">
-        <thead><tr><th>Requirement</th><th>In postings</th><th>Recognised inside</th></tr></thead>
-        <tbody>${core.map((it) => {
-          const ev = evidenceFor(it.id);
-          return `<tr><td>${esc(it.label)}${it.kind === 'task' ? ' <span class="muted-s">(task)</span>' : ''}</td>
-            <td class="num">${it.kind === 'task' ? '–' : share(it)}</td>
-            <td class="num">${ev.people ? ev.moments + '× · ' + ev.people + ' people' : '<span class="thin">gap</span>'}</td></tr>`;
-        }).join('') || '<tr><td colspan="3">No core requirements.</td></tr>'}</tbody>
-      </table>
-    </section>
-    <section class="panel-box">
-      <h2 class="sec-label">Optional</h2>
-      <p class="muted-s">${optional.map((it) => esc(it.label)).join(' · ') || 'None'}</p>
+    <section class="panel-box posting-preview">
+      <span class="step-tag">Job posting preview</span>
+      <h2 class="pp-title">${esc(role.title)}</h2>
+      <p class="muted-s">Read-only: the hiring manager owns the requirements. Ask for changes below if something is off.</p>
+      ${tasks.length ? `<h3 class="sec-label">What you will do</h3>${bullets(tasks)}` : ''}
+      ${must.length ? `<h3 class="sec-label">What you need</h3>${bullets(must)}` : ''}
+      ${nice.length ? `<h3 class="sec-label">Nice to have</h3>${bullets(nice)}` : ''}
+      ${items.length ? '' : '<p class="muted-s">No requirements saved yet.</p>'}
     </section>`;
-}
-
-// The same opted-in people the hiring manager saw on Look inside, before choosing external.
-function peopleTab() {
-  const cands = candidatesFor(getItems(role));
-  if (!cands.length) return '<section class="panel-box"><p>No one open to internal moves matches this role.</p></section>';
-  return cands.map((c) => `<section class="panel-box cand">
-      <div class="cand-head">
-        <div>
-          <h2 class="cand-name">${esc(c.person.name)}</h2>
-          <span class="cand-meta">${esc(c.person.team)} · ${esc(c.person.email)}</span>
-          <span class="muted-s">Shows ${c.shown.length} core requirements · ${c.moments} moments</span>
-        </div>
-      </div>
-      <ul class="cand-list">${c.shown.map((it) => `<li><span>✓</span>${esc(it.label)} <em>${c.person.ev[it.id][0]} · ${c.person.ev[it.id][1]}×</em></li>`).join('')}</ul>
-    </section>`).join('');
 }
 
 function offerBox() {
@@ -98,8 +75,7 @@ function render() {
   else if (role.status === 'Draft') state.innerHTML = '<p class="lock-msg">The hiring manager recalled this role. It is a draft again.</p>';
   else if (role.status !== 'With HR') state.innerHTML = `<p class="lock-msg ok">You approved this role on ${role.reviewed}.</p>`;
   else state.innerHTML = '';
-  document.querySelectorAll('[data-tab]').forEach((b) => b.classList.toggle('on', b.dataset.tab === tab));
-  document.getElementById('tab-body').innerHTML = tab === 'asked' ? askedTab() : peopleTab();
+  document.getElementById('tab-body').innerHTML = postingPreview();
   document.getElementById('offer').innerHTML = offerBox();
   document.getElementById('decide').innerHTML = decideBox();
 }
@@ -117,11 +93,6 @@ function money(text) {
 
 document.getElementById('board').addEventListener('click', async (event) => {
   const t = event.target;
-  if (t.dataset.tab) {
-    tab = t.dataset.tab;
-    render();
-    return;
-  }
   if (t.id !== 'approve' && t.id !== 'changes') return;
   const note = document.getElementById('hr-note').value.trim();
   const offer = readOffer();
