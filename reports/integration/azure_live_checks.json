@@ -75,5 +75,80 @@
   "bar_ms": 1000,
   "bar_met": true,
   "how": "--reuse-connections: one keep-alive pool per simulated user, like a browser (cookies per persona)"
+ },
+ "ui_live_via_access_link_2026_12_08": {
+  "ui": "https://master-project-nkfs.netlify.app (API through the Netlify /api proxy)",
+  "entry": "access link #access=<code> (code never in files or reports)",
+  "cors_origins": "https://master-project-nkfs.netlify.app only (others and deploy previews: preflight 400)",
+  "no_code": {
+   "/api/roles": 401,
+   "/api/docs": 401,
+   "/api/openapi.json": 401,
+   "wrong code": 401,
+   "/api/health": 200
+  },
+  "deployed_file_scan": {
+   "files": 49,
+   "secret_values_checked": 23,
+   "key_patterns": 11,
+   "hits": 0
+  },
+  "ui_e2e": "16 of 16 steps, page errors 0, no pop-up",
+  "ui_hard_cases": {
+   "in_scope": "19 / 22",
+   "ambiguous": "8 / 8",
+   "out_of_scope": "10 / 10",
+   "messy": "11 / 11",
+   "baseline": "same (745225b)"
+  },
+  "api_hard_cases": "21/22, 7/8, 10/10, 14/14, duty 5/11 (baseline)",
+  "page_ready_ms_single_user_3_requisitions": {
+   "hm index.html": {
+    "median": 594,
+    "max": 600
+   },
+   "hm hm.html": {
+    "median": 726,
+    "max": 1200
+   },
+   "hm hm-requirements.html": {
+    "median": 1091,
+    "max": 1863
+   },
+   "hm hm-evidence.html": {
+    "median": 976,
+    "max": 1111
+   },
+   "hm hm-send.html": {
+    "median": 907,
+    "max": 1110
+   },
+   "hm messages.html": {
+    "median": 973,
+    "max": 1091
+   },
+   "hr hr.html": {
+    "median": 903,
+    "max": 940
+   },
+   "hr hr-review.html": {
+    "median": 770,
+    "max": 1687
+   },
+   "hr hr-send.html": {
+    "median": 970,
+    "max": 1044
+   },
+   "hr hr-dashboard.html": {
+    "median": 566,
+    "max": 685
+   },
+   "emp employee.html": {
+    "median": 518,
+    "max": 665
+   }
+  },
+  "page_ready_note": "one API call ~65 ms through the proxy (server 4-32 ms); a page waits for ~10 steps in series (5 API rounds + 5 page scripts loaded one by one)",
+  "reset_after": true
  }
 }

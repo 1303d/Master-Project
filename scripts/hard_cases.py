@@ -163,9 +163,10 @@ def run_ui(cases, ui, api):
         ctx = b.new_context(viewport={"width": 1280, "height": 900})
         ctx.add_init_script(f"localStorage.setItem('rs_api', {json.dumps(api)});" + access_code.init_script())
         p = ctx.new_page()
+        access_code.open_link(p, ui)                        # ACCESS_VIA_LINK=1: enter as a visitor does
         errors = []
         p.on("pageerror", lambda e: errors.append(str(e)))
-        p.goto(ui + "/signin.html")                         # UI v2: her sign-in form (Maya = API persona u-hm)
+        p.goto(ui + "/signin.html")                        # UI v2: her sign-in form (Maya = API persona u-hm)
         p.fill("#email", "maya@northbeam.io")
         p.fill("#password", "demo")
         p.click("#signin-form button[type=submit]")

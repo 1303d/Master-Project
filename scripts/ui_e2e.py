@@ -47,6 +47,7 @@ class Story:
             if access_code.code():                    # hosted demo: the UI finds the code stored, does not ask
                 ctx.add_init_script(access_code.init_script())
             p = ctx.new_page()
+            access_code.open_link(p, self.ui)             # ACCESS_VIA_LINK=1: enter as a visitor does
             p.on("pageerror", lambda e, k=k: self.errors.append(f"{k}: {e}"))
             self.w[k] = p
         self.rid = None

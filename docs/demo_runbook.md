@@ -231,7 +231,12 @@ closest to Boston and fine for Ireland. Subscription: **Azure for Students only*
 upgrade). Every resource is in `taxonomy-demo-rg` with the tag `project=taxonomy-demo`.
 
 **Live URLs** (no codes here; the access code is `ACCESS_CODE` in the secrets file, shared with visitors privately):
-- UI: the Netlify branch URL `https://ui-integration-v2--<site>.netlify.app` (see HANDOFF.md for the current one).
+- UI: <https://master-project-nkfs.netlify.app> (Netlify, builds `ui-integration-v2`).
+- **Share the access link** (privately; the code is never written in a file or report):
+  `https://master-project-nkfs.netlify.app/#access=<ACCESS_CODE>`. The page saves the code in the browser and removes
+  it from the address bar at once. Use `#access=`, not `?access=` (also accepted): the part after `#` never reaches a
+  server, so it is in no server log. Without a saved code the page asks once (pop-up); a code the API refuses is
+  cleared and asked once.
 - API: <https://taxonomy-demo-api.proudstone-7c663bff.canadacentral.azurecontainerapps.io> (`/health` is open; every
   other path, `/docs` included, needs the access code).
 
@@ -290,9 +295,18 @@ Logs must show "serving data loaded from local cache serving_v1.sqlite, matches 
 4. Site configuration, Build & deploy, Branches and deploy contexts: Production branch `ui-integration-v2` (or keep
    `main` and add `ui-integration-v2` under Branch deploys, "Let me add individual branches"); Deploy Previews:
    "Don't deploy pull requests".
-5. Deploys, Trigger deploy. Then tell the API the site name (CORS, Netlify domains only):
+5. Site configuration, Access & security, Visitor access: no site protection (or "Non-production deploys only").
+   Netlify's team login would hide the whole site, `/api` included; the access code is the gate.
+6. Deploys, Trigger deploy. Then tell the API the exact site origin (CORS; set 2026-12-08):
    `az containerapp update -n taxonomy-demo-api -g taxonomy-demo-rg --set-env-vars
-   "CORS_ORIGIN_REGEX=^https://([a-z0-9-]+--)?<site>\.netlify\.app$"`.
+   "CORS_ORIGINS=https://master-project-nkfs.netlify.app"`.
+
+**Live UI checks through the access link** (PowerShell, repo folder; `$env:API_ACCESS_CODE` from the secrets file):
+`$env:ACCESS_VIA_LINK = "1"`, then `python scripts/ui_e2e.py --ui <UI> --api <UI>/api` and
+`python scripts/hard_cases.py --api <UI>/api --ui <UI>`. Every browser enters through `#access=` and stops if a
+pop-up shows or the code stays in the address bar. 2026-12-08: e2e 16/16, UI hard cases = baseline, pages ready in
+0.5-1.1 s (median, one user; a page waits for ~10 steps in series, each ~65 ms; the server needs 4-32 ms per call).
+Reset afterwards.
 
 **GitHub Action `demo-keepalive`** (`.github/workflows/demo-keepalive.yml`): `/health` every 10 minutes and the
 nightly reset. Scheduled workflows run only from the default branch, so the file must also be on `main` (team OK
