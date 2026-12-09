@@ -34,7 +34,9 @@ body.light {
 .avatar { background: var(--frame-3); color: var(--accent); border: 1px solid var(--frame-line); font-family: var(--head); font-weight: 600; }
 .badge { background: var(--accent); color: var(--on-accent); font-weight: 600; box-shadow: 0 0 0 2px var(--frame); }
 .badge.inline { box-shadow: none; }
-.menu { border-radius: var(--r-lg); }
+.menu { border-radius: var(--r-lg); background: var(--frame-2); border-color: var(--frame-line); }   /* was the old navy (style.css) */
+.menu-head { border-bottom-color: var(--frame-line); }
+.menu a:hover, .menu button:hover { background: var(--frame-3); }
 
 /* ---------- Frame: sidebar ---------- */
 .side { background: var(--frame); border-right: 1px solid var(--frame-line); }
