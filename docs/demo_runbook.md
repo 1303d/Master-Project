@@ -306,6 +306,11 @@ Logs must show "serving data loaded from local cache serving_v1.sqlite, matches 
 **Reset the demo data now:** GitHub, Actions, `demo-keepalive`, "Run workflow", tick "Also reset". Or:
 `curl -X POST -H "X-Reset-Token: <RESET_TOKEN>" <API>/admin/reset`.
 
+**Netlify credits (limited: about 15 per production deploy; 160 left on 2026-12-08).** `netlify.toml` has an
+`ignore` rule: Netlify builds only when `ui/` or `netlify.toml` changed since the last built commit, so docs, README and
+API-only pushes show as skipped. A retry of the same commit always builds. Batch UI changes into one push; run API
+checks against the API address directly, not through `/api` on Netlify; never load-test through Netlify.
+
 **Netlify (once; Netlify site settings).**
 1. Add new site, Import an existing project, GitHub, this repository.
 2. Branch to deploy: `main`. Base directory: empty. Build command and publish directory: leave empty
