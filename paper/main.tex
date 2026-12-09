@@ -9,7 +9,15 @@
 \usepackage{booktabs}
 \usepackage{xcolor}
 \usepackage{tikz}
-\usetikzlibrary{positioning,arrows.meta,fit}
+\usetikzlibrary{positioning,arrows.meta,fit,patterns}
+% Okabe--Ito colour-blind-safe palette (defined once; figures also use shapes, dashes and patterns, never colour alone)
+\definecolor{oiBlue}{HTML}{0072B2}
+\definecolor{oiGreen}{HTML}{009E73}
+\definecolor{oiOrange}{HTML}{E69F00}
+\definecolor{oiPurple}{HTML}{CC79A7}
+\definecolor{oiSky}{HTML}{56B4E9}
+\definecolor{oiVermillion}{HTML}{D55E00}
+\definecolor{oiGray}{HTML}{999999}
 \usepackage{pgfplots}
 \pgfplotsset{compat=1.17}
 \usepackage[hidelinks]{hyperref}
@@ -52,20 +60,23 @@ skill extraction, task taxonomy, large language models, cluster stability, O*NET
 \centering
 \begin{tikzpicture}[
   box/.style={draw, rounded corners=2pt, align=center, font=\scriptsize, inner sep=3pt, minimum height=9mm, text width=22mm},
-  ok/.style={box, fill=black!6},
-  weak/.style={box, dashed},
+  skill/.style={box, fill=oiBlue!18},
+  task/.style={box, fill=oiGreen!20},
+  link/.style={box, fill=oiPurple!25},
+  prod/.style={box, fill=oiOrange!25},
+  weak/.style={dashed, thick},
   ar/.style={-{Stealth[length=1.8mm]}, thin},
   lab/.style={font=\tiny\itshape, text=black!70, align=center},
   node distance=4mm and 4.5mm]
 \node[box] (post) {\textbf{2,000 postings}\\3 sectors, 13 roles\\Kaggle, 2024};
-\node[ok, above right=1mm and 6mm of post] (sx) {\textbf{Skill extraction}\\v9a + Sonnet 5.5\\evidence quote, F1 0.80};
-\node[ok, right=of sx] (er) {\textbf{Entity resolution}\\11,839 $\to$ 10,954\\skills};
-\node[weak, right=of er] (cl) {\textbf{Topics + tools}\\343 topics $\to$ 481 nodes\\140 with no core};
-\node[ok, below right=1mm and 6mm of post] (tx) {\textbf{Task extraction}\\v3.1, codebook R1--R20\\run-to-run 0.96};
-\node[ok, right=of tx] (iwa) {\textbf{\onet{} IWA groups}\\255 IWAs used\\role page 0.87};
-\node[weak, right=of iwa] (map) {\textbf{Task--skill map}\\lift + 200 bootstraps\\0.725, but thin};
-\node[ok, right=12mm of map, yshift=6.5mm] (api) {\textbf{Serving API}\\FastAPI, no LLM\\p95 359\,ms};
-\node[ok, right=of api] (ui) {\textbf{Rolesmith UI}\\4 sections, reasons\\Recognition-to-Role};
+\node[skill, above right=1mm and 6mm of post] (sx) {\textbf{Skill extraction}\\v9a + Sonnet 5.5\\evidence quote, F1 0.80};
+\node[skill, right=of sx] (er) {\textbf{Entity resolution}\\11,839 $\to$ 10,954\\skills};
+\node[skill, weak, right=of er] (cl) {\textbf{Topics + tools}\\343 topics $\to$ 481 nodes\\140 with no core};
+\node[task, below right=1mm and 6mm of post] (tx) {\textbf{Task extraction}\\v3.1, codebook R1--R20\\run-to-run 0.96};
+\node[task, right=of tx] (iwa) {\textbf{\onet{} IWA groups}\\255 IWAs used\\role page 0.87};
+\node[link, weak, right=of iwa] (map) {\textbf{Task--skill map}\\lift + 200 bootstraps\\0.725, but thin};
+\node[prod, right=12mm of map, yshift=6.5mm] (api) {\textbf{Serving API}\\FastAPI, no LLM\\p95 359\,ms};
+\node[prod, right=of api] (ui) {\textbf{Rolesmith UI}\\4 sections, reasons\\Recognition-to-Role};
 \draw[ar] (post) -- (sx); \draw[ar] (post) -- (tx);
 \draw[ar] (sx) -- (er); \draw[ar] (er) -- (cl);
 \draw[ar] (tx) -- (iwa); \draw[ar] (iwa) -- (map);
@@ -74,7 +85,7 @@ skill extraction, task taxonomy, large language models, cluster stability, O*NET
 \draw[ar] (api) -- (ui);
 \end{tikzpicture}
 \caption{Pipeline with the key check of each step. Both layers come from the same postings, and a link never crosses
-postings. Dashed boxes mark the weak layers (topics: no stable core, used for browsing only;
+postings. Fill marks the layer (blue skills, green tasks, purple task--skill map, orange product). Dashed boxes mark the weak layers (topics: no stable core, used for browsing only;
 map: stable but thin).}
 \label{fig:pipeline}
 \end{figure*}
@@ -86,7 +97,7 @@ University (``Taxonomy of Work'', Section~B) with Workhuman as industry partner.
 path from postings to skills, to tasks, to a task--skill map, and finally to a tool that answers ``what does this
 role or initiative need?''. Another team (Section~A) built a task taxonomy. Our Section~B team decided not to reuse
 it: we built our own task layer on the same 2,000 postings, so that tasks and skills match per posting. Fig.~\ref{fig:pipeline} shows the whole pipeline.
-% src: README.md:11-12; CLAUDE.md:12 (course, partner, 15 weeks)
+% src: README.md:11-12 (course, partner); CLAUDE.md:12 ("15 weeks, 7 sprints"; CLAUDE.md is checked into the repo)
 % src (intrusion, related work): reports/intrusion_final/intrusion_test_30.xlsx (answer column empty)
 
 Our guiding rule, set by the course, was \emph{stability over scores}: a layer is only useful if it survives
@@ -125,28 +136,6 @@ texts are tagged, not dropped. From a pool of 4,143 postings of 800--8,000 chara
 % src: docs/HANDOFF.md:654 (16,320 / 7 / 636); data/eval/LOG.md:139-142 (2,000 split, pool 4,143);
 % src: scripts/sample_gold_3sectors.py:22-62 (13 role groups); reports/stability/2026-12-03-flip/summary.md:36-48 (10, 399)
 
-\begin{table}[t]
-\centering
-\caption{The 13 role groups: postings in the sample and role-page stability of the task--skill map (median top-5 Jaccard)}
-\label{tab:roles}
-\scriptsize
-\setlength{\tabcolsep}{3.5pt}
-\begin{tabular}{@{}llrr|llrr@{}}
-\toprule
-Sector & Role & $n$ & Stab. & Sector & Role & $n$ & Stab. \\
-\midrule
-AI/Data & data analyst & 228 & 0.75 & IT & sysadmin/network & 181 & 0.83 \\
-AI/Data & data engineer & 210 & 0.74 & IT & help desk & 168 & 0.85 \\
-AI/Data & data scientist & 127 & 0.73 & IT & security & 151 & 0.66 \\
-AI/Data & ML/AI engineer & 101 & 0.81 & IT & cloud/DevOps/SRE & 116 & 0.79 \\
-Legal & attorney/counsel & 399 & 0.69 & IT & IT mgmt/DBA & 51 & 0.69 \\
-Legal & paralegal & 208 & 0.70 & & & & \\
-Legal & compliance & 50 & 0.69 & & \multicolumn{3}{l}{All 343 units: 0.725 (bar 0.70)} \\
-Legal & contracts & 10 & 0.49 & & & & \\
-\bottomrule
-\end{tabular}
-\end{table}
-% src: n = reports/stability/2026-12-03-flip/summary.md:36-48; Stab. = reports/integration/map_stability.json:41-56 (a_per_role_median), :35 (0.725)
 
 \textbf{Evaluation set and protocol.} A separate set of 180 postings holds 150 development postings and 30
 held-out ``surprise'' postings (10 per sector), frozen by hash. Each comparison has a rule in
@@ -168,6 +157,29 @@ is shown to labellers or shared. LLM spend on the evaluation key had a hard stop
 % src: docs/HANDOFF.md:169-170; data/eval/FROZEN.txt:4-7 (180 = 150 + 30, frozen)
 % src: data/eval/LOG.md:166-172 (deviation, GPT primary, agreement 0.77/0.84, Legal 0.64/0.76)
 % src: docs/sprints/sprint-2/sprint2_final_report.md:37-42 (100 postings; human-human strict 0.63)
+
+\begin{table}[t]
+\centering
+\caption{The 13 role groups: postings in the 2,000 sample and map stability over all units of the role page (median top-5 Jaccard of the task--skill lists, 20 subsamples of 80\%, Sec.~VI). Not the IWA role-page overlap of Table~\ref{tab:iwa}.}
+\label{tab:roles}
+\scriptsize
+\setlength{\tabcolsep}{2.3pt}
+\begin{tabular}{@{}llrr|llrr@{}}
+\toprule
+Sector & Role & $n$ & Map stab. & Sector & Role & $n$ & Map stab. \\
+\midrule
+AI/Data & data analyst & 228 & 0.75 & IT & sysadmin/network & 181 & 0.83 \\
+AI/Data & data engineer & 210 & 0.74 & IT & help desk & 168 & 0.85 \\
+AI/Data & data scientist & 127 & 0.73 & IT & security & 151 & 0.66 \\
+AI/Data & ML/AI engineer & 101 & 0.81 & IT & cloud/DevOps/SRE & 116 & 0.79 \\
+Legal & attorney/counsel & 399 & 0.69 & IT & IT mgmt/DBA & 51 & 0.69 \\
+Legal & paralegal & 208 & 0.70 & & & & \\
+Legal & compliance & 50 & 0.69 & & \multicolumn{3}{l}{All 343 units: 0.725 (bar 0.70)} \\
+Legal & contracts & 10 & 0.49 & & & & \\
+\bottomrule
+\end{tabular}
+\end{table}
+% src: n = reports/stability/2026-12-03-flip/summary.md:36-48; Stab. = reports/integration/map_stability.json:41-56 (a_per_role_median), :35 (0.725)
 % src: CLAUDE.md (cache key rule, masking); data/eval/SPEND.md:3 (budget $25); README.md:59 (about $38.50)
 
 
@@ -264,14 +276,14 @@ median Jaccard is 0.39, and 68.7\% of the families dissolve (Jaccard $<0.50$).
 \textbf{\onet{} anchoring.} We therefore map each task to one of the 332 Intermediate Work Activities (IWAs) of
 \onet{}~31.0~\cite{onet31}, using an ensemble of bge-small and MiniLM. A task is scored against all 2,087 detailed activities (DWAs); an
 IWA's score is the mean of its top three DWAs, plus a small prior (+0.05) when a DWA belongs to an occupation of the
-role group. This variant had the best chance-corrected stability (0.593 vs.\ 0.553 without the top-three rule).
+role group. The variant was chosen on the 148 gold tasks by its chance-corrected model-swap agreement (the top-1 IWA kept when one embedding model is dropped): 0.593, against 0.553 without the top-three rule.
 Tasks that fit no IWA well (the lowest 10\% of scores, 1,684 unique tasks) are kept as 68 ``emerging''
 clusters for review instead of being forced into a group. The tasks use 255 distinct IWAs; the largest general activity is \emph{Documenting/Recording Information}
 (14.5\% of unique tasks). In a fair test
 with rules fixed in advance (Table~\ref{tab:iwa}), IWA groups beat consensus clusters on role-page stability and
 coverage. Consensus clusters keep more single mentions in their group. The role page is what users see, so IWA
 groups won.
-% src: reports/task_taxonomy/2026-12-04-onet-v3/summary.md:42,113 (ensemble, 332 IWAs, 2,087 DWAs); :37-42,56,63 (+0.05 prior, top-3 DWAs, V8 0.593 vs V7 0.553)
+% src: reports/task_taxonomy/2026-12-04-onet-v3/summary.md:42,113 (ensemble, 332 IWAs, 2,087 DWAs); :37-42,56,63 (+0.05 prior, top-3 DWAs); :48-49,56,63 (measure = top IWA agreement when one model is dropped, chance-corrected; V8 0.593 vs V7 0.553)
 % src: reports/task_taxonomy/tasks_v1/summary.md:20 (255), :24 (Documenting 0.1447), :36-37 (1,684 tasks, 68 clusters)
 
 \begin{table}[t]
@@ -291,11 +303,10 @@ Mentions keeping their group & 0.65 & \textbf{0.76} & B \\
 \end{table}
 % src: reports/task_taxonomy/tasks_v1_groups/summary.md:12-20 (0.8702/0.7353; 0.9919/0.622; 0.6486/0.7634)
 
-\textbf{The weak step.} Assigning one task to one IWA is fragile. When one of the two embedding models is dropped,
-top-1 agreement is only 0.63 (chance-corrected 0.63). Word-sense errors also appear: ``pipelines'' maps to
+\textbf{The weak step.} Assigning one task to one IWA is fragile. Measured on all tasks rather than the 148 gold tasks, the same model-swap agreement is only 0.63 (chance-corrected 0.63): one task in three changes its IWA when one embedding model is dropped. Word-sense errors also appear: ``pipelines'' maps to
 plumbing, ``containers'' to watercraft, and ``client'' to patients. They affect 39 role--IWA pairs (65 mentions,
 0.3\%), and none of them is displayed.
-% src: reports/task_taxonomy/tasks_v1/summary.md:126 (0.6326 / 0.6315); PROJECT_CHECKLIST.md:82; reports/integration/iwa_out_of_domain.csv
+% src: reports/task_taxonomy/tasks_v1/summary.md:126 (all tasks 0.6326 / 0.6315; eval-148 reference 0.5946 / 0.5934); PROJECT_CHECKLIST.md:82; reports/integration/iwa_out_of_domain.csv
 
 \section{Task--Skill Map}
 \textbf{Linking.} A skill links to a task only when its evidence quote overlaps the sentence that holds the task in
@@ -316,7 +327,7 @@ on displayed groups only from 0.35 (compliance) to 0.82 (sysadmin), see Fig.~\re
 % src: reports/integration/map_eval_plan.md:26,33,39; reports/integration/map_stability.json:19,27,35; map_followups.json (displayed_only 0.6846); map_stability.json:47,53 (0.4917, 0.8458)
 
 \textbf{Finding: thin, not noisy.} A displayed group has a median of one link, and 34 of 100 displayed groups have
-none. All 15 links that \onet{} data can check agree with it. Four fixes, each with a rule fixed in advance, did not
+none. \onet{} data can check only 15 of the 790 links (\onet{} publishes skill--activity links, not a skill--task library), and all 15 agree. Four fixes, each with a rule fixed in advance, did not
 help (Table~\ref{tab:fixes}). ESCO-level skills were more stable but lost 21\% of coverage (limit 10\%). Vendor
 families changed nothing, because only 13.5\% of skills map to one. Hyper-lift and empirical-Bayes
 shrinkage~\cite{dumouchel} lost almost half the linked groups. Shrinkage on top of the 90\% bootstrap rule counts
@@ -324,7 +335,7 @@ the uncertainty twice, so these fixes discard thin links instead of adding evide
 per link, not a better score. A precision check is prepared but not yet done: a blind sheet of 115 real links and 20
 decoys, with bars fixed in advance (role-level precision $\geq 0.80$; decoys judged relevant $\leq 0.20$, otherwise
 the labels are void).
-% src: reports/integration/shrinkage_results.json (a: median 1.0, 66 linked; onet_check 15/15)
+% src: reports/integration/shrinkage_results.json (a: median 1.0, 66 linked; onet_check links 790, evaluable 15, under_onet 15)
 % src: reports/integration/skill_level_results.json (b: 0.1354; c: 0.7304, drop 0.2121); PROJECT_CHECKLIST.md:91-92
 % src: reports/integration/map_eval_plan.md:51-67 (label sheet, bars); PROJECT_CHECKLIST.md:81 (waiting for labels)
 
@@ -411,9 +422,9 @@ open.
   xmajorgrids, grid style={black!12}, axis line style={black!50}, tick style={black!50},
   clip=false]
 % measured values; filled = meets bar, open = misses bar, diamond = no bar
-\addplot[only marks, mark=*, mark size=2.2pt, black] coordinates {(0.9077,2) (0.725,4)};
-\addplot[only marks, mark=o, mark size=2.2pt, black, thick] coordinates {(0.55,1) (0.39,8) (0.51,9)};
-\addplot[only marks, mark=diamond*, mark size=2.6pt, black!55] coordinates {(0.6846,3) (0.6326,5) (0.8702,6) (0.7353,7)};
+\addplot[only marks, mark=*, mark size=2.2pt, oiBlue, mark options={draw=black, line width=0.3pt}] coordinates {(0.9077,2) (0.725,4)};
+\addplot[only marks, mark=o, mark size=2.2pt, oiOrange!90!black, very thick] coordinates {(0.55,1) (0.39,8) (0.51,9)};
+\addplot[only marks, mark=diamond*, mark size=2.6pt, oiGray] coordinates {(0.6846,3) (0.6326,5) (0.8702,6) (0.7353,7)};
 % bars (vertical ticks)
 \addplot[only marks, mark=|, mark size=4pt, very thick, black] coordinates {(0.70,1) (0.90,2) (0.70,4) (0.75,8) (0.75,9)};
 \node[font=\tiny, anchor=west] at (axis cs:0.565,1) {0.55};
@@ -427,7 +438,7 @@ open.
 \node[font=\tiny, anchor=east] at (axis cs:0.495,9) {0.51};
 \end{axis}
 \end{tikzpicture}
-\caption{Stability and matching checks. Filled dot: meets its bar; open dot: misses it; gray diamond: no bar;
+\caption{Stability and matching checks. Filled blue dot: meets its bar; open orange dot: misses it; gray diamond: no bar;
 vertical tick: the bar (pre-registered, or Hennig's 0.75 ``stable'' band for clusters).}
 \label{fig:checks}
 \end{figure}
@@ -441,17 +452,24 @@ vertical tick: the bar (pre-registered, or Hennig's 0.75 ``stable'' band for clu
 \begin{axis}[
   xbar, bar width=4.2pt, scale only axis, width=0.62\columnwidth, height=4.4cm,
   xmin=0, xmax=1, ymin=0.4, ymax=13.6,
-  ytick=data, yticklabels from table={\roletab}{label},
+  ytick={1,2,...,13}, yticklabels from table={\roletab}{label},
   yticklabel style={font=\scriptsize}, xticklabel style={font=\scriptsize},
   xlabel={median top-5 Jaccard, displayed task groups}, xlabel style={font=\scriptsize},
   nodes near coords, nodes near coords style={font=\tiny, fill=white, inner sep=0.6pt, /pgf/number format/.cd, fixed, precision=2, zerofill},
-  point meta=x, axis line style={black!50}, tick style={black!50}, xmajorgrids, grid style={black!12},
+  point meta=x, bar shift=0pt, unbounded coords=discard,
+  legend style={font=\tiny, at={(0.98,0.03)}, anchor=south east, draw=black!40, inner sep=1pt},
+  legend image code/.code={\draw[#1] (0cm,-0.06cm) rectangle (0.25cm,0.08cm);},
+  axis line style={black!50}, tick style={black!50}, xmajorgrids, grid style={black!12},
   clip=false]
-\draw[dashed, thick] (axis cs:0.70,0.4) -- (axis cs:0.70,13.6) node[above, font=\tiny] {bar 0.70};
-\addplot[fill=black!35, draw=none] table[x=stability, y=i] {\roletab};
+\draw[dashed, thick, black] (axis cs:0.70,0.4) -- (axis cs:0.70,13.6) node[above, font=\tiny] {bar 0.70};
+\addplot[fill=oiBlue, draw=black, line width=0.2pt] table[x=ai, y=i] {\roletab};
+\addplot[fill=oiOrange, draw=black, line width=0.2pt, postaction={pattern=north east lines}] table[x=it, y=i] {\roletab};
+\addplot[fill=oiPurple, draw=black, line width=0.2pt, postaction={pattern=crosshatch dots}] table[x=legal, y=i] {\roletab};
+\legend{AI/Data, IT, Legal}
 \end{axis}
 \end{tikzpicture}
-\caption{Stability of the task--skill map on the task groups each role displays (20 subsamples of 80\%). Only 3
+\caption{Stability of the task--skill map on the task groups each role displays (20 subsamples of 80\%), by sector
+(AI/Data solid blue, IT hatched orange, Legal dotted purple). Only 3
 of 13 roles reach the 0.70 bar on displayed groups; the bar itself applies to all units (0.725, pass).}
 \label{fig:roles}
 \end{figure}
@@ -495,16 +513,19 @@ activity) is designed but not yet implemented.
 \textbf{Stack and operations.} A FastAPI service reads the serving tables from PostgreSQL on Azure, and a static UI
 runs on Netlify. The API never calls an LLM; embeddings run locally. A local SQLite build is the fallback. The API contract is versioned (currently 1.3.2) and checked by tests,
 the embedding model is pinned to one revision inside the image, and the demo release is a git tag. Because the
-demo API is open, each browser is limited to 600 requests and 60 writes per minute (5,000 per IP). We
-left Supabase because of its free-tier egress limit: each API start downloaded about 97\,MB, and one billing cycle
-used 6.8 of 5\,GB. On Azure, a 300-second load test with 20 users (35,140 requests, 0 errors) gives a client p95 of
+demo API is open, each browser is limited to 600 requests and 60 writes per minute (5,000 per IP). Our first
+startup design downloaded all serving tables (about 97\,MB) from Supabase at every API start; with test and load
+runs, this used up the free-tier egress (6.8 of 5\,GB in one cycle). We fixed the startup, so the API now serves a
+cached release file and reads only a one-row release record (a few KB) to check it, and we moved the database next to
+the API on Azure (both in Canada Central). On Azure, a 300-second load test with 20 users (35,140 requests, 0 errors) gives a client p95 of
 359\,ms and a server p95 of 261\,ms, under the 1\,s bar. This holds with keep-alive connections; without
 them, the client p95 is 1,635\,ms. The test suite passes 554 tests on PostgreSQL, and the UI end-to-end test passes
-all 16 steps. A cold start takes 18\,s. Supabase had also been slower (load p95 2.9\,s), but that came from
-the distance between Boston and its Oregon region (each app-state query is a round trip), not from Supabase itself.
+all 16 steps. A cold start takes 18\,s. The earlier Supabase load p95 (2.9\,s) came from the distance between Boston and its
+Oregon region (each app-state query is a round trip), not from Supabase itself.
 % src: README.md:91-92; docs/demo_runbook.md:7-8,19,225-230 (stack, SQLite fallback, no LLM)
 % src: app/main.py:29 (1.3.2); docs/releases/demo-2026-12-11.md:15-18 (pinned revision, tag); docs/demo_runbook.md:249-253 (rate limits)
-% src: docs/HANDOFF.md:28 (6.8 of 5 GB); docs/demo_runbook.md:154-156 (~97 MB per start)
+% src: docs/HANDOFF.md:28 (6.8 of 5 GB); docs/demo_runbook.md:153-162 (~97 MB per start before the fix; now one-row release, a few KB)
+% src: app/repository.py:166,186 (read_release: a few KB of egress); docs/demo_runbook.md:225-228 (Postgres and API both Canada Central)
 % src: reports/integration/azure_live_checks.json:68-77 (359.1, 261.3, 35,140, 0 errors, 20 users, 300 s); :31-38 (1,635); :4-15,161 (554, 16/16); :47 (18 s)
 % src: docs/HANDOFF_2026-12-05.md:306-309 (2.9 s, Boston -> Oregon round trips)
 
@@ -523,12 +544,14 @@ needs more evidence, not a different score}: every shrinkage variant removed lin
 \item \emph{Thin evidence per link.} A displayed group has a median of one link, and 34 of 100 groups have none.
 The product says so on screen (``no skill stands out for this task group'') and falls back to the role's common
 skills.
-\item \emph{LLM-made labels.} The held-out skill gold and the initiative gold were made by LLMs, and the task tuning
-set is the one the codebook was written from. We use a different model family as the primary labeller and report the other labels as a
+\item \emph{LLM-made labels.} The held-out skill gold and the initiative gold were made by LLMs, and the task tuning gold
+follows codebook R1--R20, which was written from that same set. Its earlier version was human-written with
+AI-assisted revisions approved in bulk; individual labellers are not recorded. We use a different model family as the primary labeller and report the other labels as a
 sensitivity check, but human gold is still needed. The task test set is sealed, and the 135-row precision sheet for
 the map is not yet labelled.
 \item \emph{Legal is weakest.} Its held-out F1 is 0.70, its labellers agree least, and the contracts role has only
-10 postings and a map stability of 0.49. Demo roles were chosen among the stable ones.
+10 postings and a map stability of 0.49.
+\item \emph{The demo role is below the bar.} The main demo role, Data Engineer, scores 0.68 on its displayed groups, below the 0.70 bar (0.74 over all its units). It has 210 postings in the sample (Table~\ref{tab:roles}) and 209 in the serving data, which holds the 1,988 postings outside the sealed task test set.
 \item \emph{Rank stability.} Only 55\% of displayed skills stay in a role's top five in at least 80\% of
 resamples.
 \item \emph{Sample people and data window.} The people in the demo are fictional, so consent is simulated. The
@@ -537,7 +560,12 @@ postings are US LinkedIn postings listed in one month of 2024.
 % src: reports/integration/shrinkage_results.json (a); reports/integration/map_label_sheet.csv + PROJECT_CHECKLIST.md:81 (135 rows, waiting)
 % src: reports/eval180/...__gold_gpt.md:19 (Legal 0.70); reports/integration/map_stability.json:47 (contracts 0.4917)
 % src: reports/integration/map_stability.json:161 (0.5474); README.md:81-82 (fictional, simulated consent)
-% src: docs/task_extraction_eval_plan.md:128 (codebook written from E01-E13 errors)
+% src: docs/task_extraction_eval_plan.md:126-128 (codebook used for gold labelling; written from E01-E13 errors)
+% src: reports/task_extraction_v3/2026-12-03-round2/sonnet_rep1_score_TUNING.json (gold_file task_gold_E01_E13_R1_R20_template.xlsx)
+% src: git show origin/feature/task-extraction-validation:docs/TEAMMATE_HANDOFF_task_eval_matching.md:11-13 (human-authored, AI-assisted revisions approved in bulk, authors not recorded)
+% src: docs/demo_runbook.md:90,98-99 (Data Engineer = demo role; 209 postings in serving_v1.sqlite, UI list 210; shown 0.68, all 0.74)
+% src: paper/data/role_stability_displayed.csv / reports/integration/map_followups.json (data engineer 0.675, 209);
+% src: reports/stability/2026-12-03-flip/summary.md:46 (210 in the sample); reports/task_extraction_v3/full2000/summary.md:15 (1,988 open + 12 sealed)
 % src: docs/releases/demo-2026-12-11.md:3 (empty-section sentence, API 1.1.2); PROJECT_CHECKLIST.md:83 (demo roles by stability); data/eval/LOG.md:170 (Legal agreement)
 
 \section{Conclusion and Future Work}

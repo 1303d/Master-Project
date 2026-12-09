@@ -1,14 +1,14 @@
-i,label,stability,postings
-1,compliance,0.35,47
-2,security,0.425,150
-3,cloud/DevOps/SRE,0.6,115
-4,contracts,0.6,9
-5,attorney/counsel,0.6491,398
-6,data analyst,0.6734,228
-7,data engineer,0.675,209
-8,ML/AI engineer,0.6774,100
-9,help desk,0.6791,167
-10,IT mgmt/DBA,0.6875,50
-11,data scientist,0.7262,127
-12,paralegal,0.7762,207
-13,sysadmin/network,0.8232,181
+i,label,sector,stability,postings,ai,it,legal
+1,compliance,Legal,0.35,47,nan,nan,0.35
+2,security,IT,0.425,150,nan,0.425,nan
+3,cloud/DevOps/SRE,IT,0.6,115,nan,0.6,nan
+4,contracts,Legal,0.6,9,nan,nan,0.6
+5,attorney/counsel,Legal,0.6491,398,nan,nan,0.6491
+6,data analyst,AI/Data,0.6734,228,0.6734,nan,nan
+7,data engineer,AI/Data,0.675,209,0.675,nan,nan
+8,ML/AI engineer,AI/Data,0.6774,100,0.6774,nan,nan
+9,help desk,IT,0.6791,167,nan,0.6791,nan
+10,IT mgmt/DBA,IT,0.6875,50,nan,0.6875,nan
+11,data scientist,AI/Data,0.7262,127,0.7262,nan,nan
+12,paralegal,Legal,0.7762,207,nan,nan,0.7762
+13,sysadmin/network,IT,0.8232,181,nan,0.8232,nan

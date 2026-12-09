@@ -20,11 +20,20 @@ SHORT = {  # display labels only
     "security": "security", "compliance": "compliance",
 }
 
+SECTOR = {  # role group -> sector, as in scripts/sample_gold_3sectors.py ROLE_GROUPS
+    "data scientist": "AI/Data", "ML / AI engineer": "AI/Data", "data engineer": "AI/Data", "data analyst": "AI/Data",
+    "attorney / counsel": "Legal", "paralegal / legal assistant": "Legal", "compliance": "Legal", "contracts": "Legal",
+    "support / help desk": "IT", "systems / network admin": "IT", "security": "IT", "cloud / devops / SRE": "IT",
+    "IT management / DBA": "IT",
+}
+
 rows = json.loads(SRC.read_text(encoding="utf-8"))["demo_roles"]
 rows = sorted(rows, key=lambda r: r["displayed_only_median_jaccard"])  # lowest at the bottom of the chart
 with OUT.open("w", newline="", encoding="utf-8") as f:
     w = csv.writer(f)
-    w.writerow(["i", "label", "stability", "postings"])
+    w.writerow(["i", "label", "sector", "stability", "postings", "ai", "it", "legal"])
     for i, r in enumerate(rows, 1):
-        w.writerow([i, SHORT[r["role_group"]], r["displayed_only_median_jaccard"], r["postings"]])
+        v, sec = r["displayed_only_median_jaccard"], SECTOR[r["role_group"]]
+        per = [v if sec == x else "nan" for x in ("AI/Data", "IT", "Legal")]  # one column per sector for pgfplots
+        w.writerow([i, SHORT[r["role_group"]], sec, v, r["postings"], *per])
 print(f"{len(rows)} roles -> {OUT}")
