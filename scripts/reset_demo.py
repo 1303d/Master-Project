@@ -23,13 +23,16 @@ SHARED = ("STOP: DB_BACKEND=supabase: the app state in Supabase is shared by the
 
 def reset(path=None, repo=None, confirm_shared=False) -> dict:
     import seed_sample_app
-    if state.backend() == "supabase":
+    if state.is_pg():
         schema = state.pg_schema(path)
         test_schema = os.getenv("APP_STATE_PG_PER_PATH") == "1"
         if not (confirm_shared or test_schema):
             raise SystemExit(SHARED)
-        state.drop_pg_schema(schema)
-        return {"store": f"supabase:{schema}", "migrations": state.migrate(path), **seed_sample_app.seed(path, repo)}
+        if state.backend() == "postgres" and state.exists(path):
+            state.truncate_pg_schema(schema)    # same result as drop + migrate + seed; needs no DROP/CREATE right
+        else:
+            state.drop_pg_schema(schema)
+        return {"store": f"{state.backend()}:{schema}", "migrations": state.migrate(path), **seed_sample_app.seed(path, repo)}
     p = Path(path or state.db_path()).resolve()
     if p.suffix != ".sqlite" or SERVING_DIR.resolve() in p.parents or p.name.startswith("serving"):
         raise SystemExit(f"STOP: {p} does not look like the app-state store; refusing to delete it")

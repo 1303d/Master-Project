@@ -1,6 +1,6 @@
 #!/bin/sh
 # Demo container start (Dockerfile target "demo"). Free, no paid calls. DB_BACKEND=supabase (default) needs the
-# network and SUPABASE_DB_URL; DB_BACKEND=sqlite needs no network.
+# network and SUPABASE_DB_URL; DB_BACKEND=postgres (Azure) needs DATABASE_URL; DB_BACKEND=sqlite needs no network.
 # With arguments it runs them instead (for example: docker compose run --rm api python -m pytest -q).
 # Steps: check the mounted serving DB -> session secret (env, else created once on the /state volume) ->
 # app-state migrations -> sample seed (skipped when already seeded) -> API on port 8000.
@@ -15,7 +15,11 @@ if [ ! -f "$SERVING_DB" ] && [ "$SERVING_FULL_LOAD" != "1" ]; then
   echo "STOP: $SERVING_DB not found. Put serving_v1.sqlite in data/serving/ of the repo folder (docs/demo_runbook.md, step 0)." >&2
   exit 1
 fi
-if [ "$DB_BACKEND" != "sqlite" ] && [ -z "$SUPABASE_DB_URL" ]; then
+if [ "$DB_BACKEND" = "postgres" ] && [ -z "$DATABASE_URL" ]; then
+  echo "STOP: DB_BACKEND=postgres needs DATABASE_URL (Azure Postgres: a Container Apps secret)." >&2
+  exit 1
+fi
+if [ "$DB_BACKEND" = "supabase" ] && [ -z "$SUPABASE_DB_URL" ]; then
   echo "STOP: DB_BACKEND=supabase needs SUPABASE_DB_URL (python scripts/make_app_env.py on the demo laptop)." >&2
   echo "      For local testing without keys: set DB_BACKEND=sqlite, then docker compose up -d (README)." >&2
   exit 1

@@ -1,9 +1,16 @@
-// API connection (UI v2 on API v1.3.0; see docs/ui_integration_notes.md).
+// API connection (UI v2 on API v1.3.2; see docs/ui_integration_notes.md).
 // Every page loads this file, then calls boot([...scripts]). boot() reads what the page needs from the API into
 // CACHE, then loads the page scripts in order, so the page scripts can stay synchronous.
 
 // Where the API runs. Change it with localStorage.setItem('rs_api', 'http://localhost:8001') if needed.
+// The Netlify build (netlify.toml) replaces the default below with '/api' (Netlify proxies it to the hosted API).
 const API_BASE = localStorage.getItem('rs_api') || 'http://localhost:8000';
+
+// Hosted demo: the API wants an access code (header X-Access-Code). Asked once, kept in this browser.
+function accessHeaders() {
+  const code = localStorage.getItem('rs_access');
+  return code ? { 'X-Access-Code': code } : {};
+}
 
 const CACHE = { me: null, list: [], full: {}, history: {}, personas: [] };
 
@@ -14,15 +21,24 @@ class ApiError extends Error {
   }
 }
 
-async function api(method, path, body) {
+async function api(method, path, body, retried) {
+  const sent = localStorage.getItem('rs_access');
   const res = await fetch(API_BASE + path, {
     method: method,
     credentials: 'include',                       // the session cookie
-    headers: body === undefined ? {} : { 'Content-Type': 'application/json' },
+    headers: { ...accessHeaders(), ...(body === undefined ? {} : { 'Content-Type': 'application/json' }) },
     body: body === undefined ? undefined : JSON.stringify(body)
   });
   let j = null;
   try { j = await res.json(); } catch (e) { /* empty body */ }
+  if (res.status === 401 && j && j.detail === 'access code required' && !retried) {
+    const now = localStorage.getItem('rs_access');     // another call asked meanwhile: use that, ask only once
+    const code = now && now !== sent ? now : window.prompt('Access code for this demo:');
+    if (code) {
+      localStorage.setItem('rs_access', code.trim());
+      return api(method, path, body, true);
+    }
+  }
   if (!res.ok) throw new ApiError(res.status, j && j.detail !== undefined ? j.detail : res.statusText);
   return j;
 }

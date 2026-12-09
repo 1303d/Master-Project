@@ -587,7 +587,7 @@
  "info": {
   "description": "Read side (taxonomy facts and statistics) and write side (demo app state, sample data). Guide: docs/frontend_api_guide.md",
   "title": "Taxonomy serving API",
-  "version": "1.3.1"
+  "version": "1.3.2"
  },
  "openapi": "3.1.0",
  "paths": {
@@ -701,6 +701,23 @@
      }
     },
     "summary": "Engagement"
+   }
+  },
+  "/health": {
+   "get": {
+    "description": "Liveness only: no database call, no access code (uptime checks).",
+    "operationId": "health_health_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Health"
    }
   },
   "/intro-requests": {

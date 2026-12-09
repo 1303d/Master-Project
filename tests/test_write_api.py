@@ -529,6 +529,8 @@ def test_rebuilding_the_serving_db_does_not_touch_app_state(tmp_path, monkeypatc
     why = DP.missing_reason(B.BATCH, *S.SKILL_INPUTS.values())          # the rebuild reads local posting data
     if why:
         pytest.skip(why)
+    if state.backend() != "sqlite":
+        pytest.skip("file-level check (two SQLite files side by side); on Postgres the app state is its own schema")
     assert "app_state" not in Path(B.__file__).read_text(encoding="utf-8").lower()
     assert state.DEFAULT_DB.parent != B.OUT.parent
     out = tmp_path / "serving" / "serving_v1.sqlite"
@@ -544,9 +546,10 @@ def test_rebuilding_the_serving_db_does_not_touch_app_state(tmp_path, monkeypatc
         assert c.execute("select count(*) from people").fetchone()[0] == 30
 
 
-@pytest.mark.xfail(os.getenv("DB_BACKEND") == "supabase", strict=False,
-                   reason="bar 300 ms kept; on supabase each query is a ~90 ms round trip Boston -> "
-                          "us-west-2 (measured numbers: docs/supabase_load.md)")
+@pytest.mark.xfail(os.getenv("DB_BACKEND") in ("supabase", "postgres"), strict=False,
+                   reason="bar 300 ms kept; from a laptop each query is a network round trip to the hosted database "
+                          "(supabase: Boston -> us-west-2, docs/supabase_load.md; postgres: Azure Canada Central). "
+                          "The hosted bar is the live load test inside Azure (docs/demo_runbook.md section 6)")
 def test_write_side_latency(who):
     q = req_with_items(who)
     rid = q["req_id"]

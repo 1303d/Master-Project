@@ -2,7 +2,8 @@
 (which replaces data/serving/serving_v1.sqlite) never touches it.
 
 Backend (env DB_BACKEND, read at use, no code change): "supabase" (default) = Postgres schema APP_STATE_SCHEMA
-(default app_state) through app/pg.py; "sqlite" (fallback, no network) = the file APP_STATE_DB. Same code paths: the
+(default app_state) through app/pg.py; "postgres" = the same code on any other Postgres (DATABASE_URL, e.g. Azure
+Database for PostgreSQL; never a Supabase host); "sqlite" (fallback, no network) = the file APP_STATE_DB. Same code paths: the
 API, the seeder and the reset call connect() / migrate() here. SQLite-only settings (WAL, busy timeout) run only on
 sqlite. Tests on supabase set APP_STATE_PG_PER_PATH=1: every store path gets its own throwaway schema (t_<hash>), so a
 test never touches the shared app_state schema (tests/conftest.py drops them).
@@ -24,7 +25,8 @@ ROOT = Path(__file__).resolve().parents[1]
 MIGRATIONS = ROOT / "sql/migrations"
 DEFAULT_DB = ROOT / "data/app_state/app_state_v1.sqlite"
 DIALECT = {"sqlite": {"{TS}": "text"}, "postgres": {"{TS}": "timestamptz"}}
-BACKENDS = ("supabase", "sqlite")
+BACKENDS = ("supabase", "postgres", "sqlite")
+PG_BACKENDS = ("supabase", "postgres")
 _seen: set[str] = set()
 made_schemas: set[str] = set()          # test schemas created by this process (tests/conftest.py drops them)
 
@@ -46,6 +48,11 @@ def backend() -> str:
     if b not in BACKENDS:
         raise RuntimeError(f"DB_BACKEND={b!r}: use one of {BACKENDS}")
     return b
+
+
+def is_pg() -> bool:
+    """True on a Postgres backend (supabase or postgres): same code paths, only the connection string differs."""
+    return backend() in PG_BACKENDS
 
 
 def pg_schema(path: Path | str | None = None) -> str:
@@ -80,7 +87,7 @@ def exists(path: Path | str | None = None) -> bool:
 
 
 def connect(path: Path | str | None = None):
-    if backend() == "supabase":
+    if is_pg():
         from app import pg
         return pg.connect(pg_schema(path))
     return connect_sqlite(path)
@@ -141,16 +148,19 @@ def check_frozen(folder: Path = MIGRATIONS) -> None:
 def migrate(path: Path | str | None = None, folder: Path = MIGRATIONS) -> list[str]:
     """Apply missing migrations; return the versions applied now."""
     check_frozen(folder)
-    dialect = "postgres" if backend() == "supabase" else "sqlite"
+    dialect = "postgres" if is_pg() else "sqlite"
+    ready = False
     if dialect == "postgres":
         from app import pg
         schema = pg_schema(path)
-        c0 = pg.connect("public")
-        try:
-            c0.execute(f'create schema if not exists "{pg.check_schema(schema)}"')
-            c0.commit()
-        finally:
-            c0.close()
+        ready = exists(path)                 # set up already: no CREATE needed (the API's own user has no CREATE right)
+        if not ready:
+            c0 = pg.connect("public")
+            try:
+                c0.execute(f'create schema if not exists "{pg.check_schema(schema)}"')
+                c0.commit()
+            finally:
+                c0.close()
         if os.getenv("APP_STATE_PG_PER_PATH") == "1":
             made_schemas.add(schema)
     else:
@@ -158,9 +168,10 @@ def migrate(path: Path | str | None = None, folder: Path = MIGRATIONS) -> list[s
         path.parent.mkdir(parents=True, exist_ok=True)
     c = connect(path)
     try:
-        c.execute("create table if not exists schema_migrations (version text primary key, "
-                  "file_sha256 text not null, applied_at text not null)")
-        c.commit()
+        if not ready:
+            c.execute("create table if not exists schema_migrations (version text primary key, "
+                      "file_sha256 text not null, applied_at text not null)")
+            c.commit()
         done = dict(c.execute("select version, file_sha256 from schema_migrations").fetchall())
         applied = []
         for f in sorted(folder.glob("[0-9][0-9][0-9][0-9]_*.sql")):
@@ -191,11 +202,29 @@ def migrate(path: Path | str | None = None, folder: Path = MIGRATIONS) -> list[s
                 if fk_off:
                     c.execute("pragma foreign_keys = on")
             applied.append(f.stem)
-        if dialect == "postgres":                 # RLS on every table, no policies; no anon/authenticated rights
+        if dialect == "postgres" and applied:     # new tables: lock them down (pg.secure_schema); needs the owner
             from app import pg
             pg.secure_schema(c, schema)
             c.commit()
         return applied
+    finally:
+        c.close()
+
+
+def truncate_pg_schema(schema: str) -> list[str]:
+    """Empty every app-state table of the schema except schema_migrations (reset on DB_BACKEND=postgres: the API's own
+    user has TRUNCATE but not DROP). Migrations insert no rows of their own, so this plus the seed equals a fresh store."""
+    from app import pg
+    if schema in ("serving", "public") or schema.startswith(("pg_", "auth", "storage")):
+        raise RuntimeError(f"refusing to empty schema {schema!r}")
+    c = pg.connect(pg.check_schema(schema))
+    try:
+        tabs = [r[0] for r in c.execute("select tablename from pg_tables where schemaname = ? "
+                                         "and tablename <> 'schema_migrations' order by tablename", (schema,))]
+        if tabs:
+            c.execute("truncate table " + ", ".join(f'"{schema}"."{t}"' for t in tabs) + " restart identity cascade")
+        c.commit()
+        return tabs
     finally:
         c.close()
 

@@ -14,6 +14,9 @@ Security (both schemas): row-level security on every table, no policies, no righ
 Verify: row counts per table equal SQLite, and a checksum of every serving table as the API loads it (values, column
 types, row order) matches. Results: reports/integration/supabase_load.json (numbers only).
 The connection string comes from env SUPABASE_DB_URL or the secrets file (src/env_file.py); it is never printed.
+Other Postgres (e.g. Azure Database for PostgreSQL): set DB_BACKEND=postgres and DATABASE_URL (an admin user); then
+no Supabase flag is needed, the app-state schema is APP_STATE_SCHEMA (default app_state_v2) and the results go to
+reports/integration/postgres_load.json. Always loaded from the local files only, never copied out of Supabase.
 """
 from __future__ import annotations
 
@@ -36,6 +39,13 @@ from app.repository import DEFAULT_DB, TABLES, read_pg_table  # noqa: E402
 
 SCHEMA = "serving"
 OUT = ROOT / "reports/integration/supabase_load.json"
+OUT_PG = ROOT / "reports/integration/postgres_load.json"
+
+
+def app_schema() -> str:
+    """The app-state schema to check: app_state on Supabase (as before), APP_STATE_SCHEMA on generic Postgres."""
+    from app import state
+    return state.pg_schema() if os.getenv("DB_BACKEND", "").strip().lower() == "postgres" else "app_state"
 PG_TYPE = {"INTEGER": "bigint", "REAL": "double precision", "TEXT": "text"}
 
 
@@ -127,14 +137,14 @@ def verify() -> dict:
             out[t] = {"sqlite_rows": len(a), "supabase_rows": len(b), "checksum_match": sa == sb,
                       "checksum": sa[:16]}
             ok &= len(a) == len(b) and sa == sb
-        app = {}
-        if c.execute("select 1 from pg_namespace where nspname = 'app_state'").fetchone():
-            for (t,) in c.execute("select tablename from pg_tables where schemaname = 'app_state' order by 1"):
-                app[t] = c.execute(f'select count(*) from app_state."{t}"').fetchone()[0]
+        app, a_s = {}, pg.check_schema(app_schema())
+        if c.execute("select 1 from pg_namespace where nspname = %s", (a_s,)).fetchone():
+            for (t,) in c.execute("select tablename from pg_tables where schemaname = %s order by 1", (a_s,)).fetchall():
+                app[t] = c.execute(f'select count(*) from "{a_s}"."{t}"').fetchone()[0]
         rls = c.execute("select n.nspname, c.relname, c.relrowsecurity from pg_class c join pg_namespace n "
-                        "on n.oid = c.relnamespace where c.relkind = 'r' and n.nspname in ('serving', 'app_state')"
+                        "on n.oid = c.relnamespace where c.relkind = 'r' and n.nspname in ('serving', %s)", (a_s,)
                         ).fetchall()
-        pol = c.execute("select count(*) from pg_policies where schemaname in ('serving', 'app_state')").fetchone()[0]
+        pol = c.execute("select count(*) from pg_policies where schemaname in ('serving', %s)", (a_s,)).fetchone()[0]
     return {"serving": out, "serving_all_match": ok, "release_sqlite_sha256_matches": rel[1] == file_sha(src),
             "taxonomy_version": rel[0], "app_state_rows": app,
             "rls": {"tables": len(rls), "with_rls": sum(bool(r[2]) for r in rls), "policies": pol}}
@@ -146,9 +156,10 @@ def rows_sum(rows) -> str:
 
 
 def app_state_sums_supabase() -> dict:
-    c = pg.connect("app_state")
+    a_s = app_schema()
+    c = pg.connect(a_s)
     try:
-        tabs = [r[0] for r in c.execute("select tablename from pg_tables where schemaname = 'app_state'")]
+        tabs = [r[0] for r in c.execute("select tablename from pg_tables where schemaname = ?", (a_s,))]
         return {t: rows_sum(c.execute(f'select * from "{t}"').fetchall()) for t in sorted(tabs)
                 if t != "schema_migrations"}
     finally:
@@ -192,7 +203,8 @@ def main():
     a = ap.parse_args()
     if not (a.serving or a.app_state or a.verify):
         ap.error("give --serving, --app-state and/or --verify")
-    res = json.loads(OUT.read_text()) if OUT.exists() else {}
+    out = OUT_PG if os.getenv("DB_BACKEND", "").strip().lower() == "postgres" else OUT
+    res = json.loads(out.read_text()) if out.exists() else {}
     if a.serving:
         t = time.perf_counter()
         res["serving_load"] = {**load_serving(a.replace), "seconds": round(time.perf_counter() - t, 1),
@@ -200,7 +212,8 @@ def main():
     if a.app_state:
         if not a.confirm_shared:
             raise SystemExit("STOP: the Supabase app state is shared by the whole team; add --confirm-shared")
-        os.environ["DB_BACKEND"] = "supabase"
+        if os.getenv("DB_BACKEND", "").strip().lower() != "postgres":
+            os.environ["DB_BACKEND"] = "supabase"
         import reset_demo
         res["app_state_load"] = {k: v for k, v in reset_demo.reset(confirm_shared=True).items() if k != "store"}
     if a.verify or a.serving or a.app_state:
@@ -217,12 +230,12 @@ def main():
               f"release sha256 matches the SQLite file: {v['release_sqlite_sha256_matches']}")
         print(f"app_state rows equal a fresh SQLite seed: {v['app_state_rows_match']}  {v['app_state_rows']}")
         print(f"RLS: {v['rls']}")
-    OUT.write_text(json.dumps(res, indent=1) + "\n")
+    out.write_text(json.dumps(res, indent=1) + "\n")
 
 
 if __name__ == "__main__":
     sys.path.insert(0, str(ROOT / "scripts"))
     import egress_guard
-    if not egress_guard.take_flag():
+    if not egress_guard.take_flag() and egress_guard.local_backend() != "postgres":   # postgres: DATABASE_URL, never Supabase
         raise SystemExit(f"STOP: Supabase load/verify (reads every serving table) uses Supabase egress. {egress_guard.WHY}")
     main()

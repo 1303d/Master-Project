@@ -22,6 +22,9 @@ from pathlib import Path
 
 from playwright.sync_api import expect, sync_playwright
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import access_code  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[1]
 SHOTS = ROOT / "reports/integration/ui_e2e"
 RESULTS = ROOT / "reports/integration/ui_e2e_results.json"
@@ -40,7 +43,10 @@ class Story:
         self.ui, self.api, self.results, self.n, self.errors = ui, api, [], 0, []
         self.w = {}
         for k in ("hm", "hr", "emp"):                  # three windows: separate cookies and browser storage
-            p = browser.new_context(viewport={"width": 1280, "height": 900}).new_page()
+            ctx = browser.new_context(viewport={"width": 1280, "height": 900})
+            if access_code.code():                    # hosted demo: the UI finds the code stored, does not ask
+                ctx.add_init_script(access_code.init_script())
+            p = ctx.new_page()
             p.on("pageerror", lambda e, k=k: self.errors.append(f"{k}: {e}"))
             self.w[k] = p
         self.rid = None
@@ -98,7 +104,8 @@ class Story:
         p.wait_for_load_state("networkidle")
 
     def role_page(self):
-        with urllib.request.urlopen(f"{self.api}/roles/{ROLE}/tasks?seniority=all") as r:
+        req = urllib.request.Request(f"{self.api}/roles/{ROLE}/tasks?seniority=all", headers=access_code.headers())
+        with urllib.request.urlopen(req) as r:
             d = json.load(r)["data"]
         return [g["iwa_id"] for g in d["groups"]
                 if g["common"] is True or (g["common"] == "Pending" and g["share"] >= d["common_share"])]

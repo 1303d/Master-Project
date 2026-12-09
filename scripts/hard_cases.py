@@ -28,6 +28,9 @@ from pathlib import Path
 import requests
 import yaml
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import access_code  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[1]
 CASES = ROOT / "tests/e2e/hard_cases.yaml"
 OUT = ROOT / "reports/integration/hard_cases_results.json"
@@ -46,10 +49,15 @@ def text_of(case):
     return t["repeat"] * t["times"] if isinstance(t, dict) else t
 
 
+SERVER_MS = re.compile(r"app;dur=([0-9.]+)")
+SERVER_LOG: list = []      # (endpoint, server ms) from the Server-Timing header: separates server time from network
+
+
 class Api:
     """requests.Session per persona; records (endpoint, ms, status) for every call."""
     def __init__(self, base, log):
         self.base, self.log, self.s = base.rstrip("/"), log, requests.Session()
+        self.s.headers.update(access_code.headers())          # hosted demo only (env API_ACCESS_CODE)
 
     def call(self, method, path, key=None, **kw):
         t = time.perf_counter()
@@ -60,6 +68,9 @@ class Api:
             r, status = None, "error"
         route = ID_IN_PATH.sub("/{id}", path.split("?")[0])
         self.log.append((key or f"{method} {route}", (time.perf_counter() - t) * 1000, status))
+        m = SERVER_MS.search(r.headers.get("Server-Timing", "")) if r is not None else None
+        if m:                                                 # the API's own time (header Server-Timing)
+            SERVER_LOG.append((key or f"{method} {route}", float(m.group(1))))
         return r
 
     def sign_in(self, user_id):
@@ -140,12 +151,12 @@ def run_ui(cases, ui, api):
     SHOTS.mkdir(parents=True, exist_ok=True)
     for f in SHOTS.glob("*.png"):
         f.unlink()
-    roles = {r["role_id"]: r["role_group"] for r in requests.get(api + "/roles", timeout=TIMEOUT).json()["data"]}
+    roles = {r["role_id"]: r["role_group"] for r in requests.get(api + "/roles", timeout=TIMEOUT, headers=access_code.headers()).json()["data"]}
     out = []
     with sync_playwright() as pw:
         b = pw.chromium.launch()
         ctx = b.new_context(viewport={"width": 1280, "height": 900})
-        ctx.add_init_script(f"localStorage.setItem('rs_api', {json.dumps(api)});")
+        ctx.add_init_script(f"localStorage.setItem('rs_api', {json.dumps(api)});" + access_code.init_script())
         p = ctx.new_page()
         errors = []
         p.on("pageerror", lambda e: errors.append(str(e)))
@@ -259,6 +270,7 @@ def story(base, log, errs):
 
 def run_load(base, users, seconds):
     log, errs, runs = [], [], [0]
+    SERVER_LOG.clear()
     stop = time.time() + seconds
     lock = threading.Lock()
 
@@ -284,6 +296,8 @@ def run_load(base, users, seconds):
             "server_errors_or_timeouts": len(bad), "error_statuses": sorted({str(e) for e in errs}),
             "p50_ms": round(statistics.median(ms), 1) if ms else None, "p95_ms": p95(ms),
             "p95_by_endpoint": {k: p95(v) for k, v in sorted(by.items())},
+            "server_p95_ms": p95([x[1] for x in SERVER_LOG]),
+            "server_p95_by_endpoint": {k: p95([x[1] for x in SERVER_LOG if x[0] == k]) for k in sorted(by)},
             "ok": not errs and (p95(ms) or 0) < 1000}
 
 
@@ -295,7 +309,7 @@ def run_session(base, restart_cmd):
     subprocess.run(restart_cmd, shell=True, check=True, cwd=ROOT, capture_output=True)
     for _ in range(60):
         try:
-            if requests.get(base + "/roles", timeout=5).status_code == 200:
+            if requests.get(base + "/roles", timeout=5, headers=access_code.headers()).status_code == 200:
                 break
         except requests.RequestException:
             pass

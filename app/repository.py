@@ -200,7 +200,8 @@ def full_load_allowed() -> bool:
 
 
 def cached_supabase_repository(path: Path | str | None = None, schema: str | None = None) -> TableRepository:
-    """DB_BACKEND=supabase read side: the local release file, checked against serving.release (see above)."""
+    """DB_BACKEND=supabase or postgres read side: the local release file, checked against serving.release (see above)."""
+    db = "Postgres" if os.getenv("DB_BACKEND", "").strip().lower() == "postgres" else "Supabase"
     path = Path(path or os.getenv("SERVING_DB", DEFAULT_DB))
     fix = ("Fix: put the current release file at SERVING_DB (default data/serving/serving_v1.sqlite; it must match "
            "Supabase serving.release), or start once with SERVING_FULL_LOAD=1 to load all serving tables from Supabase "
@@ -210,18 +211,18 @@ def cached_supabase_repository(path: Path | str | None = None, schema: str | Non
     except Exception as e:
         if full_load_allowed():
             return SupabaseRepository(schema)
-        raise ServingReleaseMismatch(f"STOP: cannot read serving.release from Supabase ({type(e).__name__}: "
+        raise ServingReleaseMismatch(f"STOP: cannot read serving.release from {db} ({type(e).__name__}: "
                                      f"{str(e)[:120]}). No full load without SERVING_FULL_LOAD=1. {fix}") from None
     if not path.exists():
         problem = f"the local release file {path} is missing"
     else:
         local = file_sha256(path)
         problem = None if local == rel["sqlite_sha256"] else (
-            f"checksum mismatch: local {path.name} sha256 {local[:12]}… vs Supabase serving.release "
+            f"checksum mismatch: local {path.name} sha256 {local[:12]}… vs {db} serving.release "
             f"{rel['taxonomy_version']} sha256 {rel['sqlite_sha256'][:12]}…")
     if problem is None:
         r = SQLiteRepository(path)
-        r.source = f"local cache {path.name}, matches Supabase release {rel['taxonomy_version']} ({rel['sqlite_sha256'][:12]}…)"
+        r.source = f"local cache {path.name}, matches {db} release {rel['taxonomy_version']} ({rel['sqlite_sha256'][:12]}…)"
         return r
     if full_load_allowed():
         return SupabaseRepository(schema)

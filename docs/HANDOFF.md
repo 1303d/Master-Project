@@ -1,5 +1,21 @@
 # HANDOFF — Section B Skill Taxonomy
 
+## ▶ Hosted demo on Azure (2026-12-08)
+
+The hosted demo database is **Azure Database for PostgreSQL** (`taxonomy-demo-pg`, B1MS, 32 GB, Canada Central,
+Postgres 19), not Supabase: Supabase's free-tier egress limit (5 GB a month) was exceeded. Supabase is untouched and
+kept for Auth later. Code: `DB_BACKEND=postgres` + `DATABASE_URL` (same code paths as `supabase`; refuses Supabase
+hosts; cached-per-release startup kept). API: Azure Container Apps `taxonomy-demo-api` (express environment
+`taxonomy-demo-env`, min 1 / max 1 replica until Dec 11, then min 0), image in the private registry
+`taxonomydemo53a156` (Standard, student free list). UI: Netlify branch deploy of `ui-integration-v2` with `/api/*`
+proxied to the API (`netlify.toml`). All in `taxonomy-demo-rg`, tag `project=taxonomy-demo`, subscription Azure for
+Students only. Live URLs, commands, Netlify settings, costs and the Dec 12 scale-down: docs/demo_runbook.md section 6.
+- API: https://taxonomy-demo-api.proudstone-7c663bff.canadacentral.azurecontainerapps.io (access code required;
+  `/health` open). UI: the Netlify branch URL (fill in here once the site exists).
+- Secrets (values only in `%USERPROFILE%\secrets	axonomy.env`): `DATABASE_URL` (admin), `DATABASE_URL_API` (API user
+  `taxapi`), `AZURE_PG_*`, `AZURE_APP_SESSION_SECRET`, `ACCESS_CODE`, `RESET_TOKEN`, `ACR_PULL_TOKEN`.
+- Fallback: local Docker on SQLite. Freeze rule: not green by Dec 10, 12:00 → the demo runs locally on SQLite.
+
 ## ⚠ For the deploy session (2026-12-07): Supabase egress
 
 Supabase egress went over the free quota (6.8 of 5 GB this cycle; it resets Dec 20). Until the team says otherwise:

@@ -1,4 +1,4 @@
-"""Postgres (Supabase) access for DB_BACKEND=supabase: sqlite3-style connections from a pool, so app/write.py,
+"""Postgres access for DB_BACKEND=supabase or DB_BACKEND=postgres (any other Postgres, e.g. Azure): sqlite3-style connections from a pool, so app/write.py,
 app/state.py and the seeder run the same code on both backends.
 
 - Placeholders: "?" becomes "%s". Rows behave like sqlite3.Row: row[0], row["col"], dict(row), unpacking.
@@ -6,6 +6,8 @@ app/state.py and the seeder run the same code on both backends.
   "YYYY-MM-DD", numeric as int or float.
 - One pool per process; a connection's search_path follows the schema it is asked for. The connection string comes from env SUPABASE_DB_URL (a hosted
   deploy sets it) or the secrets file via src/env_file.py, loading only that name. It is never printed or logged.
+  DB_BACKEND=postgres reads DATABASE_URL instead (same rules) and refuses a Supabase host: that backend never
+  connects to Supabase (egress limit, Dec 2026).
 - Server-side only: the browser never talks to Supabase. Every app table has row-level security on and no policy.
 """
 from __future__ import annotations
@@ -24,12 +26,32 @@ _lock = threading.Lock()
 SCHEMA_OK = re.compile(r"^[a-z_][a-z0-9_]{0,62}$")
 
 
+def env_name() -> str:
+    """The env variable holding the connection string: DATABASE_URL on DB_BACKEND=postgres, else SUPABASE_DB_URL."""
+    b = os.getenv("DB_BACKEND", "supabase").strip().lower() or "supabase"
+    return "DATABASE_URL" if b == "postgres" else "SUPABASE_DB_URL"
+
+
+def is_supabase_url(u: str) -> bool:
+    from urllib.parse import urlsplit
+    try:
+        host = (urlsplit(u).hostname or "").lower()
+    except ValueError:
+        host = ""
+    return "supabase" in host or "supabase" in u.lower().split("@")[-1]
+
+
 def url() -> str:
-    if not os.getenv("SUPABASE_DB_URL", "").strip():
+    name = env_name()
+    if not os.getenv(name, "").strip():
         sys.path.insert(0, str(ROOT / "src"))
         import env_file
-        env_file.load("SUPABASE_DB_URL", only=("SUPABASE_DB_URL",))
-    return os.environ["SUPABASE_DB_URL"].strip()
+        env_file.load(name, only=(name,))
+    u = os.environ[name].strip()
+    if name == "DATABASE_URL" and is_supabase_url(u):
+        raise RuntimeError("DB_BACKEND=postgres must not point at Supabase (DATABASE_URL has a Supabase host); "
+                           "use DB_BACKEND=supabase for that, with its egress rules")
+    return u
 
 
 def check_schema(name: str) -> str:
@@ -174,13 +196,19 @@ def schema_exists(schema: str) -> bool:
 
 
 def secure_schema(c: Conn, schema: str) -> list[str]:
-    """Row-level security on every table of the schema, no policies; anon and authenticated get no rights.
-    Only the server-side role (postgres, via the pooler) reads and writes. Returns the tables secured."""
+    """Supabase: row-level security on every table of the schema, no policies; anon and authenticated get no rights.
+    Only the server-side role (postgres, via the pooler) reads and writes. Every server: no rights for PUBLIC on the
+    schema (other Postgres, e.g. Azure: the API's own user gets explicit grants, scripts/azure_pg_setup.py).
+    Returns the tables of the schema."""
     schema = check_schema(schema)
     tabs = [r[0] for r in c.execute("select tablename from pg_tables where schemaname = ?", (schema,))]
-    for t in tabs:
-        c.execute(f'alter table "{schema}"."{t}" enable row level security')
-    c.execute(f'revoke all on all tables in schema "{schema}" from anon, authenticated')
-    c.execute(f'revoke all on schema "{schema}" from anon, authenticated')
-    c.execute(f'alter default privileges in schema "{schema}" revoke all on tables from anon, authenticated')
+    roles = [r[0] for r in c.execute("select rolname from pg_roles where rolname in ('anon', 'authenticated')")]
+    if roles:      # Supabase: its public API roles exist, so RLS with no policy shuts them out. Other Postgres (Azure)
+        for t in tabs:  # has no such roles; RLS there would also hide rows from the API's own (non-owner) user, so
+            c.execute(f'alter table "{schema}"."{t}" enable row level security')  # rights come from grants instead
+        who = ", ".join(roles)
+        c.execute(f'revoke all on all tables in schema "{schema}" from {who}')
+        c.execute(f'revoke all on schema "{schema}" from {who}')
+        c.execute(f'alter default privileges in schema "{schema}" revoke all on tables from {who}')
+    c.execute(f'revoke all on schema "{schema}" from public')
     return tabs

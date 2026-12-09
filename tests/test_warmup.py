@@ -27,6 +27,7 @@ with TestClient(app) as c:                       # runs the startup (lifespan) w
 def test_first_title_match_after_startup_is_fast():
     env = {k: v for k, v in os.environ.items() if k != "ANTHROPIC_API_KEY"}
     env["HF_HUB_OFFLINE"] = "1"
+    env["PYTHONIOENCODING"] = "utf-8"            # the startup line has "…" (the Windows console code page cannot)
     out = subprocess.run([sys.executable, "-c", RUN.format(root=str(ROOT), src=str(ROOT / "src"))], env=env,
                          capture_output=True, text=True, timeout=600, encoding="utf-8")
     line = next((l for l in out.stdout.splitlines() if l.startswith("RESULT")), None)

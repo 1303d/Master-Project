@@ -13,8 +13,15 @@ It helps HR teams decide which skills a role really needs, shows how often emplo
 For teammates: run the demo on your own Windows laptop and try to break it, in about 20 minutes plus the first
 build. The demo script for Friday 2026-12-11 is [docs/demo_runbook.md](docs/demo_runbook.md).
 
-**Which data?** You test on **SQLite**, a local copy that only you see (`DB_BACKEND=sqlite`). The shared demo on
-Friday runs on **Supabase** (team data in the cloud). Only the demo runner uses and resets Supabase.
+**Which data?** You test on **SQLite**, a local copy that only you see (`DB_BACKEND=sqlite`).
+
+**Hosted demo (no install).** The shared demo runs on Azure: the API on Azure Container Apps with **Azure Database
+for PostgreSQL** (`DB_BACKEND=postgres`), the UI on Netlify. It moved off Supabase because Supabase's free tier limits
+egress to 5 GB a month and the project went over it; Supabase stays as it is and will host sign-in later. Ask Dhanush
+for the link and the access code (never in the repo). **It is a shared workspace:** every visitor uses the same
+fictional company and demo people, sees what others create, and the data resets every night (08:00 UTC). Do not type
+real personal data. Details: [docs/demo_runbook.md](docs/demo_runbook.md) section 6. **Fallback:** local Docker on
+SQLite (below); if the hosted version is not green by Dec 10, 12:00, the demo runs that way.
 
 **You need:** Git, [Docker Desktop](https://www.docker.com/products/docker-desktop/) (running), about 5 GB of free
 disk, and internet for the first build (about 15 minutes). No keys and no paid services.
@@ -23,7 +30,7 @@ disk, and internet for the first build (about 15 minutes). No keys and no paid s
 
 1. Open PowerShell in the folder where you keep projects.
 2. Run `git clone https://github.com/1303d/Master-Project.git taxonomy-demo`.
-3. Run `cd taxonomy-demo`, then `git checkout ui-integration-v2` (Priyanka's redesign, API 1.3.0; today's demo
+3. Run `cd taxonomy-demo`, then `git checkout ui-integration-v2` (Priyanka's redesign, API 1.3.2; today's demo
    UI is `ui-integration`, API 1.2.0).
 4. Download `serving_v1.sqlite` and `SHA256SUMS.txt` from the team's private Google Drive folder
    `taxonomy-share/demo-2026-12-11/`. Warning: the file holds masked quotes from job postings. Never put it in git.
@@ -41,7 +48,7 @@ Supabase and stops with "DB_BACKEND=supabase needs SUPABASE_DB_URL".
 
 1. Run `$env:DB_BACKEND = "sqlite"`.
 2. Start: `docker compose up -d`. The first time it builds (about 15 minutes). Later starts take about 30 s.
-3. Check: `docker compose logs api` shows `backend: sqlite`, and <http://localhost:8000/docs> shows version 1.3.0.
+3. Check: `docker compose logs api` shows `backend: sqlite`, and <http://localhost:8000/docs> shows version 1.3.2.
 4. Reset the sample data: `docker compose exec api python scripts/reset_demo.py`.
 5. Open <http://localhost:3000> (use `localhost`, not `127.0.0.1`). After a reset, also clear the browser data
    once: press F12, open Console, run `localStorage.clear()`, then reload.

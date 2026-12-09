@@ -26,21 +26,21 @@ from app.repository import SQLiteRepository  # noqa: E402
 
 PENDING = "Pending"
 WARMUP_TITLE = "data engineer"   # fixed internal title for the startup warm-up (no user data)
-API_VERSION = "1.3.1"   # API contract version: docs/api/openapi_v1.json (tests/test_api_contract.py); bump on any change
+API_VERSION = "1.3.2"   # API contract version: docs/api/openapi_v1.json (tests/test_api_contract.py); bump on any change
 @asynccontextmanager
 async def lifespan(_app):
     """Load the read side once at startup (serving data is read-only per release); print where from and how long."""
     import time
     from app import state
     t = time.perf_counter()
-    src = getattr(repo(), "source", None) or ("Supabase (full load, SERVING_FULL_LOAD=1)"
-                                              if state.backend() == "supabase" else "sqlite")
+    src = getattr(repo(), "source", None) or (f"{state.backend()} (full load, SERVING_FULL_LOAD=1)"
+                                              if state.is_pg() else "sqlite")
     print(f"serving data loaded from {src} in {time.perf_counter() - t:.1f} s", flush=True)
     t = time.perf_counter()                 # warm-up: load the language model now, not on the first user's search
     roles_match(TitleIn(title=WARMUP_TITLE), repo())
     print(f"warm-up title match done in {time.perf_counter() - t:.1f} s", flush=True)
     yield
-    if state.backend() == "supabase":
+    if state.is_pg():
         from app import pg
         pg.close_pools()
 
@@ -52,12 +52,41 @@ app = FastAPI(title="Taxonomy serving API", version=API_VERSION, lifespan=lifesp
 
 @app.middleware("http")
 async def data_backend_header(request, call_next):
-    """Header X-Data-Backend: sqlite | supabase on every answer, so test and load scripts can refuse to run against
+    """Header X-Data-Backend: sqlite | postgres | supabase on every answer, so test and load scripts can refuse to run against
     Supabase without --allow-supabase-egress (scripts/egress_guard.py). A header: not part of the OpenAPI contract."""
+    import time
     from app import state
+    t = time.perf_counter()
     resp = await call_next(request)
     resp.headers["X-Data-Backend"] = state.backend()
+    resp.headers["Server-Timing"] = f"app;dur={(time.perf_counter() - t) * 1000:.1f}"   # server time only (load tests)
     return resp
+
+
+# ------------------------------------------------- hosted demo: access code (env ACCESS_CODE; unset = open, as locally)
+OPEN_PATHS = {"/health", "/admin/reset"}   # /admin/reset has its own token (RESET_TOKEN); unset token = 404
+
+
+def access_code() -> str:
+    import os
+    return os.getenv("ACCESS_CODE", "").strip()
+
+
+@app.middleware("http")
+async def access_code_gate(request, call_next):
+    """With ACCESS_CODE set (the hosted demo), every request except OPEN_PATHS and CORS preflights needs the header
+    X-Access-Code with that code; else 401 and no data. This also closes /docs and /openapi.json there."""
+    import hmac
+    from fastapi.responses import JSONResponse
+    from app import state
+    code = access_code()
+    if code and request.method != "OPTIONS" and request.url.path not in OPEN_PATHS:
+        given = request.headers.get("X-Access-Code", "")
+        if not hmac.compare_digest(given.encode(), code.encode()):
+            resp = JSONResponse({"detail": "access code required"}, status_code=401)
+            resp.headers["X-Data-Backend"] = state.backend()
+            return resp
+    return await call_next(request)
 
 
 def cors_origins() -> list[str]:
@@ -67,10 +96,18 @@ def cors_origins() -> list[str]:
     return [o.strip() for o in os.getenv("CORS_ORIGINS", "").split(",") if o.strip()]
 
 
-if cors_origins():
+def cors_origin_regex() -> str | None:
+    r"""Optional env CORS_ORIGIN_REGEX, e.g. the Netlify site and its deploy previews:
+    ^https://([a-z0-9-]+--)?SITE\.netlify\.app$"""
+    import os
+    return os.getenv("CORS_ORIGIN_REGEX", "").strip() or None
+
+
+if cors_origins() or cors_origin_regex():
     from fastapi.middleware.cors import CORSMiddleware
-    app.add_middleware(CORSMiddleware, allow_origins=cors_origins(), allow_credentials=True,
-                       allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE"], allow_headers=["Content-Type"])
+    app.add_middleware(CORSMiddleware, allow_origins=cors_origins(), allow_origin_regex=cors_origin_regex(),
+                       allow_credentials=True, allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE"],
+                       allow_headers=["Content-Type", "X-Access-Code"])
 
 
 @lru_cache(maxsize=1)
@@ -78,7 +115,7 @@ def repo() -> SQLiteRepository:
     """The read side, loaded once. sqlite: the local file. supabase: the same local release file, checked against the
     one-row serving.release in Supabase (no full download; app/repository.py cached_supabase_repository)."""
     from app import state
-    if state.backend() == "supabase":
+    if state.is_pg():
         from app.repository import cached_supabase_repository
         return cached_supabase_repository()
     return SQLiteRepository()
@@ -137,6 +174,29 @@ def skill_item(r, skill_id, **extra):
 
 
 # ---------------------------------------------------------------- endpoints
+@app.get("/health")
+def health():
+    """Liveness only: no database call, no access code (uptime checks)."""
+    return {"ok": True}
+
+
+@app.post("/admin/reset", include_in_schema=False)
+def admin_reset(request: Request):
+    """Nightly demo reset (hosted demo): header X-Reset-Token must equal env RESET_TOKEN. Unset token = 404.
+    Empties the app-state store and re-seeds the fictional sample data (scripts/reset_demo.py)."""
+    import hmac
+    import os
+    tok = os.getenv("RESET_TOKEN", "").strip()
+    if not tok:
+        raise HTTPException(404, "Not Found")
+    if not hmac.compare_digest(request.headers.get("X-Reset-Token", "").encode(), tok.encode()):
+        raise HTTPException(403, "wrong reset token")
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+    import reset_demo
+    out = reset_demo.reset(confirm_shared=True, repo=repo())
+    return {"ok": True, "seeded": out.get("seeded"), "requisitions": out.get("requisitions")}
+
+
 @app.get("/roles")
 def get_roles(r: SQLiteRepository = Depends(repo)):
     out = []

@@ -4,12 +4,14 @@
 API without the UI; use it only for the API-only fallback (section 3), on SQLite only (section 2c).
 
 **`ui-integration` (today's demo): use one browser on one laptop.** Hiring route, offer, experience and education are
-stored in the browser only there. **`ui-integration-v2`:** they are in the API (1.3.1); only applications, mail and
+stored in the browser only there. **`ui-integration-v2`:** they are in the API (1.3.2); only applications, mail and
 the employee's opt-in switch stay in the browser (section 2).
 
 **Backend: the demo runs on Supabase** (`DB_BACKEND=supabase`, the default): the shared team data, so it needs
 internet. **If the internet is down, switch to SQLite** (section 1b): the same demo, local data, no network.
 Only the demo runner resets the shared Supabase data, with `--confirm-shared`. Teammates test on SQLite (README).
+
+**Hosted demo (Azure Postgres + Container Apps + Netlify, no Supabase egress limit): section 6.**
 
 **Build the Docker image on the demo laptop before Dec 11.** The first build takes about 15 minutes and needs
 internet.
@@ -45,7 +47,7 @@ Warning: run these commands in the repo folder (the one with `docker-compose.yml
    (about 10 s): the language model is then loaded, so the first title search is fast.
    Backup if that line is missing: before the audience arrives, sign in as Maya and search any title once (the
    first search loads the model, about 10 s).
-2. Check the API: open <http://localhost:8000/docs>. The page must list the endpoints and show version 1.3.1
+2. Check the API: open <http://localhost:8000/docs>. The page must list the endpoints and show version 1.3.2
    (`ui-integration-v2`; 1.2.0 on `ui-integration`).
    If not, read the log: `docker compose logs api`.
 3. **Before each rehearsal and before the real demo, reset the sample data** (the API can keep running).
@@ -215,6 +217,96 @@ each day runs on SQLite (no Supabase egress). The two Supabase steps need the te
 6. If Supabase fails (no internet, 402 over quota, errors): section 1b, `$env:DB_BACKEND = "sqlite"`, then
    `docker compose up -d` and `docker compose exec api python scripts/reset_demo.py`. Same click path, local data.
    (A on SQLite needs Supabase Auth for sign-in: use B or C on SQLite instead.)
+
+## 6. Hosted demo (Azure; branch `ui-integration-v2`)
+
+**What and why.** The hosted demo uses **Azure Database for PostgreSQL** (Flexible Server, B1MS, 32 GB, Canada
+Central), not Supabase: Supabase's free tier allows 5 GB of egress a month and went over it in December (section 2c).
+Supabase is kept as it is (nothing deleted or copied out of it); it will host sign-in (Supabase Auth) later.
+The API runs on **Azure Container Apps** (Canada Central, 1 vCPU / 2 GiB, `DB_BACKEND=postgres`, `AUTH_MODE=personas`),
+the UI on **Netlify** (a branch deploy of `ui-integration-v2`; Netlify forwards `/api/*` to the API, so the browser sees
+one site). Region: West US 2, East US and East US 2 refuse Postgres for this subscription, and its policy allows only
+Canada Central, North Central US, Belgium Central, Germany West Central and Sweden Central; Canada Central is the
+closest to Boston and fine for Ireland. Subscription: **Azure for Students only** (never SPS Shared Services; never
+upgrade). Every resource is in `taxonomy-demo-rg` with the tag `project=taxonomy-demo`.
+
+**Live URLs** (no codes here; the access code is `ACCESS_CODE` in the secrets file, shared with visitors privately):
+- UI: the Netlify branch URL `https://ui-integration-v2--<site>.netlify.app` (see HANDOFF.md for the current one).
+- API: <https://taxonomy-demo-api.proudstone-7c663bff.canadacentral.azurecontainerapps.io> (`/health` is open; every
+  other path, `/docs` included, needs the access code).
+
+**Shared workspace (tell demo visitors).** Everyone who opens the hosted demo uses the same fictional company and the
+same demo people (Maya, Ana, Amara, Hannah; password `demo`). A draft one visitor creates is visible to the others.
+Do not type real personal data. The data resets every night at 08:00 UTC (03:00 Boston, 08:00 Ireland).
+
+**Secrets** (only as Container Apps secrets, values in `%USERPROFILE%\secrets\taxonomy.env`, never printed):
+`DATABASE_URL` (the API's own database user `taxapi`), `APP_SESSION_SECRET`, `ACCESS_CODE`, `RESET_TOKEN`. Never
+`ANTHROPIC_API_KEY` or any Supabase key. The registry pull uses a token that can only read the `taxonomy-api`
+repository (express environments do not support a managed identity for the registry).
+
+**Database rights.** The admin (`taxadmin`) runs migrations and loads. The API's user `taxapi` has: CONNECT; serving
+SELECT; `app_state_v2` SELECT, INSERT, UPDATE, DELETE, TRUNCATE (the nightly reset) and sequences; no CREATE, no DROP,
+owner of nothing (`scripts/azure_pg_setup.py`). Network: public access only from Azure services and the admin's IP;
+TLS required.
+
+**Load or reload the database (from local files only, never from Supabase; PowerShell, repo folder):**
+```
+$env:DB_BACKEND = "postgres"            # DATABASE_URL (the admin) comes from the secrets file
+python scripts/load_supabase.py --serving --replace          # serving from data/serving/serving_v1.sqlite + release row
+python scripts/load_supabase.py --app-state --confirm-shared # app_state_v2: migrations (FROZEN.json check) + sample seed
+python scripts/azure_pg_setup.py                             # the API user's rights (again after --replace)
+```
+The loader prints "counts and checksums all match: True" and writes `reports/integration/postgres_load.json`.
+Your IP changed? Add it: `az postgres flexible-server firewall-rule create -g taxonomy-demo-rg -s taxonomy-demo-pg
+-n admin-ip --start-ip-address <ip> --end-ip-address <ip>`.
+
+**New API version (build, push, roll out):**
+```
+az account show --query name -o tsv     # must say: Azure for Students
+docker build --target demo -t taxonomydemo53a156.azurecr.io/taxonomy-api:<tag> .
+az acr login -n taxonomydemo53a156; docker push taxonomydemo53a156.azurecr.io/taxonomy-api:<tag>
+az containerapp update -n taxonomy-demo-api -g taxonomy-demo-rg --image taxonomydemo53a156.azurecr.io/taxonomy-api:<tag>
+```
+Logs must show "serving data loaded from local cache serving_v1.sqlite, matches Postgres release v1":
+`az containerapp logs show -n taxonomy-demo-api -g taxonomy-demo-rg --tail 50`.
+
+**Reset the demo data now:** GitHub, Actions, `demo-keepalive`, "Run workflow", tick "Also reset". Or:
+`curl -X POST -H "X-Reset-Token: <RESET_TOKEN>" <API>/admin/reset`.
+
+**Netlify (once; Netlify site settings).**
+1. Add new site, Import an existing project, GitHub, this repository.
+2. Branch to deploy: `ui-integration-v2`. Base directory: empty. Build command and publish directory: leave empty
+   (`netlify.toml` sets them: publish `ui`).
+3. Site configuration, Environment variables, Add: `API_URL` = the API address above (no trailing slash), scope Builds.
+4. Site configuration, Build & deploy, Branches and deploy contexts: Production branch `ui-integration-v2` (or keep
+   `main` and add `ui-integration-v2` under Branch deploys, "Let me add individual branches"); Deploy Previews:
+   "Don't deploy pull requests".
+5. Deploys, Trigger deploy. Then tell the API the site name (CORS, Netlify domains only):
+   `az containerapp update -n taxonomy-demo-api -g taxonomy-demo-rg --set-env-vars
+   "CORS_ORIGIN_REGEX=^https://([a-z0-9-]+--)?<site>\.netlify\.app$"`.
+
+**GitHub Action `demo-keepalive`** (`.github/workflows/demo-keepalive.yml`): `/health` every 10 minutes and the
+nightly reset. Scheduled workflows run only from the default branch, so the file must also be on `main` (team OK
+needed). Add the secret: GitHub, the repository, Settings, Secrets and variables, Actions, New repository secret:
+name `RESET_TOKEN`, value = `RESET_TOKEN` from the secrets file. Then tab Variables, New repository variable:
+`DEMO_API_URL` = the API address.
+
+**Dec 12 (after the demo week): scale to zero and pause the keep-warm** (otherwise the 10-minute pings keep a
+scale-to-zero app awake about half the time, which costs more than min 1):
+```
+az containerapp update -n taxonomy-demo-api -g taxonomy-demo-rg --min-replicas 0
+gh workflow disable demo-keepalive        # or GitHub, Actions, demo-keepalive, "..." menu, Disable workflow
+```
+After that, the first visit after a quiet period waits for a cold start (about 20 s plus the image pull).
+
+**Cost.** Postgres B1MS + 32 GB: covered by the student free services for 12 months if the account still has them
+(else about $16 a month from the credit). Registry Standard: on the student free list (12 months). Container App, min 1:
+about $1 a day after the monthly free grant. Check: Azure portal, Cost Management, Cost analysis, filter tag
+`project = taxonomy-demo`. Delete everything later in one go: `az group delete -n taxonomy-demo-rg` (the team's OK first).
+
+**Fallback (and the freeze rule).** If the hosted version is not green by **Dec 10, 12:00**, the demo runs locally:
+Docker on SQLite (section 1b: `$env:DB_BACKEND = "sqlite"`, `docker compose up -d`, then
+`docker compose exec api python scripts/reset_demo.py`).
 
 ## 3. If something fails
 

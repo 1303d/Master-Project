@@ -22,3 +22,7 @@
 **/desktop.ini
 **/*.sqlite
 **/*.sqlite-*
+
+# the serving release file goes into the image (private registry only): the hosted API starts from it and checks it
+# against the one-row serving.release (app/repository.py), no full load. Local compose mounts the same file over it.
+!data/serving/serving_v1.sqlite

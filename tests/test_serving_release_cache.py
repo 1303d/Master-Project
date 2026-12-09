@@ -30,6 +30,7 @@ def R(monkeypatch):
     monkeypatch.setattr(R, "read_release", release)
     monkeypatch.setattr(R, "SupabaseRepository", full)
     monkeypatch.delenv("SERVING_FULL_LOAD", raising=False)
+    monkeypatch.setenv("DB_BACKEND", "supabase")       # these cases are about the Supabase release (names in messages)
     R.calls, R.sha = calls, sha
     yield R
     del R._fake_sha
@@ -85,8 +86,9 @@ def test_api_startup_on_supabase_uses_the_cache(R, monkeypatch):
 def test_api_answers_say_their_backend():
     from fastapi.testclient import TestClient
     from app.main import app
+    from app import state
     r = TestClient(app).get("/roles")
-    assert r.headers["X-Data-Backend"] == "sqlite"
+    assert r.headers["X-Data-Backend"] == state.backend()          # sqlite in a normal run; postgres on Azure
 
 
 def test_scripts_refuse_supabase_without_the_flag(monkeypatch):
@@ -110,6 +112,8 @@ def test_scripts_refuse_supabase_without_the_flag(monkeypatch):
 @pytest.mark.parametrize("script", ["backup_supabase.py", "load_supabase.py", "load_supabase_v2.py"])
 def test_supabase_scripts_refuse_without_the_flag(script):
     import subprocess
+    import os
+    env = {**os.environ, "DB_BACKEND": "supabase"}             # (DB_BACKEND=postgres is exempt: never Supabase)
     out = subprocess.run([sys.executable, str(ROOT / "scripts" / script), "--help"], capture_output=True, text=True,
-                         timeout=120)
+                         timeout=120, env=env)
     assert out.returncode != 0 and "--allow-supabase-egress" in (out.stdout + out.stderr)

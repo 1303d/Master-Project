@@ -14,7 +14,10 @@ def test_dockerignore_is_an_allowlist_without_data():
     ig = lines(".dockerignore")
     assert ig[0] == "*"
     allowed = [x[1:] for x in ig if x.startswith("!")]
-    assert not any(a.startswith(("data", "cache", "reports", "exports", ".env")) for a in allowed)
+    # one exception: the serving release file (the hosted API starts from it; private registry only)
+    assert not any(a.startswith(("data", "cache", "reports", "exports", ".env")) for a in allowed
+                   if a != "data/serving/serving_v1.sqlite")
+    assert ig.index("!data/serving/serving_v1.sqlite") > ig.index("**/*.sqlite")   # only that file, nothing else
     assert {"**/.env", "**/*.env", "**/*.sqlite"} <= set(ig)
 
 
