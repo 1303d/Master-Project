@@ -63,6 +63,7 @@ def test_health_is_open_and_needs_no_code(client, monkeypatch):
 
 def test_no_access_code_means_no_data(client, monkeypatch):
     monkeypatch.setenv("ACCESS_CODE", "s3cret-code")
+    monkeypatch.delenv("ACCESS_CODE_REQUIRED", raising=False)            # default: required
     for path in ("/roles", "/docs", "/openapi.json", "/personas"):
         r = client.get(path)
         assert r.status_code == 401 and r.json() == {"detail": "access code required"}, path
@@ -75,6 +76,64 @@ def test_no_access_code_means_no_data(client, monkeypatch):
 def test_without_access_code_env_the_api_stays_open(client, monkeypatch):
     monkeypatch.delenv("ACCESS_CODE", raising=False)
     assert client.get("/roles").status_code == 200
+
+
+def test_access_code_not_required_opens_data_but_not_docs(client, monkeypatch):
+    monkeypatch.setenv("ACCESS_CODE", "s3cret-code")
+    monkeypatch.setenv("ACCESS_CODE_REQUIRED", "false")
+    for headers in ({}, {"X-Access-Code": "wrong"}, {"X-Access-Code": "s3cret-code"}):   # links with or without #access=
+        assert client.get("/roles", headers=headers).status_code == 200
+    for path in ("/docs", "/redoc", "/openapi.json"):
+        assert client.get(path).status_code == 401, path
+    assert client.get("/docs", headers={"X-Access-Code": "s3cret-code"}).status_code == 200
+    monkeypatch.setenv("ACCESS_CODE_REQUIRED", "true")
+    assert client.get("/roles").status_code == 401
+
+
+@pytest.fixture()
+def limited(client, monkeypatch):
+    from app import main
+    main.RATE_HITS.clear()
+    monkeypatch.delenv("ACCESS_CODE", raising=False)
+    monkeypatch.setenv("RATE_LIMIT_PER_MIN", "5")
+    monkeypatch.setenv("RATE_LIMIT_WRITE_PER_MIN", "2")
+    monkeypatch.setenv("RATE_LIMIT_HOP_PER_MIN", "8")
+    yield client
+    main.RATE_HITS.clear()
+
+
+def test_rate_limit_per_client_returns_429(limited):
+    a = {"X-Forwarded-For": "198.51.100.7, 203.0.113.1"}                # visitor, then the proxy (Netlify)
+    assert [limited.get("/roles", headers=a).status_code for _ in range(6)] == [200] * 5 + [429]
+    r = limited.get("/roles", headers=a)
+    assert r.status_code == 429 and int(r.headers["Retry-After"]) >= 1 and r.json()["detail"].startswith("too many")
+    b = {"X-Forwarded-For": "198.51.100.8, 203.0.113.1"}                # another visitor behind the same proxy
+    assert limited.get("/roles", headers=b).status_code == 200
+    assert limited.get("/health", headers=a).status_code == 200        # not limited
+
+
+def test_rate_limit_is_lower_on_writes(limited):
+    a = {"X-Forwarded-For": "198.51.100.9, 203.0.113.2"}
+    codes = [limited.post("/session", json={"email": "x@example.org", "password": "no"}, headers=a).status_code
+             for _ in range(3)]
+    assert 429 not in codes[:2] and codes[2] == 429
+    assert limited.get("/roles", headers=a).status_code == 200          # reads still allowed
+    r = limited.post("/roles/match", json={"title": "Data Engineer"}, headers=a)
+    assert r.status_code == 200                                         # a search, not a write
+
+
+def test_forged_forwarded_for_is_caught_by_the_hop_limit(limited):
+    codes = [limited.get("/roles", headers={"X-Forwarded-For": f"10.0.0.{i}, 203.0.113.3"}).status_code
+             for i in range(10)]                                         # a new fake visitor each time, one real hop
+    assert codes[:8] == [200] * 8 and codes[8:] == [429, 429]
+
+
+def test_rate_limit_off_by_default(client, monkeypatch):
+    from app import main
+    main.RATE_HITS.clear()
+    for k in ("RATE_LIMIT_PER_MIN", "RATE_LIMIT_WRITE_PER_MIN", "RATE_LIMIT_HOP_PER_MIN", "ACCESS_CODE"):
+        monkeypatch.delenv(k, raising=False)
+    assert all(client.get("/roles").status_code == 200 for _ in range(30))
 
 
 def test_admin_reset_needs_the_token(client, monkeypatch):

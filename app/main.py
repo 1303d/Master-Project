@@ -67,25 +67,102 @@ async def data_backend_header(request, call_next):
 OPEN_PATHS = {"/health", "/admin/reset"}   # /admin/reset has its own token (RESET_TOKEN); unset token = 404
 
 
+DOCS_PATHS = ("/docs", "/redoc", "/openapi.json")   # stay closed while ACCESS_CODE is set, even if not required
+
+
 def access_code() -> str:
     import os
     return os.getenv("ACCESS_CODE", "").strip()
 
 
+def access_code_required() -> bool:
+    """Env ACCESS_CODE_REQUIRED (default true). false = the API is open (no 401, so the UI never asks), but the
+    docs paths still need the code. The code itself (ACCESS_CODE) stays set."""
+    import os
+    return os.getenv("ACCESS_CODE_REQUIRED", "true").strip().lower() not in ("false", "0", "no", "off")
+
+
 @app.middleware("http")
 async def access_code_gate(request, call_next):
     """With ACCESS_CODE set (the hosted demo), every request except OPEN_PATHS and CORS preflights needs the header
-    X-Access-Code with that code; else 401 and no data. This also closes /docs and /openapi.json there."""
+    X-Access-Code with that code; else 401 and no data. With ACCESS_CODE_REQUIRED=false only DOCS_PATHS need it."""
     import hmac
     from fastapi.responses import JSONResponse
     from app import state
     code = access_code()
-    if code and request.method != "OPTIONS" and request.url.path not in OPEN_PATHS:
+    path = request.url.path
+    guarded = access_code_required() or path.startswith(DOCS_PATHS)
+    if code and guarded and request.method != "OPTIONS" and path not in OPEN_PATHS:
         given = request.headers.get("X-Access-Code", "")
         if not hmac.compare_digest(given.encode(), code.encode()):
             resp = JSONResponse({"detail": "access code required"}, status_code=401)
             resp.headers["X-Data-Backend"] = state.backend()
             return resp
+    return await call_next(request)
+
+
+# ------------------------------------------------- hosted demo: rate limit per client IP (env; unset/0 = off)
+# RATE_LIMIT_PER_MIN: requests per minute per client; RATE_LIMIT_WRITE_PER_MIN: POST/PUT/PATCH/DELETE per minute per
+# client; RATE_LIMIT_HOP_PER_MIN: per connecting address (catches a forged X-Forwarded-For). One replica, so the
+# counts live in memory. Not counted: /health, /admin/reset (own token), CORS preflights. Writes = calls that change
+# data; the three POST searches (SEARCH_POSTS) count as reads. Hosted values: runbook section 6.
+RATE_HITS: dict = {}
+SEARCH_POSTS = {"/roles/match", "/tasks/match", "/requirements/suggest"}
+
+
+def rate_limits() -> tuple[int, int, int]:
+    import os
+    def n(k):
+        try:
+            return max(0, int(os.getenv(k, "0")))
+        except ValueError:
+            return 0
+    return n("RATE_LIMIT_PER_MIN"), n("RATE_LIMIT_WRITE_PER_MIN"), n("RATE_LIMIT_HOP_PER_MIN")
+
+
+def client_keys(request) -> tuple[str, str]:
+    """(client, hop). Azure's ingress appends the address it sees to X-Forwarded-For; Netlify's proxy appends the
+    visitor's before that. So the last entry is the connecting hop, and the one before it (if any) the visitor."""
+    xff = [p.strip() for p in request.headers.get("x-forwarded-for", "").split(",") if p.strip()]
+    host = request.client.host if request.client else "unknown"
+    hop = xff[-1] if xff else host
+    return (xff[-2] if len(xff) >= 2 else hop), hop
+
+
+def rate_check(key: str, limit: int, now: float) -> int:
+    """Count one request for key in the last 60 s; return 0 if allowed, else the seconds to wait."""
+    q = RATE_HITS.setdefault(key, [])
+    while q and q[0] <= now - 60:
+        q.pop(0)
+    if len(q) >= limit:
+        return max(1, int(q[0] + 60 - now) + 1)
+    q.append(now)
+    return 0
+
+
+@app.middleware("http")
+async def rate_limit(request, call_next):
+    import time
+    from fastapi.responses import JSONResponse
+    from app import state
+    per_min, write_per_min, hop_per_min = rate_limits()
+    path = request.url.path
+    if (per_min or write_per_min or hop_per_min) and request.method != "OPTIONS" and path not in OPEN_PATHS:
+        now = time.monotonic()
+        if len(RATE_HITS) > 10000:                       # forget idle clients
+            for k in [k for k, q in RATE_HITS.items() if not q or q[-1] <= now - 60]:
+                del RATE_HITS[k]
+        client, hop = client_keys(request)
+        checks = [("hop:" + hop, hop_per_min), ("all:" + client, per_min)]
+        if request.method in ("POST", "PUT", "PATCH", "DELETE") and path not in SEARCH_POSTS:
+            checks.append(("write:" + client, write_per_min))
+        for key, limit in checks:
+            wait = rate_check(key, limit, now) if limit else 0
+            if wait:
+                resp = JSONResponse({"detail": "too many requests, try again shortly"}, status_code=429)
+                resp.headers["Retry-After"] = str(wait)
+                resp.headers["X-Data-Backend"] = state.backend()
+                return resp
     return await call_next(request)
 
 
