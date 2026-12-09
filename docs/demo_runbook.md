@@ -311,6 +311,14 @@ Logs must show "serving data loaded from local cache serving_v1.sqlite, matches 
 API-only pushes show as skipped. A retry of the same commit always builds. Batch UI changes into one push; run API
 checks against the API address directly, not through `/api` on Netlify; never load-test through Netlify.
 
+**Netlify credit rules until Dec 11, end of day** (the free plan pauses the whole site at 0 credits until the next
+billing cycle):
+- Never let the balance drop below **60 credits**. On 2026-12-09 it was 148, so at most about 5 more UI deploys.
+- If a deploy breaks something, **roll back in Netlify** instead of pushing a fix; a rollback costs no credits:
+  Deploys, open an earlier deploy that was live, "..." menu, "Publish this version" (wording may differ).
+- **Never use Netlify's own agent runs** ("New version from the live app", the "Make a ..." box): they spend credits.
+- After each deploy, note the credit count.
+
 **Netlify (once; Netlify site settings).**
 1. Add new site, Import an existing project, GitHub, this repository.
 2. Branch to deploy: `main`. Base directory: empty. Build command and publish directory: leave empty
