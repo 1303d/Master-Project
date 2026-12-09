@@ -244,10 +244,14 @@ upgrade). Every resource is in `taxonomy-demo-rg` with the tag `project=taxonomy
   work. `/docs`, `/redoc` and `/openapi.json` still need the code. The posting quotes of `GET /skills/{id}/why`
   (`quote`), `GET /roles/{id}/tasks` (`representative_tasks[].wording`) and `POST /tasks/match`
   (`nearest_tasks[].wording`) are publicly readable meanwhile.
-- **Rate limit per visitor** (the API is open): `RATE_LIMIT_PER_MIN=600`, `RATE_LIMIT_WRITE_PER_MIN=60` (calls that
-  change data), `RATE_LIMIT_HOP_PER_MIN=3000` (per connecting address, against a forged `X-Forwarded-For`); else 429
-  with `Retry-After`. 120 a minute was too low: one page makes 7-27 calls, and a campus network shares one address.
-  A load test from one address needs them off: `--remove-env-vars RATE_LIMIT_PER_MIN RATE_LIMIT_HOP_PER_MIN`.
+- **Rate limit per browser** (the API is open, and a demo room shares one IP): `RATE_LIMIT_PER_MIN=600` and
+  `RATE_LIMIT_WRITE_PER_MIN=60` (calls that change data) per browser, keyed on a random `rate_id` cookie (not the
+  sign-in cookie: that one is the same for everyone signed in as the same persona); ceilings
+  `RATE_LIMIT_IP_PER_MIN=5000` per visitor IP (also catches a client that drops cookies) and
+  `RATE_LIMIT_HOP_PER_MIN=10000` per connecting address (a forged `X-Forwarded-For`); else 429 with `Retry-After`.
+  Tested on SQLite from one IP: 3 e2e browsers + the hard cases + 3 windows returning to view every 5.5 s = 2,816
+  requests, 0 refused. A load test from one address needs them off:
+  `--remove-env-vars RATE_LIMIT_PER_MIN RATE_LIMIT_IP_PER_MIN RATE_LIMIT_HOP_PER_MIN`.
 - **After the demo: set ACCESS_CODE_REQUIRED=true and restart, then share the #access= link again:**
   `az containerapp update -n taxonomy-demo-api -g taxonomy-demo-rg --set-env-vars ACCESS_CODE_REQUIRED=true`
   (a new revision = a restart); check `/roles` without the code gives 401.

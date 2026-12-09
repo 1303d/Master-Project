@@ -176,7 +176,8 @@ def run_ui(cases, ui, api):
             """UI 1.2.0: a title search shows a picker (never a draft by itself). pick = role_ids the case expects:
             when the picker offers one, click it (the HM's choice), then the draft's family is checked as before."""
             n_err = len(errors)
-            p.goto(ui + "/hm.html")
+            ctx.clear_cookies(name="rate_id")              # each case = its own visitor for the per-browser rate
+            p.goto(ui + "/hm.html")                         # limit (the per-IP ceiling still counts every case)
             p.wait_for_load_state("networkidle")
             p.fill("#new-title", title)
             p.click("#new-role button[type=submit]")

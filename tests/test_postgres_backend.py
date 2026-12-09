@@ -95,43 +95,68 @@ def limited(client, monkeypatch):
     from app import main
     main.RATE_HITS.clear()
     monkeypatch.delenv("ACCESS_CODE", raising=False)
-    monkeypatch.setenv("RATE_LIMIT_PER_MIN", "5")
-    monkeypatch.setenv("RATE_LIMIT_WRITE_PER_MIN", "2")
-    monkeypatch.setenv("RATE_LIMIT_HOP_PER_MIN", "8")
+    monkeypatch.setenv("RATE_LIMIT_PER_MIN", "5")             # per browser
+    monkeypatch.setenv("RATE_LIMIT_WRITE_PER_MIN", "2")       # per browser
+    monkeypatch.setenv("RATE_LIMIT_IP_PER_MIN", "12")
+    monkeypatch.setenv("RATE_LIMIT_HOP_PER_MIN", "20")
+    monkeypatch.setenv("RESET_TOKEN", "tok-rl")                # seed the demo store (the reset is not counted)
+    assert client.post("/admin/reset", headers={"X-Reset-Token": "tok-rl"}).status_code == 200
     yield client
     main.RATE_HITS.clear()
 
 
-def test_rate_limit_per_client_returns_429(limited):
-    a = {"X-Forwarded-For": "198.51.100.7, 203.0.113.1"}                # visitor, then the proxy (Netlify)
-    assert [limited.get("/roles", headers=a).status_code for _ in range(6)] == [200] * 5 + [429]
-    r = limited.get("/roles", headers=a)
+def browser():
+    """A new browser: its own cookie jar (rate_id, session)."""
+    from fastapi.testclient import TestClient
+    from app.main import app
+    return TestClient(app)
+
+
+ROOM = {"X-Forwarded-For": "198.51.100.7, 203.0.113.1"}         # the demo room's one IP, then the proxy (Netlify)
+
+
+def test_rate_limit_per_browser_returns_429(limited):
+    a = browser()
+    assert [a.get("/roles", headers=ROOM).status_code for _ in range(6)] == [200] * 5 + [429]
+    r = a.get("/roles", headers=ROOM)
     assert r.status_code == 429 and int(r.headers["Retry-After"]) >= 1 and r.json()["detail"].startswith("too many")
-    b = {"X-Forwarded-For": "198.51.100.8, 203.0.113.1"}                # another visitor behind the same proxy
-    assert limited.get("/roles", headers=b).status_code == 200
-    assert limited.get("/health", headers=a).status_code == 200        # not limited
+    assert browser().get("/roles", headers=ROOM).status_code == 200    # another browser in the same room (same IP)
+    assert a.get("/health", headers=ROOM).status_code == 200            # not limited
+
+
+def test_same_persona_in_two_browsers_counts_separately(limited):
+    a, b = browser(), browser()
+    for x in (a, b):
+        assert x.post("/session", json={"user_id": "u-hm"}, headers=ROOM).status_code == 200   # both are Maya
+    assert all(a.get("/roles", headers=ROOM).status_code == 200 for _ in range(4))
+    assert a.get("/roles", headers=ROOM).status_code == 429             # a: 1 + 4 = 5 used, then refused
+    assert b.get("/roles", headers=ROOM).status_code == 200             # b has its own count
 
 
 def test_rate_limit_is_lower_on_writes(limited):
-    a = {"X-Forwarded-For": "198.51.100.9, 203.0.113.2"}
-    codes = [limited.post("/session", json={"email": "x@example.org", "password": "no"}, headers=a).status_code
-             for _ in range(3)]
-    assert 429 not in codes[:2] and codes[2] == 429
-    assert limited.get("/roles", headers=a).status_code == 200          # reads still allowed
-    r = limited.post("/roles/match", json={"title": "Data Engineer"}, headers=a)
-    assert r.status_code == 200                                         # a search, not a write
+    a = browser()
+    codes = [a.post("/session", json={"user_id": "u-hm"}, headers=ROOM).status_code for _ in range(3)]
+    assert codes == [200, 200, 429]
+    assert a.get("/roles", headers=ROOM).status_code == 200             # reads still allowed
+    assert a.post("/roles/match", json={"title": "Data Engineer"}, headers=ROOM).status_code == 200   # a search
+
+
+def test_ip_ceiling_catches_a_client_that_drops_cookies(limited):
+    codes = [browser().get("/roles", headers=ROOM).status_code for _ in range(14)]   # a new cookie jar every time
+    assert codes[:12] == [200] * 12 and codes[12:] == [429, 429]
 
 
 def test_forged_forwarded_for_is_caught_by_the_hop_limit(limited):
-    codes = [limited.get("/roles", headers={"X-Forwarded-For": f"10.0.0.{i}, 203.0.113.3"}).status_code
-             for i in range(10)]                                         # a new fake visitor each time, one real hop
-    assert codes[:8] == [200] * 8 and codes[8:] == [429, 429]
+    codes = [browser().get("/roles", headers={"X-Forwarded-For": f"10.0.0.{i}, 203.0.113.3"}).status_code
+             for i in range(22)]                                         # new fake IP and new cookies, one real hop
+    assert codes[:20] == [200] * 20 and codes[20:] == [429, 429]
 
 
 def test_rate_limit_off_by_default(client, monkeypatch):
     from app import main
     main.RATE_HITS.clear()
-    for k in ("RATE_LIMIT_PER_MIN", "RATE_LIMIT_WRITE_PER_MIN", "RATE_LIMIT_HOP_PER_MIN", "ACCESS_CODE"):
+    for k in ("RATE_LIMIT_PER_MIN", "RATE_LIMIT_WRITE_PER_MIN", "RATE_LIMIT_IP_PER_MIN", "RATE_LIMIT_HOP_PER_MIN",
+              "ACCESS_CODE"):
         monkeypatch.delenv(k, raising=False)
     assert all(client.get("/roles").status_code == 200 for _ in range(30))
 

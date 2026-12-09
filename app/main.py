@@ -101,23 +101,29 @@ async def access_code_gate(request, call_next):
     return await call_next(request)
 
 
-# ------------------------------------------------- hosted demo: rate limit per client IP (env; unset/0 = off)
-# RATE_LIMIT_PER_MIN: requests per minute per client; RATE_LIMIT_WRITE_PER_MIN: POST/PUT/PATCH/DELETE per minute per
-# client; RATE_LIMIT_HOP_PER_MIN: per connecting address (catches a forged X-Forwarded-For). One replica, so the
-# counts live in memory. Not counted: /health, /admin/reset (own token), CORS preflights. Writes = calls that change
-# data; the three POST searches (SEARCH_POSTS) count as reads. Hosted values: runbook section 6.
+# ------------------------------------------------- hosted demo: rate limit per browser session (env; unset/0 = off)
+# A demo room shares one IP, so the main limits are per browser: RATE_LIMIT_PER_MIN (requests) and
+# RATE_LIMIT_WRITE_PER_MIN (calls that change data; the three POST searches in SEARCH_POSTS count as reads) per
+# browser, keyed on the cookie RATE_COOKIE (random, set by this middleware). Not the sign-in cookie: that one is the
+# same for everyone signed in as the same persona. Ceilings: RATE_LIMIT_IP_PER_MIN per visitor IP (also catches a
+# client that drops cookies) and RATE_LIMIT_HOP_PER_MIN per connecting address (catches a forged X-Forwarded-For).
+# One replica, so the counts live in memory. Not counted: /health, /admin/reset (own token), CORS preflights.
+# Hosted values: runbook section 6.
 RATE_HITS: dict = {}
+RATE_COOKIE = "rate_id"
 SEARCH_POSTS = {"/roles/match", "/tasks/match", "/requirements/suggest"}
 
 
-def rate_limits() -> tuple[int, int, int]:
+def rate_limits() -> tuple[int, int, int, int]:
+    """(per browser, writes per browser, per IP, per connecting hop), each per minute; 0 = no limit."""
     import os
     def n(k):
         try:
             return max(0, int(os.getenv(k, "0")))
         except ValueError:
             return 0
-    return n("RATE_LIMIT_PER_MIN"), n("RATE_LIMIT_WRITE_PER_MIN"), n("RATE_LIMIT_HOP_PER_MIN")
+    return (n("RATE_LIMIT_PER_MIN"), n("RATE_LIMIT_WRITE_PER_MIN"), n("RATE_LIMIT_IP_PER_MIN"),
+            n("RATE_LIMIT_HOP_PER_MIN"))
 
 
 def client_keys(request) -> tuple[str, str]:
@@ -131,9 +137,10 @@ def client_keys(request) -> tuple[str, str]:
 
 def rate_check(key: str, limit: int, now: float) -> int:
     """Count one request for key in the last 60 s; return 0 if allowed, else the seconds to wait."""
-    q = RATE_HITS.setdefault(key, [])
+    from collections import deque
+    q = RATE_HITS.setdefault(key, deque())
     while q and q[0] <= now - 60:
-        q.pop(0)
+        q.popleft()
     if len(q) >= limit:
         return max(1, int(q[0] + 60 - now) + 1)
     q.append(now)
@@ -142,28 +149,40 @@ def rate_check(key: str, limit: int, now: float) -> int:
 
 @app.middleware("http")
 async def rate_limit(request, call_next):
+    import re
+    import secrets
     import time
     from fastapi.responses import JSONResponse
     from app import state
-    per_min, write_per_min, hop_per_min = rate_limits()
+    per_min, write_per_min, ip_per_min, hop_per_min = rate_limits()
     path = request.url.path
-    if (per_min or write_per_min or hop_per_min) and request.method != "OPTIONS" and path not in OPEN_PATHS:
-        now = time.monotonic()
-        if len(RATE_HITS) > 10000:                       # forget idle clients
-            for k in [k for k, q in RATE_HITS.items() if not q or q[-1] <= now - 60]:
-                del RATE_HITS[k]
-        client, hop = client_keys(request)
-        checks = [("hop:" + hop, hop_per_min), ("all:" + client, per_min)]
-        if request.method in ("POST", "PUT", "PATCH", "DELETE") and path not in SEARCH_POSTS:
-            checks.append(("write:" + client, write_per_min))
-        for key, limit in checks:
-            wait = rate_check(key, limit, now) if limit else 0
-            if wait:
-                resp = JSONResponse({"detail": "too many requests, try again shortly"}, status_code=429)
-                resp.headers["Retry-After"] = str(wait)
-                resp.headers["X-Data-Backend"] = state.backend()
-                return resp
-    return await call_next(request)
+    if not (per_min or write_per_min or ip_per_min or hop_per_min) or request.method == "OPTIONS" \
+            or path in OPEN_PATHS:
+        return await call_next(request)
+    now = time.monotonic()
+    if len(RATE_HITS) > 10000:                           # forget idle keys
+        for k in [k for k, q in RATE_HITS.items() if not q or q[-1] <= now - 60]:
+            del RATE_HITS[k]
+    rid = request.cookies.get(RATE_COOKIE, "")
+    new_rid = not re.fullmatch(r"[0-9a-f]{32}", rid)
+    if new_rid:
+        rid = secrets.token_hex(16)
+    client, hop = client_keys(request)
+    checks = [("hop:" + hop, hop_per_min), ("ip:" + client, ip_per_min), ("browser:" + rid, per_min)]
+    if request.method in ("POST", "PUT", "PATCH", "DELETE") and path not in SEARCH_POSTS:
+        checks.append(("write:" + rid, write_per_min))
+    for key, limit in checks:
+        wait = rate_check(key, limit, now) if limit else 0
+        if wait:
+            resp = JSONResponse({"detail": "too many requests, try again shortly"}, status_code=429)
+            resp.headers["Retry-After"] = str(wait)
+            resp.headers["X-Data-Backend"] = state.backend()
+            break
+    else:
+        resp = await call_next(request)
+    if new_rid:
+        resp.set_cookie(RATE_COOKIE, rid, httponly=True, samesite="lax")
+    return resp
 
 
 def cors_origins() -> list[str]:
