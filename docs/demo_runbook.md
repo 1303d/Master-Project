@@ -241,8 +241,12 @@ Do not type real personal data. The data resets every night at 08:00 UTC (03:00 
 
 **Secrets** (only as Container Apps secrets, values in `%USERPROFILE%\secrets\taxonomy.env`, never printed):
 `DATABASE_URL` (the API's own database user `taxapi`), `APP_SESSION_SECRET`, `ACCESS_CODE`, `RESET_TOKEN`. Never
-`ANTHROPIC_API_KEY` or any Supabase key. The registry pull uses a token that can only read the `taxonomy-api`
-repository (express environments do not support a managed identity for the registry).
+`ANTHROPIC_API_KEY` or any Supabase key. The registry pull uses a token (`aca-pull`) that can only read the `taxonomy-api`
+repository (express environments do not support a managed identity for the registry). **Its password has no expiry**
+(checked 2026-12-08: `az acr token show -n aca-pull -r taxonomydemo53a156 --query credentials.passwords`). To rotate it:
+`az acr token credential generate -n aca-pull -r taxonomydemo53a156 --password1`, then
+`az containerapp registry set -n taxonomy-demo-api -g taxonomy-demo-rg --server taxonomydemo53a156.azurecr.io
+--username aca-pull --password <new>` (never print it; keep it as `ACR_PULL_TOKEN` in the secrets file).
 
 **Database rights.** The admin (`taxadmin`) runs migrations and loads. The API's user `taxapi` has: CONNECT; serving
 SELECT; `app_state_v2` SELECT, INSERT, UPDATE, DELETE, TRUNCATE (the nightly reset) and sequences; no CREATE, no DROP,
@@ -269,6 +273,11 @@ az containerapp update -n taxonomy-demo-api -g taxonomy-demo-rg --image taxonomy
 ```
 Logs must show "serving data loaded from local cache serving_v1.sqlite, matches Postgres release v1":
 `az containerapp logs show -n taxonomy-demo-api -g taxonomy-demo-rg --tail 50`.
+
+**Load bar (1 s p95, as users experience it):** `python scripts/hard_cases.py --api <API> --skip-ui --load-users 20
+--load-seconds 300 --reuse-connections` with `$env:API_ACCESS_CODE` set. 2026-12-08: client p95 359 ms, server p95
+261 ms (header `Server-Timing`), 0 errors (`reports/integration/azure_live_checks.json`). Without
+`--reuse-connections` every sign-in opens a new connection, unlike a browser, and the client p95 was 1.6 s.
 
 **Reset the demo data now:** GitHub, Actions, `demo-keepalive`, "Run workflow", tick "Also reset". Or:
 `curl -X POST -H "X-Reset-Token: <RESET_TOKEN>" <API>/admin/reset`.

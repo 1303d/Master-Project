@@ -1,16 +1,79 @@
 {
  "date": "2026-12-08",
  "where": "Azure Canada Central: Container App taxonomy-demo-api (1 vCPU / 2 GiB, 1 replica, image v2-azure-3) + Postgres B1MS taxonomy-demo-pg; load generated from a laptop in Boston",
- "suite_on_azure_postgres": {"passed": 554, "skipped": 5, "xfailed": 2, "failed": 0, "note": "full pytest, DB_BACKEND=postgres, throwaway schemas"},
- "suite_on_sqlite": {"passed": 558, "skipped": 2, "xfailed": 1, "failed": 0},
- "load_from_postgres": {"serving_tables": 15, "counts_and_checksums_match": true, "release_sha256_matches": true, "app_state_tables_match_fresh_seed": 13},
- "hard_cases_api": {"in_scope": "21 / 22", "ambiguous": "7 / 8", "out_of_scope": "10 / 10", "messy": "14 / 14", "duty": "5 / 11", "same_as_baseline": true},
- "load_20_users_300_s": {"requests": 19236, "errors": 0, "p50_ms": 134.4, "p95_ms_client": 1635.0, "p95_ms_server": 186.6, "bar_ms": 1000, "bar_met": false,
-   "worst_endpoint": {"name": "POST /session", "p95_ms_client": 1908, "p95_ms_server": 111},
-   "note": "server time is the Server-Timing header; the client tail is in new connections at sign-in"},
- "cold_start_from_stopped": {"seconds_to_health": 18, "first_title_match_s": 0.2},
- "session_across_stop_start": {"before": 200, "after": 200, "ok": true},
- "access_code": {"no_code_roles": 401, "no_code_docs": 401, "with_code_roles": 200, "health_open": 200},
- "no_supabase": {"supabase_in_app_config_or_secrets": false, "database_host": "taxonomy-demo-pg.postgres.database.azure.com", "supabase_in_logs": 0, "emails_in_logs": 0},
- "demo_data_reset_after_checks": true
+ "suite_on_azure_postgres": {
+  "passed": 554,
+  "skipped": 5,
+  "xfailed": 2,
+  "failed": 0,
+  "note": "full pytest, DB_BACKEND=postgres, throwaway schemas"
+ },
+ "suite_on_sqlite": {
+  "passed": 558,
+  "skipped": 2,
+  "xfailed": 1,
+  "failed": 0
+ },
+ "load_from_postgres": {
+  "serving_tables": 15,
+  "counts_and_checksums_match": true,
+  "release_sha256_matches": true,
+  "app_state_tables_match_fresh_seed": 13
+ },
+ "hard_cases_api": {
+  "in_scope": "21 / 22",
+  "ambiguous": "7 / 8",
+  "out_of_scope": "10 / 10",
+  "messy": "14 / 14",
+  "duty": "5 / 11",
+  "same_as_baseline": true
+ },
+ "load_20_users_300_s": {
+  "requests": 19236,
+  "errors": 0,
+  "p50_ms": 134.4,
+  "p95_ms_client": 1635.0,
+  "p95_ms_server": 186.6,
+  "bar_ms": 1000,
+  "bar_met": false,
+  "worst_endpoint": {
+   "name": "POST /session",
+   "p95_ms_client": 1908,
+   "p95_ms_server": 111
+  },
+  "note": "new connection per sign-in (no reuse): the client tail is in connection setup at sign-in"
+ },
+ "cold_start_from_stopped": {
+  "seconds_to_health": 18,
+  "first_title_match_s": 0.2
+ },
+ "session_across_stop_start": {
+  "before": 200,
+  "after": 200,
+  "ok": true
+ },
+ "access_code": {
+  "no_code_roles": 401,
+  "no_code_docs": 401,
+  "with_code_roles": 200,
+  "health_open": 200
+ },
+ "no_supabase": {
+  "supabase_in_app_config_or_secrets": false,
+  "database_host": "taxonomy-demo-pg.postgres.database.azure.com",
+  "supabase_in_logs": 0,
+  "emails_in_logs": 0
+ },
+ "demo_data_reset_after_checks": true,
+ "load_20_users_300_s_connection_reuse": {
+  "requests": 35140,
+  "errors": 0,
+  "p50_ms": 145.1,
+  "p95_ms_client": 359.1,
+  "p95_ms_server": 261.3,
+  "difference_ms": 97.8,
+  "bar_ms": 1000,
+  "bar_met": true,
+  "how": "--reuse-connections: one keep-alive pool per simulated user, like a browser (cookies per persona)"
+ }
 }

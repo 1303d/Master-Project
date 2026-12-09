@@ -5,6 +5,8 @@ One command, any deployment:
 Options:
   --skip-ui                  API only
   --load-users 20 --load-seconds 300   load test (0 users = skip)
+  --reuse-connections        load test like browsers: one keep-alive connection pool per simulated user (its
+                             personas keep their own cookies but share the connections); default: new connections
   --restart-cmd "docker compose restart api"   session check across an API restart (skipped without it)
 
 The UI part needs `pip install playwright` + `playwright install chromium`. Every run creates drafts: reset the demo
@@ -55,8 +57,11 @@ SERVER_LOG: list = []      # (endpoint, server ms) from the Server-Timing header
 
 class Api:
     """requests.Session per persona; records (endpoint, ms, status) for every call."""
-    def __init__(self, base, log):
+    def __init__(self, base, log, adapter=None):
         self.base, self.log, self.s = base.rstrip("/"), log, requests.Session()
+        if adapter is not None:                                # shared keep-alive pool (--reuse-connections)
+            self.s.mount("https://", adapter)
+            self.s.mount("http://", adapter)
         self.s.headers.update(access_code.headers())          # hosted demo only (env API_ACCESS_CODE)
 
     def call(self, method, path, key=None, **kw):
@@ -218,9 +223,9 @@ def run_ui(cases, ui, api):
 
 
 # ---------------------------------------------------------------- load
-def story(base, log, errs):
+def story(base, log, errs, adapter=None):
     """The demo story through the API, as one simulated user."""
-    hm, hr, ta, ad = (Api(base, log).sign_in(u) for u in ("u-hm", "u-hr", "u-ta", "u-admin"))
+    hm, hr, ta, ad = (Api(base, log, adapter).sign_in(u) for u in ("u-hm", "u-hr", "u-ta", "u-admin"))
 
     def ok(r, *codes):
         if r is None or r.status_code not in (codes or (200,)):
@@ -268,16 +273,17 @@ def story(base, log, errs):
     move(ta, "Posted")
 
 
-def run_load(base, users, seconds):
+def run_load(base, users, seconds, reuse=False):
     log, errs, runs = [], [], [0]
     SERVER_LOG.clear()
     stop = time.time() + seconds
     lock = threading.Lock()
 
     def user():
+        adapter = requests.adapters.HTTPAdapter(pool_connections=1, pool_maxsize=6) if reuse else None
         while time.time() < stop:
             try:
-                story(base, log, errs)
+                story(base, log, errs, adapter)
                 with lock:
                     runs[0] += 1
             except Exception:
@@ -291,7 +297,8 @@ def run_load(base, users, seconds):
     by = defaultdict(list)
     for k, t, _ in log:
         by[k].append(t)
-    return {"users": users, "seconds": seconds, "stories_completed": runs[0], "requests": len(log),
+    return {"users": users, "seconds": seconds, "connection_reuse": reuse, "stories_completed": runs[0],
+            "requests": len(log),
             "errors": len(errs), "error_rate": round(len(errs) / max(1, len(log)), 5),
             "server_errors_or_timeouts": len(bad), "error_statuses": sorted({str(e) for e in errs}),
             "p50_ms": round(statistics.median(ms), 1) if ms else None, "p95_ms": p95(ms),
@@ -339,6 +346,7 @@ if __name__ == "__main__":
     ap.add_argument("--load-users", type=int, default=0)
     ap.add_argument("--load-seconds", type=int, default=300)
     ap.add_argument("--restart-cmd", default=None)
+    ap.add_argument("--reuse-connections", action="store_true")
     a = ap.parse_args()
     egress_guard.check_api(a.api, allow_egress, "hard cases (and load test)")
     ui_api = a.api
@@ -360,7 +368,7 @@ if __name__ == "__main__":
         res["ui_summary"] = summary(res["ui"])
         print("UI:", res["ui_summary"], "| page errors:", res["ui"][-1]["errors"][:3])
     if a.load_users:
-        res["load"] = run_load(a.api, a.load_users, a.load_seconds)
+        res["load"] = run_load(a.api, a.load_users, a.load_seconds, a.reuse_connections)
         print("load:", {k: v for k, v in res["load"].items() if k != "p95_by_endpoint"})
     if a.restart_cmd:
         res["session_restart"] = run_session(a.api, a.restart_cmd)
