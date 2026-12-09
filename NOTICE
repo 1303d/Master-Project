@@ -1,0 +1,27 @@
+NOTICE - Rolesmith (1303d/Master-Project)
+
+Data
+----
+Job postings: "LinkedIn Job Postings (2023-2024)" by Arsh Koneru (Kaggle user arshkon),
+https://www.kaggle.com/datasets/arshkon/linkedin-job-postings
+Licensed under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/).
+The project changed the data (cleaned it, sampled 2,000 postings, and extracted skills and tasks).
+Excerpts and derived data in this repository are shared under the same licence, CC BY-SA 4.0.
+
+O*NET 31.0
+----------
+This project uses information from the O*NET 31.0 Database by the U.S. Department of Labor,
+Employment and Training Administration (USDOL/ETA), used under the CC BY 4.0 license
+(https://creativecommons.org/licenses/by/4.0/). O*NET is a trademark of USDOL/ETA.
+The project modified this information.
+USDOL/ETA has not approved, endorsed or tested these modifications.
+Details: docs/onet_attribution.md
+
+ESCO v1.2
+---------
+ESCO (European Skills, Competences, Qualifications and Occupations) v1.2,
+European Commission, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
+
+Code
+----
+No code licence yet (pending the team's decision).

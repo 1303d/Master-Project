@@ -239,7 +239,7 @@ upgrade). Every resource is in `taxonomy-demo-rg` with the tag `project=taxonomy
   it from the address bar at once. Use `#access=`, not `?access=` (also accepted): the part after `#` never reaches a
   server, so it is in no server log. Without a saved code the page asks once (pop-up); a code the API refuses is
   cleared and asked once.
-- API: <https://taxonomy-demo-api.proudstone-7c663bff.canadacentral.azurecontainerapps.io> (`/health` is open; every
+- API: `https://<azure-host>` (`/health` is open; every
   other path, `/docs` included, needs the access code).
 - **Until after the demo the access code is off** (2026-12-08: `ACCESS_CODE_REQUIRED=false`; the `ACCESS_CODE` secret
   is unchanged). The API answers without a code, so the UI never asks; the plain URL and the `#access=` link both
@@ -263,15 +263,15 @@ same demo people (Maya, Ana, Amara, Hannah; password `demo`). A draft one visito
 Do not type real personal data. The data resets every night at 08:00 UTC (03:00 Boston, 08:00 Ireland).
 
 **Secrets** (only as Container Apps secrets, values in `%USERPROFILE%\secrets\taxonomy.env`, never printed):
-`DATABASE_URL` (the API's own database user `taxapi`), `APP_SESSION_SECRET`, `ACCESS_CODE`, `RESET_TOKEN`. Never
+`DATABASE_URL` (the API's own database user `<db-user>`), `APP_SESSION_SECRET`, `ACCESS_CODE`, `RESET_TOKEN`. Never
 `ANTHROPIC_API_KEY` or any Supabase key. The registry pull uses a token (`aca-pull`) that can only read the `taxonomy-api`
 repository (express environments do not support a managed identity for the registry). **Its password has no expiry**
-(checked 2026-12-08: `az acr token show -n aca-pull -r taxonomydemo53a156 --query credentials.passwords`). To rotate it:
-`az acr token credential generate -n aca-pull -r taxonomydemo53a156 --password1`, then
-`az containerapp registry set -n taxonomy-demo-api -g taxonomy-demo-rg --server taxonomydemo53a156.azurecr.io
+(checked 2026-12-08: `az acr token show -n aca-pull -r <azure-host> --query credentials.passwords`). To rotate it:
+`az acr token credential generate -n aca-pull -r <azure-host> --password1`, then
+`az containerapp registry set -n taxonomy-demo-api -g taxonomy-demo-rg --server <azure-host>
 --username aca-pull --password <new>` (never print it; keep it as `ACR_PULL_TOKEN` in the secrets file).
 
-**Database rights.** The admin (`taxadmin`) runs migrations and loads. The API's user `taxapi` has: CONNECT; serving
+**Database rights.** The admin (`<db-user>`) runs migrations and loads. The API's user `<db-user>` has: CONNECT; serving
 SELECT; `app_state_v2` SELECT, INSERT, UPDATE, DELETE, TRUNCATE (the nightly reset) and sequences; no CREATE, no DROP,
 owner of nothing (`scripts/azure_pg_setup.py`). Network: public access only from Azure services and the admin's IP;
 TLS required.
@@ -284,15 +284,15 @@ python scripts/load_supabase.py --app-state --confirm-shared # app_state_v2: mig
 python scripts/azure_pg_setup.py                             # the API user's rights (again after --replace)
 ```
 The loader prints "counts and checksums all match: True" and writes `reports/integration/postgres_load.json`.
-Your IP changed? Add it: `az postgres flexible-server firewall-rule create -g taxonomy-demo-rg -s taxonomy-demo-pg
+Your IP changed? Add it: `az postgres flexible-server firewall-rule create -g taxonomy-demo-rg -s <azure-host>
 -n admin-ip --start-ip-address <ip> --end-ip-address <ip>`.
 
 **New API version (build, push, roll out):**
 ```
 az account show --query name -o tsv     # must say: Azure for Students
-docker build --target demo -t taxonomydemo53a156.azurecr.io/taxonomy-api:<tag> .
-az acr login -n taxonomydemo53a156; docker push taxonomydemo53a156.azurecr.io/taxonomy-api:<tag>
-az containerapp update -n taxonomy-demo-api -g taxonomy-demo-rg --image taxonomydemo53a156.azurecr.io/taxonomy-api:<tag>
+docker build --target demo -t <azure-host>/taxonomy-api:<tag> .
+az acr login -n <azure-host>; docker push <azure-host>/taxonomy-api:<tag>
+az containerapp update -n taxonomy-demo-api -g taxonomy-demo-rg --image <azure-host>/taxonomy-api:<tag>
 ```
 Logs must show "serving data loaded from local cache serving_v1.sqlite, matches Postgres release v1":
 `az containerapp logs show -n taxonomy-demo-api -g taxonomy-demo-rg --tail 50`.
