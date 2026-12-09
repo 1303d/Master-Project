@@ -1,6 +1,6 @@
 {
- "api_base": "https://rolesmith-app.netlify.app/api",
- "ui_base": "https://rolesmith-app.netlify.app",
+ "api_base": "http://127.0.0.1:8000",
+ "ui_base": "http://localhost:5510",
  "api": [
   {
    "id": "I01",
@@ -745,14 +745,14 @@
   "duty": "5 / 11"
  },
  "latency_p95_ms": {
-  "GET /requisitions": 85.7,
-  "GET /roles": 75.6,
-  "GET /skills": 63.7,
-  "POST /roles/match": 101.9,
-  "POST /session": 410.0,
-  "POST /tasks/match": 102.9
+  "GET /requisitions": 16.6,
+  "GET /roles": 13.1,
+  "GET /skills": 13.9,
+  "POST /roles/match": 30.3,
+  "POST /session": 42.2,
+  "POST /tasks/match": 28.9
  },
- "latency_p95_ms_all": 102.9,
+ "latency_p95_ms_all": 30.3,
  "ui": [
   {
    "id": "I01",
@@ -947,22 +947,22 @@
   {
    "id": "I20",
    "category": "in_scope",
-   "draft_made": false,
-   "family": null,
-   "message": "The API said no (429): too many requests, try again shortly",
-   "choices": 0,
+   "draft_made": true,
+   "family": "Role family: contracts. Task groups and skills come from its job postings.",
+   "message": "Pick the role family for “Contract Manager”:",
+   "choices": 3,
    "page_errors": 0,
-   "ok": false
+   "ok": true
   },
   {
    "id": "I21",
    "category": "in_scope",
-   "draft_made": false,
-   "family": null,
-   "message": "The API said no (429): too many requests, try again shortly",
-   "choices": 0,
+   "draft_made": true,
+   "family": "Role family: compliance. Task groups and skills come from its job postings.",
+   "message": "Pick the role family for “Regulatory Compliance Specialist”:",
+   "choices": 3,
    "page_errors": 0,
-   "ok": false
+   "ok": true
   },
   {
    "id": "I22",
@@ -1270,64 +1270,9 @@
   }
  ],
  "ui_summary": {
-  "in_scope": "17 / 22",
+  "in_scope": "19 / 22",
   "ambiguous": "8 / 8",
   "out_of_scope": "10 / 10",
   "messy": "11 / 11"
- },
- "load": {
-  "users": 20,
-  "seconds": 300,
-  "connection_reuse": true,
-  "stories_completed": 1255,
-  "requests": 35140,
-  "errors": 0,
-  "error_rate": 0.0,
-  "server_errors_or_timeouts": 0,
-  "error_statuses": [],
-  "p50_ms": 145.1,
-  "p95_ms": 359.1,
-  "p95_by_endpoint": {
-   "GET /candidates": 323.6,
-   "GET /org/standards": 326.0,
-   "GET /recognition/summary": 270.9,
-   "GET /requisitions": 507.4,
-   "GET /requisitions/{id}": 273.4,
-   "GET /requisitions/{id}/history": 292.0,
-   "GET /roles": 256.8,
-   "GET /roles/{id}/tasks": 349.5,
-   "GET /skills": 158.2,
-   "GET /users/me": 316.5,
-   "POST /intro-requests": 350.2,
-   "POST /intro-requests/{id}/respond": 286.1,
-   "POST /requirements/suggest": 438.4,
-   "POST /requisitions": 402.6,
-   "POST /requisitions/{id}/transitions": 312.5,
-   "POST /roles/match": 396.0,
-   "POST /session": 283.7,
-   "PUT /requisitions/{id}/items": 484.9
-  },
-  "server_p95_ms": 261.3,
-  "server_p95_by_endpoint": {
-   "GET /candidates": 242.0,
-   "GET /org/standards": 244.3,
-   "GET /recognition/summary": 192.6,
-   "GET /requisitions": 290.9,
-   "GET /requisitions/{id}": 196.9,
-   "GET /requisitions/{id}/history": 197.3,
-   "GET /roles": 145.7,
-   "GET /roles/{id}/tasks": 231.7,
-   "GET /skills": 73.7,
-   "GET /users/me": 229.1,
-   "POST /intro-requests": 264.4,
-   "POST /intro-requests/{id}/respond": 210.5,
-   "POST /requirements/suggest": 338.7,
-   "POST /requisitions": 318.5,
-   "POST /requisitions/{id}/transitions": 233.6,
-   "POST /roles/match": 295.7,
-   "POST /session": 197.6,
-   "PUT /requisitions/{id}/items": 404.4
-  },
-  "ok": true
  }
 }
