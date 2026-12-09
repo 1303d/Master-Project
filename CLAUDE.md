@@ -85,6 +85,7 @@ Git repo (push to `main` only when asked). Python 3.11 at `C:\Users\dhanu\AppDat
   human-reviewed; ESCO is EU-centric and misses US legal procedures/tools.
 
 ## Conventions / user preferences
+- Any UI change must follow Priyanka's guidance in ui/; read it before touching ui/.
 - User is a beginner coder, AI/ML grad student; writes casually (sometimes Tanglish). Short replies,
   simple English (see `~/.claude/CLAUDE.md`). Long explanations → interactive HTML in `old/learn/` (not a top-level `learn/`).
 - Before code changes: state what/why in 2–3 bullets; after: say how to verify. Verify by running.
