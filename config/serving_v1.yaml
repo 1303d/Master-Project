@@ -1,0 +1,20 @@
+# Serving thresholds (ONE config; read by scripts/build_serving_db.py and copied into the SQLite settings table).
+taxonomy_version: v1
+common_share: 0.25            # CORE_CUTOFF (src/requirements_tags.py; provisional, pending Dhanush's confirmation)
+min_postings_cell: 30         # role x seniority cells below this use their role group's stats (level = role)
+borderline_flip: 0.10         # src/requirements_tags.py BORDERLINE_FLIP
+link_min_support: 5           # display rule for group x skill links
+link_min_lift: 1.0
+link_stable_share: 0.90
+link_min_group_postings: 5    # a group with < 5 postings in the role shows nothing
+cross_role_min_role_postings: 3   # a cross-role link is shown only for skills in >= 3 postings of the role group
+top_groups: 10
+representatives: 3
+match_model: bge              # BAAI/bge-small-en-v1.5 @ 5c38ec7c (src/task_taxonomy/embed.py)
+match_title_neighbours: 25
+match_task_neighbours: 20
+# /tasks/match rule, frozen 2026-12-05 on the dev split only (data/eval/duty_split.json; reports/integration/duty_rules_dev.json):
+# simplest rule within 0.02 of the best dev score. Not tuned on test.
+task_match_rule: R1_k10       # cosine-weighted IWA vote over the k nearest unique tasks (score = sum of similarities)
+task_match_k: 10
+task_match_version: duty-rule-v1

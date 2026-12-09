@@ -1,0 +1,143 @@
+{
+ "run1_tasks": 144,
+ "run2_tasks": 142,
+ "strict": {
+  "precision": 0.9718,
+  "recall": 0.9583,
+  "f1": 0.965
+ },
+ "lenient": {
+  "precision": 0.9859,
+  "recall": 0.9722,
+  "f1": 0.979
+ },
+ "ci95": {
+  "strict_precision": [
+   0.945,
+   0.9921
+  ],
+  "strict_recall": [
+   0.936,
+   0.9837
+  ],
+  "strict_f1": [
+   0.9467,
+   0.9826
+  ],
+  "lenient_precision": [
+   0.9551,
+   1.0
+  ],
+  "lenient_recall": [
+   0.9468,
+   0.9925
+  ],
+  "lenient_f1": [
+   0.96,
+   0.9917
+  ]
+ },
+ "only_in_run1": [
+  "run1:li_3889761039:task:24",
+  "run1:li_3906200102:task:5",
+  "run1:li_3894401392:task:14",
+  "run1:li_3891093340:task:7"
+ ],
+ "only_in_run2": [
+  "run2:li_3901947061:task:4",
+  "run2:li_3903482570:task:1"
+ ],
+ "per_posting": [
+  {
+   "posting_id": "li_3889761039",
+   "n_gold": 32,
+   "n_pred": 31,
+   "tp_strict": 30,
+   "tp_lenient": 31
+  },
+  {
+   "posting_id": "li_3884832569",
+   "n_gold": 3,
+   "n_pred": 3,
+   "tp_strict": 3,
+   "tp_lenient": 3
+  },
+  {
+   "posting_id": "li_3905855257",
+   "n_gold": 20,
+   "n_pred": 20,
+   "tp_strict": 19,
+   "tp_lenient": 20
+  },
+  {
+   "posting_id": "li_3905842941",
+   "n_gold": 17,
+   "n_pred": 17,
+   "tp_strict": 17,
+   "tp_lenient": 17
+  },
+  {
+   "posting_id": "li_3906200102",
+   "n_gold": 6,
+   "n_pred": 5,
+   "tp_strict": 5,
+   "tp_lenient": 5
+  },
+  {
+   "posting_id": "li_3901947061",
+   "n_gold": 5,
+   "n_pred": 6,
+   "tp_strict": 5,
+   "tp_lenient": 5
+  },
+  {
+   "posting_id": "li_3894401392",
+   "n_gold": 14,
+   "n_pred": 13,
+   "tp_strict": 13,
+   "tp_lenient": 13
+  },
+  {
+   "posting_id": "li_3895827947",
+   "n_gold": 7,
+   "n_pred": 7,
+   "tp_strict": 7,
+   "tp_lenient": 7
+  },
+  {
+   "posting_id": "li_3903482570",
+   "n_gold": 0,
+   "n_pred": 1,
+   "tp_strict": 0,
+   "tp_lenient": 0
+  },
+  {
+   "posting_id": "li_3905332247",
+   "n_gold": 16,
+   "n_pred": 16,
+   "tp_strict": 16,
+   "tp_lenient": 16
+  },
+  {
+   "posting_id": "li_3903452778",
+   "n_gold": 8,
+   "n_pred": 8,
+   "tp_strict": 8,
+   "tp_lenient": 8
+  },
+  {
+   "posting_id": "li_3899540393",
+   "n_gold": 5,
+   "n_pred": 5,
+   "tp_strict": 5,
+   "tp_lenient": 5
+  },
+  {
+   "posting_id": "li_3891093340",
+   "n_gold": 11,
+   "n_pred": 10,
+   "tp_strict": 10,
+   "tp_lenient": 10
+  }
+ ]
+}

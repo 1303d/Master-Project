@@ -1,0 +1,99 @@
+{
+  "frozen": "2026-12-05",
+  "note": "v3.1 with the completeness retry off; the flag (needs_review) is kept as a review label only. Diagnosis 2026-12-05: 18/20 sampled needs_review postings = counter_overcount. completeness thresholds set while round-1 results were visible; validated on the stability subset",
+  "files_sha256": {
+    "prompts/task_extraction_v3_1.txt": "027244a43ae2e08204fa89a5594d9a3b03a1e4b952df7166b4e8141979071658",
+    "src/task_extraction_v3.py": "1424ca7c9f9da57c6aeb8dac0d5c82233d58028be19d120c5c73090177e6d870",
+    "src/task_completeness.py": "97d002f86ba1de588d8a9410f2cb0610e4feb9d295eb9d2e0d6bac8382bf28ce",
+    "src/task_extraction.py": "b8c2237ed9c691480334be6d959684fe574696766dfce37fdbc8246041050a7e",
+    "src/batch_runner.py": "c1bdafd85122b3a58e3b1286ec470e6cef9ad926771087a97dd38acf16528469",
+    "scripts/extract_tasks_v3.py": "3c526790ebc8c7e38a77e2d886847f60fb43a18f4809c667a7907df29bcd7947"
+  },
+  "config_version": "v3.1.1",
+  "based_on": "v3.1",
+  "prompt_version": "task_extraction_v3_1",
+  "gate_version": "gate_v3.1",
+  "model": "claude-sonnet-5-5",
+  "max_tokens": 8000,
+  "effort": "medium",
+  "schema_sha256": "6455834a00b6bb6a6f3eba38a48820cddbc78d75aa63afd98955dc2a387f1807",
+  "settings_rep1": {
+    "prompt_version": "task_extraction_v3_1",
+    "effort": "medium",
+    "max_tokens": 8000,
+    "batch": true,
+    "system_cache_control": "ephemeral_5m",
+    "thinking": "model default (adaptive)",
+    "temperature": "not sent (Sonnet 5.5 and Haiku 5.5 reject non-default sampling values)",
+    "structured_output": "json_schema strict",
+    "schema_sha256": "6455834a00b6bb6a6f3eba38a48820cddbc78d75aa63afd98955dc2a387f1807",
+    "replicate": 1
+  },
+  "settings_rep1_retry": {
+    "prompt_version": "task_extraction_v3_1",
+    "effort": "medium",
+    "max_tokens": 8000,
+    "batch": true,
+    "system_cache_control": "ephemeral_5m",
+    "thinking": "model default (adaptive)",
+    "temperature": "not sent (Sonnet 5.5 and Haiku 5.5 reject non-default sampling values)",
+    "structured_output": "json_schema strict",
+    "schema_sha256": "6455834a00b6bb6a6f3eba38a48820cddbc78d75aa63afd98955dc2a387f1807",
+    "replicate": 1,
+    "attempt": 2
+  },
+  "settings_rep2": {
+    "prompt_version": "task_extraction_v3_1",
+    "effort": "medium",
+    "max_tokens": 8000,
+    "batch": true,
+    "system_cache_control": "ephemeral_5m",
+    "thinking": "model default (adaptive)",
+    "temperature": "not sent (Sonnet 5.5 and Haiku 5.5 reject non-default sampling values)",
+    "structured_output": "json_schema strict",
+    "schema_sha256": "6455834a00b6bb6a6f3eba38a48820cddbc78d75aa63afd98955dc2a387f1807",
+    "replicate": 2
+  },
+  "settings_rep2_retry": {
+    "prompt_version": "task_extraction_v3_1",
+    "effort": "medium",
+    "max_tokens": 8000,
+    "batch": true,
+    "system_cache_control": "ephemeral_5m",
+    "thinking": "model default (adaptive)",
+    "temperature": "not sent (Sonnet 5.5 and Haiku 5.5 reject non-default sampling values)",
+    "structured_output": "json_schema strict",
+    "schema_sha256": "6455834a00b6bb6a6f3eba38a48820cddbc78d75aa63afd98955dc2a387f1807",
+    "replicate": 2,
+    "attempt": 2
+  },
+  "completeness": {
+    "ratio": 0.5,
+    "min_duty_sentences": 4,
+    "also_incomplete": [
+      "stop_reason != end_turn",
+      "JSON cut off",
+      "no answer (errored / expired)"
+    ]
+  },
+  "retry": "off: an incomplete posting is not re-sent; it is marked needs_review (a review label only)",
+  "verb_not_in_evidence": {
+    "r19_frame_verb_lemmas": [
+      "collaborat",
+      "engag",
+      "interact",
+      "operat",
+      "use",
+      "utiliz",
+      "work"
+    ]
+  },
+  "request": {
+    "batch": true,
+    "system_cache_control": "ephemeral (5 min)",
+    "thinking": "model default (adaptive)",
+    "temperature": "not sent",
+    "structured_output": "json_schema strict"
+  },
+  "retry_enabled": false
+}

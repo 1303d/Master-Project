@@ -85,15 +85,16 @@ Git repo (push to `main` only when asked). Python 3.11 at `C:\Users\dhanu\AppDat
   human-reviewed; ESCO is EU-centric and misses US legal procedures/tools.
 
 ## Conventions / user preferences
+- Any UI change must follow Priyanka's guidance in ui/; read it before touching ui/.
 - User is a beginner coder, AI/ML grad student; writes casually (sometimes Tanglish). Short replies,
   simple English (see `~/.claude/CLAUDE.md`). Long explanations → interactive HTML in `old/learn/` (not a top-level `learn/`).
 - Before code changes: state what/why in 2–3 bullets; after: say how to verify. Verify by running.
 - Follow `karpathy-guidelines` skill on coding tasks (user memory). Minimal, surgical changes.
-- **Secrets file (one setting):** `%USERPROFILE%\secrets\taxonomy.env` (outside C:\master, which is a Google Drive
-  sync root). Path is set only in `src/env_file.py` (`ENV_FILE`, override with env var `TAXONOMY_ENV_FILE`); every
-  script loads keys through it (`scripts\share_ui.cmd` uses the same default). Nothing may read a `.env` inside
-  C:\master. Never commit/print secrets. Cache every
-  API/LLM call to disk.
+- **Secrets (one setting, `src/env_file.py`):** real environment variables first (a hosted deploy or Docker sets
+  them); then the file `%USERPROFILE%\secrets	axonomy.env` (override the path with env var `TAXONOMY_ENV_FILE`),
+  which only fills unset variables. A file inside a git repo folder (C:\master, the worktrees) is **never read**:
+  `env_file` ignores it (test: `tests/test_env_file.py`). Every script loads keys through `env_file.load()`. Never
+  commit, print or log secrets. Cache every API/LLM call to disk.
 - When labelling with the user: show the **full** posting text, bold suggested skills, list what is
   not labelled and why, then save with `gold_tool.py` (normalise filler words, tell the user what changed).
 

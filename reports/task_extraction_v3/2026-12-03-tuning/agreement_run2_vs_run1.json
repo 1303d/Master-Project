@@ -1,0 +1,151 @@
+{
+ "run1_tasks": 131,
+ "run2_tasks": 141,
+ "strict": {
+  "precision": 0.9149,
+  "recall": 0.9847,
+  "f1": 0.9485
+ },
+ "lenient": {
+  "precision": 0.9149,
+  "recall": 0.9847,
+  "f1": 0.9485
+ },
+ "ci95": {
+  "strict_precision": [
+   0.7055,
+   1.0
+  ],
+  "strict_recall": [
+   0.9554,
+   1.0
+  ],
+  "strict_f1": [
+   0.8201,
+   1.0
+  ],
+  "lenient_precision": [
+   0.7055,
+   1.0
+  ],
+  "lenient_recall": [
+   0.9554,
+   1.0
+  ],
+  "lenient_f1": [
+   0.8201,
+   1.0
+  ]
+ },
+ "only_in_run1": [
+  "run1:li_3906200102:task:4",
+  "run1:li_3895827947:task:9"
+ ],
+ "only_in_run2": [
+  "run2:li_3894401392:task:2",
+  "run2:li_3894401392:task:3",
+  "run2:li_3894401392:task:4",
+  "run2:li_3894401392:task:5",
+  "run2:li_3894401392:task:6",
+  "run2:li_3894401392:task:7",
+  "run2:li_3894401392:task:8",
+  "run2:li_3894401392:task:9",
+  "run2:li_3894401392:task:10",
+  "run2:li_3894401392:task:11",
+  "run2:li_3894401392:task:12",
+  "run2:li_3894401392:task:13"
+ ],
+ "per_posting": [
+  {
+   "posting_id": "li_3889761039",
+   "n_gold": 30,
+   "n_pred": 30,
+   "tp_strict": 30,
+   "tp_lenient": 30
+  },
+  {
+   "posting_id": "li_3884832569",
+   "n_gold": 3,
+   "n_pred": 3,
+   "tp_strict": 3,
+   "tp_lenient": 3
+  },
+  {
+   "posting_id": "li_3905855257",
+   "n_gold": 20,
+   "n_pred": 20,
+   "tp_strict": 20,
+   "tp_lenient": 20
+  },
+  {
+   "posting_id": "li_3905842941",
+   "n_gold": 17,
+   "n_pred": 17,
+   "tp_strict": 17,
+   "tp_lenient": 17
+  },
+  {
+   "posting_id": "li_3906200102",
+   "n_gold": 6,
+   "n_pred": 5,
+   "tp_strict": 5,
+   "tp_lenient": 5
+  },
+  {
+   "posting_id": "li_3901947061",
+   "n_gold": 5,
+   "n_pred": 5,
+   "tp_strict": 5,
+   "tp_lenient": 5
+  },
+  {
+   "posting_id": "li_3894401392",
+   "n_gold": 1,
+   "n_pred": 13,
+   "tp_strict": 1,
+   "tp_lenient": 1
+  },
+  {
+   "posting_id": "li_3895827947",
+   "n_gold": 9,
+   "n_pred": 8,
+   "tp_strict": 8,
+   "tp_lenient": 8
+  },
+  {
+   "posting_id": "li_3903482570",
+   "n_gold": 0,
+   "n_pred": 0,
+   "tp_strict": 0,
+   "tp_lenient": 0
+  },
+  {
+   "posting_id": "li_3905332247",
+   "n_gold": 16,
+   "n_pred": 16,
+   "tp_strict": 16,
+   "tp_lenient": 16
+  },
+  {
+   "posting_id": "li_3903452778",
+   "n_gold": 8,
+   "n_pred": 8,
+   "tp_strict": 8,
+   "tp_lenient": 8
+  },
+  {
+   "posting_id": "li_3899540393",
+   "n_gold": 5,
+   "n_pred": 5,
+   "tp_strict": 5,
+   "tp_lenient": 5
+  },
+  {
+   "posting_id": "li_3891093340",
+   "n_gold": 11,
+   "n_pred": 11,
+   "tp_strict": 11,
+   "tp_lenient": 11
+  }
+ ]
+}

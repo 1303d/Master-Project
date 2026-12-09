@@ -1,0 +1,644 @@
+role_group,iwa_id,iwa,rank,skill_id,skill_name,link_scope,stays_in_top5_share
+IT management / DBA,4.A.1.a.2.j,Monitor operation of computer or information technologies.,1,SKc1ab9924ec,monitoring,all_roles,0.8
+IT management / DBA,4.A.1.a.2.j,Monitor operation of computer or information technologies.,2,SK25c86ff454,performance monitoring,all_roles,0.95
+IT management / DBA,4.A.1.a.2.j,Monitor operation of computer or information technologies.,3,SK112b186449,capacity planning,all_roles,1.0
+IT management / DBA,4.A.2.a.1.g,"Evaluate the characteristics, usefulness, or performance of products or technologies.",1,SKa1e2962adb,database backups,all_roles,0.45
+IT management / DBA,4.A.2.b.1.b,Diagnose system or equipment problems.,1,SKf3e7cf5a7c,troubleshooting,all_roles,1.0
+IT management / DBA,4.A.2.b.2.b,Design computer or information systems or applications.,1,SKa1e2962adb,database backups,role,0.45
+IT management / DBA,4.A.2.b.2.f,Design databases.,1,SK2c41d2440c,data modeling,all_roles,1.0
+IT management / DBA,4.A.2.b.2.f,Design databases.,2,SK7bfc3c21d7,SQL Server,all_roles,0.75
+IT management / DBA,4.A.2.b.2.f,Design databases.,3,SKeb319b0164,database design,all_roles,0.95
+IT management / DBA,4.A.2.b.2.f,Design databases.,4,SKdd8c454e7b,performance tuning,all_roles,0.8
+IT management / DBA,4.A.2.b.2.f,Design databases.,5,SKe3d32170fe,database administration,all_roles,0.8
+IT management / DBA,4.A.2.b.2.p,Develop contingency or emergency response plans.,1,SKeccd05d345,disaster recovery,all_roles,0.95
+IT management / DBA,4.A.3.b.1.b,Implement security measures for computer or information systems.,1,SKeccd05d345,disaster recovery,all_roles,1.0
+IT management / DBA,4.A.3.b.1.b,Implement security measures for computer or information systems.,2,SKa1e2962adb,database backups,all_roles,0.75
+IT management / DBA,4.A.3.b.1.b,Implement security measures for computer or information systems.,3,SK7fb47bf349,system security,all_roles,0.5
+IT management / DBA,4.A.3.b.1.b,Implement security measures for computer or information systems.,4,SKeca23160ec,security permissions,all_roles,0.5
+IT management / DBA,4.A.3.b.1.c,"Set up computer systems, networks, or other information systems.",1,SK273798b0e5,VMware,all_roles,0.4
+IT management / DBA,4.A.3.b.1.c,"Set up computer systems, networks, or other information systems.",2,SK7fb47bf349,system security,all_roles,0.5
+IT management / DBA,4.A.3.b.1.d,Resolve computer problems.,1,SKf3e7cf5a7c,troubleshooting,all_roles,1.0
+IT management / DBA,4.A.3.b.1.f,Process digital or online data.,1,SKb7f383b151,data cleaning,all_roles,0.75
+IT management / DBA,4.A.3.b.1.f,Process digital or online data.,2,SKda78a0e15e,Access,all_roles,0.6
+IT management / DBA,4.A.3.b.2.d,"Develop models of systems, processes, or products.",1,SKb7f383b151,data cleaning,all_roles,0.35
+IT management / DBA,4.A.3.b.2.f,Develop operational or technical procedures or standards.,1,SK9f23195940,access controls,all_roles,0.4
+IT management / DBA,4.A.3.b.2.f,Develop operational or technical procedures or standards.,2,SK3d168e2386,database security,all_roles,0.85
+IT management / DBA,4.A.3.b.6.i,"Document technical designs, procedures, or activities.",1,SKba2a1650a7,documentation,all_roles,1.0
+IT management / DBA,4.A.3.b.6.l,Prepare informational or instructional materials.,1,SKba2a1650a7,documentation,all_roles,0.95
+IT management / DBA,4.A.3.b.6.l,Prepare informational or instructional materials.,2,SK0a2b9827e5,training,all_roles,0.7
+IT management / DBA,4.A.4.b.1.f,Assign work to others.,1,SKf14093117a,prioritization,all_roles,0.65
+IT management / DBA,4.A.4.b.3.d,Train others on operational or work procedures.,1,SK0a2b9827e5,training,all_roles,1.0
+IT management / DBA,4.A.4.b.3.d,Train others on operational or work procedures.,2,SK4dc2ef799b,mentoring,all_roles,0.55
+IT management / DBA,4.A.4.b.3.e,Train others to use equipment or products.,1,SK0a2b9827e5,training,all_roles,1.0
+IT management / DBA,4.A.4.b.4.a,Supervise personnel activities.,1,SK4dc2ef799b,mentoring,all_roles,0.55
+IT management / DBA,4.A.4.b.6.g,Advise others on educational or vocational matters.,1,SK4dc2ef799b,mentoring,all_roles,0.55
+ML / AI engineer,4.A.2.a.1.j,Evaluate project feasibility.,1,SK28edd54889,code reviews,all_roles,0.95
+ML / AI engineer,4.A.2.a.2.a,Evaluate the quality or accuracy of data.,1,SK5806bcf298,data profiling,all_roles,0.1
+ML / AI engineer,4.A.2.a.4.d,Analyze scientific or applied data using mathematical principles.,1,SKdad3b4d79f,machine learning,all_roles,1.0
+ML / AI engineer,4.A.2.a.4.d,Analyze scientific or applied data using mathematical principles.,2,SK13cae7a51a,data analysis,all_roles,1.0
+ML / AI engineer,4.A.2.a.4.d,Analyze scientific or applied data using mathematical principles.,3,SK05f109ba0c,machine learning models,all_roles,1.0
+ML / AI engineer,4.A.2.a.4.d,Analyze scientific or applied data using mathematical principles.,4,SK09670cd2ad,NLP,all_roles,0.45
+ML / AI engineer,4.A.2.a.4.d,Analyze scientific or applied data using mathematical principles.,5,SK1cfc68a24e,natural language processing,all_roles,0.5
+ML / AI engineer,4.A.2.a.4.e,"Evaluate designs, specifications, or other technical data.",1,SKbe666c746e,requirements gathering,all_roles,0.8
+ML / AI engineer,4.A.2.a.4.g,Analyze data to improve operations.,1,SK05f109ba0c,machine learning models,role,1.0
+ML / AI engineer,4.A.2.a.4.g,Analyze data to improve operations.,2,SK13cae7a51a,data analysis,all_roles,1.0
+ML / AI engineer,4.A.2.a.4.g,Analyze data to improve operations.,3,SKdad3b4d79f,machine learning,all_roles,0.6
+ML / AI engineer,4.A.2.a.4.g,Analyze data to improve operations.,4,SK2d1831e7c2,statistical methods,all_roles,0.5
+ML / AI engineer,4.A.2.a.4.g,Analyze data to improve operations.,5,SKfbcf9d9a88,feature engineering,all_roles,0.45
+ML / AI engineer,4.A.2.b.1.b,Diagnose system or equipment problems.,1,SKf3e7cf5a7c,troubleshooting,all_roles,1.0
+ML / AI engineer,4.A.2.b.1.i,Implement procedures or processes.,1,SK26ef793445,process improvement,all_roles,0.65
+ML / AI engineer,4.A.2.b.2.f,Design databases.,1,SK95bf1454de,data pipelines,all_roles,1.0
+ML / AI engineer,4.A.2.b.2.f,Design databases.,2,SK2c41d2440c,data modeling,all_roles,0.95
+ML / AI engineer,4.A.2.b.2.f,Design databases.,3,SKab54d1d43d,Azure Data Factory,all_roles,0.1
+ML / AI engineer,4.A.2.b.2.o,Create visual designs or displays.,1,SK1b08ec3b94,data visualization,all_roles,1.0
+ML / AI engineer,4.A.3.a.2.aq,Install plumbing or piping equipment or systems.,1,SK9d5a4ca3e8,CI/CD pipelines,all_roles,0.95
+ML / AI engineer,4.A.3.b.1.a,Program computer systems or production equipment.,1,SK4803a48955,debugging,all_roles,0.35
+ML / AI engineer,4.A.3.b.1.b,Implement security measures for computer or information systems.,1,SK95bf1454de,data pipelines,all_roles,1.0
+ML / AI engineer,4.A.3.b.1.d,Resolve computer problems.,1,SKf3e7cf5a7c,troubleshooting,all_roles,1.0
+ML / AI engineer,4.A.3.b.1.f,Process digital or online data.,1,SKb7f383b151,data cleaning,all_roles,0.95
+ML / AI engineer,4.A.3.b.2.d,"Develop models of systems, processes, or products.",1,SK119faef19c,model training,role,0.35
+ML / AI engineer,4.A.3.b.2.d,"Develop models of systems, processes, or products.",2,SKdad3b4d79f,machine learning,all_roles,1.0
+ML / AI engineer,4.A.3.b.2.d,"Develop models of systems, processes, or products.",3,SKb7f383b151,data cleaning,all_roles,0.45
+ML / AI engineer,4.A.3.b.6.c,Present research or technical information.,1,SKba2a1650a7,documentation,role,0.2
+ML / AI engineer,4.A.3.b.6.c,Present research or technical information.,2,SK1b08ec3b94,data visualization,all_roles,0.9
+ML / AI engineer,4.A.3.b.6.i,"Document technical designs, procedures, or activities.",1,SKba2a1650a7,documentation,role,1.0
+ML / AI engineer,4.A.3.b.6.l,Prepare informational or instructional materials.,1,SKba2a1650a7,documentation,all_roles,0.95
+ML / AI engineer,4.A.4.a.2.h,Communicate with others about specifications or project details.,1,SKbe666c746e,requirements gathering,all_roles,0.8
+ML / AI engineer,4.A.4.a.2.h,Communicate with others about specifications or project details.,2,SK28edd54889,code reviews,all_roles,1.0
+ML / AI engineer,4.A.4.b.1.a,Coordinate with others to resolve problems.,1,SKefac6f62c3,collaboration,role,0.5
+ML / AI engineer,4.A.4.b.1.f,Assign work to others.,1,SKf14093117a,prioritization,all_roles,0.65
+ML / AI engineer,4.A.4.b.3.d,Train others on operational or work procedures.,1,SK4dc2ef799b,mentoring,all_roles,1.0
+ML / AI engineer,4.A.4.b.3.d,Train others on operational or work procedures.,2,SK29ab05fe1d,coaching,all_roles,0.8
+ML / AI engineer,4.A.4.b.4.a,Supervise personnel activities.,1,SK4dc2ef799b,mentoring,all_roles,1.0
+ML / AI engineer,4.A.4.b.5.a,Coach others.,1,SK29ab05fe1d,coaching,all_roles,0.95
+ML / AI engineer,4.A.4.b.6.e,Advise others on business or operational matters.,1,SK26ef793445,process improvement,all_roles,0.55
+ML / AI engineer,4.A.4.b.6.g,Advise others on educational or vocational matters.,1,SK4dc2ef799b,mentoring,role,1.0
+ML / AI engineer,4.A.4.b.6.g,Advise others on educational or vocational matters.,2,SK93e77db619,mentorship,role,1.0
+ML / AI engineer,4.A.4.b.6.g,Advise others on educational or vocational matters.,3,SK29ab05fe1d,coaching,all_roles,0.8
+ML / AI engineer,4.A.4.b.6.g,Advise others on educational or vocational matters.,4,SK28edd54889,code reviews,all_roles,0.3
+attorney / counsel,4.A.1.a.1.c,Investigate criminal or legal matters.,1,SKb6af7691e1,investigations,role,0.95
+attorney / counsel,4.A.1.a.1.e,Consult legal materials or public records.,1,SK4b573888bf,legal research,role,1.0
+attorney / counsel,4.A.1.a.1.e,Consult legal materials or public records.,2,SK79eb805dd8,legal analysis,role,0.7
+attorney / counsel,4.A.1.a.1.e,Consult legal materials or public records.,3,SK9c2e4b5586,pleading drafting,all_roles,1.0
+attorney / counsel,4.A.1.a.1.e,Consult legal materials or public records.,4,SK16b576d078,contract negotiation,all_roles,0.65
+attorney / counsel,4.A.1.a.1.e,Consult legal materials or public records.,5,SK6c3bce4c80,legal document drafting,all_roles,0.95
+attorney / counsel,4.A.1.a.1.r,Research historical or social issues.,1,SK49ffde93b1,legal advice,role,0.35
+attorney / counsel,4.A.1.a.1.r,Research historical or social issues.,2,SK2c7bf1b777,research,role,1.0
+attorney / counsel,4.A.1.a.1.r,Research historical or social issues.,3,SK4b573888bf,legal research,all_roles,0.3
+attorney / counsel,4.A.1.a.1.w,Interview people to obtain information.,1,SKe793525607,client interviewing,all_roles,0.4
+attorney / counsel,4.A.1.a.2.k,Monitor operations to ensure compliance with regulations or standards.,1,SK036cb735c6,compliance,all_roles,0.75
+attorney / counsel,4.A.1.b.2.c,Test characteristics of materials or products.,1,SKfe31b0127a,depositions,role,0.9
+attorney / counsel,4.A.1.b.2.c,Test characteristics of materials or products.,2,SK9f6c1ecc6a,motion drafting,role,0.35
+attorney / counsel,4.A.2.a.2.a,Evaluate the quality or accuracy of data.,1,SKc6a6621200,contract review,role,0.55
+attorney / counsel,4.A.2.a.3.a,Examine materials or documentation for accuracy or compliance.,1,SK2b3c4209a2,proofreading,all_roles,0.5
+attorney / counsel,4.A.2.a.3.a,Examine materials or documentation for accuracy or compliance.,2,SK1376c9ff5f,document review,all_roles,0.8
+attorney / counsel,4.A.2.a.3.a,Examine materials or documentation for accuracy or compliance.,3,SK6c3bce4c80,legal document drafting,all_roles,0.85
+attorney / counsel,4.A.2.a.4.c,Analyze business or financial risks.,1,SK639c6a4838,risk assessment,all_roles,1.0
+attorney / counsel,4.A.2.a.4.c,Analyze business or financial risks.,2,SK2cf7869d96,risk management,all_roles,0.9
+attorney / counsel,4.A.2.a.4.h,"Research laws, precedents, or other legal data.",1,SK9f6c1ecc6a,motion drafting,role,1.0
+attorney / counsel,4.A.2.a.4.h,"Research laws, precedents, or other legal data.",2,SK9c2e4b5586,pleading drafting,role,1.0
+attorney / counsel,4.A.2.a.4.h,"Research laws, precedents, or other legal data.",3,SK3c6c7cd4d5,discovery drafting,role,0.9
+attorney / counsel,4.A.2.a.4.h,"Research laws, precedents, or other legal data.",4,SK9187deaaf2,motion arguing,role,0.7
+attorney / counsel,4.A.2.a.4.h,"Research laws, precedents, or other legal data.",5,SKc138f7db2c,discovery request drafting,role,0.65
+attorney / counsel,4.A.2.b.1.g,Edit written materials or documents.,1,SK2b3c4209a2,proofreading,all_roles,0.5
+attorney / counsel,4.A.2.b.1.i,Implement procedures or processes.,1,SK26ef793445,process improvement,all_roles,0.35
+attorney / counsel,4.A.2.b.4.a,"Develop organizational policies, systems, or processes.",1,SKc1489025d4,policy development,role,1.0
+attorney / counsel,4.A.2.b.4.a,"Develop organizational policies, systems, or processes.",2,SK036cb735c6,compliance,all_roles,0.05
+attorney / counsel,4.A.2.b.4.b,Draft legislation or regulations.,1,SK6c3bce4c80,legal document drafting,role,1.0
+attorney / counsel,4.A.2.b.4.b,Draft legislation or regulations.,2,SK4b573888bf,legal research,all_roles,0.95
+attorney / counsel,4.A.2.b.4.b,Draft legislation or regulations.,3,SK9f6c1ecc6a,motion drafting,all_roles,1.0
+attorney / counsel,4.A.2.b.4.b,Draft legislation or regulations.,4,SKd190bcbc81,correspondence drafting,all_roles,0.9
+attorney / counsel,4.A.2.b.4.b,Draft legislation or regulations.,5,SK9c2e4b5586,pleading drafting,all_roles,1.0
+attorney / counsel,4.A.3.b.6.b,Record information about legal matters.,1,SK9f6c1ecc6a,motion drafting,role,0.85
+attorney / counsel,4.A.3.b.6.b,Record information about legal matters.,2,SKfe31b0127a,depositions,role,0.95
+attorney / counsel,4.A.3.b.6.b,Record information about legal matters.,3,SKbb811f4bf4,deposition taking,role,1.0
+attorney / counsel,4.A.3.b.6.b,Record information about legal matters.,4,SK83a6713b12,deposition defending,role,1.0
+attorney / counsel,4.A.3.b.6.b,Record information about legal matters.,5,SK3c6c7cd4d5,discovery drafting,role,0.8
+attorney / counsel,4.A.3.b.6.l,Prepare informational or instructional materials.,1,SK0a2b9827e5,training,all_roles,0.7
+attorney / counsel,4.A.3.b.6.m,"Prepare documentation for contracts, applications, or permits.",1,SK1747236b0c,contract drafting,role,0.85
+attorney / counsel,4.A.3.b.6.m,"Prepare documentation for contracts, applications, or permits.",2,SKc6a6621200,contract review,all_roles,1.0
+attorney / counsel,4.A.3.b.6.m,"Prepare documentation for contracts, applications, or permits.",3,SK16b576d078,contract negotiation,all_roles,0.5
+attorney / counsel,4.A.3.b.6.m,"Prepare documentation for contracts, applications, or permits.",4,SK2b3c4209a2,proofreading,all_roles,0.15
+attorney / counsel,4.A.3.b.6.n,Prepare legal or regulatory documents.,1,SKe55b42717d,legal document preparation,role,0.95
+attorney / counsel,4.A.3.b.6.n,Prepare legal or regulatory documents.,2,SK4b573888bf,legal research,all_roles,0.9
+attorney / counsel,4.A.3.b.6.n,Prepare legal or regulatory documents.,3,SK6c3bce4c80,legal document drafting,all_roles,1.0
+attorney / counsel,4.A.3.b.6.n,Prepare legal or regulatory documents.,4,SKd190bcbc81,correspondence drafting,all_roles,0.8
+attorney / counsel,4.A.3.b.6.n,Prepare legal or regulatory documents.,5,SK1747236b0c,contract drafting,all_roles,0.6
+attorney / counsel,4.A.4.a.2.h,Communicate with others about specifications or project details.,1,SKefac6f62c3,collaboration,role,0.5
+attorney / counsel,4.A.4.a.2.i,"Discuss legal matters with clients, disputants, or legal professionals or staff.",1,SK268e66e8ad,case strategy development,role,0.35
+attorney / counsel,4.A.4.a.2.i,"Discuss legal matters with clients, disputants, or legal professionals or staff.",2,SK9c2e4b5586,pleading drafting,all_roles,0.65
+attorney / counsel,4.A.4.a.2.i,"Discuss legal matters with clients, disputants, or legal professionals or staff.",3,SKfe31b0127a,depositions,all_roles,1.0
+attorney / counsel,4.A.4.a.2.i,"Discuss legal matters with clients, disputants, or legal professionals or staff.",4,SKf5e506ab9a,litigation,all_roles,0.3
+attorney / counsel,4.A.4.a.2.i,"Discuss legal matters with clients, disputants, or legal professionals or staff.",5,SK0bf4da0255,settlement negotiation,all_roles,0.75
+attorney / counsel,4.A.4.a.2.j,Confer with clients to determine needs or order specifications.,1,SK676e5cdd69,client communication,role,0.95
+attorney / counsel,4.A.4.a.3.a,Present information in legal proceedings.,1,SK8506293861,witness preparation,role,0.4
+attorney / counsel,4.A.4.a.3.a,Present information in legal proceedings.,2,SK4b573888bf,legal research,all_roles,0.4
+attorney / counsel,4.A.4.a.3.a,Present information in legal proceedings.,3,SKf5e506ab9a,litigation,all_roles,0.95
+attorney / counsel,4.A.4.a.3.a,Present information in legal proceedings.,4,SK9f6c1ecc6a,motion drafting,all_roles,0.95
+attorney / counsel,4.A.4.a.3.a,Present information in legal proceedings.,5,SK0bf4da0255,settlement negotiation,all_roles,0.95
+attorney / counsel,4.A.4.a.4.a,Develop professional relationships or networks.,1,SKbec7d1e846,relationship building,all_roles,1.0
+attorney / counsel,4.A.4.a.7.a,Mediate disputes.,1,SK51b876503f,mediation,all_roles,0.3
+attorney / counsel,4.A.4.a.7.b,Negotiate contracts or agreements.,1,SK16b576d078,contract negotiation,role,1.0
+attorney / counsel,4.A.4.a.7.b,Negotiate contracts or agreements.,2,SK0bf4da0255,settlement negotiation,role,1.0
+attorney / counsel,4.A.4.a.7.b,Negotiate contracts or agreements.,3,SKc6a6621200,contract review,role,1.0
+attorney / counsel,4.A.4.a.7.b,Negotiate contracts or agreements.,4,SK1747236b0c,contract drafting,role,0.4
+attorney / counsel,4.A.4.a.7.b,Negotiate contracts or agreements.,5,SKa561568a9b,master service agreement drafting,role,0.65
+attorney / counsel,4.A.4.a.8.c,Respond to customer problems or inquiries.,1,SK9219698c65,customer service,all_roles,0.4
+attorney / counsel,4.A.4.a.8.c,Respond to customer problems or inquiries.,2,SK676e5cdd69,client communication,all_roles,0.4
+attorney / counsel,4.A.4.a.8.c,Respond to customer problems or inquiries.,3,SK3c6c7cd4d5,discovery drafting,all_roles,0.3
+attorney / counsel,4.A.4.b.1.f,Assign work to others.,1,SKf14093117a,prioritization,all_roles,0.65
+attorney / counsel,4.A.4.b.3.d,Train others on operational or work procedures.,1,SK0a2b9827e5,training,role,1.0
+attorney / counsel,4.A.4.b.3.d,Train others on operational or work procedures.,2,SK4dc2ef799b,mentoring,all_roles,1.0
+attorney / counsel,4.A.4.b.3.d,Train others on operational or work procedures.,3,SK29ab05fe1d,coaching,all_roles,0.85
+attorney / counsel,4.A.4.b.3.e,Train others to use equipment or products.,1,SK0a2b9827e5,training,all_roles,1.0
+attorney / counsel,4.A.4.b.4.a,Supervise personnel activities.,1,SKb795b70ae7,supervision,role,1.0
+attorney / counsel,4.A.4.b.4.a,Supervise personnel activities.,2,SK4dc2ef799b,mentoring,role,1.0
+attorney / counsel,4.A.4.b.5.a,Coach others.,1,SK29ab05fe1d,coaching,all_roles,1.0
+attorney / counsel,4.A.4.b.6.e,Advise others on business or operational matters.,1,SK26ef793445,process improvement,all_roles,0.25
+attorney / counsel,4.A.4.b.6.g,Advise others on educational or vocational matters.,1,SK4dc2ef799b,mentoring,role,1.0
+attorney / counsel,4.A.4.b.6.g,Advise others on educational or vocational matters.,2,SK29ab05fe1d,coaching,all_roles,0.85
+attorney / counsel,4.A.4.b.6.h,Advise others on legal or regulatory matters.,1,SK49ffde93b1,legal advice,role,1.0
+attorney / counsel,4.A.4.b.6.h,Advise others on legal or regulatory matters.,2,SKf42b6b63b6,corporate governance,all_roles,0.75
+attorney / counsel,4.A.4.b.6.h,Advise others on legal or regulatory matters.,3,SK0bf4da0255,settlement negotiation,all_roles,0.6
+attorney / counsel,4.A.4.b.6.h,Advise others on legal or regulatory matters.,4,SK1747236b0c,contract drafting,all_roles,0.4
+attorney / counsel,4.A.4.b.6.h,Advise others on legal or regulatory matters.,5,SK4f6ed3fd2d,legal counsel,all_roles,0.4
+attorney / counsel,4.A.4.b.6.j,Counsel others about personal matters.,1,SK4382e14979,outside counsel management,role,1.0
+attorney / counsel,4.A.4.c.1.a,Perform administrative or clerical activities.,1,SK2b3c4209a2,proofreading,all_roles,0.5
+attorney / counsel,4.A.4.c.1.a,Perform administrative or clerical activities.,2,SK6c3bce4c80,legal document drafting,all_roles,0.4
+cloud / devops / SRE,4.A.1.a.1.c,Investigate criminal or legal matters.,1,SKb064342609,incident response,all_roles,1.0
+cloud / devops / SRE,4.A.1.a.2.j,Monitor operation of computer or information technologies.,1,SKc1ab9924ec,monitoring,all_roles,1.0
+cloud / devops / SRE,4.A.1.a.2.j,Monitor operation of computer or information technologies.,2,SK7bbc1a8d0e,system monitoring,all_roles,1.0
+cloud / devops / SRE,4.A.1.a.2.j,Monitor operation of computer or information technologies.,3,SK112b186449,capacity planning,all_roles,1.0
+cloud / devops / SRE,4.A.2.a.1.j,Evaluate project feasibility.,1,SK28edd54889,code reviews,all_roles,0.6
+cloud / devops / SRE,4.A.2.a.4.c,Analyze business or financial risks.,1,SKb064342609,incident response,all_roles,0.8
+cloud / devops / SRE,4.A.2.a.4.e,"Evaluate designs, specifications, or other technical data.",1,SKbe666c746e,requirements gathering,all_roles,0.6
+cloud / devops / SRE,4.A.2.a.4.l,Analyze performance of systems or equipment.,1,SK0d08c623b1,root cause analysis,all_roles,1.0
+cloud / devops / SRE,4.A.2.b.1.b,Diagnose system or equipment problems.,1,SKf3e7cf5a7c,troubleshooting,all_roles,1.0
+cloud / devops / SRE,4.A.2.b.2.b,Design computer or information systems or applications.,1,SKabb19b4808,system design,all_roles,0.25
+cloud / devops / SRE,4.A.2.b.2.f,Design databases.,1,SK7bfc3c21d7,SQL Server,all_roles,0.3
+cloud / devops / SRE,4.A.2.b.2.f,Design databases.,2,SKdd8c454e7b,performance tuning,all_roles,0.85
+cloud / devops / SRE,4.A.2.b.2.p,Develop contingency or emergency response plans.,1,SKeccd05d345,disaster recovery,all_roles,0.9
+cloud / devops / SRE,4.A.2.b.2.p,Develop contingency or emergency response plans.,2,SKb064342609,incident response,all_roles,0.4
+cloud / devops / SRE,4.A.2.b.4.a,"Develop organizational policies, systems, or processes.",1,SKb064342609,incident response,all_roles,0.9
+cloud / devops / SRE,4.A.3.a.2.aq,Install plumbing or piping equipment or systems.,1,SK9d5a4ca3e8,CI/CD pipelines,all_roles,0.95
+cloud / devops / SRE,4.A.3.a.2.aq,Install plumbing or piping equipment or systems.,2,SK2c829da302,infrastructure as code,all_roles,0.5
+cloud / devops / SRE,4.A.3.b.1.a,Program computer systems or production equipment.,1,SK4803a48955,debugging,all_roles,0.35
+cloud / devops / SRE,4.A.3.b.1.b,Implement security measures for computer or information systems.,1,SKeccd05d345,disaster recovery,all_roles,0.95
+cloud / devops / SRE,4.A.3.b.1.c,"Set up computer systems, networks, or other information systems.",1,SK273798b0e5,VMware,all_roles,0.8
+cloud / devops / SRE,4.A.3.b.1.c,"Set up computer systems, networks, or other information systems.",2,SK3bf875b6cc,load balancers,all_roles,0.2
+cloud / devops / SRE,4.A.3.b.1.d,Resolve computer problems.,1,SKf3e7cf5a7c,troubleshooting,role,1.0
+cloud / devops / SRE,4.A.3.b.6.i,"Document technical designs, procedures, or activities.",1,SKba2a1650a7,documentation,role,1.0
+cloud / devops / SRE,4.A.3.b.6.i,"Document technical designs, procedures, or activities.",2,SKbd40c1acbb,technical documentation,all_roles,1.0
+cloud / devops / SRE,4.A.3.b.6.l,Prepare informational or instructional materials.,1,SKba2a1650a7,documentation,all_roles,0.95
+cloud / devops / SRE,4.A.3.b.6.l,Prepare informational or instructional materials.,2,SK0a2b9827e5,training,all_roles,0.7
+cloud / devops / SRE,4.A.4.a.2.h,Communicate with others about specifications or project details.,1,SKbe666c746e,requirements gathering,all_roles,0.6
+cloud / devops / SRE,4.A.4.a.2.h,Communicate with others about specifications or project details.,2,SK28edd54889,code reviews,all_roles,0.6
+cloud / devops / SRE,4.A.4.a.5.e,Intervene in crisis situations or emergencies.,1,SKb064342609,incident response,all_roles,0.35
+cloud / devops / SRE,4.A.4.b.1.f,Assign work to others.,1,SKf14093117a,prioritization,all_roles,0.6
+cloud / devops / SRE,4.A.4.b.3.d,Train others on operational or work procedures.,1,SK0a2b9827e5,training,role,1.0
+cloud / devops / SRE,4.A.4.b.3.d,Train others on operational or work procedures.,2,SK4dc2ef799b,mentoring,all_roles,1.0
+cloud / devops / SRE,4.A.4.b.3.d,Train others on operational or work procedures.,3,SK29ab05fe1d,coaching,all_roles,0.7
+cloud / devops / SRE,4.A.4.b.3.e,Train others to use equipment or products.,1,SK0a2b9827e5,training,all_roles,1.0
+cloud / devops / SRE,4.A.4.b.4.a,Supervise personnel activities.,1,SK4dc2ef799b,mentoring,all_roles,1.0
+cloud / devops / SRE,4.A.4.b.5.a,Coach others.,1,SK29ab05fe1d,coaching,all_roles,0.85
+cloud / devops / SRE,4.A.4.b.6.g,Advise others on educational or vocational matters.,1,SK4dc2ef799b,mentoring,role,1.0
+cloud / devops / SRE,4.A.4.b.6.g,Advise others on educational or vocational matters.,2,SK93e77db619,mentorship,all_roles,0.85
+cloud / devops / SRE,4.A.4.b.6.g,Advise others on educational or vocational matters.,3,SK29ab05fe1d,coaching,all_roles,0.7
+cloud / devops / SRE,4.A.4.b.6.g,Advise others on educational or vocational matters.,4,SK28edd54889,code reviews,all_roles,0.2
+compliance,4.A.1.a.1.c,Investigate criminal or legal matters.,1,SKb6af7691e1,investigations,all_roles,0.8
+compliance,4.A.1.a.1.r,Research historical or social issues.,1,SK2c7bf1b777,research,all_roles,0.85
+compliance,4.A.1.a.2.k,Monitor operations to ensure compliance with regulations or standards.,1,SK7876153ada,audits,all_roles,0.4
+compliance,4.A.2.a.4.c,Analyze business or financial risks.,1,SK639c6a4838,risk assessment,all_roles,1.0
+compliance,4.A.2.a.4.c,Analyze business or financial risks.,2,SK2cf7869d96,risk management,all_roles,0.9
+compliance,4.A.2.a.4.d,Analyze scientific or applied data using mathematical principles.,1,SK13cae7a51a,data analysis,all_roles,0.35
+compliance,4.A.2.a.4.g,Analyze data to improve operations.,1,SK13cae7a51a,data analysis,all_roles,0.35
+compliance,4.A.2.b.4.a,"Develop organizational policies, systems, or processes.",1,SK7876153ada,audits,all_roles,0.2
+compliance,4.A.3.b.6.l,Prepare informational or instructional materials.,1,SK0a2b9827e5,training,all_roles,0.7
+compliance,4.A.3.b.6.n,Prepare legal or regulatory documents.,1,SKb5d1bc8389,regulatory submissions,all_roles,0.3
+compliance,4.A.4.a.4.a,Develop professional relationships or networks.,1,SKbec7d1e846,relationship building,all_roles,0.4
+compliance,4.A.4.a.7.b,Negotiate contracts or agreements.,1,SK7db5a2281c,negotiation,all_roles,0.75
+compliance,4.A.4.a.8.c,Respond to customer problems or inquiries.,1,SK9219698c65,customer service,all_roles,0.25
+compliance,4.A.4.b.1.f,Assign work to others.,1,SKf14093117a,prioritization,all_roles,0.65
+compliance,4.A.4.b.3.d,Train others on operational or work procedures.,1,SK0a2b9827e5,training,all_roles,1.0
+compliance,4.A.4.b.3.d,Train others on operational or work procedures.,2,SK4dc2ef799b,mentoring,all_roles,0.8
+compliance,4.A.4.b.3.d,Train others on operational or work procedures.,3,SK29ab05fe1d,coaching,all_roles,0.65
+compliance,4.A.4.b.3.e,Train others to use equipment or products.,1,SK0a2b9827e5,training,all_roles,1.0
+compliance,4.A.4.b.4.a,Supervise personnel activities.,1,SK4dc2ef799b,mentoring,all_roles,0.8
+compliance,4.A.4.b.5.a,Coach others.,1,SK29ab05fe1d,coaching,all_roles,0.8
+compliance,4.A.4.b.6.g,Advise others on educational or vocational matters.,1,SK4dc2ef799b,mentoring,all_roles,0.8
+compliance,4.A.4.b.6.g,Advise others on educational or vocational matters.,2,SK29ab05fe1d,coaching,all_roles,0.65
+contracts,4.A.1.a.1.e,Consult legal materials or public records.,1,SK16b576d078,contract negotiation,all_roles,0.75
+contracts,4.A.1.a.1.e,Consult legal materials or public records.,2,SKc6a6621200,contract review,all_roles,0.6
+contracts,4.A.1.a.1.e,Consult legal materials or public records.,3,SK1747236b0c,contract drafting,all_roles,0.1
+contracts,4.A.2.a.2.a,Evaluate the quality or accuracy of data.,1,SKc6a6621200,contract review,all_roles,0.5
+contracts,4.A.2.b.4.b,Draft legislation or regulations.,1,SK16b576d078,contract negotiation,all_roles,0.45
+contracts,4.A.2.b.4.b,Draft legislation or regulations.,2,SK1747236b0c,contract drafting,all_roles,0.5
+contracts,4.A.3.b.6.m,"Prepare documentation for contracts, applications, or permits.",1,SKc6a6621200,contract review,all_roles,0.9
+contracts,4.A.3.b.6.m,"Prepare documentation for contracts, applications, or permits.",2,SK1747236b0c,contract drafting,all_roles,0.4
+contracts,4.A.3.b.6.m,"Prepare documentation for contracts, applications, or permits.",3,SK16b576d078,contract negotiation,all_roles,0.5
+contracts,4.A.3.b.6.n,Prepare legal or regulatory documents.,1,SK1747236b0c,contract drafting,all_roles,0.35
+contracts,4.A.4.a.7.b,Negotiate contracts or agreements.,1,SK16b576d078,contract negotiation,all_roles,0.95
+contracts,4.A.4.a.7.b,Negotiate contracts or agreements.,2,SKc6a6621200,contract review,all_roles,0.9
+contracts,4.A.4.a.7.b,Negotiate contracts or agreements.,3,SK1747236b0c,contract drafting,all_roles,0.5
+contracts,4.A.4.b.1.f,Assign work to others.,1,SKf14093117a,prioritization,all_roles,0.5
+contracts,4.A.4.b.6.h,Advise others on legal or regulatory matters.,1,SK1747236b0c,contract drafting,all_roles,0.25
+data analyst,4.A.1.a.1.r,Research historical or social issues.,1,SK2c7bf1b777,research,all_roles,1.0
+data analyst,4.A.1.b.2.h,Test performance of computer or information systems.,1,SK5582c14f82,integration testing,all_roles,0.25
+data analyst,4.A.2.a.1.j,Evaluate project feasibility.,1,SK28edd54889,code reviews,all_roles,0.6
+data analyst,4.A.2.a.2.a,Evaluate the quality or accuracy of data.,1,SKe20a8b9d0a,data validation,role,1.0
+data analyst,4.A.2.a.2.a,Evaluate the quality or accuracy of data.,2,SK9bf6bed9f8,data quality,all_roles,1.0
+data analyst,4.A.2.a.2.a,Evaluate the quality or accuracy of data.,3,SK5806bcf298,data profiling,all_roles,0.35
+data analyst,4.A.2.a.2.a,Evaluate the quality or accuracy of data.,4,SK795945912e,data integrity,all_roles,0.4
+data analyst,4.A.2.a.4.b,Analyze market or industry conditions.,1,SK42b2df8e9c,trend analysis,all_roles,0.65
+data analyst,4.A.2.a.4.d,Analyze scientific or applied data using mathematical principles.,1,SKdad3b4d79f,machine learning,all_roles,1.0
+data analyst,4.A.2.a.4.d,Analyze scientific or applied data using mathematical principles.,2,SK13cae7a51a,data analysis,all_roles,1.0
+data analyst,4.A.2.a.4.d,Analyze scientific or applied data using mathematical principles.,3,SKaa2feaf390,predictive modeling,all_roles,0.8
+data analyst,4.A.2.a.4.d,Analyze scientific or applied data using mathematical principles.,4,SKcb0e130bd4,exploratory data analysis,all_roles,0.6
+data analyst,4.A.2.a.4.d,Analyze scientific or applied data using mathematical principles.,5,SK42b2df8e9c,trend analysis,all_roles,0.5
+data analyst,4.A.2.a.4.e,"Evaluate designs, specifications, or other technical data.",1,SKbe666c746e,requirements gathering,all_roles,1.0
+data analyst,4.A.2.a.4.g,Analyze data to improve operations.,1,SK0d08c623b1,root cause analysis,role,0.65
+data analyst,4.A.2.a.4.g,Analyze data to improve operations.,2,SK2d1831e7c2,statistical methods,role,0.65
+data analyst,4.A.2.a.4.g,Analyze data to improve operations.,3,SK13cae7a51a,data analysis,all_roles,1.0
+data analyst,4.A.2.a.4.g,Analyze data to improve operations.,4,SKdad3b4d79f,machine learning,all_roles,0.6
+data analyst,4.A.2.a.4.g,Analyze data to improve operations.,5,SKaa2feaf390,predictive modeling,all_roles,0.6
+data analyst,4.A.2.a.4.l,Analyze performance of systems or equipment.,1,SK0d08c623b1,root cause analysis,all_roles,1.0
+data analyst,4.A.2.b.1.b,Diagnose system or equipment problems.,1,SKf3e7cf5a7c,troubleshooting,all_roles,1.0
+data analyst,4.A.2.b.1.i,Implement procedures or processes.,1,SK26ef793445,process improvement,all_roles,1.0
+data analyst,4.A.2.b.2.f,Design databases.,1,SK95bf1454de,data pipelines,all_roles,1.0
+data analyst,4.A.2.b.2.f,Design databases.,2,SK2c41d2440c,data modeling,all_roles,1.0
+data analyst,4.A.2.b.2.f,Design databases.,3,SK7bfc3c21d7,SQL Server,all_roles,0.75
+data analyst,4.A.2.b.2.f,Design databases.,4,SK1d006111f1,data warehousing,all_roles,0.75
+data analyst,4.A.2.b.2.f,Design databases.,5,SKeb319b0164,database design,all_roles,0.45
+data analyst,4.A.2.b.2.o,Create visual designs or displays.,1,SK1b08ec3b94,data visualization,all_roles,1.0
+data analyst,4.A.2.b.2.o,Create visual designs or displays.,2,SKf581bfc7e1,visualizations,all_roles,0.2
+data analyst,4.A.2.b.2.u,Develop scientific or mathematical theories or models.,1,SKaa2feaf390,predictive modeling,all_roles,1.0
+data analyst,4.A.3.b.1.a,Program computer systems or production equipment.,1,SK4803a48955,debugging,all_roles,0.35
+data analyst,4.A.3.b.1.b,Implement security measures for computer or information systems.,1,SK95bf1454de,data pipelines,all_roles,1.0
+data analyst,4.A.3.b.1.d,Resolve computer problems.,1,SKf3e7cf5a7c,troubleshooting,role,1.0
+data analyst,4.A.3.b.1.f,Process digital or online data.,1,SKb7f383b151,data cleaning,role,1.0
+data analyst,4.A.3.b.1.f,Process digital or online data.,2,SK75ad8fdc0b,data extraction,all_roles,0.8
+data analyst,4.A.3.b.1.f,Process digital or online data.,3,SK2ead8a4177,data transformation,all_roles,0.5
+data analyst,4.A.3.b.1.f,Process digital or online data.,4,SKda78a0e15e,Access,all_roles,0.65
+data analyst,4.A.3.b.2.d,"Develop models of systems, processes, or products.",1,SKdad3b4d79f,machine learning,all_roles,1.0
+data analyst,4.A.3.b.2.d,"Develop models of systems, processes, or products.",2,SKb7f383b151,data cleaning,all_roles,0.45
+data analyst,4.A.3.b.2.f,Develop operational or technical procedures or standards.,1,SKf7d0be2d22,data strategy,all_roles,0.6
+data analyst,4.A.3.b.6.c,Present research or technical information.,1,SK1b08ec3b94,data visualization,all_roles,0.9
+data analyst,4.A.3.b.6.c,Present research or technical information.,2,SK42b2df8e9c,trend analysis,all_roles,0.65
+data analyst,4.A.3.b.6.c,Present research or technical information.,3,SK9fceada287,reporting,all_roles,0.8
+data analyst,4.A.3.b.6.c,Present research or technical information.,4,SK4a97ae741b,automated reporting,all_roles,0.25
+data analyst,4.A.3.b.6.i,"Document technical designs, procedures, or activities.",1,SKba2a1650a7,documentation,all_roles,1.0
+data analyst,4.A.3.b.6.l,Prepare informational or instructional materials.,1,SKba2a1650a7,documentation,all_roles,0.95
+data analyst,4.A.3.b.6.l,Prepare informational or instructional materials.,2,SK0a2b9827e5,training,all_roles,0.7
+data analyst,4.A.4.a.2.h,Communicate with others about specifications or project details.,1,SKbe666c746e,requirements gathering,all_roles,1.0
+data analyst,4.A.4.a.2.h,Communicate with others about specifications or project details.,2,SK28edd54889,code reviews,all_roles,0.65
+data analyst,4.A.4.a.7.b,Negotiate contracts or agreements.,1,SK7db5a2281c,negotiation,all_roles,0.4
+data analyst,4.A.4.a.8.c,Respond to customer problems or inquiries.,1,SK9219698c65,customer service,all_roles,0.4
+data analyst,4.A.4.b.1.f,Assign work to others.,1,SKf14093117a,prioritization,all_roles,0.65
+data analyst,4.A.4.b.3.d,Train others on operational or work procedures.,1,SK0a2b9827e5,training,role,1.0
+data analyst,4.A.4.b.3.d,Train others on operational or work procedures.,2,SK4dc2ef799b,mentoring,all_roles,1.0
+data analyst,4.A.4.b.3.d,Train others on operational or work procedures.,3,SK29ab05fe1d,coaching,all_roles,0.8
+data analyst,4.A.4.b.3.e,Train others to use equipment or products.,1,SK0a2b9827e5,training,all_roles,1.0
+data analyst,4.A.4.b.4.a,Supervise personnel activities.,1,SK4dc2ef799b,mentoring,all_roles,1.0
+data analyst,4.A.4.b.5.a,Coach others.,1,SK29ab05fe1d,coaching,all_roles,0.95
+data analyst,4.A.4.b.6.e,Advise others on business or operational matters.,1,SK26ef793445,process improvement,all_roles,0.75
+data analyst,4.A.4.b.6.g,Advise others on educational or vocational matters.,1,SK4dc2ef799b,mentoring,role,1.0
+data analyst,4.A.4.b.6.g,Advise others on educational or vocational matters.,2,SK29ab05fe1d,coaching,all_roles,0.8
+data analyst,4.A.4.b.6.g,Advise others on educational or vocational matters.,3,SK28edd54889,code reviews,all_roles,0.25
+data engineer,4.A.1.a.2.b,Monitor operations to ensure adequate performance.,1,SKf3e7cf5a7c,troubleshooting,role,0.25
+data engineer,4.A.1.a.2.j,Monitor operation of computer or information technologies.,1,SKc1ab9924ec,monitoring,all_roles,0.85
+data engineer,4.A.1.a.2.j,Monitor operation of computer or information technologies.,2,SK25c86ff454,performance monitoring,all_roles,0.8
+data engineer,4.A.1.b.2.h,Test performance of computer or information systems.,1,SK7f106cfbc2,unit testing,role,1.0
+data engineer,4.A.1.b.2.h,Test performance of computer or information systems.,2,SK5582c14f82,integration testing,all_roles,0.25
+data engineer,4.A.2.a.1.j,Evaluate project feasibility.,1,SK28edd54889,code reviews,all_roles,0.95
+data engineer,4.A.2.a.2.a,Evaluate the quality or accuracy of data.,1,SK9bf6bed9f8,data quality,role,1.0
+data engineer,4.A.2.a.2.a,Evaluate the quality or accuracy of data.,2,SKe20a8b9d0a,data validation,all_roles,1.0
+data engineer,4.A.2.a.2.a,Evaluate the quality or accuracy of data.,3,SK5806bcf298,data profiling,all_roles,0.25
+data engineer,4.A.2.a.2.a,Evaluate the quality or accuracy of data.,4,SK795945912e,data integrity,all_roles,0.2
+data engineer,4.A.2.a.4.d,Analyze scientific or applied data using mathematical principles.,1,SKdad3b4d79f,machine learning,all_roles,1.0
+data engineer,4.A.2.a.4.d,Analyze scientific or applied data using mathematical principles.,2,SK13cae7a51a,data analysis,all_roles,1.0
+data engineer,4.A.2.a.4.e,"Evaluate designs, specifications, or other technical data.",1,SKbe666c746e,requirements gathering,all_roles,1.0
+data engineer,4.A.2.a.4.g,Analyze data to improve operations.,1,SK13cae7a51a,data analysis,all_roles,1.0
+data engineer,4.A.2.a.4.g,Analyze data to improve operations.,2,SKdad3b4d79f,machine learning,all_roles,0.6
+data engineer,4.A.2.a.4.l,Analyze performance of systems or equipment.,1,SK0d08c623b1,root cause analysis,all_roles,0.95
+data engineer,4.A.2.b.1.b,Diagnose system or equipment problems.,1,SKf3e7cf5a7c,troubleshooting,all_roles,1.0
+data engineer,4.A.2.b.1.i,Implement procedures or processes.,1,SK26ef793445,process improvement,all_roles,0.4
+data engineer,4.A.2.b.2.b,Design computer or information systems or applications.,1,SKabb19b4808,system design,all_roles,0.35
+data engineer,4.A.2.b.2.f,Design databases.,1,SK95bf1454de,data pipelines,all_roles,1.0
+data engineer,4.A.2.b.2.f,Design databases.,2,SK2c41d2440c,data modeling,all_roles,1.0
+data engineer,4.A.2.b.2.f,Design databases.,3,SK7bfc3c21d7,SQL Server,all_roles,0.75
+data engineer,4.A.2.b.2.f,Design databases.,4,SK1d006111f1,data warehousing,all_roles,0.75
+data engineer,4.A.2.b.2.f,Design databases.,5,SKeb319b0164,database design,all_roles,0.5
+data engineer,4.A.2.b.2.o,Create visual designs or displays.,1,SK1b08ec3b94,data visualization,all_roles,1.0
+data engineer,4.A.2.b.3.a,Maintain current knowledge in area of expertise.,1,SK7f106cfbc2,unit testing,role,0.4
+data engineer,4.A.3.a.2.aq,Install plumbing or piping equipment or systems.,1,SK9d5a4ca3e8,CI/CD pipelines,all_roles,0.95
+data engineer,4.A.3.a.2.aq,Install plumbing or piping equipment or systems.,2,SK2c829da302,infrastructure as code,all_roles,0.5
+data engineer,4.A.3.b.1.a,Program computer systems or production equipment.,1,SK4803a48955,debugging,all_roles,0.35
+data engineer,4.A.3.b.1.b,Implement security measures for computer or information systems.,1,SK95bf1454de,data pipelines,all_roles,1.0
+data engineer,4.A.3.b.1.b,Implement security measures for computer or information systems.,2,SK1342730d66,Data Lake,all_roles,0.35
+data engineer,4.A.3.b.1.d,Resolve computer problems.,1,SKf3e7cf5a7c,troubleshooting,role,1.0
+data engineer,4.A.3.b.1.f,Process digital or online data.,1,SKb7f383b151,data cleaning,all_roles,1.0
+data engineer,4.A.3.b.1.f,Process digital or online data.,2,SK75ad8fdc0b,data extraction,all_roles,0.75
+data engineer,4.A.3.b.1.f,Process digital or online data.,3,SK2ead8a4177,data transformation,all_roles,0.5
+data engineer,4.A.3.b.2.d,"Develop models of systems, processes, or products.",1,SKdad3b4d79f,machine learning,all_roles,1.0
+data engineer,4.A.3.b.2.d,"Develop models of systems, processes, or products.",2,SKb7f383b151,data cleaning,all_roles,0.45
+data engineer,4.A.3.b.2.f,Develop operational or technical procedures or standards.,1,SK75ad8fdc0b,data extraction,role,0.3
+data engineer,4.A.3.b.2.f,Develop operational or technical procedures or standards.,2,SKf7d0be2d22,data strategy,all_roles,0.6
+data engineer,4.A.3.b.6.c,Present research or technical information.,1,SK1b08ec3b94,data visualization,all_roles,0.9
+data engineer,4.A.3.b.6.c,Present research or technical information.,2,SK4a97ae741b,automated reporting,all_roles,0.05
+data engineer,4.A.3.b.6.i,"Document technical designs, procedures, or activities.",1,SKba2a1650a7,documentation,role,1.0
+data engineer,4.A.3.b.6.i,"Document technical designs, procedures, or activities.",2,SKbd40c1acbb,technical documentation,all_roles,0.9
+data engineer,4.A.3.b.6.l,Prepare informational or instructional materials.,1,SKba2a1650a7,documentation,all_roles,0.95
+data engineer,4.A.3.b.6.l,Prepare informational or instructional materials.,2,SK0a2b9827e5,training,all_roles,0.7
+data engineer,4.A.4.a.2.h,Communicate with others about specifications or project details.,1,SKbe666c746e,requirements gathering,all_roles,1.0
+data engineer,4.A.4.a.2.h,Communicate with others about specifications or project details.,2,SK28edd54889,code reviews,all_roles,1.0
+data engineer,4.A.4.a.2.h,Communicate with others about specifications or project details.,3,SK7f106cfbc2,unit testing,all_roles,0.85
+data engineer,4.A.4.a.7.b,Negotiate contracts or agreements.,1,SK7db5a2281c,negotiation,all_roles,0.75
+data engineer,4.A.4.b.1.f,Assign work to others.,1,SKf14093117a,prioritization,all_roles,0.65
+data engineer,4.A.4.b.3.d,Train others on operational or work procedures.,1,SK0a2b9827e5,training,all_roles,1.0
+data engineer,4.A.4.b.3.d,Train others on operational or work procedures.,2,SK4dc2ef799b,mentoring,all_roles,1.0
+data engineer,4.A.4.b.3.d,Train others on operational or work procedures.,3,SK29ab05fe1d,coaching,all_roles,0.85
+data engineer,4.A.4.b.3.e,Train others to use equipment or products.,1,SK0a2b9827e5,training,all_roles,1.0
+data engineer,4.A.4.b.4.a,Supervise personnel activities.,1,SK4dc2ef799b,mentoring,role,1.0
+data engineer,4.A.4.b.5.a,Coach others.,1,SK29ab05fe1d,coaching,all_roles,1.0
+data engineer,4.A.4.b.6.e,Advise others on business or operational matters.,1,SK26ef793445,process improvement,all_roles,0.3
+data engineer,4.A.4.b.6.g,Advise others on educational or vocational matters.,1,SK4dc2ef799b,mentoring,role,1.0
+data engineer,4.A.4.b.6.g,Advise others on educational or vocational matters.,2,SK93e77db619,mentorship,all_roles,1.0
+data engineer,4.A.4.b.6.g,Advise others on educational or vocational matters.,3,SK29ab05fe1d,coaching,all_roles,0.85
+data engineer,4.A.4.b.6.g,Advise others on educational or vocational matters.,4,SK7f106cfbc2,unit testing,all_roles,0.45
+data engineer,4.A.4.b.6.g,Advise others on educational or vocational matters.,5,SK28edd54889,code reviews,all_roles,0.3
+data scientist,4.A.1.a.1.r,Research historical or social issues.,1,SK2c7bf1b777,research,all_roles,0.8
+data scientist,4.A.1.b.2.h,Test performance of computer or information systems.,1,SK7f106cfbc2,unit testing,all_roles,0.4
+data scientist,4.A.2.a.1.j,Evaluate project feasibility.,1,SK28edd54889,code reviews,all_roles,0.45
+data scientist,4.A.2.a.4.d,Analyze scientific or applied data using mathematical principles.,1,SKcf87eb467c,model evaluation,role,0.35
+data scientist,4.A.2.a.4.d,Analyze scientific or applied data using mathematical principles.,2,SKdad3b4d79f,machine learning,all_roles,1.0
+data scientist,4.A.2.a.4.d,Analyze scientific or applied data using mathematical principles.,3,SK13cae7a51a,data analysis,all_roles,1.0
+data scientist,4.A.2.a.4.d,Analyze scientific or applied data using mathematical principles.,4,SK05f109ba0c,machine learning models,all_roles,1.0
+data scientist,4.A.2.a.4.d,Analyze scientific or applied data using mathematical principles.,5,SKaa2feaf390,predictive modeling,all_roles,0.8
+data scientist,4.A.2.a.4.e,"Evaluate designs, specifications, or other technical data.",1,SKbe666c746e,requirements gathering,all_roles,0.95
+data scientist,4.A.2.a.4.g,Analyze data to improve operations.,1,SK13cae7a51a,data analysis,all_roles,1.0
+data scientist,4.A.2.a.4.g,Analyze data to improve operations.,2,SKdad3b4d79f,machine learning,all_roles,0.6
+data scientist,4.A.2.a.4.g,Analyze data to improve operations.,3,SK05f109ba0c,machine learning models,all_roles,1.0
+data scientist,4.A.2.a.4.g,Analyze data to improve operations.,4,SKaa2feaf390,predictive modeling,all_roles,0.6
+data scientist,4.A.2.a.4.g,Analyze data to improve operations.,5,SK2d1831e7c2,statistical methods,all_roles,0.6
+data scientist,4.A.2.b.1.b,Diagnose system or equipment problems.,1,SKf3e7cf5a7c,troubleshooting,all_roles,0.5
+data scientist,4.A.2.b.1.i,Implement procedures or processes.,1,SK26ef793445,process improvement,all_roles,0.5
+data scientist,4.A.2.b.2.f,Design databases.,1,SK95bf1454de,data pipelines,all_roles,1.0
+data scientist,4.A.2.b.2.f,Design databases.,2,SK2c41d2440c,data modeling,all_roles,1.0
+data scientist,4.A.2.b.2.f,Design databases.,3,SK1d006111f1,data warehousing,all_roles,0.5
+data scientist,4.A.2.b.2.o,Create visual designs or displays.,1,SK1b08ec3b94,data visualization,all_roles,1.0
+data scientist,4.A.2.b.2.o,Create visual designs or displays.,2,SKf581bfc7e1,visualizations,all_roles,0.15
+data scientist,4.A.2.b.2.u,Develop scientific or mathematical theories or models.,1,SKaa2feaf390,predictive modeling,all_roles,1.0
+data scientist,4.A.3.b.1.b,Implement security measures for computer or information systems.,1,SK95bf1454de,data pipelines,all_roles,1.0
+data scientist,4.A.3.b.1.d,Resolve computer problems.,1,SKf3e7cf5a7c,troubleshooting,all_roles,0.5
+data scientist,4.A.3.b.1.f,Process digital or online data.,1,SKb7f383b151,data cleaning,all_roles,1.0
+data scientist,4.A.3.b.1.f,Process digital or online data.,2,SK2ead8a4177,data transformation,all_roles,0.15
+data scientist,4.A.3.b.2.d,"Develop models of systems, processes, or products.",1,SKdad3b4d79f,machine learning,all_roles,1.0
+data scientist,4.A.3.b.2.d,"Develop models of systems, processes, or products.",2,SKb7f383b151,data cleaning,all_roles,0.45
+data scientist,4.A.3.b.6.c,Present research or technical information.,1,SK1b08ec3b94,data visualization,all_roles,0.9
+data scientist,4.A.3.b.6.i,"Document technical designs, procedures, or activities.",1,SKba2a1650a7,documentation,all_roles,1.0
+data scientist,4.A.3.b.6.l,Prepare informational or instructional materials.,1,SKba2a1650a7,documentation,all_roles,0.95
+data scientist,4.A.3.b.6.l,Prepare informational or instructional materials.,2,SK0a2b9827e5,training,all_roles,0.7
+data scientist,4.A.4.a.2.h,Communicate with others about specifications or project details.,1,SKbe666c746e,requirements gathering,all_roles,0.95
+data scientist,4.A.4.a.2.h,Communicate with others about specifications or project details.,2,SK28edd54889,code reviews,all_roles,0.45
+data scientist,4.A.4.a.2.h,Communicate with others about specifications or project details.,3,SK7f106cfbc2,unit testing,all_roles,0.3
+data scientist,4.A.4.a.4.a,Develop professional relationships or networks.,1,SKbec7d1e846,relationship building,all_roles,0.85
+data scientist,4.A.4.b.1.f,Assign work to others.,1,SKf14093117a,prioritization,all_roles,0.65
+data scientist,4.A.4.b.3.d,Train others on operational or work procedures.,1,SK0a2b9827e5,training,all_roles,1.0
+data scientist,4.A.4.b.3.d,Train others on operational or work procedures.,2,SK4dc2ef799b,mentoring,all_roles,1.0
+data scientist,4.A.4.b.3.d,Train others on operational or work procedures.,3,SK29ab05fe1d,coaching,all_roles,0.65
+data scientist,4.A.4.b.3.e,Train others to use equipment or products.,1,SK0a2b9827e5,training,all_roles,1.0
+data scientist,4.A.4.b.4.a,Supervise personnel activities.,1,SK4dc2ef799b,mentoring,all_roles,1.0
+data scientist,4.A.4.b.5.a,Coach others.,1,SK29ab05fe1d,coaching,all_roles,0.8
+data scientist,4.A.4.b.6.e,Advise others on business or operational matters.,1,SK26ef793445,process improvement,all_roles,0.45
+data scientist,4.A.4.b.6.g,Advise others on educational or vocational matters.,1,SK4dc2ef799b,mentoring,role,1.0
+data scientist,4.A.4.b.6.g,Advise others on educational or vocational matters.,2,SK93e77db619,mentorship,all_roles,0.55
+data scientist,4.A.4.b.6.g,Advise others on educational or vocational matters.,3,SK29ab05fe1d,coaching,all_roles,0.7
+data scientist,4.A.4.b.6.g,Advise others on educational or vocational matters.,4,SK7f106cfbc2,unit testing,all_roles,0.15
+data scientist,4.A.4.b.6.g,Advise others on educational or vocational matters.,5,SK28edd54889,code reviews,all_roles,0.15
+paralegal / legal assistant,4.A.1.a.1.e,Consult legal materials or public records.,1,SK4b573888bf,legal research,role,1.0
+paralegal / legal assistant,4.A.1.a.1.e,Consult legal materials or public records.,2,SK9c2e4b5586,pleading drafting,all_roles,1.0
+paralegal / legal assistant,4.A.1.a.1.e,Consult legal materials or public records.,3,SK16b576d078,contract negotiation,all_roles,0.75
+paralegal / legal assistant,4.A.1.a.1.e,Consult legal materials or public records.,4,SK6c3bce4c80,legal document drafting,all_roles,1.0
+paralegal / legal assistant,4.A.1.a.1.e,Consult legal materials or public records.,5,SK9f6c1ecc6a,motion drafting,all_roles,0.6
+paralegal / legal assistant,4.A.1.a.1.r,Research historical or social issues.,1,SK2c7bf1b777,research,role,1.0
+paralegal / legal assistant,4.A.1.a.1.r,Research historical or social issues.,2,SK4b573888bf,legal research,all_roles,0.3
+paralegal / legal assistant,4.A.1.a.1.w,Interview people to obtain information.,1,SKe793525607,client interviewing,all_roles,0.35
+paralegal / legal assistant,4.A.1.a.2.k,Monitor operations to ensure compliance with regulations or standards.,1,SK036cb735c6,compliance,all_roles,0.45
+paralegal / legal assistant,4.A.1.b.2.c,Test characteristics of materials or products.,1,SK9f6c1ecc6a,motion drafting,all_roles,0.35
+paralegal / legal assistant,4.A.2.a.2.a,Evaluate the quality or accuracy of data.,1,SKc6a6621200,contract review,all_roles,0.55
+paralegal / legal assistant,4.A.2.a.3.a,Examine materials or documentation for accuracy or compliance.,1,SK2b3c4209a2,proofreading,role,1.0
+paralegal / legal assistant,4.A.2.a.3.a,Examine materials or documentation for accuracy or compliance.,2,SK1376c9ff5f,document review,all_roles,0.8
+paralegal / legal assistant,4.A.2.a.3.a,Examine materials or documentation for accuracy or compliance.,3,SK6c3bce4c80,legal document drafting,all_roles,0.85
+paralegal / legal assistant,4.A.2.a.4.h,"Research laws, precedents, or other legal data.",1,SK84c01ea729,trial preparation,role,0.75
+paralegal / legal assistant,4.A.2.a.4.h,"Research laws, precedents, or other legal data.",2,SK9c2e4b5586,pleading drafting,role,0.8
+paralegal / legal assistant,4.A.2.a.4.h,"Research laws, precedents, or other legal data.",3,SK3c6c7cd4d5,discovery drafting,role,0.9
+paralegal / legal assistant,4.A.2.a.4.h,"Research laws, precedents, or other legal data.",4,SK2b793bd28c,exhibit preparation,role,0.95
+paralegal / legal assistant,4.A.2.a.4.h,"Research laws, precedents, or other legal data.",5,SKc138f7db2c,discovery request drafting,role,0.65
+paralegal / legal assistant,4.A.2.b.1.b,Diagnose system or equipment problems.,1,SKf3e7cf5a7c,troubleshooting,all_roles,0.85
+paralegal / legal assistant,4.A.2.b.1.g,Edit written materials or documents.,1,SK2b3c4209a2,proofreading,role,1.0
+paralegal / legal assistant,4.A.2.b.1.i,Implement procedures or processes.,1,SK26ef793445,process improvement,all_roles,0.6
+paralegal / legal assistant,4.A.2.b.4.a,"Develop organizational policies, systems, or processes.",1,SK036cb735c6,compliance,all_roles,0.0
+paralegal / legal assistant,4.A.2.b.4.b,Draft legislation or regulations.,1,SKd190bcbc81,correspondence drafting,role,1.0
+paralegal / legal assistant,4.A.2.b.4.b,Draft legislation or regulations.,2,SK6c3bce4c80,legal document drafting,role,1.0
+paralegal / legal assistant,4.A.2.b.4.b,Draft legislation or regulations.,3,SK4d525f04fb,brief drafting,role,0.6
+paralegal / legal assistant,4.A.2.b.4.b,Draft legislation or regulations.,4,SK4b573888bf,legal research,all_roles,0.95
+paralegal / legal assistant,4.A.2.b.4.b,Draft legislation or regulations.,5,SK9f6c1ecc6a,motion drafting,all_roles,1.0
+paralegal / legal assistant,4.A.3.b.1.d,Resolve computer problems.,1,SKf3e7cf5a7c,troubleshooting,all_roles,0.85
+paralegal / legal assistant,4.A.3.b.6.b,Record information about legal matters.,1,SK4b573888bf,legal research,all_roles,0.95
+paralegal / legal assistant,4.A.3.b.6.b,Record information about legal matters.,2,SK9f6c1ecc6a,motion drafting,all_roles,1.0
+paralegal / legal assistant,4.A.3.b.6.b,Record information about legal matters.,3,SK9c2e4b5586,pleading drafting,all_roles,1.0
+paralegal / legal assistant,4.A.3.b.6.b,Record information about legal matters.,4,SK84c01ea729,trial preparation,all_roles,0.9
+paralegal / legal assistant,4.A.3.b.6.b,Record information about legal matters.,5,SK3c6c7cd4d5,discovery drafting,all_roles,0.75
+paralegal / legal assistant,4.A.3.b.6.l,Prepare informational or instructional materials.,1,SK0a2b9827e5,training,all_roles,0.7
+paralegal / legal assistant,4.A.3.b.6.m,"Prepare documentation for contracts, applications, or permits.",1,SKc6a6621200,contract review,all_roles,1.0
+paralegal / legal assistant,4.A.3.b.6.m,"Prepare documentation for contracts, applications, or permits.",2,SK1747236b0c,contract drafting,all_roles,0.85
+paralegal / legal assistant,4.A.3.b.6.m,"Prepare documentation for contracts, applications, or permits.",3,SK16b576d078,contract negotiation,all_roles,0.5
+paralegal / legal assistant,4.A.3.b.6.m,"Prepare documentation for contracts, applications, or permits.",4,SKf52edda694,closing document preparation,all_roles,0.4
+paralegal / legal assistant,4.A.3.b.6.m,"Prepare documentation for contracts, applications, or permits.",5,SK2b3c4209a2,proofreading,all_roles,0.25
+paralegal / legal assistant,4.A.3.b.6.n,Prepare legal or regulatory documents.,1,SK4b573888bf,legal research,all_roles,0.9
+paralegal / legal assistant,4.A.3.b.6.n,Prepare legal or regulatory documents.,2,SK6c3bce4c80,legal document drafting,all_roles,1.0
+paralegal / legal assistant,4.A.3.b.6.n,Prepare legal or regulatory documents.,3,SKe55b42717d,legal document preparation,all_roles,0.95
+paralegal / legal assistant,4.A.3.b.6.n,Prepare legal or regulatory documents.,4,SKd190bcbc81,correspondence drafting,all_roles,0.85
+paralegal / legal assistant,4.A.3.b.6.n,Prepare legal or regulatory documents.,5,SK1747236b0c,contract drafting,all_roles,0.6
+paralegal / legal assistant,4.A.4.a.2.i,"Discuss legal matters with clients, disputants, or legal professionals or staff.",1,SK9c2e4b5586,pleading drafting,all_roles,0.65
+paralegal / legal assistant,4.A.4.a.2.i,"Discuss legal matters with clients, disputants, or legal professionals or staff.",2,SKf5e506ab9a,litigation,all_roles,0.3
+paralegal / legal assistant,4.A.4.a.2.i,"Discuss legal matters with clients, disputants, or legal professionals or staff.",3,SK0bf4da0255,settlement negotiation,all_roles,0.8
+paralegal / legal assistant,4.A.4.a.2.i,"Discuss legal matters with clients, disputants, or legal professionals or staff.",4,SK676e5cdd69,client communication,all_roles,0.75
+paralegal / legal assistant,4.A.4.a.2.i,"Discuss legal matters with clients, disputants, or legal professionals or staff.",5,SK51b876503f,mediation,all_roles,0.35
+paralegal / legal assistant,4.A.4.a.2.j,Confer with clients to determine needs or order specifications.,1,SK676e5cdd69,client communication,all_roles,0.95
+paralegal / legal assistant,4.A.4.a.3.a,Present information in legal proceedings.,1,SK4b573888bf,legal research,all_roles,0.4
+paralegal / legal assistant,4.A.4.a.3.a,Present information in legal proceedings.,2,SKf5e506ab9a,litigation,all_roles,0.95
+paralegal / legal assistant,4.A.4.a.3.a,Present information in legal proceedings.,3,SK9f6c1ecc6a,motion drafting,all_roles,0.95
+paralegal / legal assistant,4.A.4.a.3.a,Present information in legal proceedings.,4,SK0bf4da0255,settlement negotiation,all_roles,0.9
+paralegal / legal assistant,4.A.4.a.3.a,Present information in legal proceedings.,5,SK51b876503f,mediation,all_roles,0.7
+paralegal / legal assistant,4.A.4.a.4.a,Develop professional relationships or networks.,1,SKbec7d1e846,relationship building,all_roles,0.85
+paralegal / legal assistant,4.A.4.a.7.a,Mediate disputes.,1,SK51b876503f,mediation,all_roles,0.25
+paralegal / legal assistant,4.A.4.a.7.b,Negotiate contracts or agreements.,1,SK16b576d078,contract negotiation,role,1.0
+paralegal / legal assistant,4.A.4.a.7.b,Negotiate contracts or agreements.,2,SK0bf4da0255,settlement negotiation,all_roles,0.9
+paralegal / legal assistant,4.A.4.a.7.b,Negotiate contracts or agreements.,3,SKc6a6621200,contract review,all_roles,1.0
+paralegal / legal assistant,4.A.4.a.7.b,Negotiate contracts or agreements.,4,SK1747236b0c,contract drafting,all_roles,1.0
+paralegal / legal assistant,4.A.4.a.7.b,Negotiate contracts or agreements.,5,SK7db5a2281c,negotiation,all_roles,0.5
+paralegal / legal assistant,4.A.4.a.8.c,Respond to customer problems or inquiries.,1,SK9219698c65,customer service,all_roles,0.4
+paralegal / legal assistant,4.A.4.a.8.c,Respond to customer problems or inquiries.,2,SK676e5cdd69,client communication,all_roles,0.4
+paralegal / legal assistant,4.A.4.a.8.c,Respond to customer problems or inquiries.,3,SK3c6c7cd4d5,discovery drafting,all_roles,0.3
+paralegal / legal assistant,4.A.4.b.1.f,Assign work to others.,1,SKf14093117a,prioritization,all_roles,0.85
+paralegal / legal assistant,4.A.4.b.3.d,Train others on operational or work procedures.,1,SK0a2b9827e5,training,all_roles,1.0
+paralegal / legal assistant,4.A.4.b.3.e,Train others to use equipment or products.,1,SK0a2b9827e5,training,all_roles,1.0
+paralegal / legal assistant,4.A.4.b.6.e,Advise others on business or operational matters.,1,SK26ef793445,process improvement,all_roles,0.45
+paralegal / legal assistant,4.A.4.b.6.h,Advise others on legal or regulatory matters.,1,SKf42b6b63b6,corporate governance,all_roles,0.4
+paralegal / legal assistant,4.A.4.b.6.h,Advise others on legal or regulatory matters.,2,SK0bf4da0255,settlement negotiation,all_roles,0.55
+paralegal / legal assistant,4.A.4.b.6.h,Advise others on legal or regulatory matters.,3,SK1747236b0c,contract drafting,all_roles,0.4
+paralegal / legal assistant,4.A.4.c.1.a,Perform administrative or clerical activities.,1,SK2b3c4209a2,proofreading,all_roles,0.95
+paralegal / legal assistant,4.A.4.c.1.a,Perform administrative or clerical activities.,2,SK6c3bce4c80,legal document drafting,all_roles,0.4
+security,4.A.1.a.1.c,Investigate criminal or legal matters.,1,SKb064342609,incident response,all_roles,1.0
+security,4.A.1.a.1.c,Investigate criminal or legal matters.,2,SKb6af7691e1,investigations,all_roles,0.8
+security,4.A.1.a.1.c,Investigate criminal or legal matters.,3,SK0ce8592e50,threat hunting,all_roles,1.0
+security,4.A.1.a.1.c,Investigate criminal or legal matters.,4,SK47804a4ced,SIEM,all_roles,0.4
+security,4.A.1.a.2.j,Monitor operation of computer or information technologies.,1,SK77d8690d4d,network monitoring,all_roles,0.95
+security,4.A.1.a.2.k,Monitor operations to ensure compliance with regulations or standards.,1,SK036cb735c6,compliance,all_roles,0.45
+security,4.A.1.a.2.k,Monitor operations to ensure compliance with regulations or standards.,2,SK7876153ada,audits,all_roles,0.4
+security,4.A.2.a.1.j,Evaluate project feasibility.,1,SK28edd54889,code reviews,all_roles,0.7
+security,4.A.2.a.4.c,Analyze business or financial risks.,1,SK639c6a4838,risk assessment,role,1.0
+security,4.A.2.a.4.c,Analyze business or financial risks.,2,SK2cf7869d96,risk management,all_roles,0.9
+security,4.A.2.a.4.c,Analyze business or financial risks.,3,SKb064342609,incident response,all_roles,0.8
+security,4.A.2.a.4.c,Analyze business or financial risks.,4,SKbffb81e326,vulnerability assessment,all_roles,0.25
+security,4.A.2.a.4.d,Analyze scientific or applied data using mathematical principles.,1,SKdad3b4d79f,machine learning,all_roles,0.35
+security,4.A.2.a.4.d,Analyze scientific or applied data using mathematical principles.,2,SK13cae7a51a,data analysis,all_roles,0.5
+security,4.A.2.a.4.e,"Evaluate designs, specifications, or other technical data.",1,SKbe666c746e,requirements gathering,all_roles,0.6
+security,4.A.2.a.4.g,Analyze data to improve operations.,1,SK13cae7a51a,data analysis,all_roles,0.5
+security,4.A.2.a.4.g,Analyze data to improve operations.,2,SKdad3b4d79f,machine learning,all_roles,0.2
+security,4.A.2.a.4.l,Analyze performance of systems or equipment.,1,SK24d60a72a6,security assessments,role,0.85
+security,4.A.2.a.4.l,Analyze performance of systems or equipment.,2,SKc7ca27ec7d,penetration testing,role,0.6
+security,4.A.2.a.4.l,Analyze performance of systems or equipment.,3,SK0d08c623b1,root cause analysis,all_roles,1.0
+security,4.A.2.a.4.l,Analyze performance of systems or equipment.,4,SKbffb81e326,vulnerability assessment,all_roles,0.2
+security,4.A.2.b.1.b,Diagnose system or equipment problems.,1,SKf3e7cf5a7c,troubleshooting,all_roles,1.0
+security,4.A.2.b.1.i,Implement procedures or processes.,1,SK26ef793445,process improvement,all_roles,0.85
+security,4.A.2.b.2.p,Develop contingency or emergency response plans.,1,SKeccd05d345,disaster recovery,all_roles,0.95
+security,4.A.2.b.2.p,Develop contingency or emergency response plans.,2,SKb11bcd32a7,disaster recovery planning,all_roles,0.5
+security,4.A.2.b.2.p,Develop contingency or emergency response plans.,3,SKb064342609,incident response,all_roles,0.4
+security,4.A.2.b.4.a,"Develop organizational policies, systems, or processes.",1,SKb064342609,incident response,all_roles,0.9
+security,4.A.2.b.4.a,"Develop organizational policies, systems, or processes.",2,SK22bdfd72de,security controls,all_roles,0.35
+security,4.A.2.b.4.a,"Develop organizational policies, systems, or processes.",3,SKd84e91b07d,risk analysis,all_roles,0.15
+security,4.A.2.b.4.a,"Develop organizational policies, systems, or processes.",4,SK036cb735c6,compliance,all_roles,0.05
+security,4.A.2.b.4.a,"Develop organizational policies, systems, or processes.",5,SK7876153ada,audits,all_roles,0.2
+security,4.A.3.a.2.aq,Install plumbing or piping equipment or systems.,1,SK2c829da302,infrastructure as code,all_roles,0.5
+security,4.A.3.b.1.b,Implement security measures for computer or information systems.,1,SKeccd05d345,disaster recovery,all_roles,1.0
+security,4.A.3.b.1.b,Implement security measures for computer or information systems.,2,SK243f4299d8,security audits,all_roles,0.3
+security,4.A.3.b.1.c,"Set up computer systems, networks, or other information systems.",1,SK3fe17355b4,VPN,all_roles,1.0
+security,4.A.3.b.1.c,"Set up computer systems, networks, or other information systems.",2,SK273798b0e5,VMware,all_roles,0.85
+security,4.A.3.b.1.c,"Set up computer systems, networks, or other information systems.",3,SKce997b8ec4,switches,all_roles,1.0
+security,4.A.3.b.1.c,"Set up computer systems, networks, or other information systems.",4,SK644e3a05b4,routers,all_roles,0.95
+security,4.A.3.b.1.d,Resolve computer problems.,1,SKf3e7cf5a7c,troubleshooting,role,1.0
+security,4.A.3.b.2.d,"Develop models of systems, processes, or products.",1,SKdad3b4d79f,machine learning,all_roles,0.35
+security,4.A.3.b.2.f,Develop operational or technical procedures or standards.,1,SK9f23195940,access controls,all_roles,0.5
+security,4.A.3.b.2.f,Develop operational or technical procedures or standards.,2,SK22bdfd72de,security controls,all_roles,0.45
+security,4.A.3.b.2.f,Develop operational or technical procedures or standards.,3,SKa763761f6b,intrusion detection systems,all_roles,0.25
+security,4.A.3.b.5.c,"Maintain electronic, computer, or other technical equipment.",1,SKce997b8ec4,switches,all_roles,0.55
+security,4.A.3.b.5.c,"Maintain electronic, computer, or other technical equipment.",2,SK644e3a05b4,routers,all_roles,0.45
+security,4.A.3.b.5.c,"Maintain electronic, computer, or other technical equipment.",3,SK77d8690d4d,network monitoring,all_roles,0.35
+security,4.A.3.b.6.i,"Document technical designs, procedures, or activities.",1,SKba2a1650a7,documentation,all_roles,0.95
+security,4.A.3.b.6.i,"Document technical designs, procedures, or activities.",2,SKbd40c1acbb,technical documentation,all_roles,1.0
+security,4.A.3.b.6.i,"Document technical designs, procedures, or activities.",3,SK401cbbe4ce,network architecture,all_roles,0.5
+security,4.A.3.b.6.l,Prepare informational or instructional materials.,1,SKba2a1650a7,documentation,all_roles,0.9
+security,4.A.3.b.6.l,Prepare informational or instructional materials.,2,SK0a2b9827e5,training,all_roles,0.7
+security,4.A.4.a.2.h,Communicate with others about specifications or project details.,1,SKbe666c746e,requirements gathering,all_roles,0.6
+security,4.A.4.a.2.h,Communicate with others about specifications or project details.,2,SK28edd54889,code reviews,all_roles,0.75
+security,4.A.4.a.4.a,Develop professional relationships or networks.,1,SKbec7d1e846,relationship building,all_roles,0.95
+security,4.A.4.a.5.e,Intervene in crisis situations or emergencies.,1,SKb064342609,incident response,all_roles,0.35
+security,4.A.4.a.7.b,Negotiate contracts or agreements.,1,SK7db5a2281c,negotiation,all_roles,0.65
+security,4.A.4.a.8.c,Respond to customer problems or inquiries.,1,SK9219698c65,customer service,all_roles,0.4
+security,4.A.4.b.1.f,Assign work to others.,1,SKf14093117a,prioritization,all_roles,0.65
+security,4.A.4.b.3.d,Train others on operational or work procedures.,1,SK4dc2ef799b,mentoring,role,1.0
+security,4.A.4.b.3.d,Train others on operational or work procedures.,2,SK0a2b9827e5,training,role,1.0
+security,4.A.4.b.3.d,Train others on operational or work procedures.,3,SK29ab05fe1d,coaching,all_roles,0.7
+security,4.A.4.b.3.e,Train others to use equipment or products.,1,SK0a2b9827e5,training,all_roles,1.0
+security,4.A.4.b.4.a,Supervise personnel activities.,1,SK4dc2ef799b,mentoring,all_roles,1.0
+security,4.A.4.b.5.a,Coach others.,1,SK29ab05fe1d,coaching,all_roles,0.8
+security,4.A.4.b.6.e,Advise others on business or operational matters.,1,SK26ef793445,process improvement,all_roles,0.65
+security,4.A.4.b.6.g,Advise others on educational or vocational matters.,1,SK4dc2ef799b,mentoring,role,1.0
+security,4.A.4.b.6.g,Advise others on educational or vocational matters.,2,SK29ab05fe1d,coaching,all_roles,0.65
+security,4.A.4.b.6.g,Advise others on educational or vocational matters.,3,SK28edd54889,code reviews,all_roles,0.2
+support / help desk,4.A.1.a.1.r,Research historical or social issues.,1,SK2c7bf1b777,research,all_roles,0.6
+support / help desk,4.A.2.a.4.d,Analyze scientific or applied data using mathematical principles.,1,SK13cae7a51a,data analysis,all_roles,0.9
+support / help desk,4.A.2.a.4.g,Analyze data to improve operations.,1,SK13cae7a51a,data analysis,all_roles,0.9
+support / help desk,4.A.2.a.4.h,"Research laws, precedents, or other legal data.",1,SK905a393bfc,case management,all_roles,0.25
+support / help desk,4.A.2.a.4.l,Analyze performance of systems or equipment.,1,SK0d08c623b1,root cause analysis,all_roles,1.0
+support / help desk,4.A.2.b.1.b,Diagnose system or equipment problems.,1,SKf3e7cf5a7c,troubleshooting,all_roles,1.0
+support / help desk,4.A.2.b.1.i,Implement procedures or processes.,1,SK26ef793445,process improvement,all_roles,1.0
+support / help desk,4.A.3.b.1.c,"Set up computer systems, networks, or other information systems.",1,SK3fe17355b4,VPN,all_roles,1.0
+support / help desk,4.A.3.b.1.c,"Set up computer systems, networks, or other information systems.",2,SK3ed79aa6d5,LAN,all_roles,1.0
+support / help desk,4.A.3.b.1.c,"Set up computer systems, networks, or other information systems.",3,SK273798b0e5,VMware,all_roles,0.85
+support / help desk,4.A.3.b.1.c,"Set up computer systems, networks, or other information systems.",4,SKce997b8ec4,switches,all_roles,0.95
+support / help desk,4.A.3.b.1.c,"Set up computer systems, networks, or other information systems.",5,SK644e3a05b4,routers,all_roles,0.9
+support / help desk,4.A.3.b.1.d,Resolve computer problems.,1,SKf3e7cf5a7c,troubleshooting,all_roles,1.0
+support / help desk,4.A.3.b.1.d,Resolve computer problems.,2,SK42d9c15974,software installation,all_roles,0.6
+support / help desk,4.A.3.b.5.c,"Maintain electronic, computer, or other technical equipment.",1,SKce997b8ec4,switches,all_roles,0.55
+support / help desk,4.A.3.b.5.c,"Maintain electronic, computer, or other technical equipment.",2,SK644e3a05b4,routers,all_roles,0.4
+support / help desk,4.A.3.b.6.i,"Document technical designs, procedures, or activities.",1,SKba2a1650a7,documentation,all_roles,1.0
+support / help desk,4.A.3.b.6.i,"Document technical designs, procedures, or activities.",2,SKbd40c1acbb,technical documentation,all_roles,0.5
+support / help desk,4.A.3.b.6.l,Prepare informational or instructional materials.,1,SKba2a1650a7,documentation,all_roles,0.95
+support / help desk,4.A.3.b.6.l,Prepare informational or instructional materials.,2,SK0a2b9827e5,training,all_roles,0.7
+support / help desk,4.A.4.a.4.a,Develop professional relationships or networks.,1,SKbec7d1e846,relationship building,all_roles,1.0
+support / help desk,4.A.4.a.8.c,Respond to customer problems or inquiries.,1,SK9219698c65,customer service,all_roles,0.4
+support / help desk,4.A.4.b.1.f,Assign work to others.,1,SKf14093117a,prioritization,all_roles,0.65
+support / help desk,4.A.4.b.3.d,Train others on operational or work procedures.,1,SK0a2b9827e5,training,role,1.0
+support / help desk,4.A.4.b.3.d,Train others on operational or work procedures.,2,SK4dc2ef799b,mentoring,role,1.0
+support / help desk,4.A.4.b.3.d,Train others on operational or work procedures.,3,SK29ab05fe1d,coaching,all_roles,0.85
+support / help desk,4.A.4.b.3.e,Train others to use equipment or products.,1,SK0a2b9827e5,training,role,1.0
+support / help desk,4.A.4.b.4.a,Supervise personnel activities.,1,SK4dc2ef799b,mentoring,role,1.0
+support / help desk,4.A.4.b.5.a,Coach others.,1,SK29ab05fe1d,coaching,role,1.0
+support / help desk,4.A.4.b.6.d,Advise others on the design or use of technologies.,1,SKc70bba9e98,technical support,all_roles,0.75
+support / help desk,4.A.4.b.6.e,Advise others on business or operational matters.,1,SK26ef793445,process improvement,all_roles,0.75
+support / help desk,4.A.4.b.6.g,Advise others on educational or vocational matters.,1,SK4dc2ef799b,mentoring,role,1.0
+support / help desk,4.A.4.b.6.g,Advise others on educational or vocational matters.,2,SK29ab05fe1d,coaching,all_roles,0.85
+systems / network admin,4.A.1.a.2.j,Monitor operation of computer or information technologies.,1,SK77d8690d4d,network monitoring,role,1.0
+systems / network admin,4.A.1.a.2.j,Monitor operation of computer or information technologies.,2,SKc1ab9924ec,monitoring,all_roles,0.95
+systems / network admin,4.A.1.a.2.j,Monitor operation of computer or information technologies.,3,SK7bbc1a8d0e,system monitoring,all_roles,1.0
+systems / network admin,4.A.1.a.2.j,Monitor operation of computer or information technologies.,4,SK25c86ff454,performance monitoring,all_roles,0.95
+systems / network admin,4.A.1.a.2.j,Monitor operation of computer or information technologies.,5,SK112b186449,capacity planning,all_roles,1.0
+systems / network admin,4.A.2.a.4.c,Analyze business or financial risks.,1,SK639c6a4838,risk assessment,all_roles,0.65
+systems / network admin,4.A.2.a.4.d,Analyze scientific or applied data using mathematical principles.,1,SK13cae7a51a,data analysis,all_roles,0.45
+systems / network admin,4.A.2.a.4.e,"Evaluate designs, specifications, or other technical data.",1,SKbe666c746e,requirements gathering,all_roles,1.0
+systems / network admin,4.A.2.a.4.g,Analyze data to improve operations.,1,SK13cae7a51a,data analysis,all_roles,0.45
+systems / network admin,4.A.2.a.4.l,Analyze performance of systems or equipment.,1,SK0d08c623b1,root cause analysis,all_roles,1.0
+systems / network admin,4.A.2.b.1.b,Diagnose system or equipment problems.,1,SKf3e7cf5a7c,troubleshooting,all_roles,1.0
+systems / network admin,4.A.2.b.1.i,Implement procedures or processes.,1,SK26ef793445,process improvement,all_roles,1.0
+systems / network admin,4.A.2.b.2.b,Design computer or information systems or applications.,1,SKabb19b4808,system design,all_roles,0.35
+systems / network admin,4.A.2.b.2.f,Design databases.,1,SKdd8c454e7b,performance tuning,all_roles,0.8
+systems / network admin,4.A.2.b.2.p,Develop contingency or emergency response plans.,1,SKeccd05d345,disaster recovery,all_roles,0.95
+systems / network admin,4.A.2.b.2.p,Develop contingency or emergency response plans.,2,SKb11bcd32a7,disaster recovery planning,all_roles,0.95
+systems / network admin,4.A.3.a.2.aq,Install plumbing or piping equipment or systems.,1,SK2c829da302,infrastructure as code,all_roles,0.25
+systems / network admin,4.A.3.b.1.b,Implement security measures for computer or information systems.,1,SKeccd05d345,disaster recovery,role,1.0
+systems / network admin,4.A.3.b.1.b,Implement security measures for computer or information systems.,2,SK829e977414,backup,role,1.0
+systems / network admin,4.A.3.b.1.b,Implement security measures for computer or information systems.,3,SK09bc663a02,system backups,role,0.8
+systems / network admin,4.A.3.b.1.c,"Set up computer systems, networks, or other information systems.",1,SKe037d2f03d,network design,all_roles,1.0
+systems / network admin,4.A.3.b.1.c,"Set up computer systems, networks, or other information systems.",2,SK3fe17355b4,VPN,all_roles,0.95
+systems / network admin,4.A.3.b.1.c,"Set up computer systems, networks, or other information systems.",3,SK3ed79aa6d5,LAN,all_roles,0.9
+systems / network admin,4.A.3.b.1.c,"Set up computer systems, networks, or other information systems.",4,SK273798b0e5,VMware,all_roles,0.7
+systems / network admin,4.A.3.b.1.c,"Set up computer systems, networks, or other information systems.",5,SK622054d395,WAN,all_roles,0.9
+systems / network admin,4.A.3.b.1.d,Resolve computer problems.,1,SKf3e7cf5a7c,troubleshooting,all_roles,1.0
+systems / network admin,4.A.3.b.1.f,Process digital or online data.,1,SKda78a0e15e,Access,all_roles,0.55
+systems / network admin,4.A.3.b.2.f,Develop operational or technical procedures or standards.,1,SK9f23195940,access controls,all_roles,0.45
+systems / network admin,4.A.3.b.2.f,Develop operational or technical procedures or standards.,2,SKa763761f6b,intrusion detection systems,all_roles,0.1
+systems / network admin,4.A.3.b.5.c,"Maintain electronic, computer, or other technical equipment.",1,SKce997b8ec4,switches,all_roles,0.55
+systems / network admin,4.A.3.b.5.c,"Maintain electronic, computer, or other technical equipment.",2,SK644e3a05b4,routers,all_roles,0.45
+systems / network admin,4.A.3.b.5.c,"Maintain electronic, computer, or other technical equipment.",3,SK77d8690d4d,network monitoring,all_roles,0.35
+systems / network admin,4.A.3.b.6.i,"Document technical designs, procedures, or activities.",1,SK2a917633e6,network documentation,role,1.0
+systems / network admin,4.A.3.b.6.i,"Document technical designs, procedures, or activities.",2,SK401cbbe4ce,network architecture,role,0.7
+systems / network admin,4.A.3.b.6.i,"Document technical designs, procedures, or activities.",3,SKbd40c1acbb,technical documentation,role,1.0
+systems / network admin,4.A.3.b.6.i,"Document technical designs, procedures, or activities.",4,SKba2a1650a7,documentation,all_roles,1.0
+systems / network admin,4.A.3.b.6.l,Prepare informational or instructional materials.,1,SKba2a1650a7,documentation,all_roles,0.95
+systems / network admin,4.A.3.b.6.l,Prepare informational or instructional materials.,2,SK0a2b9827e5,training,all_roles,0.7
+systems / network admin,4.A.4.a.2.h,Communicate with others about specifications or project details.,1,SKbe666c746e,requirements gathering,all_roles,1.0
+systems / network admin,4.A.4.a.8.c,Respond to customer problems or inquiries.,1,SK9219698c65,customer service,all_roles,0.4
+systems / network admin,4.A.4.b.1.f,Assign work to others.,1,SKf14093117a,prioritization,all_roles,0.65
+systems / network admin,4.A.4.b.3.d,Train others on operational or work procedures.,1,SK0a2b9827e5,training,role,1.0
+systems / network admin,4.A.4.b.3.d,Train others on operational or work procedures.,2,SK4dc2ef799b,mentoring,all_roles,1.0
+systems / network admin,4.A.4.b.3.d,Train others on operational or work procedures.,3,SK29ab05fe1d,coaching,all_roles,0.85
+systems / network admin,4.A.4.b.3.e,Train others to use equipment or products.,1,SK0a2b9827e5,training,role,1.0
+systems / network admin,4.A.4.b.4.a,Supervise personnel activities.,1,SK4dc2ef799b,mentoring,all_roles,1.0
+systems / network admin,4.A.4.b.5.a,Coach others.,1,SK29ab05fe1d,coaching,all_roles,1.0
+systems / network admin,4.A.4.b.6.e,Advise others on business or operational matters.,1,SK26ef793445,process improvement,all_roles,0.75
+systems / network admin,4.A.4.b.6.g,Advise others on educational or vocational matters.,1,SK4dc2ef799b,mentoring,role,1.0
+systems / network admin,4.A.4.b.6.g,Advise others on educational or vocational matters.,2,SK93e77db619,mentorship,all_roles,1.0
+systems / network admin,4.A.4.b.6.g,Advise others on educational or vocational matters.,3,SK29ab05fe1d,coaching,all_roles,0.85

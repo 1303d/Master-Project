@@ -1,0 +1,40 @@
+{
+ "label": "TUNING - not a test score",
+ "rule": "Haiku 5.5 if its strict F1 >= Sonnet's - 0.03 AND its run-to-run strict F1 >= Sonnet's - 0.02; else Sonnet 5.5. Strict F1 = mean of rep 1 and rep 2 vs gold; run-to-run = rep 2 scored against rep 1.",
+ "models": {
+  "sonnet": {
+   "f1": 0.90375,
+   "f1_rep1": 0.9041,
+   "f1_rep2": 0.9034,
+   "agree": 0.965
+  },
+  "haiku": {
+   "f1": 0.8326,
+   "f1_rep1": 0.7865,
+   "f1_rep2": 0.8787,
+   "agree": 0.8116
+  }
+ },
+ "haiku_f1_within_0.03": false,
+ "haiku_agreement_ge_sonnet_minus_0.02": false,
+ "choice": "claude-sonnet-5-5",
+ "cost": {
+  "sonnet": {
+   "usd_round2_incl_retries": 0.188163,
+   "posting_runs": 26,
+   "usd_per_posting": 0.007237,
+   "projected_2000_usd": 16.47
+  },
+  "haiku": {
+   "usd_round2_incl_retries": 0.024364,
+   "posting_runs": 26,
+   "usd_per_posting": 0.000937,
+   "projected_2000_usd": 2.13
+  }
+ },
+ "length_ratio_2000_vs_E01_E13": 1.1382,
+ "mean_chars": {
+  "batch3s_2000": 3358.2,
+  "E01_E13": 2950.5
+ }
+}

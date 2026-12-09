@@ -1,0 +1,39 @@
+{
+  "vectors_sha256": "444279f0985f01b28ac1aca2fae08c9fb6838fc6c23207ef072d0ca03c094361",
+  "settings": {
+    "umap": {
+      "n_components": 10,
+      "n_neighbors": 15,
+      "min_dist": 0.0,
+      "metric": "cosine",
+      "random_state": 42
+    },
+    "hdbscan": {
+      "min_cluster_size": 10,
+      "min_samples": 1
+    }
+  },
+  "versions": {
+    "python": "3.11.9",
+    "umap": "0.5.12",
+    "sklearn": "1.9.1",
+    "numpy": "2.2.6",
+    "numba": "0.68.0"
+  },
+  "fresh_umap_equals_cached_umap": true,
+  "fresh_umap_max_abs_diff": 0.0,
+  "fresh_topics": 343,
+  "fresh_noise": 2612,
+  "fresh_labels_identical_to_saved": true,
+  "fresh_ari_vs_saved": 1.0,
+  "cached_umap_topics": 343,
+  "cached_umap_noise": 2612,
+  "cached_umap_labels_identical_to_saved": true,
+  "saved_topics": 343,
+  "saved_noise": 2612,
+  "runtime_s": {
+    "umap": 31.4,
+    "hdbscan": 0.9,
+    "total": 32.2
+  }
+}

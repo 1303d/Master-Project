@@ -1,0 +1,8 @@
+{
+ "split": "test",
+ "rule": "R0",
+ "purpose": "reporting only: compare with the frozen rule; no rule change",
+ "pairs": 100,
+ "top1_same_share": 0.43,
+ "top3_hit": 0.7
+}

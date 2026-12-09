@@ -1,0 +1,192 @@
+{
+ "label": "full run v3.1 (frozen config); not a gold score",
+ "cost_usd": {
+  "task_extraction_v3_1_full2000_rep1": 15.466071,
+  "task_extraction_v3_1_full2000_rep1_retry": 0.553298,
+  "task_extraction_v3_1_full2000_rep2": 0.848024,
+  "task_extraction_v3_1_full2000_rep2_retry": 0.042996,
+  "job_total": 16.910389,
+  "key2_total": 17.301258
+ },
+ "postings_open": 1988,
+ "held_out_E14_E25": 12,
+ "held_out_answered_first_attempt": 12,
+ "status_open": {
+  "complete": 1886,
+  "needs_review": 101,
+  "retried_ok": 1
+ },
+ "no_answer_open": 0,
+ "retries_open": {
+  "sent": 102,
+  "outcomes": {
+   "needs_review": 101,
+   "retried_ok": 1
+  },
+  "first_reasons": {
+   "too_few_tasks": 102
+  }
+ },
+ "row_statuses": {
+  "accepted": 13676,
+  "review": 11061,
+  "rejected_duplicate": 16,
+  "rejected_evidence_not_found": 3
+ },
+ "tasks_kept_per_posting_by_sector": {
+  "AI/Data": {
+   "postings": 664,
+   "tasks": 8092,
+   "mean": 12.19,
+   "median": 11.0
+  },
+  "IT": {
+   "postings": 663,
+   "tasks": 9569,
+   "mean": 14.43,
+   "median": 14.0
+  },
+  "Legal": {
+   "postings": 661,
+   "tasks": 7076,
+   "mean": 10.7,
+   "median": 10.0
+  },
+  "ALL": {
+   "postings": 1988,
+   "tasks": 24737,
+   "mean": 12.44,
+   "median": 11.0
+  }
+ },
+ "gate_flags_by_type (all rows used)": {
+  "coordinated_objects": 5782,
+  "long_task_text": 1500,
+  "coordinated_verbs": 1420,
+  "r3_two_main_verbs": 1420,
+  "r13_responsibility_disagrees": 1062,
+  "coordinated_activities": 817,
+  "requirement_section": 691,
+  "qualification_evidence": 638,
+  "responsibility_ambiguous": 567,
+  "activity_in_clause": 538,
+  "responsibility_mismatch": 491,
+  "verb_not_in_evidence": 357,
+  "assist_wording_dropped": 259,
+  "ambiguous_location": 175,
+  "weak_support": 173,
+  "lead_not_in_evidence": 57,
+  "low_support": 42,
+  "evidence_not_exact": 11,
+  "r11_evidence_not_exact": 11,
+  "reads_like_qualification": 3,
+  "fuzzy_location": 1
+ },
+ "stability": {
+  "postings": 100,
+  "seed": 20261204,
+  "strict": {
+   "precision": 0.9537,
+   "recall": 0.9635,
+   "f1": 0.9586
+  },
+  "lenient": {
+   "precision": 0.9667,
+   "recall": 0.9766,
+   "f1": 0.9717
+  },
+  "ci95": {
+   "strict_precision": [
+    0.9351,
+    0.9701
+   ],
+   "strict_recall": [
+    0.9483,
+    0.9768
+   ],
+   "strict_f1": [
+    0.9449,
+    0.9711
+   ],
+   "lenient_precision": [
+    0.9497,
+    0.982
+   ],
+   "lenient_recall": [
+    0.9627,
+    0.988
+   ],
+   "lenient_f1": [
+    0.9602,
+    0.9821
+   ]
+  },
+  "flagged_incomplete_share": {
+   "rep1": 0.04,
+   "rep2": 0.04
+  },
+  "retry_outcomes": {
+   "rep1": {
+    "needs_review": 4
+   },
+   "rep2": {
+    "needs_review": 3,
+    "retried_ok": 1
+   }
+  },
+  "tasks_kept_per_posting_by_sector": {
+   "rep1": {
+    "AI/Data": {
+     "postings": 31,
+     "tasks": 396,
+     "mean": 12.77,
+     "median": 13.0
+    },
+    "IT": {
+     "postings": 35,
+     "tasks": 592,
+     "mean": 16.91,
+     "median": 17.0
+    },
+    "Legal": {
+     "postings": 34,
+     "tasks": 381,
+     "mean": 11.21,
+     "median": 11.5
+    },
+    "ALL": {
+     "postings": 100,
+     "tasks": 1369,
+     "mean": 13.69,
+     "median": 13.0
+    }
+   },
+   "rep2": {
+    "AI/Data": {
+     "postings": 31,
+     "tasks": 394,
+     "mean": 12.71,
+     "median": 13.0
+    },
+    "IT": {
+     "postings": 35,
+     "tasks": 607,
+     "mean": 17.34,
+     "median": 16.0
+    },
+    "Legal": {
+     "postings": 34,
+     "tasks": 382,
+     "mean": 11.24,
+     "median": 10.5
+    },
+    "ALL": {
+     "postings": 100,
+     "tasks": 1383,
+     "mean": 13.83,
+     "median": 13.0
+    }
+   }
+  }
+ }
+}

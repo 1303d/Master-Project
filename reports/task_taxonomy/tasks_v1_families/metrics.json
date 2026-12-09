@@ -1,0 +1,357 @@
+{
+ "unique_tasks": 16777,
+ "open_postings": 1988,
+ "variants": [
+  {
+   "variant": "mcs5",
+   "min_cluster_size": 5,
+   "families": 993,
+   "noise_tasks": 5093,
+   "noise_share": 0.3036,
+   "jaccard_median": 0.3708,
+   "band_stable": 0.0463,
+   "band_pattern": 0.1098,
+   "band_weak": 0.1208,
+   "band_dissolved": 0.7231,
+   "median_role_families": 6.0,
+   "role_families": {
+    "IT management / DBA": 16,
+    "ML / AI engineer": 5,
+    "attorney / counsel": 5,
+    "cloud / devops / SRE": 6,
+    "compliance": 11,
+    "contracts": 50,
+    "data analyst": 3,
+    "data engineer": 2,
+    "data scientist": 2,
+    "paralegal / legal assistant": 11,
+    "security": 5,
+    "support / help desk": 12,
+    "systems / network admin": 7
+   }
+  },
+  {
+   "variant": "mcs10",
+   "min_cluster_size": 10,
+   "families": 422,
+   "noise_tasks": 5358,
+   "noise_share": 0.3194,
+   "jaccard_median": 0.3903,
+   "band_stable": 0.0664,
+   "band_pattern": 0.1209,
+   "band_weak": 0.1256,
+   "band_dissolved": 0.6872,
+   "median_role_families": 12.0,
+   "role_families": {
+    "IT management / DBA": 19,
+    "ML / AI engineer": 9,
+    "attorney / counsel": 8,
+    "cloud / devops / SRE": 12,
+    "compliance": 14,
+    "contracts": 33,
+    "data analyst": 10,
+    "data engineer": 8,
+    "data scientist": 7,
+    "paralegal / legal assistant": 16,
+    "security": 12,
+    "support / help desk": 15,
+    "systems / network admin": 13
+   }
+  }
+ ],
+ "selection_rule": "higher median family Jaccard among variants whose median role group (13 role groups, all open postings) has >= 10 families each found in >= 10% of the group's postings",
+ "chosen": "mcs10",
+ "onet_rerun_matches_saved_top1_iwa": 1.0,
+ "family_onet": {
+  "families": 422,
+  "vote_share_quantiles_0_10_25_50_75_90_100": [
+   0.12,
+   0.2059,
+   0.3016,
+   0.4147,
+   0.5682,
+   0.7197,
+   1.0
+  ],
+  "families_vote_share_ge_0_5": 158,
+  "distinct_family_iwas": 94,
+  "distinct_family_gwas": 33,
+  "gwa_share_families": {
+   "4.A.3.b.6 Documenting/Recording Information": 0.1398,
+   "4.A.3.b.2 Drafting, Laying Out, and Specifying Technical Devices, Parts, and Equipment": 0.1019,
+   "4.A.2.b.2 Thinking Creatively": 0.1019,
+   "4.A.2.a.4 Analyzing Data or Information": 0.0924,
+   "4.A.3.b.1 Working with Computers": 0.0829,
+   "4.A.4.a.2 Communicating with Supervisors, Peers, or Subordinates": 0.0711,
+   "4.A.4.b.6 Providing Consultation and Advice to Others": 0.064,
+   "4.A.4.b.4 Guiding, Directing, and Motivating Subordinates": 0.0521,
+   "4.A.1.a.1 Getting Information": 0.045,
+   "4.A.2.b.4 Developing Objectives and Strategies": 0.0379
+  },
+  "swap_same_iwa_share": {
+   "minilm_only": 0.7559,
+   "bge_only": 0.6801
+  },
+  "swap_same_iwa_lower": 0.6801,
+  "task_level_same_iwa_this_rerun": {
+   "minilm_only": 0.7514,
+   "bge_only": 0.6254
+  },
+  "task_level_reference": 0.6326
+ },
+ "families": {
+  "variant": "mcs10",
+  "families": 422,
+  "singletons": 5358,
+  "tasks_in_families": 11419,
+  "mentions_in_families": 15732,
+  "mention_share_in_families": 0.7043,
+  "size_quantiles_0_25_50_75_100": [
+   10,
+   13,
+   18,
+   29,
+   287
+  ],
+  "bands": {
+   "dissolved": 290,
+   "weak": 53,
+   "pattern": 51,
+   "stable": 28
+  }
+ },
+ "cutoff": {
+  "candidates": [
+   {
+    "cutoff": 0.1,
+    "median_families": 12.0,
+    "median_borderline_share": 0.375,
+    "families_per_role": {
+     "IT management / DBA": 19,
+     "ML / AI engineer": 9,
+     "attorney / counsel": 8,
+     "cloud / devops / SRE": 12,
+     "compliance": 14,
+     "data analyst": 10,
+     "data engineer": 8,
+     "data scientist": 7,
+     "paralegal / legal assistant": 16,
+     "security": 12,
+     "support / help desk": 15,
+     "systems / network admin": 13
+    },
+    "borderline_per_role": {
+     "IT management / DBA": 12,
+     "ML / AI engineer": 3,
+     "attorney / counsel": 2,
+     "cloud / devops / SRE": 8,
+     "compliance": 6,
+     "data analyst": 3,
+     "data engineer": 4,
+     "data scientist": 4,
+     "paralegal / legal assistant": 4,
+     "security": 5,
+     "support / help desk": 4,
+     "systems / network admin": 3
+    }
+   },
+   {
+    "cutoff": 0.15,
+    "median_families": 6.0,
+    "median_borderline_share": 0.45,
+    "families_per_role": {
+     "IT management / DBA": 7,
+     "ML / AI engineer": 6,
+     "attorney / counsel": 3,
+     "cloud / devops / SRE": 3,
+     "compliance": 8,
+     "data analyst": 5,
+     "data engineer": 3,
+     "data scientist": 2,
+     "paralegal / legal assistant": 6,
+     "security": 6,
+     "support / help desk": 10,
+     "systems / network admin": 8
+    },
+    "borderline_per_role": {
+     "IT management / DBA": 2,
+     "ML / AI engineer": 5,
+     "attorney / counsel": 2,
+     "cloud / devops / SRE": 1,
+     "compliance": 5,
+     "data analyst": 1,
+     "data engineer": 2,
+     "data scientist": 1,
+     "paralegal / legal assistant": 1,
+     "security": 2,
+     "support / help desk": 4,
+     "systems / network admin": 4
+    }
+   },
+   {
+    "cutoff": 0.25,
+    "median_families": 1.0,
+    "median_borderline_share": 0.625,
+    "families_per_role": {
+     "IT management / DBA": 4,
+     "ML / AI engineer": 0,
+     "attorney / counsel": 0,
+     "cloud / devops / SRE": 1,
+     "compliance": 2,
+     "data analyst": 2,
+     "data engineer": 1,
+     "data scientist": 0,
+     "paralegal / legal assistant": 0,
+     "security": 1,
+     "support / help desk": 3,
+     "systems / network admin": 2
+    },
+    "borderline_per_role": {
+     "IT management / DBA": 3,
+     "ML / AI engineer": 0,
+     "attorney / counsel": 0,
+     "cloud / devops / SRE": 1,
+     "compliance": 1,
+     "data analyst": 2,
+     "data engineer": 1,
+     "data scientist": 0,
+     "paralegal / legal assistant": 0,
+     "security": 0,
+     "support / help desk": 1,
+     "systems / network admin": 0
+    }
+   }
+  ],
+  "chosen": 0.1,
+  "status": "provisional, pending the user's confirmation",
+  "role_groups_counted": "role groups with >= 30 open postings",
+  "borderline": "also_common AND the line flips in > 10% of 1,000 resamples; share = borderline / families above the cut-off, per role group"
+ },
+ "fallback": {
+  "cells": 72,
+  "cells_own_stats": 28,
+  "postings_in_fallback_cells": 342,
+  "role_groups_below_30": [
+   "contracts"
+  ],
+  "skills_before": {
+   "also_common": 250,
+   "also_common_unstable": 117
+  },
+  "skills_after_distinct_blocks": {
+   "rows_with_line": 31404,
+   "also_common": 347,
+   "also_common_unstable": 147,
+   "below_line_unstable": 200
+  },
+  "families_after_distinct_blocks": {
+   "rows_with_line": 5204,
+   "also_common": 516,
+   "also_common_unstable": 307,
+   "below_line_unstable": 652
+  },
+  "count_rule": "distinct (level, role group, seniority or 'all', item): a role block reused by several small cells counts once"
+ },
+ "family_skill": {
+  "pairs": 38169,
+  "pairs_families_only": 23208,
+  "support_ge_5": 467,
+  "shown": 306,
+  "shown_families_only": 296,
+  "families_with_shown_skill": 139,
+  "families_with_shown_skill_share": 0.3294,
+  "task_level_reference": {
+   "pairs_shown": 118,
+   "unique_tasks_with_shown_link": 84
+  }
+ },
+ "gwa_check": {
+  "checks": {
+   "drafting": {
+    "gwa_id": "4.A.3.b.2",
+    "unique_tasks": 1385,
+    "share_of_unique_tasks": 0.0826,
+    "top10_dwas": {
+     "4.A.3.b.2.f.9 Develop computer or information security policies or procedures.": 310,
+     "4.A.3.b.2.f.1 Develop procedures for data management.": 271,
+     "4.A.3.b.2.f.8 Develop guidelines for system implementation.": 167,
+     "4.A.3.b.2.f.4 Develop business or financial information systems.": 101,
+     "4.A.3.b.2.f.15 Develop testing routines or procedures.": 93,
+     "4.A.3.b.2.f.3 Develop information communication procedures.": 93,
+     "4.A.3.b.2.f.6 Develop financial analysis methods.": 69,
+     "4.A.3.b.2.f.10 Develop data analysis or data management procedures.": 41,
+     "4.A.3.b.2.a.4 Develop technical specifications for systems or equipment.": 40,
+     "4.A.3.b.2.a.7 Develop performance metrics or standards related to information technology.": 36
+    },
+    "sector_split_mentions": {
+     "AI/Data": 0.547,
+     "IT": 0.4261,
+     "Legal": 0.0269
+    },
+    "median_score": 0.6414
+   },
+   "creative": {
+    "gwa_id": "4.A.2.b.2",
+    "unique_tasks": 1273,
+    "share_of_unique_tasks": 0.0759,
+    "top10_dwas": {
+     "4.A.2.b.2.f.4 Create databases to store electronic data.": 405,
+     "4.A.2.b.2.b.10 Design software applications.": 236,
+     "4.A.2.b.2.b.7 Modify software programs to improve performance.": 96,
+     "4.A.2.b.2.b.5 Design integrated computer systems.": 62,
+     "4.A.2.b.2.f.1 Develop database parameters or specifications.": 55,
+     "4.A.2.b.2.o.14 Prepare graphics or other visual representations of information.": 49,
+     "4.A.2.b.2.f.2 Develop technical or scientific databases.": 41,
+     "4.A.2.b.2.b.8 Design websites or web applications.": 23,
+     "4.A.2.b.2.b.12 Apply information technology to solve business or other applied problems.": 22,
+     "4.A.2.b.2.p.2 Maintain contingency plans for disaster recovery.": 19
+    },
+    "sector_split_mentions": {
+     "AI/Data": 0.5825,
+     "IT": 0.3894,
+     "Legal": 0.0281
+    },
+    "median_score": 0.6356
+   }
+  },
+  "overall_sector_split_mentions": {
+   "IT": 0.3858,
+   "AI/Data": 0.3245,
+   "Legal": 0.2897
+  },
+  "seed": 20261205
+ },
+ "inputs": {
+  "tasks.csv": {
+   "path": "data/processed/tasks_v1/tasks.csv",
+   "sha256": "0eeaec8e7b66fc1fa1b13172cbdde20ecbf6d29afb76519aea8854aa044a034a"
+  },
+  "task_mentions.csv": {
+   "path": "data/processed/tasks_v1/task_mentions.csv",
+   "sha256": "051f79b652ea4c65cd97614b81fb9984251e3b10e86bb0517588d19cb1d1c54f"
+  },
+  "postings.csv": {
+   "path": "data/processed/tasks_v1/postings.csv",
+   "sha256": "8694816151a46f542e98472b23e8167e3c03320a191f4c4fed0d966c92770e4a"
+  },
+  "task_skill_links.csv": {
+   "path": "data/processed/tasks_v1/task_skill_links.csv",
+   "sha256": "ebed1b052fe4660cf11d505d6e89bd4dabb913e05ffb88ccf613ec5f7c1387bc"
+  },
+  "onet_manifest": "data/task_extraction/onet_mapping_v3_manifest.json (verify OK)"
+ },
+ "settings": {
+  "model": {
+   "id": "BAAI/bge-small-en-v1.5",
+   "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"
+  },
+  "umap_dim": 10,
+  "neighbours": 15,
+  "seed": 42,
+  "numba_threads": "1",
+  "min_samples": 1,
+  "subsets": 20,
+  "frac": 0.8,
+  "subset_seed": 0
+ }
+}

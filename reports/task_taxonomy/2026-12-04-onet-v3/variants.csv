@@ -1,0 +1,6 @@
+variant,eligible,iwa_raw,iwa_expected,iwa_corrected,dwa_raw,dwa_expected,dwa_corrected,each_swap_iwa_raw,consistency_v2_sets,score_median,share_top_iwa_differs_from_V7,distinct_iwas,distinct_dwas,chosen
+V1,False,0.3716,0.003012,0.3697,0.3041,0.000479,0.3037,0.3716,0.4257,0.7976,0.5473,69,110,False
+V5,False,0.6554,0.044037,0.6395,0.6351,0.035051,0.6219,0.8311;0.6554,1.0,0.6626,0.3716,50,68,False
+V4,True,0.5135,0.003012,0.512,0.4595,0.000479,0.4592,0.7297;0.5135,0.4189,0.7012,0.3581,70,107,False
+V7,True,0.5541,0.003012,0.5527,0.5135,0.000479,0.5133,0.7365;0.5541,0.8108,0.7375,0.0,65,94,False
+V8,True,0.5946,0.003012,0.5934,0.4932,0.000479,0.493,0.7703;0.5946,0.7297,0.6713,0.5541,52,93,True

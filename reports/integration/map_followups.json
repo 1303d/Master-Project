@@ -1,0 +1,507 @@
+{
+ "note": "reporting only; no rule, threshold or IWA mapping changed",
+ "shown_vs_evaluated": {
+  "combined": {
+   "all_units (bar applies)": {
+    "units": 343,
+    "median": 0.725,
+    "share_ge_0_70": 0.5452
+   },
+   "displayed_only (secondary)": {
+    "units": 66,
+    "median": 0.6846,
+    "share_ge_0_70": 0.4242
+   },
+   "skills_on_page_only (secondary)": {
+    "units": 66,
+    "median": 0.6846,
+    "share_ge_0_70": 0.4242
+   },
+   "in_default_list_top25 (secondary)": {
+    "units": 172,
+    "median": 0.7024,
+    "share_ge_0_70": 0.5174
+   }
+  },
+  "role_level": {
+   "all_units (bar applies)": {
+    "units": 72,
+    "median": 0.7291,
+    "share_ge_0_70": 0.5139
+   },
+   "displayed_only (secondary)": {
+    "units": 21,
+    "median": 0.7083,
+    "share_ge_0_70": 0.5238
+   },
+   "skills_on_page_only (secondary)": {
+    "units": 21,
+    "median": 0.7083,
+    "share_ge_0_70": 0.5238
+   },
+   "in_default_list_top25 (secondary)": {
+    "units": 57,
+    "median": 0.75,
+    "share_ge_0_70": 0.5439
+   }
+  },
+  "cross_role": {
+   "all_units (bar applies)": {
+    "units": 339,
+    "median": 0.7375,
+    "share_ge_0_70": 0.5605
+   },
+   "displayed_only (secondary)": {
+    "units": 66,
+    "median": 0.6902,
+    "share_ge_0_70": 0.4848
+   },
+   "skills_on_page_only (secondary)": {
+    "units": 66,
+    "median": 0.6902,
+    "share_ge_0_70": 0.4848
+   },
+   "in_default_list_top25 (secondary)": {
+    "units": 170,
+    "median": 0.7304,
+    "share_ge_0_70": 0.5471
+   }
+  },
+  "least_stable_10": [
+   {
+    "role_group": "paralegal / legal assistant",
+    "iwa": "Develop organizational policies, systems, or processes.",
+    "mean_jaccard": 0.0,
+    "group_postings": 6,
+    "displayed": false,
+    "skills_on_page": false,
+    "in_default_list": false,
+    "share": 0.029
+   },
+   {
+    "role_group": "ML / AI engineer",
+    "iwa": "Evaluate the quality or accuracy of data.",
+    "mean_jaccard": 0.1,
+    "group_postings": 5,
+    "displayed": false,
+    "skills_on_page": false,
+    "in_default_list": false,
+    "share": 0.05
+   },
+   {
+    "role_group": "compliance",
+    "iwa": "Develop organizational policies, systems, or processes.",
+    "mean_jaccard": 0.2,
+    "group_postings": 36,
+    "displayed": true,
+    "skills_on_page": true,
+    "in_default_list": true,
+    "share": 0.766
+   },
+   {
+    "role_group": "cloud / devops / SRE",
+    "iwa": "Design computer or information systems or applications.",
+    "mean_jaccard": 0.225,
+    "group_postings": 69,
+    "displayed": true,
+    "skills_on_page": true,
+    "in_default_list": true,
+    "share": 0.6
+   },
+   {
+    "role_group": "contracts",
+    "iwa": "Advise others on legal or regulatory matters.",
+    "mean_jaccard": 0.25,
+    "group_postings": 1,
+    "displayed": false,
+    "skills_on_page": false,
+    "in_default_list": false,
+    "share": 0.1111
+   },
+   {
+    "role_group": "support / help desk",
+    "iwa": "Research laws, precedents, or other legal data.",
+    "mean_jaccard": 0.25,
+    "group_postings": 1,
+    "displayed": false,
+    "skills_on_page": false,
+    "in_default_list": false,
+    "share": 0.006
+   },
+   {
+    "role_group": "systems / network admin",
+    "iwa": "Install plumbing or piping equipment or systems.",
+    "mean_jaccard": 0.25,
+    "group_postings": 2,
+    "displayed": false,
+    "skills_on_page": false,
+    "in_default_list": false,
+    "share": 0.011
+   },
+   {
+    "role_group": "paralegal / legal assistant",
+    "iwa": "Mediate disputes.",
+    "mean_jaccard": 0.25,
+    "group_postings": 7,
+    "displayed": false,
+    "skills_on_page": false,
+    "in_default_list": false,
+    "share": 0.0338
+   },
+   {
+    "role_group": "compliance",
+    "iwa": "Respond to customer problems or inquiries.",
+    "mean_jaccard": 0.25,
+    "group_postings": 9,
+    "displayed": false,
+    "skills_on_page": false,
+    "in_default_list": true,
+    "share": 0.1915
+   },
+   {
+    "role_group": "data analyst",
+    "iwa": "Test performance of computer or information systems.",
+    "mean_jaccard": 0.25,
+    "group_postings": 10,
+    "displayed": false,
+    "skills_on_page": false,
+    "in_default_list": false,
+    "share": 0.0439
+   }
+  ],
+  "counts": {
+   "combined_units": 343,
+   "displayed": 66,
+   "skills_on_page": 66,
+   "in_default_list": 172
+  }
+ },
+ "out_of_domain": {
+  "rule": "all O*NET occupations linked to the IWA's DWAs are in SOC majors 29,31,33,35,37,39,45,47,49,51,53,55",
+  "role_iwa_pairs": 39,
+  "distinct_iwas": 18,
+  "task_mentions": 65,
+  "share_of_all_task_mentions": 0.0029,
+  "displayed_pairs": 0,
+  "in_default_list_pairs": 0,
+  "iwas_without_onet_task_links": 0,
+  "per_role_pairs": {
+   "support / help desk": 7,
+   "data analyst": 7,
+   "ML / AI engineer": 6,
+   "data engineer": 6,
+   "cloud / devops / SRE": 3,
+   "data scientist": 3,
+   "systems / network admin": 3,
+   "attorney / counsel": 1,
+   "paralegal / legal assistant": 1,
+   "IT management / DBA": 1,
+   "security": 1
+  },
+  "top": [
+   {
+    "role_group": "cloud / devops / SRE",
+    "iwa": "Install plumbing or piping equipment or systems.",
+    "gwa": "Handling and Moving Objects",
+    "task_mentions": 7,
+    "postings": 7,
+    "displayed": false,
+    "soc_majors": "47,49"
+   },
+   {
+    "role_group": "cloud / devops / SRE",
+    "iwa": "Tend watercraft.",
+    "gwa": "Handling and Moving Objects",
+    "task_mentions": 5,
+    "postings": 5,
+    "displayed": false,
+    "soc_majors": "53"
+   },
+   {
+    "role_group": "attorney / counsel",
+    "iwa": "Take physical measurements of patients or clients.",
+    "gwa": "Estimating the Quantifiable Characteristics of Products, Events, or Information",
+    "task_mentions": 5,
+    "postings": 4,
+    "displayed": false,
+    "soc_majors": "39,49,51"
+   },
+   {
+    "role_group": "support / help desk",
+    "iwa": "Operate medical equipment.",
+    "gwa": "Controlling Machines and Processes",
+    "task_mentions": 4,
+    "postings": 2,
+    "displayed": false,
+    "soc_majors": "29,31"
+   },
+   {
+    "role_group": "ML / AI engineer",
+    "iwa": "Take physical measurements of patients or clients.",
+    "gwa": "Estimating the Quantifiable Characteristics of Products, Events, or Information",
+    "task_mentions": 2,
+    "postings": 2,
+    "displayed": false,
+    "soc_majors": "39,49,51"
+   },
+   {
+    "role_group": "ML / AI engineer",
+    "iwa": "Install plumbing or piping equipment or systems.",
+    "gwa": "Handling and Moving Objects",
+    "task_mentions": 2,
+    "postings": 2,
+    "displayed": false,
+    "soc_majors": "47,49"
+   },
+   {
+    "role_group": "data analyst",
+    "iwa": "Take physical measurements of patients or clients.",
+    "gwa": "Estimating the Quantifiable Characteristics of Products, Events, or Information",
+    "task_mentions": 2,
+    "postings": 2,
+    "displayed": false,
+    "soc_majors": "39,49,51"
+   },
+   {
+    "role_group": "paralegal / legal assistant",
+    "iwa": "Take physical measurements of patients or clients.",
+    "gwa": "Estimating the Quantifiable Characteristics of Products, Events, or Information",
+    "task_mentions": 2,
+    "postings": 2,
+    "displayed": false,
+    "soc_majors": "39,49,51"
+   },
+   {
+    "role_group": "support / help desk",
+    "iwa": "Monitor traffic conditions.",
+    "gwa": "Monitoring Processes, Materials, or Surroundings",
+    "task_mentions": 2,
+    "postings": 2,
+    "displayed": false,
+    "soc_majors": "33,53"
+   },
+   {
+    "role_group": "support / help desk",
+    "iwa": "Direct vehicle traffic.",
+    "gwa": "Handling and Moving Objects",
+    "task_mentions": 2,
+    "postings": 2,
+    "displayed": false,
+    "soc_majors": "33,47,53"
+   },
+   {
+    "role_group": "systems / network admin",
+    "iwa": "Install plumbing or piping equipment or systems.",
+    "gwa": "Handling and Moving Objects",
+    "task_mentions": 2,
+    "postings": 2,
+    "displayed": false,
+    "soc_majors": "47,49"
+   },
+   {
+    "role_group": "ML / AI engineer",
+    "iwa": "Train animals.",
+    "gwa": "Handling and Moving Objects",
+    "task_mentions": 2,
+    "postings": 1,
+    "displayed": false,
+    "soc_majors": "39"
+   },
+   {
+    "role_group": "data engineer",
+    "iwa": "Apply materials to fill gaps or imperfections.",
+    "gwa": "Handling and Moving Objects",
+    "task_mentions": 2,
+    "postings": 1,
+    "displayed": false,
+    "soc_majors": "47,49,51"
+   },
+   {
+    "role_group": "IT management / DBA",
+    "iwa": "Shape materials to create products.",
+    "gwa": "Handling and Moving Objects",
+    "task_mentions": 1,
+    "postings": 1,
+    "displayed": false,
+    "soc_majors": "51"
+   },
+   {
+    "role_group": "ML / AI engineer",
+    "iwa": "Tend watercraft.",
+    "gwa": "Handling and Moving Objects",
+    "task_mentions": 1,
+    "postings": 1,
+    "displayed": false,
+    "soc_majors": "53"
+   }
+  ]
+ },
+ "demo_roles": [
+  {
+   "role_group": "systems / network admin",
+   "role_id": "systems-network-admin",
+   "postings": 181,
+   "displayed_groups_with_skills": 6,
+   "displayed_only_median_jaccard": 0.8232,
+   "all_units_median_jaccard": 0.825,
+   "out_of_domain_displayed": 0,
+   "title_check_misses": [],
+   "rank_postings": 5,
+   "rank_stability": 1
+  },
+  {
+   "role_group": "paralegal / legal assistant",
+   "role_id": "paralegal-legal-assistant",
+   "postings": 207,
+   "displayed_groups_with_skills": 7,
+   "displayed_only_median_jaccard": 0.7762,
+   "all_units_median_jaccard": 0.7014,
+   "out_of_domain_displayed": 0,
+   "title_check_misses": [],
+   "rank_postings": 4,
+   "rank_stability": 2
+  },
+  {
+   "role_group": "data scientist",
+   "role_id": "data-scientist",
+   "postings": 127,
+   "displayed_groups_with_skills": 3,
+   "displayed_only_median_jaccard": 0.7262,
+   "all_units_median_jaccard": 0.725,
+   "out_of_domain_displayed": 0,
+   "title_check_misses": [],
+   "rank_postings": 8,
+   "rank_stability": 3
+  },
+  {
+   "role_group": "IT management / DBA",
+   "role_id": "it-management-dba",
+   "postings": 50,
+   "displayed_groups_with_skills": 5,
+   "displayed_only_median_jaccard": 0.6875,
+   "all_units_median_jaccard": 0.6875,
+   "out_of_domain_displayed": 0,
+   "title_check_misses": [
+    "Director of IT"
+   ],
+   "rank_postings": 11,
+   "rank_stability": 4
+  },
+  {
+   "role_group": "support / help desk",
+   "role_id": "support-help-desk",
+   "postings": 167,
+   "displayed_groups_with_skills": 4,
+   "displayed_only_median_jaccard": 0.6791,
+   "all_units_median_jaccard": 0.8458,
+   "out_of_domain_displayed": 0,
+   "title_check_misses": [],
+   "rank_postings": 6,
+   "rank_stability": 5
+  },
+  {
+   "role_group": "ML / AI engineer",
+   "role_id": "ml-ai-engineer",
+   "postings": 100,
+   "displayed_groups_with_skills": 5,
+   "displayed_only_median_jaccard": 0.6774,
+   "all_units_median_jaccard": 0.8125,
+   "out_of_domain_displayed": 0,
+   "title_check_misses": [
+    "MLOps Engineer"
+   ],
+   "rank_postings": 10,
+   "rank_stability": 6
+  },
+  {
+   "role_group": "data engineer",
+   "role_id": "data-engineer",
+   "postings": 209,
+   "displayed_groups_with_skills": 5,
+   "displayed_only_median_jaccard": 0.675,
+   "all_units_median_jaccard": 0.7375,
+   "out_of_domain_displayed": 0,
+   "title_check_misses": [],
+   "rank_postings": 3,
+   "rank_stability": 7
+  },
+  {
+   "role_group": "data analyst",
+   "role_id": "data-analyst",
+   "postings": 228,
+   "displayed_groups_with_skills": 8,
+   "displayed_only_median_jaccard": 0.6734,
+   "all_units_median_jaccard": 0.75,
+   "out_of_domain_displayed": 0,
+   "title_check_misses": [],
+   "rank_postings": 2,
+   "rank_stability": 8
+  },
+  {
+   "role_group": "attorney / counsel",
+   "role_id": "attorney-counsel",
+   "postings": 398,
+   "displayed_groups_with_skills": 6,
+   "displayed_only_median_jaccard": 0.6491,
+   "all_units_median_jaccard": 0.6941,
+   "out_of_domain_displayed": 0,
+   "title_check_misses": [],
+   "rank_postings": 1,
+   "rank_stability": 9
+  },
+  {
+   "role_group": "cloud / devops / SRE",
+   "role_id": "cloud-devops-sre",
+   "postings": 115,
+   "displayed_groups_with_skills": 5,
+   "displayed_only_median_jaccard": 0.6,
+   "all_units_median_jaccard": 0.7875,
+   "out_of_domain_displayed": 0,
+   "title_check_misses": [],
+   "rank_postings": 9,
+   "rank_stability": 10
+  },
+  {
+   "role_group": "contracts",
+   "role_id": "contracts",
+   "postings": 9,
+   "displayed_groups_with_skills": 3,
+   "displayed_only_median_jaccard": 0.6,
+   "all_units_median_jaccard": 0.4917,
+   "out_of_domain_displayed": 0,
+   "title_check_misses": [
+    "Contracts Administrator",
+    "Contract Specialist",
+    "Contract Negotiator"
+   ],
+   "rank_postings": 13,
+   "rank_stability": 10
+  },
+  {
+   "role_group": "security",
+   "role_id": "security",
+   "postings": 150,
+   "displayed_groups_with_skills": 5,
+   "displayed_only_median_jaccard": 0.425,
+   "all_units_median_jaccard": 0.6562,
+   "out_of_domain_displayed": 0,
+   "title_check_misses": [
+    "SOC Analyst"
+   ],
+   "rank_postings": 7,
+   "rank_stability": 12
+  },
+  {
+   "role_group": "compliance",
+   "role_id": "compliance",
+   "postings": 47,
+   "displayed_groups_with_skills": 4,
+   "displayed_only_median_jaccard": 0.35,
+   "all_units_median_jaccard": 0.6916,
+   "out_of_domain_displayed": 0,
+   "title_check_misses": [],
+   "rank_postings": 12,
+   "rank_stability": 13
+  }
+ ]
+}

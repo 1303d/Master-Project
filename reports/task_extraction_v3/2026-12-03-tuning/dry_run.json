@@ -1,0 +1,175 @@
+{
+ "method": "offline, no API call; input tokens = (prompt + posting chars) / 3.5; output LOW = the v2 eval25 output tokens of the same posting (key1 ledger), HIGH = 2x LOW (v3 adds unsure / notes / rules_applied per task), WORST = MAX_TOKENS; batch 50%; prices spend_tracker.PRICES",
+ "prices": {
+  "inp": 2.0,
+  "w5m": 2.5,
+  "w1h": 4.0,
+  "read": 0.1,
+  "out": 10.0
+ },
+ "batch_discount": 0.5,
+ "system_prompt_tokens_est": 1848,
+ "per_posting": [
+  {
+   "sheet": "E01",
+   "posting_id": "li_3889761039",
+   "input_tokens_est": 3232,
+   "output_low": 2169,
+   "output_high": 4338,
+   "usd_low": 0.01408,
+   "usd_high": 0.02492,
+   "usd_high_system_cached": 0.02317,
+   "usd_worst": 0.04404
+  },
+  {
+   "sheet": "E02",
+   "posting_id": "li_3884832569",
+   "input_tokens_est": 2405,
+   "output_low": 260,
+   "output_high": 520,
+   "usd_low": 0.0037,
+   "usd_high": 0.005,
+   "usd_high_system_cached": 0.00325,
+   "usd_worst": 0.04301
+  },
+  {
+   "sheet": "E03",
+   "posting_id": "li_3905855257",
+   "input_tokens_est": 3463,
+   "output_low": 1374,
+   "output_high": 2748,
+   "usd_low": 0.01033,
+   "usd_high": 0.0172,
+   "usd_high_system_cached": 0.01545,
+   "usd_worst": 0.04433
+  },
+  {
+   "sheet": "E04",
+   "posting_id": "li_3905842941",
+   "input_tokens_est": 2329,
+   "output_low": 1142,
+   "output_high": 2284,
+   "usd_low": 0.00804,
+   "usd_high": 0.01375,
+   "usd_high_system_cached": 0.01199,
+   "usd_worst": 0.04291
+  },
+  {
+   "sheet": "E05",
+   "posting_id": "li_3906200102",
+   "input_tokens_est": 2575,
+   "output_low": 659,
+   "output_high": 1318,
+   "usd_low": 0.00587,
+   "usd_high": 0.00917,
+   "usd_high_system_cached": 0.00741,
+   "usd_worst": 0.04322
+  },
+  {
+   "sheet": "E06",
+   "posting_id": "li_3901947061",
+   "input_tokens_est": 2181,
+   "output_low": 695,
+   "output_high": 1390,
+   "usd_low": 0.00566,
+   "usd_high": 0.00913,
+   "usd_high_system_cached": 0.00737,
+   "usd_worst": 0.04273
+  },
+  {
+   "sheet": "E07",
+   "posting_id": "li_3894401392",
+   "input_tokens_est": 2746,
+   "output_low": 844,
+   "output_high": 1688,
+   "usd_low": 0.00697,
+   "usd_high": 0.01119,
+   "usd_high_system_cached": 0.00943,
+   "usd_worst": 0.04343
+  },
+  {
+   "sheet": "E08",
+   "posting_id": "li_3895827947",
+   "input_tokens_est": 2373,
+   "output_low": 536,
+   "output_high": 1072,
+   "usd_low": 0.00505,
+   "usd_high": 0.00773,
+   "usd_high_system_cached": 0.00598,
+   "usd_worst": 0.04297
+  },
+  {
+   "sheet": "E09",
+   "posting_id": "li_3903482570",
+   "input_tokens_est": 2101,
+   "output_low": 11,
+   "output_high": 22,
+   "usd_low": 0.00216,
+   "usd_high": 0.00221,
+   "usd_high_system_cached": 0.00045,
+   "usd_worst": 0.04263
+  },
+  {
+   "sheet": "E10",
+   "posting_id": "li_3905332247",
+   "input_tokens_est": 2798,
+   "output_low": 1147,
+   "output_high": 2294,
+   "usd_low": 0.00853,
+   "usd_high": 0.01427,
+   "usd_high_system_cached": 0.01251,
+   "usd_worst": 0.0435
+  },
+  {
+   "sheet": "E11",
+   "posting_id": "li_3903452778",
+   "input_tokens_est": 2651,
+   "output_low": 820,
+   "output_high": 1640,
+   "usd_low": 0.00675,
+   "usd_high": 0.01085,
+   "usd_high_system_cached": 0.00909,
+   "usd_worst": 0.04331
+  },
+  {
+   "sheet": "E12",
+   "posting_id": "li_3899540393",
+   "input_tokens_est": 2422,
+   "output_low": 445,
+   "output_high": 890,
+   "usd_low": 0.00465,
+   "usd_high": 0.00687,
+   "usd_high_system_cached": 0.00512,
+   "usd_worst": 0.04303
+  },
+  {
+   "sheet": "E13",
+   "posting_id": "li_3891093340",
+   "input_tokens_est": 3711,
+   "output_low": 731,
+   "output_high": 1462,
+   "usd_low": 0.00737,
+   "usd_high": 0.01102,
+   "usd_high_system_cached": 0.00927,
+   "usd_worst": 0.04464
+  }
+ ],
+ "E01_E13_total": {
+  "usd_low": 0.0892,
+  "usd_high": 0.1433,
+  "usd_high_system_cached": 0.1205,
+  "usd_worst": 0.5637
+ },
+ "two_tuning_runs_high": 0.2866,
+ "full_2000": {
+  "postings": 2000,
+  "input_tokens_est": 5615557,
+  "output_tokens_low": 1837120,
+  "output_tokens_high": 3674240,
+  "usd_low": 14.8,
+  "usd_high": 23.99,
+  "usd_high_system_cached": 20.48,
+  "usd_worst": 87.02,
+  "v2_mean_output_tokens": 919
+ }
+}

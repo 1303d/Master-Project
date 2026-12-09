@@ -135,7 +135,7 @@ def main():
     if a.dry_run:
         return
     from env_file import load
-    load()
+    load("SUPABASE_DB_URL")
     import psycopg
     with psycopg.connect(os.environ["SUPABASE_DB_URL"]) as c:
         n = c.execute("select count(*) from information_schema.tables where table_schema = 'public'").fetchone()[0]
@@ -155,4 +155,8 @@ def main():
 
 
 if __name__ == "__main__":
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import egress_guard
+    if not egress_guard.take_flag():
+        raise SystemExit(f"STOP: Supabase v2 load uses Supabase egress. {egress_guard.WHY}")
     main()

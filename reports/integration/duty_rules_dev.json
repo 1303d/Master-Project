@@ -1,0 +1,62 @@
+{
+ "split": "dev",
+ "pairs": 100,
+ "rules": {
+  "R0": {
+   "pairs": 100,
+   "top1_same_share": 0.5,
+   "top3_hit": 0.71
+  },
+  "R1_k10": {
+   "pairs": 100,
+   "top1_same_share": 0.58,
+   "top3_hit": 0.86
+  },
+  "R1_k20": {
+   "pairs": 100,
+   "top1_same_share": 0.58,
+   "top3_hit": 0.83
+  },
+  "R3": {
+   "pairs": 100,
+   "top1_same_share": 0.46,
+   "top3_hit": 0.7
+  },
+  "B_k10": {
+   "pairs": 100,
+   "top1_same_share": 0.57,
+   "top3_hit": 0.83
+  },
+  "B_k20": {
+   "pairs": 100,
+   "top1_same_share": 0.59,
+   "top3_hit": 0.84
+  }
+ },
+ "best": 0.59,
+ "selected": "R1_k10",
+ "protocol": {
+  "metric": "share of pairs whose two sides get the same top-1 IWA group (bar 0.70, unchanged)",
+  "leave_own_task_out": "both sides query an index without the pair's own unique task (group_id), for every rule",
+  "role": "the pair's role group; a neighbour task votes with its role-specific IWA (task_role_iwa), else its primary IWA (same lookup as the current /tasks/match)",
+  "rules": {
+   "R0": "current rule: IWA of the single nearest task (group score = best task similarity)",
+   "R1_k10": "cosine-weighted IWA vote over the 10 nearest tasks (score = sum of similarities)",
+   "R1_k20": "the same over the 20 nearest tasks",
+   "R2": "skipped: per-run IWA assignments are not stored (only the swap agreement in reports/task_taxonomy/tasks_v1/metrics.json, stability_onet)",
+   "R3": "duty embedded directly against the O*NET IWA statements (bge-small, all IWAs in the serving DB)",
+   "B_k10": "0.5 * R1_k10 vote share + 0.5 * R3 share; R3 share = cosine / sum of cosines over the 10 IWAs most similar to the duty (others 0). Fixed 50/50, no weight search",
+   "B_k20": "the same with k = 20"
+  },
+  "simplicity_order": [
+   "R0",
+   "R1_k10",
+   "R1_k20",
+   "R3",
+   "B_k10",
+   "B_k20"
+  ],
+  "selection": "freeze the first rule in simplicity_order whose dev score is >= best dev score - 0.02",
+  "test": "frozen rule run once on test; also top-3 hit (side a's top-1 IWA in side b's top-3) and the needed_for_tasks-only skill Jaccard, both without a bar. Under 0.70 -> stays xfail, no iteration"
+ }
+}

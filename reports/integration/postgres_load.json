@@ -1,0 +1,207 @@
+{
+ "serving_load": {
+  "tables": {
+   "settings": 7,
+   "roles": 13,
+   "role_cells": 72,
+   "role_group_stats": 8402,
+   "group_representatives": 3214,
+   "iwas": 332,
+   "role_group_skill_stats": 160266,
+   "group_skill_stats": 28505,
+   "role_skill_stats": 79584,
+   "skills": 10905,
+   "skill_evidence": 26184,
+   "titles": 1275,
+   "tasks": 16777,
+   "task_role_iwa": 18235,
+   "vectors": 18052
+  },
+  "secured": [
+   "group_representatives",
+   "group_skill_stats",
+   "iwas",
+   "release",
+   "role_cells",
+   "role_group_skill_stats",
+   "role_group_stats",
+   "role_skill_stats",
+   "roles",
+   "settings",
+   "skill_evidence",
+   "skills",
+   "task_role_iwa",
+   "tasks",
+   "titles",
+   "vectors"
+  ],
+  "seconds": 22.7,
+  "at": "2026-12-08T18:07:14"
+ },
+ "verify": {
+  "serving": {
+   "settings": {
+    "sqlite_rows": 7,
+    "supabase_rows": 7,
+    "checksum_match": true,
+    "checksum": "ea77718c7dabb6f0"
+   },
+   "roles": {
+    "sqlite_rows": 13,
+    "supabase_rows": 13,
+    "checksum_match": true,
+    "checksum": "52a166a68e2e0eb3"
+   },
+   "role_cells": {
+    "sqlite_rows": 72,
+    "supabase_rows": 72,
+    "checksum_match": true,
+    "checksum": "9626a97a68bc1c46"
+   },
+   "role_group_stats": {
+    "sqlite_rows": 8402,
+    "supabase_rows": 8402,
+    "checksum_match": true,
+    "checksum": "be4909202aa796bb"
+   },
+   "group_representatives": {
+    "sqlite_rows": 3214,
+    "supabase_rows": 3214,
+    "checksum_match": true,
+    "checksum": "bf168c5741b6a385"
+   },
+   "iwas": {
+    "sqlite_rows": 332,
+    "supabase_rows": 332,
+    "checksum_match": true,
+    "checksum": "08f3deb3a4396a22"
+   },
+   "role_group_skill_stats": {
+    "sqlite_rows": 160266,
+    "supabase_rows": 160266,
+    "checksum_match": true,
+    "checksum": "0203144c0a0a4c75"
+   },
+   "group_skill_stats": {
+    "sqlite_rows": 28505,
+    "supabase_rows": 28505,
+    "checksum_match": true,
+    "checksum": "4d08ce844fb6ffcd"
+   },
+   "role_skill_stats": {
+    "sqlite_rows": 79584,
+    "supabase_rows": 79584,
+    "checksum_match": true,
+    "checksum": "839a72a5e0acb68d"
+   },
+   "skills": {
+    "sqlite_rows": 10905,
+    "supabase_rows": 10905,
+    "checksum_match": true,
+    "checksum": "22b67dee320d070f"
+   },
+   "skill_evidence": {
+    "sqlite_rows": 26184,
+    "supabase_rows": 26184,
+    "checksum_match": true,
+    "checksum": "edb23b18b762f994"
+   },
+   "titles": {
+    "sqlite_rows": 1275,
+    "supabase_rows": 1275,
+    "checksum_match": true,
+    "checksum": "b15f9434f6f97cb7"
+   },
+   "tasks": {
+    "sqlite_rows": 16777,
+    "supabase_rows": 16777,
+    "checksum_match": true,
+    "checksum": "6fc4e1be3d771ded"
+   },
+   "task_role_iwa": {
+    "sqlite_rows": 18235,
+    "supabase_rows": 18235,
+    "checksum_match": true,
+    "checksum": "552cbdedfec71c78"
+   },
+   "vectors": {
+    "sqlite_rows": 18052,
+    "supabase_rows": 18052,
+    "checksum_match": true,
+    "checksum": "7eaae1e22b72e837"
+   }
+  },
+  "serving_all_match": true,
+  "release_sqlite_sha256_matches": true,
+  "taxonomy_version": "v1",
+  "app_state_rows": {
+   "candidate_labels": 0,
+   "consent": 10,
+   "engagement_metrics": 12,
+   "intro_requests": 0,
+   "org_standard_skills": 5,
+   "orgs": 1,
+   "people": 30,
+   "recognition_events": 300,
+   "requisition_items": 46,
+   "requisition_status_log": 5,
+   "requisitions": 3,
+   "schema_migrations": 7,
+   "user_roles": 5,
+   "users": 5
+  },
+  "rls": {
+   "tables": 30,
+   "with_rls": 0,
+   "policies": 0
+  },
+  "app_state_sqlite_rows": {
+   "candidate_labels": 0,
+   "consent": 10,
+   "engagement_metrics": 12,
+   "intro_requests": 0,
+   "org_standard_skills": 5,
+   "orgs": 1,
+   "people": 30,
+   "recognition_events": 300,
+   "requisition_items": 46,
+   "requisition_status_log": 5,
+   "requisitions": 3,
+   "schema_migrations": 7,
+   "user_roles": 5,
+   "users": 5
+  },
+  "app_state_rows_match": true,
+  "app_state_checksums": {
+   "candidate_labels": true,
+   "consent": true,
+   "engagement_metrics": true,
+   "intro_requests": true,
+   "org_standard_skills": true,
+   "orgs": true,
+   "people": true,
+   "recognition_events": true,
+   "requisition_items": true,
+   "requisition_status_log": true,
+   "requisitions": true,
+   "user_roles": true,
+   "users": true
+  }
+ },
+ "app_state_load": {
+  "migrations": [
+   "0001_app_core",
+   "0002_requisitions",
+   "0003_people_sample",
+   "0004_engagement_sample",
+   "0005_company_standard",
+   "0006_v13_statuses_details",
+   "0007_employee_persona"
+  ],
+  "seeded": true,
+  "people": 30,
+  "recognition_events": 300,
+  "requisitions": 3,
+  "company_standard": 5
+ }
+}

@@ -1,0 +1,4 @@
+variant,topics,median_J,mean_J,highly stable,stable,pattern only,don't trust
+all members,343,0.5701,0.5622,16,43,93,191
+core only (core skills as the only points),203,0.9048,0.8585,136,29,29,9
+core topic vs full run cluster,203,0.6049,0.5567,15,30,57,101

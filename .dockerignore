@@ -1,0 +1,28 @@
+# Allowlist: only code, config and the API docs go into an image. Everything else (data, caches, reports,
+# .env files, .git, local working folders) stays out, even when it sits untracked in your folder.
+# Changed from PR #1 (a blocklist) for the demo: see docs/docker_changes_for_priyanka.md.
+*
+!app/
+!src/
+!scripts/
+!config/
+!sql/
+!prompts/
+!tests/
+!old/src/
+!docs/api/
+!requirements.txt
+!pytest.ini
+
+# never, even inside the allowed folders
+**/.env
+**/*.env
+**/__pycache__
+**/*.pyc
+**/desktop.ini
+**/*.sqlite
+**/*.sqlite-*
+
+# the serving release file goes into the image (private registry only): the hosted API starts from it and checks it
+# against the one-row serving.release (app/repository.py), no full load. Local compose mounts the same file over it.
+!data/serving/serving_v1.sqlite

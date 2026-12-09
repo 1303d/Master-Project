@@ -1,0 +1,185 @@
+{
+ "plan": "reports/integration/skill_level_plan.md (committed before this run)",
+ "report_only": true,
+ "levels": {
+  "a": "individual skills (current)",
+  "b": "vendor-family tools layer",
+  "c": "ESCO skill hierarchy, level 3"
+ },
+ "mapping_coverage": {
+  "b": {
+   "skills": 10905,
+   "mapped": 1477,
+   "mapped_share": 0.1354,
+   "units": 115
+  },
+  "c": {
+   "skills": 10905,
+   "mapped": 7252,
+   "mapped_share": 0.665,
+   "units": 322
+  }
+ },
+ "results": {
+  "a": {
+   "median_top5_jaccard_all_groups": 0.725,
+   "units_all": 343,
+   "median_top5_jaccard_displayed": 0.6846,
+   "units_displayed_with_list": 66,
+   "displayed_groups": 100,
+   "displayed_groups_with_link": 66,
+   "median_links_per_displayed_group": 1.0,
+   "paraphrase_skill_jaccard": 0.8509,
+   "paraphrase_pairs": 200,
+   "coverage_drop_vs_a": 0.0,
+   "eligible": true
+  },
+  "b": {
+   "median_top5_jaccard_all_groups": 0.725,
+   "units_all": 342,
+   "median_top5_jaccard_displayed": 0.6846,
+   "units_displayed_with_list": 66,
+   "displayed_groups": 100,
+   "displayed_groups_with_link": 66,
+   "median_links_per_displayed_group": 1.0,
+   "paraphrase_skill_jaccard": 0.8531,
+   "paraphrase_pairs": 200,
+   "coverage_drop_vs_a": 0.0,
+   "eligible": true
+  },
+  "c": {
+   "median_top5_jaccard_all_groups": 0.75,
+   "units_all": 514,
+   "median_top5_jaccard_displayed": 0.7304,
+   "units_displayed_with_list": 52,
+   "displayed_groups": 100,
+   "displayed_groups_with_link": 52,
+   "median_links_per_displayed_group": 1.0,
+   "paraphrase_skill_jaccard": 0.8735,
+   "paraphrase_pairs": 200,
+   "coverage_drop_vs_a": 0.2121,
+   "eligible": false
+  }
+ },
+ "decision_rule": "highest median top-5 Jaccard on displayed groups, provided displayed groups with >= 1 link drop by no more than 10% against (a); tie keeps (a)",
+ "winner": "a",
+ "sanity": {
+  "a_all_groups_vs_map_stability_json": [
+   0.725,
+   0.725
+  ],
+  "a_equal": true
+ },
+ "examples_demo_roles": {
+  "a": [
+   {
+    "role": "systems / network admin",
+    "task_group": "Set up computer systems, networks, or other information systems.",
+    "top5": [
+     "network design",
+     "VPN",
+     "LAN",
+     "VMware",
+     "WAN"
+    ]
+   },
+   {
+    "role": "paralegal / legal assistant",
+    "task_group": "Prepare legal or regulatory documents.",
+    "top5": [
+     "legal research",
+     "legal document drafting",
+     "legal document preparation",
+     "correspondence drafting",
+     "contract drafting"
+    ]
+   },
+   {
+    "role": "data scientist",
+    "task_group": "Analyze data to improve operations.",
+    "top5": [
+     "data analysis",
+     "machine learning",
+     "machine learning models",
+     "predictive modeling",
+     "statistical methods"
+    ]
+   }
+  ],
+  "b": [
+   {
+    "role": "systems / network admin",
+    "task_group": "Set up computer systems, networks, or other information systems.",
+    "top5": [
+     "network design",
+     "VMware (vendor family)",
+     "VPN",
+     "LAN",
+     "WAN"
+    ]
+   },
+   {
+    "role": "paralegal / legal assistant",
+    "task_group": "Prepare legal or regulatory documents.",
+    "top5": [
+     "legal research",
+     "legal document drafting",
+     "legal document preparation",
+     "correspondence drafting",
+     "contract drafting"
+    ]
+   },
+   {
+    "role": "data scientist",
+    "task_group": "Analyze data to improve operations.",
+    "top5": [
+     "data analysis",
+     "machine learning",
+     "machine learning models",
+     "predictive modeling",
+     "statistical methods"
+    ]
+   }
+  ],
+  "c": [
+   {
+    "role": "systems / network admin",
+    "task_group": "Set up computer systems, networks, or other information systems.",
+    "top5": [
+     "protecting ict devices (ESCO group)",
+     "electricity and energy (ESCO group)",
+     "working with computers (ESCO group)",
+     "LAN",
+     "VMware"
+    ]
+   },
+   {
+    "role": "paralegal / legal assistant",
+    "task_group": "Prepare legal or regulatory documents.",
+    "top5": [
+     "technical or academic writing (ESCO group)",
+     "recording legal information (ESCO group)",
+     "preparing documentation for contracts, applications, or permits (ESCO group)",
+     "giving feedback (ESCO group)",
+     "preparing financial documents, records, reports, or budgets (ESCO group)"
+    ]
+   },
+   {
+    "role": "data scientist",
+    "task_group": "Analyze data to improve operations.",
+    "top5": [
+     "statistics (ESCO group)"
+    ]
+   }
+  ]
+ },
+ "seconds": 114,
+ "summary": [
+  "Winner by the pre-set rule: (a) individual skills; the current level stays.",
+  "(b) vendor families changes almost nothing: same stability (0.6846 displayed) and coverage (66 of 100 displayed groups); only 13.5% of skills map, and few of them are in the shown links.",
+  "(c) ESCO level 3 is more stable (displayed 0.7304, all groups 0.75) but loses coverage: 52 vs 66 displayed groups with a link (-21%, limit 10%), so it is not eligible.",
+  "(c) examples also show wrong groups from loose nearest-ESCO links (sysadmin network setup -> 'electricity and energy'), and generic groups replace specific skills (data scientist: only 'statistics').",
+  "Paraphrase skill Jaccard: a 0.851, b 0.853, c 0.874. Level (a) here is 0.851, not the serving check's 0.816: this metric uses the rebuilt full-data links per group without the company-standard precedence, the same way at every level.",
+  "Sanity: level (a) all-groups stability = map_stability.json (0.725); displayed 0.6846 = map_followups (0.68)."
+ ]
+}

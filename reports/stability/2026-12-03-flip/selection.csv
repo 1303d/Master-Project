@@ -1,0 +1,4 @@
+cutoff,median_core,median_borderline_core_share,qualifies
+0.25,8.0,0.2308,True
+0.33,4.0,0.25,False
+0.5,1.0,0.2916,False

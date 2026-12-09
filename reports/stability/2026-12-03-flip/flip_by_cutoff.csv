@@ -1,0 +1,40 @@
+cutoff,role_group,n_postings,core,optional,borderline_core_share
+0.25,IT management / DBA,51,8,76,0.5
+0.33,IT management / DBA,51,4,80,0.25
+0.5,IT management / DBA,51,1,83,1.0
+0.25,ML / AI engineer,101,8,75,0.125
+0.33,ML / AI engineer,101,6,77,0.1667
+0.5,ML / AI engineer,101,3,80,0.3333
+0.25,attorney / counsel,399,3,41,0.3333
+0.33,attorney / counsel,399,0,44,
+0.5,attorney / counsel,399,0,44,
+0.25,cloud / devops / SRE,116,13,88,0.2308
+0.33,cloud / devops / SRE,116,7,94,0.1429
+0.5,cloud / devops / SRE,116,1,100,1.0
+0.25,compliance,50,8,39,0.75
+0.33,compliance,50,2,45,0.5
+0.5,compliance,50,0,47,
+0.25,contracts,10,15,0,0.8
+0.33,contracts,10,9,6,0.7778
+0.5,contracts,10,3,12,0.3333
+0.25,data analyst,228,12,51,0.1667
+0.33,data analyst,228,7,56,0.5714
+0.5,data analyst,228,1,62,0.0
+0.25,data engineer,210,10,79,0.1
+0.33,data engineer,210,6,83,0.3333
+0.5,data engineer,210,3,86,0.3333
+0.25,data scientist,127,7,65,0.1429
+0.33,data scientist,127,6,66,0.0
+0.5,data scientist,127,4,68,0.25
+0.25,paralegal / legal assistant,208,10,34,0.2
+0.33,paralegal / legal assistant,208,4,40,0.25
+0.5,paralegal / legal assistant,208,1,43,0.0
+0.25,security,151,6,65,0.6667
+0.33,security,151,1,70,1.0
+0.5,security,151,0,71,
+0.25,support / help desk,168,7,40,0.1429
+0.33,support / help desk,168,4,43,0.25
+0.5,support / help desk,168,1,46,0.0
+0.25,systems / network admin,181,4,73,0.25
+0.33,systems / network admin,181,1,76,0.0
+0.5,systems / network admin,181,1,76,0.0

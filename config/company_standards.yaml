@@ -1,0 +1,12 @@
+# Company standard skills for the demo org (API v1.1.0). Edit this list, then reset the demo app state
+# (scripts/reset_demo.ps1): scripts/seed_sample_app.py copies it into org_standard_skills. At run time the admin
+# persona can change the org's list with PUT /org/standards (new drafts only).
+# skill_id: from the read side (GET /skills?q=...); name must match that skill's name (the seeder checks it).
+# Communication skills only; each one is mapped to an ESCO skill in the read side (esco_id in GET /org/standards).
+org_id: org-sample
+skills:
+  - {skill_id: SK60c58ad2ef, name: communication}
+  - {skill_id: SKebe0b74928, name: written communication}
+  - {skill_id: SK11a8825d67, name: verbal communication}
+  - {skill_id: SK90072e4474, name: interpersonal communication}
+  - {skill_id: SK5363682657, name: active listening}

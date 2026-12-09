@@ -1,0 +1,116 @@
+task_id,sheet,sector,canonical_key,top1,score,margin,reason
+E01:B8,E01,IT,support|levels of it network and cloud/saas operations,4.A.4.b.6.d.5,0.7492,0.0034,small_margin
+E01:B9,E01,IT,resolv|issues tiers of support have escalated,4.A.4.a.3.c.5,0.7606,0.0001,small_margin
+E01:B10,E01,IT,mentor|team members,4.A.4.b.2.a.5,0.8411,0.0,small_margin
+E01:B12,E01,IT,support|security evolution and compliance auditing,4.A.3.b.2.f.9,0.764,0.0014,small_margin
+E01:B13,E01,IT,develop|programs/procedures,4.A.3.b.2.a.5,0.7955,0.0049,small_margin
+E01:B14,E01,IT,provid|technical expertise in network topology development,4.A.3.b.1.d.1,0.8295,0.0061,small_margin
+E01:B15,E01,IT,keep|abreast of technological changes,4.A.3.b.5.c.2,0.7902,0.0016,small_margin
+E01:B16,E01,IT,recommend|cloud/lan/wan products,4.A.3.b.1.c.4,0.7455,0.0122,small_margin
+E01:B17,E01,IT,perform|formal assessments or audits of cloud and network infrastructure,4.A.1.b.2.h.2,0.775,0.0058,small_margin
+E01:B18,E01,IT,assist|in formal assessments or audits of cloud and network infrastructure,4.A.2.a.4.l.3,0.776,0.0046,small_margin
+E01:B19,E01,IT,perform|cloud/lan/wan-related assignments,4.A.4.b.6.d.5,0.7979,0.0089,small_margin
+E01:B20,E01,IT,attend|classes and trade shows related,4.A.2.b.3.a.4,0.7733,0.0162,small_margin
+E01:B22,E01,IT,implement|network hardware and software,4.A.3.b.1.c.4,0.8392,0.0151,small_margin
+E01:B23,E01,IT,maintain|network hardware and software,4.A.3.b.5.c.1,0.8802,0.0136,small_margin
+E01:B32,E01,IT,act|as internal consultant,4.A.2.a.3.c.3,0.7469,0.004,small_margin
+E01:B33,E01,IT,work|,4.A.1.a.1.t.4,0.7409,0.0,small_margin
+E01:B34,E01,IT,work|,4.A.4.a.2.h.6,0.7527,0.0135,small_margin
+E01:B35,E01,IT,ensur|hardening of systems and devices and patches are applied as necessary,4.A.3.b.5.a.3,0.761,0.0027,small_margin
+E01:B36,E01,IT,liais|,4.A.4.a.2.e.5,0.84,0.0139,small_margin
+E01:B37,E01,IT,monitor|system resource utilization,4.A.1.a.2.j.3,0.8253,0.0045,small_margin
+E01:B39,E01,IT,install|various network devices and services e.g,4.A.3.b.1.c.1,0.8465,0.0,small_margin
+E02:B8,E02,IT,work|,4.A.4.b.4.j.32,0.7606,0.0002,small_margin
+E02:B9,E02,IT,switch|environment from multi-isp environment at three legacy brick and mortar locations,4.A.2.a.4.e.5,0.6743,0.0123,small_margin
+E03:B8,E03,AI/Data,build|technologies and tools,4.A.1.a.1.t.8,0.7698,0.0176,small_margin
+E03:B9,E03,AI/Data,handl|millions of queries daily,4.A.2.b.2.f.2,0.734,0.0112,small_margin
+E03:B10,E03,AI/Data,architect|backend apis,4.A.2.b.2.f.4,0.726,0.0,small_margin
+E03:B11,E03,AI/Data,produc|reusable,4.A.2.b.2.b.8,0.783,0.0,small_margin
+E03:B12,E03,AI/Data,develop|next generation of federated search systems,4.A.2.b.2.f.4,0.7289,0.0,small_margin
+E03:B13,E03,AI/Data,learn|,4.A.4.a.6.a.1,0.7809,0.0,small_margin
+E03:B14,E03,AI/Data,sourc|results from multiple collections securities,4.A.3.b.6.j.1,0.7841,0.0048,small_margin
+E03:B15,E03,AI/Data,improv|way we understand user needs,4.A.2.b.2.b.4,0.7256,0.0051,small_margin
+E03:B16,E03,AI/Data,design|metrics measure various aspects of search experience,4.A.2.a.4.k.4,0.7889,0.0084,small_margin
+E03:B17,E03,AI/Data,implement|metrics measure various aspects of search experience,4.A.2.a.4.k.4,0.8022,0.0093,small_margin
+E03:B20,E03,AI/Data,writ|production quality code,4.A.3.b.2.a.6,0.7981,0.0061,small_margin
+E03:B21,E03,AI/Data,test|production quality code,4.A.4.a.2.h.9,0.7973,0.0042,small_margin
+E03:B23,E03,AI/Data,improv|performance and maintainability of codebase,4.A.2.b.2.b.7,0.84,0.0074,small_margin
+E03:B24,E03,AI/Data,improv|data pipelines,4.A.3.b.6.h.14,0.8138,0.0156,small_margin
+E03:B25,E03,AI/Data,optimiz|indexing time and query latency of search systems,4.A.2.a.4.k.4,0.7588,0.0049,small_margin
+E03:B26,E03,AI/Data,train|search models and architectures,4.A.4.b.3.d.2,0.7294,0.0078,small_margin
+E03:B27,E03,AI/Data,evaluat|search models and architectures,4.A.2.b.2.f.4,0.7721,0.0,small_margin
+E03:B28,E03,AI/Data,represent|bloomberg at conferences and open-source communities,4.A.3.b.6.c.4,0.7169,0.0025,small_margin
+E03:B29,E03,AI/Data,demonstrat|technical leadership,4.A.4.b.3.d.5,0.7761,0.004,small_margin
+E04:B8,E04,AI/Data,design|reports,4.A.2.b.2.s.4,0.8189,0.006,small_margin
+E04:B9,E04,AI/Data,develop|reports,4.A.2.b.2.f.2,0.8385,0.0163,small_margin
+E04:B10,E04,AI/Data,test|reports,4.A.3.b.6.i.6,0.8533,0.0151,small_margin
+E04:B11,E04,AI/Data,generat|reports,4.A.3.b.6.i.6,0.8109,0.0064,small_margin
+E04:B12,E04,AI/Data,review|data,4.A.2.a.4.e.2,0.8571,0.0,small_margin
+E04:B13,E04,AI/Data,revis|data,4.A.2.a.2.a.9,0.7915,0.0,small_margin
+E04:B14,E04,AI/Data,format|data,4.A.3.b.1.f.12,0.8181,0.0045,small_margin
+E04:B17,E04,AI/Data,develop|actionable recommendations,4.A.4.b.6.d.6,0.8046,0.0078,small_margin
+E04:B18,E04,AI/Data,identify|process improvements related,4.A.3.b.2.f.3,0.7925,0.0,small_margin
+E04:B19,E04,AI/Data,manag|process improvements related,4.A.3.b.2.f.3,0.808,0.0,small_margin
+E04:B20,E04,AI/Data,implement|process improvements related,4.A.2.b.1.i.6,0.8117,0.0127,small_margin
+E04:B21,E04,AI/Data,identify|reporting needs,4.A.3.b.6.c.1,0.8023,0.0,small_margin
+E04:B22,E04,AI/Data,work|closely,4.A.4.b.6.d.2,0.7903,0.0152,small_margin
+E04:B24,E04,AI/Data,train|new and existing staff on query development and usage,4.A.4.b.3.e.4,0.8109,0.0095,small_margin
+E05:B9,E05,IT,troubleshoot|user access issues,4.A.3.b.1.d.1,0.8443,0.0,small_margin
+E05:B10,E05,IT,provid|user level access,4.A.3.b.2.f.9,0.7964,0.0034,small_margin
+E05:B12,E05,IT,execut|regulatory and operational control activities related,4.A.4.b.4.g.3,0.7798,0.0009,small_margin
+E06:B8,E06,Legal,prepar|contracts,4.A.3.b.6.m.2,0.9237,0.0105,small_margin
+E06:B9,E06,Legal,negotiat|contracts,4.A.4.a.7.b.10,0.9392,0.0,small_margin
+E06:B11,E06,Legal,handl|negotiation collaboration,4.A.4.a.7.b.9,0.8352,0.0193,small_margin
+E06:B12,E06,Legal,engag|in full contract lifecycle planning stage,4.A.3.b.2.f.8,0.7402,0.0164,small_margin
+E07:B8,E07,Legal,provid|legal administration services,4.A.4.b.4.a.9,0.695,0.0064,small_margin
+E07:B9,E07,Legal,prepar|board materials and regulatory filings,4.A.3.b.6.n.6,0.8424,0.0035,small_margin
+E07:B10,E07,Legal,manag|regulatory calendars,4.A.2.b.5.c.1,0.7921,0.0167,small_margin
+E07:B11,E07,Legal,provid|general legal,4.A.4.b.4.j.17,0.7733,0.0101,small_margin
+E07:B12,E07,Legal,oversee|other client-related matters,4.A.4.b.1.e.5,0.8237,0.0023,small_margin
+E07:B13,E07,Legal,prepar|client registration statement updates,4.A.3.b.6.m.4,0.7972,0.0,small_margin
+E07:B15,E07,Legal,prepar|minutes of client board and committee meetings,4.A.2.a.2.c.3,0.8074,0.0,small_margin
+E07:B16,E07,Legal,maintain|contractual agreements and corporate governance documents,4.A.3.b.6.j.2,0.8058,0.0162,small_margin
+E07:B17,E07,Legal,manag|regulatory calendars and filing processes,4.A.1.a.2.k.8,0.8095,0.0083,small_margin
+E07:B18,E07,Legal,assist|in development of legal administration procedures relating,4.A.4.b.4.j.12,0.7945,0.0,small_margin
+E07:B20,E07,Legal,implement|day-,4.A.4.b.4.a.9,0.6984,0.006,small_margin
+E07:B21,E07,Legal,contact|clients regarding general information,4.A.1.a.1.l.4,0.8337,0.0103,small_margin
+E07:B22,E07,Legal,contact|members of team and internal teams regarding follow-up on inquiries,4.A.4.a.2.c.14,0.7598,0.0098,small_margin
+E08:B8,E08,AI/Data,teach|data science,4.A.2.b.2.f.2,0.7819,0.0016,small_margin
+E08:B9,E08,AI/Data,deliver|live sessions on various topics are relevant,4.A.2.b.3.a.13,0.7479,0.003,small_margin
+E08:B10,E08,AI/Data,improv|session flow and delivery,4.A.4.a.2.f.3,0.8136,0.0104,small_margin
+E08:B11,E08,AI/Data,simplify|complex topics,4.A.3.b.6.l.2,0.7395,0.0147,small_margin
+E08:B12,E08,AI/Data,explain|complex topics in engaging manner,4.A.2.b.2.r.2,0.7536,0.0013,small_margin
+E08:B13,E08,AI/Data,hav|regular discussions,4.A.4.a.2.h.7,0.7262,0.0016,small_margin
+E08:B14,E08,AI/Data,help|in onboarding and training other instructors and coaches,4.A.3.b.6.l.10,0.8278,0.0,small_margin
+E10:B9,E10,IT,assist|end-users/customers in resolving it issues accurately and promptly,4.A.4.b.6.b.2,0.8383,0.0026,small_margin
+E10:B10,E10,IT,tak|detailed notes of problem user is experiencing,4.A.3.b.6.h.3,0.8086,0.0101,small_margin
+E10:B11,E10,IT,determin|steps they can take,4.A.1.a.1.e.1,0.8059,0.0,small_margin
+E10:B12,E10,IT,manag|flow of incoming support requests,4.A.4.b.4.a.5,0.7568,0.0027,small_margin
+E10:B13,E10,IT,resolv|user's technical issues,4.A.4.b.6.d.2,0.8555,0.0196,small_margin
+E10:B14,E10,IT,access|user's computer,4.A.4.b.6.b.2,0.725,0.0028,small_margin
+E10:B15,E10,IT,mak|changes,4.A.2.b.2.d.2,0.7398,0.0075,small_margin
+E10:B17,E10,IT,walk|user through steps they can take,4.A.1.a.1.f.1,0.7583,0.0053,small_margin
+E10:B18,E10,IT,troubleshoot|network connectivity issues,4.A.3.b.1.d.1,0.8217,0.0,small_margin
+E10:B20,E10,IT,sustain|productive customer relationship,4.A.4.a.4.a.2,0.7858,0.003,small_margin
+E10:B21,E10,IT,escalat|complex problems,4.A.4.b.1.a.3,0.8012,0.0113,small_margin
+E10:B22,E10,IT,provid|supervisors or specialists,4.A.4.a.2.c.5,0.7989,0.0077,small_margin
+E10:B23,E10,IT,perform|system tests and updates after troubleshooting and necessary repairs,4.A.3.b.1.d.2,0.8381,0.0055,small_margin
+E11:B8,E11,Legal,manag|stages of litigation,4.A.4.b.4.l.4,0.7307,0.007,small_margin
+E11:B9,E11,Legal,oversee|stages of litigation,4.A.4.b.4.l.4,0.722,0.006,small_margin
+E11:B10,E11,Legal,handl|broad range of real estate disputes,4.A.1.a.1.e.1,0.7592,0.0,small_margin
+E11:B11,E11,Legal,provid|expert legal advice,4.A.4.b.6.k.1,0.8056,0.0065,small_margin
+E11:B14,E11,Legal,prosecut|defendants in real estate litigation,4.A.4.a.3.a.1,0.7701,0.0195,small_margin
+E11:B15,E11,Legal,negotiat|settlements on behalf of clients,4.A.4.a.7.b.10,0.8624,0.0055,small_margin
+E11:B16,E11,Legal,devis|effective litigation strategies,4.A.2.b.3.a.10,0.7631,0.0006,small_margin
+E11:B17,E11,Legal,maintain|up-,4.A.2.b.3.a.6,0.7886,0.0016,small_margin
+E12:B8,E12,AI/Data,build|machine-learning models,4.A.3.a.2.aj.1,0.8201,0.018,small_margin
+E12:B11,E12,AI/Data,support|customer-centric design of solutions,4.A.4.a.1.b.5,0.7778,0.0024,small_margin
+E13:B8,E13,AI/Data,aggregat|data from multiple sources,4.A.2.b.2.o.13,0.8053,0.0014,small_margin
+E13:B9,E13,AI/Data,conduct|in-depth analysis of go-,4.A.2.a.4.b.8,0.7923,0.0047,small_margin
+E13:B10,E13,AI/Data,develop|dynamic dashboards in salesforce and other bi tools,4.A.2.b.2.b.10,0.7899,0.0,small_margin
+E13:B11,E13,AI/Data,maintain|dynamic dashboards in salesforce and other bi tools,4.A.2.b.2.b.10,0.782,0.0,small_margin
+E13:B12,E13,AI/Data,query|databases efficiently,4.A.3.b.6.h.18,0.8223,0.0184,small_margin
+E13:B13,E13,AI/Data,deliver|actionable insights drive strategic decision-making,4.A.4.b.1.a.3,0.7656,0.0099,small_margin
+E13:B14,E13,AI/Data,present|complex analysis in understandable manner,4.A.3.b.6.c.1,0.7734,0.0,small_margin
+E13:B16,E13,AI/Data,recommend|improvements,4.A.4.b.6.e.10,0.8826,0.0145,small_margin
+E13:B17,E13,AI/Data,ensur|data integrity and compliance,4.A.3.b.6.h.14,0.7835,0.0021,small_margin

@@ -1,0 +1,4 @@
+# Docker only (pip -c): pin to the versions the suite passes with on the Windows host (2026-12-06).
+# pandas 3 changes string dtypes; two pipeline tests fail with it. requirements.txt stays unpinned.
+pandas==2.2.3
+numpy==2.2.6

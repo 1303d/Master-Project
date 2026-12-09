@@ -1,0 +1,289 @@
+{
+ "date": "2026-12-08",
+ "where": "Azure Canada Central: Container App taxonomy-demo-api (1 vCPU / 2 GiB, 1 replica, image v2-azure-3) + Postgres B1MS taxonomy-demo-pg; load generated from a laptop in Boston",
+ "suite_on_azure_postgres": {
+  "passed": 554,
+  "skipped": 5,
+  "xfailed": 2,
+  "failed": 0,
+  "note": "full pytest, DB_BACKEND=postgres, throwaway schemas"
+ },
+ "suite_on_sqlite": {
+  "passed": 558,
+  "skipped": 2,
+  "xfailed": 1,
+  "failed": 0
+ },
+ "load_from_postgres": {
+  "serving_tables": 15,
+  "counts_and_checksums_match": true,
+  "release_sha256_matches": true,
+  "app_state_tables_match_fresh_seed": 13
+ },
+ "hard_cases_api": {
+  "in_scope": "21 / 22",
+  "ambiguous": "7 / 8",
+  "out_of_scope": "10 / 10",
+  "messy": "14 / 14",
+  "duty": "5 / 11",
+  "same_as_baseline": true
+ },
+ "load_20_users_300_s": {
+  "requests": 19236,
+  "errors": 0,
+  "p50_ms": 134.4,
+  "p95_ms_client": 1635.0,
+  "p95_ms_server": 186.6,
+  "bar_ms": 1000,
+  "bar_met": false,
+  "worst_endpoint": {
+   "name": "POST /session",
+   "p95_ms_client": 1908,
+   "p95_ms_server": 111
+  },
+  "note": "new connection per sign-in (no reuse): the client tail is in connection setup at sign-in"
+ },
+ "cold_start_from_stopped": {
+  "seconds_to_health": 18,
+  "first_title_match_s": 0.2
+ },
+ "session_across_stop_start": {
+  "before": 200,
+  "after": 200,
+  "ok": true
+ },
+ "access_code": {
+  "no_code_roles": 401,
+  "no_code_docs": 401,
+  "with_code_roles": 200,
+  "health_open": 200
+ },
+ "no_supabase": {
+  "supabase_in_app_config_or_secrets": false,
+  "database_host": "taxonomy-demo-pg.postgres.database.azure.com",
+  "supabase_in_logs": 0,
+  "emails_in_logs": 0
+ },
+ "demo_data_reset_after_checks": true,
+ "load_20_users_300_s_connection_reuse": {
+  "requests": 35140,
+  "errors": 0,
+  "p50_ms": 145.1,
+  "p95_ms_client": 359.1,
+  "p95_ms_server": 261.3,
+  "difference_ms": 97.8,
+  "bar_ms": 1000,
+  "bar_met": true,
+  "how": "--reuse-connections: one keep-alive pool per simulated user, like a browser (cookies per persona)"
+ },
+ "ui_live_via_access_link_2026_12_08": {
+  "ui": "https://master-project-nkfs.netlify.app (API through the Netlify /api proxy)",
+  "entry": "access link #access=<code> (code never in files or reports)",
+  "cors_origins": "https://master-project-nkfs.netlify.app only (others and deploy previews: preflight 400)",
+  "no_code": {
+   "/api/roles": 401,
+   "/api/docs": 401,
+   "/api/openapi.json": 401,
+   "wrong code": 401,
+   "/api/health": 200
+  },
+  "deployed_file_scan": {
+   "files": 49,
+   "secret_values_checked": 23,
+   "key_patterns": 11,
+   "hits": 0
+  },
+  "ui_e2e": "16 of 16 steps, page errors 0, no pop-up",
+  "ui_hard_cases": {
+   "in_scope": "19 / 22",
+   "ambiguous": "8 / 8",
+   "out_of_scope": "10 / 10",
+   "messy": "11 / 11",
+   "baseline": "same (745225b)"
+  },
+  "api_hard_cases": "21/22, 7/8, 10/10, 14/14, duty 5/11 (baseline)",
+  "page_ready_ms_single_user_3_requisitions": {
+   "hm index.html": {
+    "median": 594,
+    "max": 600
+   },
+   "hm hm.html": {
+    "median": 726,
+    "max": 1200
+   },
+   "hm hm-requirements.html": {
+    "median": 1091,
+    "max": 1863
+   },
+   "hm hm-evidence.html": {
+    "median": 976,
+    "max": 1111
+   },
+   "hm hm-send.html": {
+    "median": 907,
+    "max": 1110
+   },
+   "hm messages.html": {
+    "median": 973,
+    "max": 1091
+   },
+   "hr hr.html": {
+    "median": 903,
+    "max": 940
+   },
+   "hr hr-review.html": {
+    "median": 770,
+    "max": 1687
+   },
+   "hr hr-send.html": {
+    "median": 970,
+    "max": 1044
+   },
+   "hr hr-dashboard.html": {
+    "median": 566,
+    "max": 685
+   },
+   "emp employee.html": {
+    "median": 518,
+    "max": 665
+   }
+  },
+  "page_ready_note": "one API call ~65 ms through the proxy (server 4-32 ms); a page waits for ~10 steps in series (5 API rounds + 5 page scripts loaded one by one)",
+  "reset_after": true
+ },
+ "ui_live_rolesmith_access_off_2026_12_08": {
+  "ui": "https://rolesmith-app.netlify.app",
+  "access_code_required": false,
+  "image": "v2-azure-4",
+  "cors_origins": "https://rolesmith-app.netlify.app only (old site: preflight 400)",
+  "no_popup": "0 dialogs on /, /#access=<x>, /signin.html",
+  "docs": "/api/docs 401 without the code",
+  "ui_e2e": "16 of 16, page errors 0",
+  "ui_hard_cases": {
+   "in_scope": "17 / 22",
+   "ambiguous": "8 / 8",
+   "out_of_scope": "10 / 10",
+   "messy": "11 / 11",
+   "note": "I03, I04, I08 = baseline misses; I20, I21 got 429 (the test's own API+UI burst from one address)"
+  },
+  "api_hard_cases": "21/22, 7/8, 10/10, 14/14, duty 5/11 (baseline)",
+  "rate_limit_live": "first 429 at request 529 of a busy minute (limit 600), Retry-After set, /health open",
+  "page_ready_ms_single_user_3_requisitions": {
+   "hm index.html": {
+    "median": 459,
+    "max": 782
+   },
+   "hm hm.html": {
+    "median": 605,
+    "max": 619
+   },
+   "hm hm-requirements.html": {
+    "median": 758,
+    "max": 1126
+   },
+   "hm hm-evidence.html": {
+    "median": 805,
+    "max": 845
+   },
+   "hm hm-send.html": {
+    "median": 600,
+    "max": 820
+   },
+   "hm messages.html": {
+    "median": 617,
+    "max": 853
+   },
+   "hr hr.html": {
+    "median": 540,
+    "max": 557
+   },
+   "hr hr-review.html": {
+    "median": 652,
+    "max": 954
+   },
+   "hr hr-send.html": {
+    "median": 842,
+    "max": 889
+   },
+   "hr hr-dashboard.html": {
+    "median": 601,
+    "max": 767
+   },
+   "emp employee.html": {
+    "median": 515,
+    "max": 823
+   }
+  },
+  "reset_after": true
+ },
+ "live_her_fixes_rate_per_browser_2026_12_08": {
+  "ui": "https://rolesmith-app.netlify.app",
+  "image": "v2-azure-5",
+  "commit": "a78bbac",
+  "access_code_required": false,
+  "rate_limits_per_min": {
+   "browser": 600,
+   "browser_writes": 60,
+   "ip": 5000,
+   "hop": 10000
+  },
+  "no_popup": "0 dialogs on /, /#access=<x>, /signin.html",
+  "ui_e2e": "16 of 16, page errors 0",
+  "ui_hard_cases": {
+   "in_scope": "19 / 22",
+   "ambiguous": "8 / 8",
+   "out_of_scope": "10 / 10",
+   "messy": "11 / 11",
+   "misses": "I03, I04, I08 (baseline)",
+   "429s": 0
+  },
+  "api_hard_cases": "21/22, 7/8, 10/10, 14/14, duty 5/11 (baseline)",
+  "page_ready_ms_single_user_3_requisitions": {
+   "hm index.html": {
+    "median": 544,
+    "max": 945
+   },
+   "hm hm.html": {
+    "median": 652,
+    "max": 783
+   },
+   "hm hm-requirements.html": {
+    "median": 819,
+    "max": 1260
+   },
+   "hm hm-evidence.html": {
+    "median": 644,
+    "max": 914
+   },
+   "hm hm-send.html": {
+    "median": 697,
+    "max": 1049
+   },
+   "hm messages.html": {
+    "median": 637,
+    "max": 955
+   },
+   "hr hr.html": {
+    "median": 616,
+    "max": 681
+   },
+   "hr hr-review.html": {
+    "median": 735,
+    "max": 1001
+   },
+   "hr hr-send.html": {
+    "median": 689,
+    "max": 865
+   },
+   "hr hr-dashboard.html": {
+    "median": 764,
+    "max": 902
+   },
+   "emp employee.html": {
+    "median": 521,
+    "max": 664
+   }
+  },
+  "reset_after": true
+ }
+}

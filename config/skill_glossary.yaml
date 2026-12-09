@@ -1,0 +1,753 @@
+# Skill hints: one-line descriptions for skill names (shown on hover, focus or tap).
+# Source order: (a) ESCO description, shortened to one line (source: esco);
+# (b) this glossary (source: glossary); (c) no entry -> no hint. Never invent one.
+# Written by Claude without LLM calls; every entry is "needs review" until Dhanush approves it.
+# "name" is the taxonomy name (read-only here); "display_name" is only a proposal, the taxonomy is not changed.
+# ESCO text: ESCO classification, European Commission, CC BY 4.0 (https://esco.ec.europa.eu).
+# Limit: the hint (with "name (expansion): " in front when there is an expansion) has at most 15 words.
+version: 1
+max_words: 15
+skills:
+- id: SK9f23195940
+  name: access controls
+  source: glossary
+  short_description: rules and tools that decide who may use which systems and data
+  status: needs review
+- id: SK5363682657
+  name: active listening
+  source: esco
+  short_description: giving full attention to what people say, understanding them and asking questions
+  esco_uri: http://data.europa.eu/esco/skill/a17286c5-238d-4f0b-bc24-29e9121345de
+  esco_label: listen actively
+  description: Give attention to what other people say, patiently understand points being made, asking questions
+    as appropriate, and not interrupting at inappropriate times; able to listen carefully the needs of customers,
+    clients, passengers, service users or others, and provide solutions accordingly.
+  status: needs review
+- id: SKb7404d3573
+  name: affidavit drafting
+  source: glossary
+  short_description: writing sworn written statements of fact for use in court
+  status: needs review
+- id: SK4a97ae741b
+  name: automated reporting
+  source: glossary
+  short_description: producing regular reports automatically from data, without manual work
+  status: needs review
+- id: SK55357933a7
+  name: AWS
+  expansion: Amazon Web Services
+  source: glossary
+  short_description: Amazon's cloud platform for computing, storage and databases
+  status: needs review
+- id: SKab54d1d43d
+  name: Azure Data Factory
+  source: glossary
+  short_description: Microsoft Azure's cloud service for building and scheduling data pipelines
+  status: needs review
+- id: SK829e977414
+  name: backup
+  source: glossary
+  short_description: copying systems and data so they can be restored after a loss
+  status: needs review
+- id: SK4d525f04fb
+  name: brief drafting
+  source: glossary
+  short_description: writing legal briefs that present arguments to a court
+  status: needs review
+- id: SKde5b4a0ba6
+  name: brief preparation
+  source: glossary
+  short_description: gathering research and documents and assembling legal briefs for filing
+  status: needs review
+- id: SK112b186449
+  name: capacity planning
+  source: glossary
+  short_description: estimating future computing, storage or network needs and planning for them
+  status: needs review
+- id: SK905a393bfc
+  name: case management
+  source: glossary
+  short_description: tracking legal cases, deadlines, documents and tasks from start to finish
+  status: needs review
+- id: SK676e5cdd69
+  name: client communication
+  source: glossary
+  short_description: keeping clients informed and answering their questions clearly and on time
+  status: needs review
+- id: SKf52edda694
+  name: closing document preparation
+  source: glossary
+  short_description: preparing the documents needed to complete a deal or property sale
+  status: needs review
+- id: SK29ab05fe1d
+  name: coaching
+  source: glossary
+  short_description: helping colleagues improve their skills through guidance and feedback
+  status: needs review
+- id: SK28edd54889
+  name: code reviews
+  source: glossary
+  short_description: checking colleagues' code for errors, clarity and quality before it is merged
+  status: needs review
+- id: SKefac6f62c3
+  name: collaboration
+  source: glossary
+  short_description: working with others toward shared goals
+  status: needs review
+- id: SK2c23d17717
+  name: commercial contract drafting
+  source: glossary
+  short_description: writing contracts between businesses, such as supply or service agreements
+  status: needs review
+- id: SK60c58ad2ef
+  name: communication
+  source: esco
+  short_description: exchanging information, ideas and feelings through shared words and signs
+  esco_uri: http://data.europa.eu/esco/skill/15d76317-c71a-4fa2-aadc-2ecc34e627b7
+  esco_label: communication
+  description: The exchange and conveying of information, ideas, concepts, thoughts, and feelings through the use
+    of a shared system of words, signs, and semiotic rules via a medium.
+  status: needs review
+- id: SK3a51ca92e4
+  name: complaint drafting
+  source: glossary
+  short_description: writing the document that starts a lawsuit and states the claims
+  status: needs review
+- id: SK036cb735c6
+  name: compliance
+  source: glossary
+  short_description: making sure work follows the laws, rules and policies that apply
+  status: needs review
+- id: SK1747236b0c
+  name: contract drafting
+  source: glossary
+  short_description: writing legally binding agreements between parties
+  status: needs review
+- id: SK16b576d078
+  name: contract negotiation
+  source: glossary
+  short_description: agreeing contract terms with the other party
+  status: needs review
+- id: SKc6a6621200
+  name: contract review
+  source: glossary
+  short_description: reading contracts to check terms, risks and obligations
+  status: needs review
+- id: SKd190bcbc81
+  name: correspondence drafting
+  source: glossary
+  short_description: writing formal letters and emails, such as to clients or opposing counsel
+  status: needs review
+- id: SK9219698c65
+  name: customer service
+  source: esco
+  short_description: the processes and principles of serving customers and checking their satisfaction
+  esco_uri: http://data.europa.eu/esco/skill/15a33d76-4640-438d-ae64-fdc0c1d3eebc
+  esco_label: customer service
+  description: Processes and principles related to the customer, client, service user and to personal services;
+    these may include procedures to evaluate customer's or service user's satisfaction.
+  status: needs review
+- id: SK13cae7a51a
+  name: data analysis
+  source: glossary
+  short_description: examining data to find patterns, answer questions and support decisions
+  esco_rejected: ESCO link is 'statistics' (a different, broader concept)
+  status: needs review
+- id: SKe3002c99d2
+  name: data architecture
+  source: glossary
+  short_description: how an organisation's data is structured, stored, connected and used
+  esco_rejected: ESCO link is 'information architecture' (a different concept)
+  status: needs review
+- id: SKb7f383b151
+  name: data cleaning
+  source: glossary
+  short_description: fixing or removing wrong, duplicate or incomplete data
+  status: needs review
+- id: SK75ad8fdc0b
+  name: data extraction
+  source: glossary
+  short_description: pulling data out of databases, files or other sources
+  status: needs review
+- id: SK795945912e
+  name: data integrity
+  source: glossary
+  short_description: keeping data accurate, complete and consistent over its whole life
+  status: needs review
+- id: SK1342730d66
+  name: Data Lake
+  display_name: data lake
+  display_name_reason: 'casing: a general term, not a product name'
+  source: glossary
+  short_description: a central store that holds large amounts of raw data in any format
+  status: needs review
+- id: SK2c41d2440c
+  name: data modeling
+  source: glossary
+  short_description: designing how data is organised into tables, fields and relationships
+  status: needs review
+- id: SK95bf1454de
+  name: data pipelines
+  source: glossary
+  short_description: automated steps that move and transform data from sources to destinations
+  status: needs review
+- id: SK5806bcf298
+  name: data profiling
+  source: glossary
+  short_description: examining a dataset's content and quality before using it
+  status: needs review
+- id: SK9bf6bed9f8
+  name: data quality
+  source: glossary
+  short_description: how accurate, complete and reliable data is for its purpose
+  status: needs review
+- id: SKf7d0be2d22
+  name: data strategy
+  source: glossary
+  short_description: a plan for how an organisation collects, manages and uses its data
+  status: needs review
+- id: SK2ead8a4177
+  name: data transformation
+  source: glossary
+  short_description: converting data from one format or structure into another
+  status: needs review
+- id: SKe20a8b9d0a
+  name: data validation
+  source: glossary
+  short_description: checking that data is correct and meets the expected rules
+  status: needs review
+- id: SK1b08ec3b94
+  name: data visualization
+  source: glossary
+  short_description: showing data as charts and graphs so it is easy to understand
+  status: needs review
+- id: SK1d006111f1
+  name: data warehousing
+  source: glossary
+  short_description: storing data from many sources in one database designed for analysis
+  status: needs review
+- id: SKe3d32170fe
+  name: database administration
+  source: glossary
+  short_description: 'running databases: setup, security, backups and keeping them fast'
+  status: needs review
+- id: SKeb319b0164
+  name: database design
+  source: glossary
+  short_description: planning a database's tables, keys and relationships before building it
+  status: needs review
+- id: SK1eba822ba8
+  name: database tuning
+  source: glossary
+  short_description: adjusting queries, indexes and settings so a database runs faster
+  status: needs review
+- id: SK2a07432b1b
+  name: DBT
+  display_name: dbt
+  display_name_reason: 'casing: dbt is written in lower case'
+  expansion: data build tool
+  source: glossary
+  short_description: transforms data in a warehouse using SQL
+  status: needs review
+- id: SK4803a48955
+  name: debugging
+  source: glossary
+  short_description: finding and fixing errors in code
+  status: needs review
+- id: SK89b1fd589f
+  name: deposition preparation
+  source: glossary
+  short_description: getting witnesses, questions and documents ready for a deposition
+  status: needs review
+- id: SKeccd05d345
+  name: disaster recovery
+  source: esco
+  short_description: create and run a plan to restore IT systems and data after a crisis
+  esco_uri: http://data.europa.eu/esco/skill/fc2f1d4f-a46f-471e-a618-cbd4d0496a53
+  esco_label: implement ICT recovery system
+  description: Create, manage and implement ICT system recovery plan in case of crisis in order to retrieve information
+    and reacquire use of the system.
+  status: needs review
+- id: SKc2c45258cc
+  name: discovery
+  source: glossary
+  short_description: the pre-trial stage where each side requests evidence from the other
+  status: needs review
+- id: SK3c6c7cd4d5
+  name: discovery drafting
+  source: glossary
+  short_description: writing the documents used to request or answer requests for evidence
+  status: needs review
+- id: SKc138f7db2c
+  name: discovery request drafting
+  source: glossary
+  short_description: writing requests asking the other side for documents, answers or admissions
+  status: needs review
+- id: SK08c2b3f1b5
+  name: discovery response drafting
+  source: glossary
+  short_description: writing answers to the other side's requests for evidence
+  status: needs review
+- id: SK1376c9ff5f
+  name: document review
+  source: glossary
+  short_description: reading documents to find what is relevant or privileged in a case
+  status: needs review
+- id: SKba2a1650a7
+  name: documentation
+  source: glossary
+  short_description: writing clear records of how systems, processes or code work
+  status: needs review
+- id: SK52f219cc6d
+  name: due diligence
+  source: glossary
+  short_description: investigating facts, records and risks before a deal or decision
+  status: needs review
+- id: SKcdaea0d384
+  name: e-filing
+  expansion: electronic filing
+  source: glossary
+  short_description: submitting court documents online through the court's system
+  status: needs review
+- id: SK8f1f7269da
+  name: employment contract drafting
+  source: glossary
+  short_description: writing contracts that set the terms of a person's employment
+  status: needs review
+- id: SKe244534b22
+  name: Excel
+  display_name: Microsoft Excel
+  display_name_reason: 'clarity: the full product name'
+  source: glossary
+  short_description: Microsoft's spreadsheet program for tables, calculations and charts
+  status: needs review
+- id: SK2b793bd28c
+  name: exhibit preparation
+  source: glossary
+  short_description: organising and labelling documents to be shown as evidence
+  status: needs review
+- id: SKcb0e130bd4
+  name: exploratory data analysis
+  source: glossary
+  short_description: first look at a dataset, with summaries and charts, to understand it
+  status: needs review
+- id: SKfbcf9d9a88
+  name: feature engineering
+  source: glossary
+  short_description: creating input variables from raw data so models predict better
+  status: needs review
+- id: SKfe50f7b65b
+  name: firewall configuration
+  source: glossary
+  short_description: setting firewall rules that allow or block network traffic
+  status: needs review
+- id: SK19e24920b0
+  name: firewalls
+  source: glossary
+  short_description: systems that control which network traffic may enter or leave
+  status: needs review
+- id: SK5582c14f82
+  name: integration testing
+  source: glossary
+  short_description: testing that separate parts of a system work correctly together
+  status: needs review
+- id: SK90072e4474
+  name: interpersonal communication
+  source: glossary
+  short_description: communicating well with people one to one and in groups
+  status: needs review
+- id: SKa763761f6b
+  name: intrusion detection systems
+  source: glossary
+  short_description: tools that watch a network or system for attacks and alert on them
+  status: needs review
+- id: SK23524be9db
+  name: Java
+  source: esco
+  short_description: 'software development in Java: analysis, algorithms, coding, testing and compiling'
+  esco_uri: http://data.europa.eu/esco/skill/19a8293b-8e95-4de3-983f-77484079c389
+  esco_label: Java (computer programming)
+  description: The techniques and principles of software development, such as analysis, algorithms, coding, testing
+    and compiling of programming paradigms in Java.
+  status: needs review
+- id: SK3ed79aa6d5
+  name: LAN
+  expansion: local area network
+  source: glossary
+  short_description: a network that connects computers within one building or site
+  status: needs review
+- id: SKd2b597474a
+  name: lease drafting
+  source: glossary
+  short_description: writing rental agreements for property or equipment
+  status: needs review
+- id: SK6c3bce4c80
+  name: legal document drafting
+  source: glossary
+  short_description: writing legal documents such as contracts, pleadings and letters
+  status: needs review
+- id: SKe55b42717d
+  name: legal document preparation
+  source: glossary
+  short_description: preparing, formatting and assembling legal documents for review or filing
+  status: needs review
+- id: SK4b573888bf
+  name: legal research
+  source: esco
+  short_description: methods for researching legal matters such as regulations, adapted to each case
+  esco_uri: http://data.europa.eu/esco/skill/a8585efe-4011-47b2-9aed-cd01bd3652c0
+  esco_label: legal research
+  description: The methods and procedures of research in legal matters, such as the regulations, and different approaches
+    to analyses and source gathering, and the knowledge on how to adapt the research methodology to a specific case
+    to obtain the required information.
+  status: needs review
+- id: SKf5e506ab9a
+  name: litigation
+  source: glossary
+  short_description: the process of taking a dispute to court
+  status: needs review
+- id: SK3bf875b6cc
+  name: load balancers
+  source: glossary
+  short_description: devices or services that spread traffic across several servers
+  status: needs review
+- id: SKdad3b4d79f
+  name: machine learning
+  source: glossary
+  short_description: methods that let computers learn patterns from data to make predictions
+  status: needs review
+- id: SK05f109ba0c
+  name: machine learning models
+  source: glossary
+  short_description: trained programs that make predictions or decisions from data
+  status: needs review
+- id: SK51b876503f
+  name: mediation
+  source: glossary
+  short_description: a neutral person helping two sides settle a dispute outside court
+  status: needs review
+- id: SK4dc2ef799b
+  name: mentoring
+  source: glossary
+  short_description: guiding and supporting a less experienced colleague over time
+  status: needs review
+- id: SK93e77db619
+  name: mentorship
+  source: glossary
+  short_description: guiding and supporting a less experienced colleague over time
+  status: needs review
+- id: SKbc7c7e9c9a
+  name: Microsoft Office
+  source: glossary
+  short_description: Microsoft's office programs, such as Word, Excel, PowerPoint and Outlook
+  status: needs review
+- id: SKcf87eb467c
+  name: model evaluation
+  source: glossary
+  short_description: measuring how well a model predicts, using test data and metrics
+  status: needs review
+- id: SKc1ab9924ec
+  name: monitoring
+  source: glossary
+  short_description: watching systems continuously to spot problems early
+  status: needs review
+- id: SK9f6c1ecc6a
+  name: motion drafting
+  source: glossary
+  short_description: writing motions that ask a court to make a ruling
+  status: needs review
+- id: SKfb50cd6f8b
+  name: motion preparation
+  source: glossary
+  short_description: gathering research and exhibits and assembling motions for filing
+  status: needs review
+- id: SKbe582e5d5f
+  name: multitasking
+  source: glossary
+  short_description: handling several tasks at the same time
+  status: needs review
+- id: SK1cfc68a24e
+  name: natural language processing
+  source: esco
+  short_description: technologies that let computers understand and interact with users in human language
+  esco_uri: http://data.europa.eu/esco/skill/fff0e2cd-d0bd-4b02-9daf-158b79d9688a
+  esco_label: natural language processing
+  description: The technologies which enable ICT devices to understand and interact with users through human language.
+  status: needs review
+- id: SK7db5a2281c
+  name: negotiation
+  source: glossary
+  short_description: discussing with others to reach an agreement
+  status: needs review
+- id: SK401cbbe4ce
+  name: network architecture
+  source: glossary
+  short_description: 'the overall design of a network: its parts, layout and connections'
+  status: needs review
+- id: SKa652fa531b
+  name: network configuration
+  source: glossary
+  short_description: setting up network devices and settings so the network works
+  status: needs review
+- id: SKe037d2f03d
+  name: network design
+  source: glossary
+  short_description: planning a network's layout, capacity and security before building it
+  status: needs review
+- id: SK2a917633e6
+  name: network documentation
+  source: glossary
+  short_description: keeping records of a network's devices, connections and settings
+  status: needs review
+- id: SKf9589c34c6
+  name: network equipment configuration
+  source: glossary
+  short_description: setting up routers, switches and firewalls for a network
+  status: needs review
+- id: SK77d8690d4d
+  name: network monitoring
+  source: glossary
+  short_description: watching network traffic and devices to find problems early
+  status: needs review
+- id: SK09670cd2ad
+  name: NLP
+  source: esco
+  short_description: technologies that let computers understand and interact with users in human language
+  esco_uri: http://data.europa.eu/esco/skill/fff0e2cd-d0bd-4b02-9daf-158b79d9688a
+  esco_label: natural language processing
+  description: The technologies which enable ICT devices to understand and interact with users through human language.
+  status: needs review
+- id: SK7cb06027e8
+  name: organization
+  source: glossary
+  short_description: keeping work, files and schedules in order
+  status: needs review
+- id: SK25c86ff454
+  name: performance monitoring
+  source: glossary
+  short_description: tracking how fast and how well systems run
+  status: needs review
+- id: SKdd8c454e7b
+  name: performance tuning
+  source: glossary
+  short_description: adjusting systems or code so they run faster
+  status: needs review
+- id: SK9c2e4b5586
+  name: pleading drafting
+  source: glossary
+  short_description: writing pleadings, the formal documents that state each side's case
+  status: needs review
+- id: SK39617f38cb
+  name: pleading preparation
+  source: glossary
+  short_description: preparing and assembling pleadings for filing with the court
+  status: needs review
+- id: SKaa2feaf390
+  name: predictive modeling
+  source: glossary
+  short_description: building models that use past data to predict future outcomes
+  status: needs review
+- id: SKf14093117a
+  name: prioritization
+  source: glossary
+  short_description: deciding which tasks matter most and doing them first
+  status: needs review
+- id: SK0e09645951
+  name: problem-solving
+  source: glossary
+  short_description: finding the cause of a problem and working out a solution
+  status: needs review
+- id: SK26ef793445
+  name: process improvement
+  source: glossary
+  short_description: finding ways to make work faster, cheaper or more reliable
+  status: needs review
+- id: SK2b3c4209a2
+  name: proofreading
+  source: glossary
+  short_description: reading text carefully to find and fix errors
+  status: needs review
+- id: SK4235227b51
+  name: Python
+  source: glossary
+  short_description: a general-purpose programming language widely used for data work
+  status: needs review
+- id: SK4dc7c9ec43
+  name: R
+  source: esco
+  short_description: 'software development in R: analysis, algorithms, coding, testing and compiling'
+  esco_uri: http://data.europa.eu/esco/skill/51586df8-1c46-4b47-8583-773cb63bf00b
+  esco_label: R
+  description: The techniques and principles of software development, such as analysis, algorithms, coding, testing
+    and compiling of programming paradigms in R.
+  status: needs review
+- id: SKc6d7df236e
+  name: RDBMS
+  expansion: relational database management system
+  source: glossary
+  short_description: software that stores data in related tables, queried with SQL
+  status: needs review
+- id: SK2ef0ce7930
+  name: Redshift
+  display_name: Amazon Redshift
+  display_name_reason: 'clarity: the full product name'
+  source: glossary
+  short_description: Amazon's cloud data warehouse for analysing large datasets
+  status: needs review
+- id: SKbe666c746e
+  name: requirements gathering
+  source: glossary
+  short_description: finding out and writing down what users need from a system
+  status: needs review
+- id: SK644e3a05b4
+  name: routers
+  source: glossary
+  short_description: devices that send data between networks
+  status: needs review
+- id: SKdb7e4b6b30
+  name: schema design
+  source: glossary
+  short_description: planning the tables, fields and relationships of a database
+  status: needs review
+- id: SK0bf4da0255
+  name: settlement negotiation
+  source: glossary
+  short_description: agreeing terms to resolve a dispute without a trial
+  status: needs review
+- id: SKb0c5516f28
+  name: Snowflake
+  source: glossary
+  short_description: a cloud data warehouse for storing and analysing data
+  status: needs review
+- id: SK7187dadeaa
+  name: Spark
+  display_name: Apache Spark
+  display_name_reason: 'clarity: the full product name'
+  source: glossary
+  short_description: a framework for processing large datasets across many computers
+  esco_rejected: ESCO link is 'SPARK', a Java web framework (not Apache Spark)
+  status: needs review
+- id: SKdb1dfd45b1
+  name: SQL
+  expansion: Structured Query Language
+  source: glossary
+  short_description: the standard language for querying and managing data in relational databases
+  esco_rejected: ESCO link is 'database management systems' (the tools, not the SQL language)
+  status: needs review
+- id: SK7bfc3c21d7
+  name: SQL Server
+  source: esco
+  short_description: Microsoft's program for creating, updating and managing databases
+  esco_uri: http://data.europa.eu/esco/skill/c062bab3-3ea0-4291-9220-a2d8fef4bead
+  esco_label: SQL Server
+  description: The computer program SQL Server is a tool for creating, updating and managing databases, developed
+    by the software company Microsoft.
+  status: needs review
+- id: SK2d1831e7c2
+  name: statistical methods
+  source: glossary
+  short_description: statistical techniques for analysing data and testing hypotheses
+  status: needs review
+- id: SKce997b8ec4
+  name: switches
+  source: glossary
+  short_description: network devices that connect computers within a local network
+  esco_rejected: ESCO link is 'electrical equipment components' (not network switches)
+  status: needs review
+- id: SK09bc663a02
+  name: system backups
+  source: glossary
+  short_description: regular copies of systems and data so they can be restored
+  status: needs review
+- id: SKabb19b4808
+  name: system design
+  source: glossary
+  short_description: planning a system's parts, data flows and interfaces
+  status: needs review
+- id: SK7bbc1a8d0e
+  name: system monitoring
+  source: glossary
+  short_description: watching servers and services to spot problems early
+  status: needs review
+- id: SKbd40c1acbb
+  name: technical documentation
+  source: glossary
+  short_description: writing guides and references that explain technical systems
+  status: needs review
+- id: SK0a2b9827e5
+  name: training
+  source: glossary
+  short_description: teaching others new skills or knowledge
+  status: needs review
+- id: SKf4389a1f8f
+  name: trial binder preparation
+  source: glossary
+  short_description: assembling the binders of documents used during a trial
+  status: needs review
+- id: SK9da1362ac6
+  name: trial exhibit preparation
+  source: glossary
+  short_description: preparing and labelling the evidence shown at trial
+  status: needs review
+- id: SK84c01ea729
+  name: trial preparation
+  source: glossary
+  short_description: getting documents, witnesses and evidence ready for a trial
+  status: needs review
+- id: SKf3e7cf5a7c
+  name: troubleshooting
+  source: esco
+  short_description: identify operating problems, decide what to do about them and report on them
+  esco_uri: http://data.europa.eu/esco/skill/334e3e49-fb02-4051-809a-f06adfdc1c40
+  esco_label: troubleshoot
+  description: Identify operating problems, decide what to do about it and report accordingly.
+  status: needs review
+- id: SK7f106cfbc2
+  name: unit testing
+  source: glossary
+  short_description: testing small pieces of code on their own to check they work
+  status: needs review
+- id: SK11a8825d67
+  name: verbal communication
+  source: glossary
+  short_description: speaking clearly and effectively
+  status: needs review
+- id: SKf581bfc7e1
+  name: visualizations
+  source: glossary
+  short_description: charts and graphs that show data visually
+  status: needs review
+- id: SK273798b0e5
+  name: VMware
+  source: glossary
+  short_description: software for running virtual machines and virtualised servers
+  status: needs review
+- id: SK3fe17355b4
+  name: VPN
+  expansion: virtual private network
+  source: glossary
+  short_description: an encrypted connection to a private network over the internet
+  status: needs review
+- id: SK622054d395
+  name: WAN
+  expansion: wide area network
+  source: glossary
+  short_description: a network that connects sites across large distances
+  status: needs review
+- id: SK0597ee01c6
+  name: witness list preparation
+  source: glossary
+  short_description: preparing the list of witnesses a side plans to call at trial
+  status: needs review
+- id: SK645563ff75
+  name: Word
+  display_name: Microsoft Word
+  display_name_reason: 'clarity: the full product name'
+  source: glossary
+  short_description: Microsoft's word processing program for writing and formatting documents
+  status: needs review
+- id: SKebe0b74928
+  name: written communication
+  source: glossary
+  short_description: writing clearly and effectively
+  status: needs review

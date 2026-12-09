@@ -1,0 +1,41 @@
+# Hosted demo (Azure Container Apps API): /health every 10 minutes, and the nightly demo reset.
+# Secret (repository Settings > Secrets and variables > Actions): RESET_TOKEN (same value as the Container App's).
+# Variable (same page, tab "Variables"): DEMO_API_URL = the API's https address (not a secret).
+# GitHub runs scheduled workflows only from the default branch (main).
+# After Dec 11 (min replicas 0): disable this workflow (docs/demo_runbook.md, "Hosted demo") so it stops waking the app.
+name: demo-keepalive
+on:
+  schedule:
+    - cron: "*/10 * * * *"      # health
+    - cron: "0 8 * * *"         # nightly reset, 08:00 UTC = 03:00 Boston / 08:00 Ireland
+  workflow_dispatch:
+    inputs:
+      reset:
+        description: "Also reset the demo data now"
+        type: boolean
+        default: false
+permissions: {}
+jobs:
+  health:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: GET /health
+        env:
+          API: ${{ vars.DEMO_API_URL }}
+        run: |
+          test -n "$API" || { echo "set the repository variable DEMO_API_URL"; exit 1; }
+          curl -fsS --max-time 60 --retry 3 --retry-delay 10 "$API/health"
+  reset:
+    if: github.event.schedule == '0 8 * * *' || (github.event_name == 'workflow_dispatch' && inputs.reset)
+    needs: health
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: POST /admin/reset
+        env:
+          API: ${{ vars.DEMO_API_URL }}
+          RESET_TOKEN: ${{ secrets.RESET_TOKEN }}
+        run: |
+          test -n "$RESET_TOKEN" || { echo "add the repository secret RESET_TOKEN"; exit 1; }
+          curl -fsS --max-time 120 -X POST -H "X-Reset-Token: $RESET_TOKEN" "$API/admin/reset"

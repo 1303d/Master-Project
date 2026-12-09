@@ -1,0 +1,142 @@
+{
+ "what": "Single-user server time per endpoint (median over the load-test story, warm API, in-process uvicorn), with database round trips per request; 2026-12-07, laptop in Boston, Supabase us-west-2. Script: the load story of scripts/hard_cases.py. Numbers only.",
+ "server_p50_ms": {
+  "sqlite": 9.9,
+  "supabase": 440.3
+ },
+ "endpoints": {
+  "GET /candidates": {
+   "sqlite_ms": 9.1,
+   "supabase_ms": 1236.8,
+   "supabase_db_ms": 1119.3,
+   "db_round_trips": 11,
+   "network_share": 0.9
+  },
+  "GET /org/standards": {
+   "sqlite_ms": 3.2,
+   "supabase_ms": 347.9,
+   "supabase_db_ms": 344.6,
+   "db_round_trips": 3,
+   "network_share": 0.99
+  },
+  "GET /recognition/summary": {
+   "sqlite_ms": 3.9,
+   "supabase_ms": 515.2,
+   "supabase_db_ms": 511.8,
+   "db_round_trips": 5,
+   "network_share": 0.99
+  },
+  "GET /requisitions": {
+   "sqlite_ms": 2.8,
+   "supabase_ms": 344.6,
+   "supabase_db_ms": 342.1,
+   "db_round_trips": 3,
+   "network_share": 0.99
+  },
+  "GET /requisitions/{req_id}": {
+   "sqlite_ms": 15.7,
+   "supabase_ms": 430.7,
+   "supabase_db_ms": 427.0,
+   "db_round_trips": 4,
+   "network_share": 0.99
+  },
+  "GET /requisitions/{req_id}/history": {
+   "sqlite_ms": 3.8,
+   "supabase_ms": 432.3,
+   "supabase_db_ms": 429.5,
+   "db_round_trips": 4,
+   "network_share": 0.99
+  },
+  "GET /roles": {
+   "sqlite_ms": 9.7,
+   "supabase_ms": 12.3,
+   "supabase_db_ms": 0.0,
+   "db_round_trips": 0,
+   "network_share": 0
+  },
+  "GET /roles/{role_id}/tasks": {
+   "sqlite_ms": 22.6,
+   "supabase_ms": 23.5,
+   "supabase_db_ms": 0.0,
+   "db_round_trips": 0,
+   "network_share": 0
+  },
+  "GET /skills": {
+   "sqlite_ms": 7.2,
+   "supabase_ms": 7.4,
+   "supabase_db_ms": 0.0,
+   "db_round_trips": 0,
+   "network_share": 0
+  },
+  "GET /users/me": {
+   "sqlite_ms": 2.6,
+   "supabase_ms": 255.4,
+   "supabase_db_ms": 253.4,
+   "db_round_trips": 2,
+   "network_share": 0.99
+  },
+  "POST /intro-requests": {
+   "sqlite_ms": 24.5,
+   "supabase_ms": 1205.9,
+   "supabase_db_ms": 1117.3,
+   "db_round_trips": 11,
+   "network_share": 0.93
+  },
+  "POST /intro-requests/{intro_id}/respond": {
+   "sqlite_ms": 12.0,
+   "supabase_ms": 613.8,
+   "supabase_db_ms": 522.5,
+   "db_round_trips": 5,
+   "network_share": 0.85
+  },
+  "POST /requirements/suggest": {
+   "sqlite_ms": 17.1,
+   "supabase_ms": 355.5,
+   "supabase_db_ms": 254.3,
+   "db_round_trips": 2,
+   "network_share": 0.72
+  },
+  "POST /requisitions": {
+   "sqlite_ms": 12.0,
+   "supabase_ms": 881.8,
+   "supabase_db_ms": 791.0,
+   "db_round_trips": 7,
+   "network_share": 0.9
+  },
+  "POST /requisitions/{req_id}/transitions": {
+   "sqlite_ms": 10.7,
+   "supabase_ms": 862.7,
+   "supabase_db_ms": 772.2,
+   "db_round_trips": 7,
+   "network_share": 0.9
+  },
+  "POST /roles/match": {
+   "sqlite_ms": 21.9,
+   "supabase_ms": 23.7,
+   "supabase_db_ms": 0.0,
+   "db_round_trips": 0,
+   "network_share": 0
+  },
+  "POST /session": {
+   "sqlite_ms": 3.0,
+   "supabase_ms": 171.8,
+   "supabase_db_ms": 169.4,
+   "db_round_trips": 1,
+   "network_share": 0.99
+  },
+  "PUT /requisitions/{req_id}/items": {
+   "sqlite_ms": 29.9,
+   "supabase_ms": 1052.0,
+   "supabase_db_ms": 951.9,
+   "db_round_trips": 9,
+   "network_share": 0.9
+  }
+ },
+ "startup": {
+  "supabase_ready_s": 32.3,
+  "supabase_serving_load_s": 10.7,
+  "sqlite_ready_s": 12.8,
+  "sqlite_serving_load_s": 4.9,
+  "sqlite_no_network_ready_s": 11.1
+ }
+}

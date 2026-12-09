@@ -1,0 +1,1631 @@
+{
+ "components": {
+  "schemas": {
+   "DetailsIn": {
+    "additionalProperties": false,
+    "description": "1.3.0: requisition details. The owning HM sets experience, education and route (Draft or Changes requested);\nHR sets the offer (With HR, Approved or Posted internally). A field left out stays as it is; null clears it.",
+    "properties": {
+     "education": {
+      "anyOf": [
+       {
+        "maxLength": 200,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Education"
+     },
+     "experience": {
+      "anyOf": [
+       {
+        "maxLength": 100,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Experience"
+     },
+     "offer": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Offer"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "route": {
+      "anyOf": [
+       {
+        "enum": [
+         "Internal",
+         "External",
+         "Both"
+        ],
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Route"
+     },
+     "row_version": {
+      "title": "Row Version",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "row_version"
+    ],
+    "title": "DetailsIn",
+    "type": "object"
+   },
+   "HTTPValidationError": {
+    "properties": {
+     "detail": {
+      "items": {
+       "$ref": "#/components/schemas/ValidationError"
+      },
+      "title": "Detail",
+      "type": "array"
+     }
+    },
+    "title": "HTTPValidationError",
+    "type": "object"
+   },
+   "IntroIn": {
+    "properties": {
+     "candidate_label": {
+      "pattern": "^Candidate [A-Z]$",
+      "title": "Candidate Label",
+      "type": "string"
+     },
+     "req_id": {
+      "maxLength": 100,
+      "minLength": 1,
+      "title": "Req Id",
+      "type": "string"
+     }
+    },
+    "required": [
+     "req_id",
+     "candidate_label"
+    ],
+    "title": "IntroIn",
+    "type": "object"
+   },
+   "ItemIn": {
+    "properties": {
+     "kind": {
+      "enum": [
+       "task",
+       "skill"
+      ],
+      "title": "Kind",
+      "type": "string"
+     },
+     "reason": {
+      "anyOf": [
+       {
+        "maxLength": 300,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "deprecated": true,
+      "description": "Deprecated alias of user_note (API 1.0.0 input). Stored as user_note; in responses, reason is the API's sentence.",
+      "title": "Reason"
+     },
+     "ref_id": {
+      "maxLength": 100,
+      "minLength": 1,
+      "title": "Ref Id",
+      "type": "string"
+     },
+     "source": {
+      "enum": [
+       "posting_data",
+       "company_standard",
+       "added_by_user"
+      ],
+      "title": "Source",
+      "type": "string"
+     },
+     "tag": {
+      "anyOf": [
+       {
+        "enum": [
+         "Core",
+         "Optional"
+        ],
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "1.3.0: the HM's Core / Optional choice; omitted = the section's default",
+      "title": "Tag"
+     },
+     "user_note": {
+      "anyOf": [
+       {
+        "maxLength": 300,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "The user's own text about this item (optional).",
+      "title": "User Note"
+     }
+    },
+    "required": [
+     "kind",
+     "ref_id",
+     "source"
+    ],
+    "title": "ItemIn",
+    "type": "object"
+   },
+   "ItemsIn": {
+    "properties": {
+     "items": {
+      "items": {
+       "$ref": "#/components/schemas/ItemIn"
+      },
+      "maxItems": 100,
+      "title": "Items",
+      "type": "array"
+     },
+     "row_version": {
+      "title": "Row Version",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "row_version",
+     "items"
+    ],
+    "title": "ItemsIn",
+    "type": "object"
+   },
+   "LoginIn": {
+    "properties": {
+     "user_id": {
+      "maxLength": 100,
+      "minLength": 1,
+      "title": "User Id",
+      "type": "string"
+     }
+    },
+    "required": [
+     "user_id"
+    ],
+    "title": "LoginIn",
+    "type": "object"
+   },
+   "MoveIn": {
+    "properties": {
+     "note": {
+      "anyOf": [
+       {
+        "maxLength": 500,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Note"
+     },
+     "row_version": {
+      "title": "Row Version",
+      "type": "integer"
+     },
+     "to": {
+      "enum": [
+       "Draft",
+       "With HR",
+       "Changes requested",
+       "Approved",
+       "Sent to TA",
+       "Posted internally",
+       "Posted",
+       "Filled internally"
+      ],
+      "title": "To",
+      "type": "string"
+     }
+    },
+    "required": [
+     "to",
+     "row_version"
+    ],
+    "title": "MoveIn",
+    "type": "object"
+   },
+   "Offer": {
+    "additionalProperties": false,
+    "properties": {
+     "loc": {
+      "description": "location",
+      "maxLength": 100,
+      "minLength": 1,
+      "title": "Loc",
+      "type": "string"
+     },
+     "max": {
+      "anyOf": [
+       {
+        "maximum": 10000000.0,
+        "minimum": 0.0,
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Max"
+     },
+     "min": {
+      "anyOf": [
+       {
+        "maximum": 10000000.0,
+        "minimum": 0.0,
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "salary range, whole currency units per year; give both or neither",
+      "title": "Min"
+     },
+     "type": {
+      "enum": [
+       "On-site",
+       "Hybrid",
+       "Remote"
+      ],
+      "title": "Type",
+      "type": "string"
+     }
+    },
+    "required": [
+     "loc",
+     "type"
+    ],
+    "title": "Offer",
+    "type": "object"
+   },
+   "ReqIn": {
+    "properties": {
+     "role_id": {
+      "maxLength": 100,
+      "minLength": 1,
+      "title": "Role Id",
+      "type": "string"
+     },
+     "seniority": {
+      "default": "all",
+      "maxLength": 50,
+      "minLength": 1,
+      "title": "Seniority",
+      "type": "string"
+     },
+     "title": {
+      "maxLength": 200,
+      "minLength": 1,
+      "title": "Title",
+      "type": "string"
+     }
+    },
+    "required": [
+     "title",
+     "role_id"
+    ],
+    "title": "ReqIn",
+    "type": "object"
+   },
+   "ReqPatch": {
+    "properties": {
+     "row_version": {
+      "title": "Row Version",
+      "type": "integer"
+     },
+     "seniority": {
+      "anyOf": [
+       {
+        "maxLength": 50,
+        "minLength": 1,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Seniority"
+     },
+     "title": {
+      "anyOf": [
+       {
+        "maxLength": 200,
+        "minLength": 1,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Title"
+     }
+    },
+    "required": [
+     "row_version"
+    ],
+    "title": "ReqPatch",
+    "type": "object"
+   },
+   "RespondIn": {
+    "properties": {
+     "decision": {
+      "enum": [
+       "consent",
+       "decline"
+      ],
+      "title": "Decision",
+      "type": "string"
+     }
+    },
+    "required": [
+     "decision"
+    ],
+    "title": "RespondIn",
+    "type": "object"
+   },
+   "StandardsIn": {
+    "properties": {
+     "skill_ids": {
+      "items": {
+       "type": "string"
+      },
+      "maxItems": 50,
+      "title": "Skill Ids",
+      "type": "array"
+     }
+    },
+    "required": [
+     "skill_ids"
+    ],
+    "title": "StandardsIn",
+    "type": "object"
+   },
+   "SuggestIn": {
+    "properties": {
+     "added_by_user": {
+      "items": {
+       "type": "string"
+      },
+      "maxItems": 200,
+      "title": "Added By User",
+      "type": "array"
+     },
+     "company_standard": {
+      "anyOf": [
+       {
+        "items": {
+         "type": "string"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Company Standard"
+     },
+     "iwa_ids": {
+      "items": {
+       "type": "string"
+      },
+      "maxItems": 50,
+      "title": "Iwa Ids",
+      "type": "array"
+     },
+     "role_id": {
+      "title": "Role Id",
+      "type": "string"
+     },
+     "seniority": {
+      "default": "all",
+      "title": "Seniority",
+      "type": "string"
+     }
+    },
+    "required": [
+     "role_id"
+    ],
+    "title": "SuggestIn",
+    "type": "object"
+   },
+   "TaskIn": {
+    "properties": {
+     "limit": {
+      "default": 5,
+      "maximum": 20.0,
+      "minimum": 1.0,
+      "title": "Limit",
+      "type": "integer"
+     },
+     "role_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Role Id"
+     },
+     "text": {
+      "maxLength": 500,
+      "minLength": 1,
+      "title": "Text",
+      "type": "string"
+     }
+    },
+    "required": [
+     "text"
+    ],
+    "title": "TaskIn",
+    "type": "object"
+   },
+   "TitleIn": {
+    "properties": {
+     "title": {
+      "maxLength": 200,
+      "minLength": 1,
+      "title": "Title",
+      "type": "string"
+     }
+    },
+    "required": [
+     "title"
+    ],
+    "title": "TitleIn",
+    "type": "object"
+   },
+   "ValidationError": {
+    "properties": {
+     "ctx": {
+      "title": "Context",
+      "type": "object"
+     },
+     "input": {
+      "title": "Input"
+     },
+     "loc": {
+      "items": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "integer"
+        }
+       ]
+      },
+      "title": "Location",
+      "type": "array"
+     },
+     "msg": {
+      "title": "Message",
+      "type": "string"
+     },
+     "type": {
+      "title": "Error Type",
+      "type": "string"
+     }
+    },
+    "required": [
+     "loc",
+     "msg",
+     "type"
+    ],
+    "title": "ValidationError",
+    "type": "object"
+   },
+   "WithdrawIn": {
+    "properties": {
+     "person_ref": {
+      "maxLength": 50,
+      "minLength": 1,
+      "title": "Person Ref",
+      "type": "string"
+     },
+     "req_id": {
+      "anyOf": [
+       {
+        "maxLength": 100,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Req Id"
+     },
+     "scope": {
+      "enum": [
+       "recognition_visible_to_hr",
+       "name_visible_to_hm"
+      ],
+      "title": "Scope",
+      "type": "string"
+     }
+    },
+    "required": [
+     "person_ref",
+     "scope"
+    ],
+    "title": "WithdrawIn",
+    "type": "object"
+   }
+  }
+ },
+ "info": {
+  "description": "Read side (taxonomy facts and statistics) and write side (demo app state, sample data). Guide: docs/frontend_api_guide.md",
+  "title": "Taxonomy serving API",
+  "version": "1.3.2"
+ },
+ "openapi": "3.1.0",
+ "paths": {
+  "/candidates": {
+   "get": {
+    "operationId": "candidates_candidates_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "req",
+      "required": true,
+      "schema": {
+       "maxLength": 100,
+       "title": "Req",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Candidates"
+   }
+  },
+  "/consent/withdraw": {
+   "post": {
+    "operationId": "withdraw_consent_withdraw_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/WithdrawIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Withdraw"
+   }
+  },
+  "/engagement": {
+   "get": {
+    "operationId": "engagement_engagement_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "req",
+      "required": true,
+      "schema": {
+       "maxLength": 100,
+       "title": "Req",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Engagement"
+   }
+  },
+  "/health": {
+   "get": {
+    "description": "Liveness only: no database call, no access code (uptime checks).",
+    "operationId": "health_health_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Health"
+   }
+  },
+  "/intro-requests": {
+   "get": {
+    "operationId": "list_intros_intro_requests_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "req",
+      "required": true,
+      "schema": {
+       "maxLength": 100,
+       "title": "Req",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "List Intros"
+   },
+   "post": {
+    "operationId": "create_intro_intro_requests_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/IntroIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Create Intro"
+   }
+  },
+  "/intro-requests/pending": {
+   "get": {
+    "description": "Admin persona acting as the person (demo only, labelled simulated). TODO(privacy-Q5).",
+    "operationId": "pending_intros_intro_requests_pending_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Pending Intros"
+   }
+  },
+  "/intro-requests/{intro_id}/respond": {
+   "post": {
+    "operationId": "respond_intro_requests__intro_id__respond_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "intro_id",
+      "required": true,
+      "schema": {
+       "title": "Intro Id",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/RespondIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Respond"
+   }
+  },
+  "/org/standards": {
+   "get": {
+    "operationId": "get_standards_org_standards_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Get Standards"
+   },
+   "put": {
+    "operationId": "put_standards_org_standards_put",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/StandardsIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Put Standards"
+   }
+  },
+  "/personas": {
+   "get": {
+    "operationId": "personas_personas_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Personas"
+   }
+  },
+  "/recognition/summary": {
+   "get": {
+    "operationId": "recognition_summary_recognition_summary_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "req",
+      "required": true,
+      "schema": {
+       "maxLength": 100,
+       "title": "Req",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Recognition Summary"
+   }
+  },
+  "/requirements/suggest": {
+   "post": {
+    "description": "Sections. Precedence (v1.1.0): a skill on the company standard list is shown only under company_standard;\nit is left out of needed_for_tasks and common_for_role. company_standard in the body overrides the org's list.\nv1.1.2: needed_for_tasks_empty lists each chosen task group with no skill in needed_for_tasks, with a reason.",
+    "operationId": "requirements_suggest_requirements_suggest_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/SuggestIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Requirements Suggest"
+   }
+  },
+  "/requisitions": {
+   "get": {
+    "description": "One query for any number of rows (2026-12-06; it was one lookup per row). Same visibility as load_req.",
+    "operationId": "list_reqs_requisitions_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "List Reqs"
+   },
+   "post": {
+    "operationId": "create_req_requisitions_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ReqIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Create Req"
+   }
+  },
+  "/requisitions/{req_id}": {
+   "get": {
+    "operationId": "get_req_requisitions__req_id__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "req_id",
+      "required": true,
+      "schema": {
+       "title": "Req Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Get Req"
+   },
+   "patch": {
+    "operationId": "patch_req_requisitions__req_id__patch",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "req_id",
+      "required": true,
+      "schema": {
+       "title": "Req Id",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ReqPatch"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Patch Req"
+   }
+  },
+  "/requisitions/{req_id}/details": {
+   "patch": {
+    "description": "1.3.0: experience, education, route (owning HM, Draft or Changes requested) and offer (HR, With HR, Approved or\nPosted internally). Stored as one JSON object on the requisition.",
+    "operationId": "patch_details_requisitions__req_id__details_patch",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "req_id",
+      "required": true,
+      "schema": {
+       "title": "Req Id",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/DetailsIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Patch Details"
+   }
+  },
+  "/requisitions/{req_id}/history": {
+   "get": {
+    "operationId": "history_requisitions__req_id__history_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "req_id",
+      "required": true,
+      "schema": {
+       "title": "Req Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "History"
+   }
+  },
+  "/requisitions/{req_id}/items": {
+   "put": {
+    "operationId": "put_items_requisitions__req_id__items_put",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "req_id",
+      "required": true,
+      "schema": {
+       "title": "Req Id",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ItemsIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Put Items"
+   }
+  },
+  "/requisitions/{req_id}/transitions": {
+   "post": {
+    "operationId": "move_requisitions__req_id__transitions_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "req_id",
+      "required": true,
+      "schema": {
+       "title": "Req Id",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/MoveIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Move"
+   }
+  },
+  "/roles": {
+   "get": {
+    "operationId": "get_roles_roles_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Get Roles"
+   }
+  },
+  "/roles/match": {
+   "post": {
+    "description": "Top 3 role families for a job title (data: scores are shares that sum to 1, best first).\nv1.2.0: covered = false when the title's best raw similarity to any known title is below a fixed cut-off; then\nreason is a fixed sentence (no numbers) and the UI shows the full role list. The 3 candidates are still returned.\ncovered = true: reason is null.",
+    "operationId": "roles_match_roles_match_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/TitleIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Roles Match"
+   }
+  },
+  "/roles/{role_id}/tasks": {
+   "get": {
+    "operationId": "get_role_tasks_roles__role_id__tasks_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "role_id",
+      "required": true,
+      "schema": {
+       "title": "Role Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "seniority",
+      "required": false,
+      "schema": {
+       "default": "all",
+       "title": "Seniority",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "default": 25,
+       "maximum": 300,
+       "minimum": 1,
+       "title": "Limit",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Get Role Tasks"
+   }
+  },
+  "/session": {
+   "delete": {
+    "operationId": "logout_session_delete",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Logout"
+   },
+   "post": {
+    "operationId": "login_session_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/LoginIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Login"
+   }
+  },
+  "/skills": {
+   "get": {
+    "operationId": "skills_search_skills_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "q",
+      "required": true,
+      "schema": {
+       "maxLength": 100,
+       "minLength": 2,
+       "title": "Q",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "default": 20,
+       "maximum": 100,
+       "minimum": 1,
+       "title": "Limit",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Skills Search"
+   }
+  },
+  "/skills/{skill_id}/why": {
+   "get": {
+    "operationId": "skill_why_skills__skill_id__why_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "skill_id",
+      "required": true,
+      "schema": {
+       "title": "Skill Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "role",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Role"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Skill Why"
+   }
+  },
+  "/tasks/match": {
+   "post": {
+    "operationId": "tasks_match_tasks_match_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/TaskIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Tasks Match"
+   }
+  },
+  "/users/me": {
+   "get": {
+    "operationId": "users_me_users_me_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Users Me"
+   }
+  }
+ }
+}

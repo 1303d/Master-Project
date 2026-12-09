@@ -1,0 +1,17 @@
+{
+ "method": "offline; USD per posting character from the round-2 Sonnet v3.1 runs (key2 ledger, 26 responses, $0.188163, 76,712 chars) x each posting's characters",
+ "usd_per_1000_chars": 0.002453,
+ "postings": 2000,
+ "reused_from_round2_cache": 13,
+ "full_first_attempts_usd": 16.38,
+ "stability_100_usd": 0.83,
+ "retry_rate_assumed": 0.0192,
+ "retries_usd": 0.33,
+ "expected_total_usd": 17.54,
+ "worst_case_all_2000_reserved_usd": 92.6,
+ "job_cap_usd": 30.0,
+ "chunk": 250,
+ "held_out_E14_E25_sealed": 12,
+ "stability_ids_sha256": "e2f80a9046feb97c742247c5fb08cb042dc91512987ab711b704398db75a6e7d",
+ "key2_recorded_before_usd": 0.390869
+}

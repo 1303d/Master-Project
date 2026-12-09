@@ -1,5 +1,35 @@
 # HANDOFF — Section B Skill Taxonomy
 
+## ▶ Hosted demo on Azure (2026-12-08)
+
+The hosted demo database is **Azure Database for PostgreSQL** (`taxonomy-demo-pg`, B1MS, 32 GB, Canada Central,
+Postgres 19), not Supabase: Supabase's free-tier egress limit (5 GB a month) was exceeded. Supabase is untouched and
+kept for Auth later. Code: `DB_BACKEND=postgres` + `DATABASE_URL` (same code paths as `supabase`; refuses Supabase
+hosts; cached-per-release startup kept). API: Azure Container Apps `taxonomy-demo-api` (express environment
+`taxonomy-demo-env`, min 1 / max 1 replica until Dec 11, then min 0), image in the private registry
+`taxonomydemo53a156` (Standard, student free list). UI: Netlify branch deploy of `ui-integration-v2` with `/api/*`
+proxied to the API (`netlify.toml`). All in `taxonomy-demo-rg`, tag `project=taxonomy-demo`, subscription Azure for
+Students only. Live URLs, commands, Netlify settings, costs and the Dec 12 scale-down: docs/demo_runbook.md section 6.
+- API: https://taxonomy-demo-api.proudstone-7c663bff.canadacentral.azurecontainerapps.io (access code required;
+  `/health` open). UI: https://rolesmith-app.netlify.app (access code OFF until after the demo: ACCESS_CODE_REQUIRED=false, rate limit 600/60/3000 per minute, image v2-azure-4; Dec 12: back on, runbook section 6); visitors get the link `/#access=<code>` (code shared privately, never written down; runbook section 6). 2026-12-08 live through the link: UI e2e 16/16, UI and API hard cases = baseline, pages 0.5-1.1 s, demo data reset.
+- Secrets (values only in `%USERPROFILE%\secrets	axonomy.env`): `DATABASE_URL` (admin), `DATABASE_URL_API` (API user
+  `taxapi`), `AZURE_PG_*`, `AZURE_APP_SESSION_SECRET`, `ACCESS_CODE`, `RESET_TOKEN`, `ACR_PULL_TOKEN`.
+- Fallback: local Docker on SQLite. Freeze rule: not green by Dec 10, 12:00 → the demo runs locally on SQLite.
+
+## ⚠ For the deploy session (2026-12-07): Supabase egress
+
+Supabase egress went over the free quota (6.8 of 5 GB this cycle; it resets Dec 20). Until the team says otherwise:
+- **The Azure API must use the cached-per-release startup** (`app/repository.py` `cached_supabase_repository`, the
+  default on `DB_BACKEND=supabase` since this fix). Ship `serving_v1.sqlite` with the image or a mounted volume
+  (`SERVING_DB`). At start the API reads only the one-row `serving.release` (a few KB) and stops with a clear error on
+  a checksum mismatch. **Never set `SERVING_FULL_LOAD=1` on Azure**: it downloads ~97 MB at every start, and Azure
+  restarts containers often.
+- **Never run test suites, e2e, hard cases, load tests, backups or `load_supabase.py --verify` against Supabase from
+  Azure** (or from anywhere, without the team's OK). They need `--allow-supabase-egress` now; do not add it in CI or
+  start scripts.
+- Health probes: use a path that does not touch the app state (for example `/roles`; on `auth-approval`, `/health`).
+Details: docs/demo_runbook.md, "Supabase egress".
+
 ## ▶ RESUME HERE (2026-11-18, late) — Sprint 3–4 CLOSED; next = skill relationships (decisions open)
 **Privacy cleanup (2026-11-18):** 8 files with raw posting text are now **local-only** (untracked, in `.gitignore`,
 and removed from all git history with filter-repo): `data/gold/gold_example.xlsx`,

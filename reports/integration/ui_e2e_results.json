@@ -1,0 +1,133 @@
+[
+ {
+  "step": 1,
+  "window": "hm",
+  "name": "Maya signs in (a wrong password is refused); 'Pastry Chef' is not covered, no draft",
+  "ok": true,
+  "error": null,
+  "screenshot": "01-maya-signs-in-a-wrong-password-is-refused-pastry-chef-is-not.png"
+ },
+ {
+  "step": 2,
+  "window": "hm",
+  "name": "Create 'Data Engineer', pick the role family; 6 task groups in the API's order",
+  "ok": true,
+  "error": null,
+  "screenshot": "02-create-data-engineer-pick-the-role-family-6-task-groups-in-t.png"
+ },
+ {
+  "step": 3,
+  "window": "hm",
+  "name": "Tick 3 task groups: four sections, a reason under every skill, the empty-group sentence; a skill hint opens by keyboard",
+  "ok": true,
+  "error": null,
+  "screenshot": "03-tick-3-task-groups-four-sections-a-reason-under-every-skill-.png"
+ },
+ {
+  "step": 4,
+  "window": "hm",
+  "name": "Mark Python and SQL Core, pick experience; all kept after a reload (API)",
+  "ok": true,
+  "error": null,
+  "screenshot": "04-mark-python-and-sql-core-pick-experience-all-kept-after-a-re.png"
+ },
+ {
+  "step": 5,
+  "window": "hm",
+  "name": "Look inside: Marcus, Amara, Sofia named; Hannah never; '6 of 23 core'; gaps collapsed",
+  "ok": true,
+  "error": null,
+  "screenshot": "05-look-inside-marcus-amara-sofia-named-hannah-never-6-of-23-co.png"
+ },
+ {
+  "step": 6,
+  "window": "hm",
+  "name": "Send blocked before a route; Post internally; Send; Recall; Send again",
+  "ok": true,
+  "error": null,
+  "screenshot": "06-send-blocked-before-a-route-post-internally-send-recall-send.png"
+ },
+ {
+  "step": 7,
+  "window": "emp",
+  "name": "Amara (employee window) signs in; the role With HR is not visible to her",
+  "ok": true,
+  "error": null,
+  "screenshot": "07-amara-employee-window-signs-in-the-role-with-hr-is-not-visib.png"
+ },
+ {
+  "step": 8,
+  "window": "hr",
+  "name": "Ana: Request changes needs a note; with the note the role is 'Changes requested'",
+  "ok": true,
+  "error": null,
+  "screenshot": "08-ana-request-changes-needs-a-note-with-the-note-the-role-is-c.png"
+ },
+ {
+  "step": 9,
+  "window": "hm",
+  "name": "Maya sees 'Changes requested' and HR's note; Send again",
+  "ok": true,
+  "error": null,
+  "screenshot": "09-maya-sees-changes-requested-and-hr-s-note-send-again.png"
+ },
+ {
+  "step": 10,
+  "window": "hr",
+  "name": "Ana: Approve needs a location and both salaries; approved with the offer; Post internally",
+  "ok": true,
+  "error": null,
+  "screenshot": "10-ana-approve-needs-a-location-and-both-salaries-approved-with.png"
+ },
+ {
+  "step": 11,
+  "window": "emp",
+  "name": "Amara sees the opening ('Employees only'); history, candidates, recognition are closed (403)",
+  "ok": true,
+  "error": null,
+  "screenshot": "11-amara-sees-the-opening-employees-only-history-candidates-rec.png"
+ },
+ {
+  "step": 12,
+  "window": "hm",
+  "name": "Same browser (sample layer): Amara applies; Maya gets the mail, sees 'Applied' and '1 employee'",
+  "ok": true,
+  "error": null,
+  "screenshot": "12-same-browser-sample-layer-amara-applies-maya-gets-the-mail-s.png"
+ },
+ {
+  "step": 13,
+  "window": "hm",
+  "name": "Same browser (her opt-in, D2): Amara switches off; Maya sees 2 names and 'more would fit'; back on",
+  "ok": true,
+  "error": null,
+  "screenshot": "13-same-browser-her-opt-in-d2-amara-switches-off-maya-sees-2-na.png"
+ },
+ {
+  "step": 14,
+  "window": "hr",
+  "name": "Ana marks it filled; the full status history is in the API",
+  "ok": true,
+  "error": null,
+  "screenshot": "14-ana-marks-it-filled-the-full-status-history-is-in-the-api.png"
+ },
+ {
+  "step": 15,
+  "window": "emp",
+  "name": "Amara's openings no longer list the filled role",
+  "ok": true,
+  "error": null,
+  "screenshot": "15-amara-s-openings-no-longer-list-the-filled-role.png"
+ },
+ {
+  "step": 16,
+  "window": "emp",
+  "name": "Access: Amara opening My roles goes to her feed; signed out, the employee page goes to sign-in",
+  "ok": true,
+  "error": null,
+  "screenshot": "16-access-amara-opening-my-roles-goes-to-her-feed-signed-out-th.png"
+ },
+ {
+  "page_errors": []
+ }
+]

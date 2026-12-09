@@ -1,0 +1,755 @@
+role_group,iwa_id,iwa,mean_jaccard,group_postings,full_top5,list
+IT management / DBA,4.A.1.a.2.j,Monitor operation of computer or information technologies.,0.9167,12,monitoring; performance monitoring; capacity planning,combined
+IT management / DBA,4.A.2.a.1.g,"Evaluate the characteristics, usefulness, or performance of products or technologies.",0.45,17,database backups,combined
+IT management / DBA,4.A.2.b.1.b,Diagnose system or equipment problems.,1.0,1,troubleshooting,combined
+IT management / DBA,4.A.2.b.2.b,Design computer or information systems or applications.,0.45,10,database backups,combined
+IT management / DBA,4.A.2.b.2.f,Design databases.,0.7881,35,data modeling; SQL Server; database design; performance tuning; database administration,combined
+IT management / DBA,4.A.2.b.2.p,Develop contingency or emergency response plans.,0.95,6,disaster recovery,combined
+IT management / DBA,4.A.3.b.1.b,Implement security measures for computer or information systems.,0.6875,26,disaster recovery; database backups; system security; security permissions,combined
+IT management / DBA,4.A.3.b.1.c,"Set up computer systems, networks, or other information systems.",0.4,9,VMware; system security,combined
+IT management / DBA,4.A.3.b.1.d,Resolve computer problems.,1.0,15,troubleshooting,combined
+IT management / DBA,4.A.3.b.1.f,Process digital or online data.,0.675,8,data cleaning; Access,combined
+IT management / DBA,4.A.3.b.2.d,"Develop models of systems, processes, or products.",0.35,1,data cleaning,combined
+IT management / DBA,4.A.3.b.2.f,Develop operational or technical procedures or standards.,0.5583,29,access controls; database security,combined
+IT management / DBA,4.A.3.b.6.i,"Document technical designs, procedures, or activities.",1.0,5,documentation,combined
+IT management / DBA,4.A.3.b.6.l,Prepare informational or instructional materials.,0.825,0,documentation; training,combined
+IT management / DBA,4.A.4.b.1.f,Assign work to others.,0.65,4,prioritization,combined
+IT management / DBA,4.A.4.b.3.d,Train others on operational or work procedures.,0.775,2,training; mentoring,combined
+IT management / DBA,4.A.4.b.3.e,Train others to use equipment or products.,1.0,3,training,combined
+IT management / DBA,4.A.4.b.4.a,Supervise personnel activities.,0.475,2,mentoring,combined
+IT management / DBA,4.A.4.b.6.g,Advise others on educational or vocational matters.,0.475,3,mentoring,combined
+ML / AI engineer,4.A.2.a.1.j,Evaluate project feasibility.,0.95,3,code reviews,combined
+ML / AI engineer,4.A.2.a.2.a,Evaluate the quality or accuracy of data.,0.1,5,data profiling,combined
+ML / AI engineer,4.A.2.a.4.d,Analyze scientific or applied data using mathematical principles.,0.6774,49,machine learning; data analysis; machine learning models; NLP; natural language processing,combined
+ML / AI engineer,4.A.2.a.4.e,"Evaluate designs, specifications, or other technical data.",0.8,8,requirements gathering,combined
+ML / AI engineer,4.A.2.a.4.g,Analyze data to improve operations.,0.7033,36,machine learning models; data analysis; machine learning; statistical methods; feature engineering,combined
+ML / AI engineer,4.A.2.b.1.b,Diagnose system or equipment problems.,1.0,1,troubleshooting,combined
+ML / AI engineer,4.A.2.b.1.i,Implement procedures or processes.,0.65,4,process improvement,combined
+ML / AI engineer,4.A.2.b.2.f,Design databases.,0.6833,7,data pipelines; data modeling; Azure Data Factory,combined
+ML / AI engineer,4.A.2.b.2.o,Create visual designs or displays.,1.0,11,data visualization,combined
+ML / AI engineer,4.A.3.a.2.aq,Install plumbing or piping equipment or systems.,0.95,2,CI/CD pipelines,combined
+ML / AI engineer,4.A.3.b.1.a,Program computer systems or production equipment.,0.3,24,debugging,combined
+ML / AI engineer,4.A.3.b.1.b,Implement security measures for computer or information systems.,1.0,1,data pipelines,combined
+ML / AI engineer,4.A.3.b.1.d,Resolve computer problems.,1.0,4,troubleshooting,combined
+ML / AI engineer,4.A.3.b.1.f,Process digital or online data.,0.95,9,data cleaning,combined
+ML / AI engineer,4.A.3.b.2.d,"Develop models of systems, processes, or products.",0.6,30,model training; machine learning; data cleaning,combined
+ML / AI engineer,4.A.3.b.6.c,Present research or technical information.,0.55,26,documentation; data visualization,combined
+ML / AI engineer,4.A.3.b.6.i,"Document technical designs, procedures, or activities.",1.0,18,documentation,combined
+ML / AI engineer,4.A.3.b.6.l,Prepare informational or instructional materials.,0.95,0,documentation,combined
+ML / AI engineer,4.A.4.a.2.h,Communicate with others about specifications or project details.,0.9,53,requirements gathering; code reviews,combined
+ML / AI engineer,4.A.4.b.1.a,Coordinate with others to resolve problems.,0.5,18,collaboration,combined
+ML / AI engineer,4.A.4.b.1.f,Assign work to others.,0.65,2,prioritization,combined
+ML / AI engineer,4.A.4.b.3.d,Train others on operational or work procedures.,0.9,17,mentoring; coaching,combined
+ML / AI engineer,4.A.4.b.4.a,Supervise personnel activities.,0.875,20,mentoring,combined
+ML / AI engineer,4.A.4.b.5.a,Coach others.,0.825,1,coaching,combined
+ML / AI engineer,4.A.4.b.6.e,Advise others on business or operational matters.,0.55,16,process improvement,combined
+ML / AI engineer,4.A.4.b.6.g,Advise others on educational or vocational matters.,0.775,14,mentoring; mentorship; coaching; code reviews,combined
+attorney / counsel,4.A.1.a.1.c,Investigate criminal or legal matters.,0.95,49,investigations,combined
+attorney / counsel,4.A.1.a.1.e,Consult legal materials or public records.,0.7714,118,legal research; legal analysis; pleading drafting; contract negotiation; legal document drafting,combined
+attorney / counsel,4.A.1.a.1.r,Research historical or social issues.,0.55,6,legal advice; research; legal research,combined
+attorney / counsel,4.A.1.a.1.w,Interview people to obtain information.,0.4,16,client interviewing,combined
+attorney / counsel,4.A.1.a.2.k,Monitor operations to ensure compliance with regulations or standards.,0.75,35,compliance,combined
+attorney / counsel,4.A.1.b.2.c,Test characteristics of materials or products.,0.625,10,depositions; motion drafting,combined
+attorney / counsel,4.A.2.a.2.a,Evaluate the quality or accuracy of data.,0.55,25,contract review,combined
+attorney / counsel,4.A.2.a.3.a,Examine materials or documentation for accuracy or compliance.,0.7167,35,proofreading; document review; legal document drafting,combined
+attorney / counsel,4.A.2.a.4.c,Analyze business or financial risks.,0.95,17,risk assessment; risk management,combined
+attorney / counsel,4.A.2.a.4.h,"Research laws, precedents, or other legal data.",0.7548,157,motion drafting; pleading drafting; discovery drafting; motion arguing; discovery request drafting,combined
+attorney / counsel,4.A.2.b.1.g,Edit written materials or documents.,0.5,1,proofreading,combined
+attorney / counsel,4.A.2.b.1.i,Implement procedures or processes.,0.35,6,process improvement,combined
+attorney / counsel,4.A.2.b.4.a,"Develop organizational policies, systems, or processes.",0.4917,32,policy development; compliance,combined
+attorney / counsel,4.A.2.b.4.b,Draft legislation or regulations.,0.95,89,legal document drafting; legal research; motion drafting; correspondence drafting; pleading drafting,combined
+attorney / counsel,4.A.3.b.6.b,Record information about legal matters.,0.8714,54,motion drafting; depositions; deposition taking; deposition defending; discovery drafting,combined
+attorney / counsel,4.A.3.b.6.l,Prepare informational or instructional materials.,0.7,3,training,combined
+attorney / counsel,4.A.3.b.6.m,"Prepare documentation for contracts, applications, or permits.",0.625,32,contract drafting; contract review; contract negotiation; proofreading,combined
+attorney / counsel,4.A.3.b.6.n,Prepare legal or regulatory documents.,0.7595,80,legal document preparation; legal research; legal document drafting; correspondence drafting; contract drafting,combined
+attorney / counsel,4.A.4.a.2.h,Communicate with others about specifications or project details.,0.5,7,collaboration,combined
+attorney / counsel,4.A.4.a.2.i,"Discuss legal matters with clients, disputants, or legal professionals or staff.",0.4698,172,case strategy development; pleading drafting; depositions; litigation; settlement negotiation,combined
+attorney / counsel,4.A.4.a.2.j,Confer with clients to determine needs or order specifications.,0.9,31,client communication,combined
+attorney / counsel,4.A.4.a.3.a,Present information in legal proceedings.,0.6006,116,witness preparation; legal research; litigation; motion drafting; settlement negotiation,combined
+attorney / counsel,4.A.4.a.4.a,Develop professional relationships or networks.,1.0,44,relationship building,combined
+attorney / counsel,4.A.4.a.7.a,Mediate disputes.,0.3,11,mediation,combined
+attorney / counsel,4.A.4.a.7.b,Negotiate contracts or agreements.,0.6881,124,contract negotiation; settlement negotiation; contract review; contract drafting; master service agreement drafting,combined
+attorney / counsel,4.A.4.a.8.c,Respond to customer problems or inquiries.,0.3667,19,customer service; client communication; discovery drafting,combined
+attorney / counsel,4.A.4.b.1.f,Assign work to others.,0.65,9,prioritization,combined
+attorney / counsel,4.A.4.b.3.d,Train others on operational or work procedures.,0.95,15,training; mentoring; coaching,combined
+attorney / counsel,4.A.4.b.3.e,Train others to use equipment or products.,1.0,0,training,combined
+attorney / counsel,4.A.4.b.4.a,Supervise personnel activities.,0.8417,69,supervision; mentoring,combined
+attorney / counsel,4.A.4.b.5.a,Coach others.,0.875,3,coaching,combined
+attorney / counsel,4.A.4.b.6.e,Advise others on business or operational matters.,0.25,19,process improvement,combined
+attorney / counsel,4.A.4.b.6.g,Advise others on educational or vocational matters.,0.8667,10,mentoring; coaching,combined
+attorney / counsel,4.A.4.b.6.h,Advise others on legal or regulatory matters.,0.61,134,legal advice; corporate governance; settlement negotiation; contract drafting; legal counsel,combined
+attorney / counsel,4.A.4.b.6.j,Counsel others about personal matters.,1.0,39,outside counsel management,combined
+attorney / counsel,4.A.4.c.1.a,Perform administrative or clerical activities.,0.4167,8,proofreading; legal document drafting,combined
+cloud / devops / SRE,4.A.1.a.1.c,Investigate criminal or legal matters.,1.0,0,incident response,combined
+cloud / devops / SRE,4.A.1.a.2.j,Monitor operation of computer or information technologies.,1.0,22,monitoring; system monitoring; capacity planning,combined
+cloud / devops / SRE,4.A.2.a.1.j,Evaluate project feasibility.,0.6,4,code reviews,combined
+cloud / devops / SRE,4.A.2.a.4.c,Analyze business or financial risks.,0.8,1,incident response,combined
+cloud / devops / SRE,4.A.2.a.4.e,"Evaluate designs, specifications, or other technical data.",0.6,4,requirements gathering,combined
+cloud / devops / SRE,4.A.2.a.4.l,Analyze performance of systems or equipment.,1.0,4,root cause analysis,combined
+cloud / devops / SRE,4.A.2.b.1.b,Diagnose system or equipment problems.,1.0,3,troubleshooting,combined
+cloud / devops / SRE,4.A.2.b.2.b,Design computer or information systems or applications.,0.225,69,system design,combined
+cloud / devops / SRE,4.A.2.b.2.f,Design databases.,0.5583,2,SQL Server; performance tuning,combined
+cloud / devops / SRE,4.A.2.b.2.p,Develop contingency or emergency response plans.,0.65,4,disaster recovery; incident response,combined
+cloud / devops / SRE,4.A.2.b.4.a,"Develop organizational policies, systems, or processes.",0.9,1,incident response,combined
+cloud / devops / SRE,4.A.3.a.2.aq,Install plumbing or piping equipment or systems.,0.725,7,CI/CD pipelines; infrastructure as code,combined
+cloud / devops / SRE,4.A.3.b.1.a,Program computer systems or production equipment.,0.3,11,debugging,combined
+cloud / devops / SRE,4.A.3.b.1.b,Implement security measures for computer or information systems.,0.95,46,disaster recovery,combined
+cloud / devops / SRE,4.A.3.b.1.c,"Set up computer systems, networks, or other information systems.",0.4125,46,VMware; load balancers,combined
+cloud / devops / SRE,4.A.3.b.1.d,Resolve computer problems.,0.825,30,troubleshooting,combined
+cloud / devops / SRE,4.A.3.b.6.i,"Document technical designs, procedures, or activities.",1.0,19,documentation; technical documentation,combined
+cloud / devops / SRE,4.A.3.b.6.l,Prepare informational or instructional materials.,0.825,5,documentation; training,combined
+cloud / devops / SRE,4.A.4.a.2.h,Communicate with others about specifications or project details.,0.6,32,requirements gathering; code reviews,combined
+cloud / devops / SRE,4.A.4.a.5.e,Intervene in crisis situations or emergencies.,0.35,1,incident response,combined
+cloud / devops / SRE,4.A.4.b.1.f,Assign work to others.,0.6,5,prioritization,combined
+cloud / devops / SRE,4.A.4.b.3.d,Train others on operational or work procedures.,0.9,6,training; mentoring; coaching,combined
+cloud / devops / SRE,4.A.4.b.3.e,Train others to use equipment or products.,1.0,4,training,combined
+cloud / devops / SRE,4.A.4.b.4.a,Supervise personnel activities.,0.9,14,mentoring,combined
+cloud / devops / SRE,4.A.4.b.5.a,Coach others.,0.775,3,coaching,combined
+cloud / devops / SRE,4.A.4.b.6.g,Advise others on educational or vocational matters.,0.66,8,mentoring; mentorship; coaching; code reviews,combined
+compliance,4.A.1.a.1.c,Investigate criminal or legal matters.,0.8,3,investigations,combined
+compliance,4.A.1.a.1.r,Research historical or social issues.,0.85,0,research,combined
+compliance,4.A.1.a.2.k,Monitor operations to ensure compliance with regulations or standards.,0.4,32,audits,combined
+compliance,4.A.2.a.4.c,Analyze business or financial risks.,0.95,6,risk assessment; risk management,combined
+compliance,4.A.2.a.4.d,Analyze scientific or applied data using mathematical principles.,0.35,1,data analysis,combined
+compliance,4.A.2.a.4.g,Analyze data to improve operations.,0.35,3,data analysis,combined
+compliance,4.A.2.b.4.a,"Develop organizational policies, systems, or processes.",0.2,36,audits,combined
+compliance,4.A.3.b.6.l,Prepare informational or instructional materials.,0.7,0,training,combined
+compliance,4.A.3.b.6.n,Prepare legal or regulatory documents.,0.3,32,regulatory submissions,combined
+compliance,4.A.4.a.4.a,Develop professional relationships or networks.,0.4,3,relationship building,combined
+compliance,4.A.4.a.7.b,Negotiate contracts or agreements.,0.75,4,negotiation,combined
+compliance,4.A.4.a.8.c,Respond to customer problems or inquiries.,0.25,9,customer service,combined
+compliance,4.A.4.b.1.f,Assign work to others.,0.65,2,prioritization,combined
+compliance,4.A.4.b.3.d,Train others on operational or work procedures.,0.8167,19,training; mentoring; coaching,combined
+compliance,4.A.4.b.3.e,Train others to use equipment or products.,1.0,0,training,combined
+compliance,4.A.4.b.4.a,Supervise personnel activities.,0.7,4,mentoring,combined
+compliance,4.A.4.b.5.a,Coach others.,0.7,1,coaching,combined
+compliance,4.A.4.b.6.g,Advise others on educational or vocational matters.,0.6833,0,mentoring; coaching,combined
+contracts,4.A.1.a.1.e,Consult legal materials or public records.,0.4833,1,contract negotiation; contract review; contract drafting,combined
+contracts,4.A.2.a.2.a,Evaluate the quality or accuracy of data.,0.5,4,contract review,combined
+contracts,4.A.2.b.4.b,Draft legislation or regulations.,0.475,2,contract negotiation; contract drafting,combined
+contracts,4.A.3.b.6.m,"Prepare documentation for contracts, applications, or permits.",0.6,7,contract review; contract drafting; contract negotiation,combined
+contracts,4.A.3.b.6.n,Prepare legal or regulatory documents.,0.35,2,contract drafting,combined
+contracts,4.A.4.a.7.b,Negotiate contracts or agreements.,0.7833,8,contract negotiation; contract review; contract drafting,combined
+contracts,4.A.4.b.1.f,Assign work to others.,0.5,1,prioritization,combined
+contracts,4.A.4.b.6.h,Advise others on legal or regulatory matters.,0.25,1,contract drafting,combined
+data analyst,4.A.1.a.1.r,Research historical or social issues.,1.0,0,research,combined
+data analyst,4.A.1.b.2.h,Test performance of computer or information systems.,0.25,10,integration testing,combined
+data analyst,4.A.2.a.1.j,Evaluate project feasibility.,0.6,18,code reviews,combined
+data analyst,4.A.2.a.2.a,Evaluate the quality or accuracy of data.,0.6875,80,data validation; data quality; data profiling; data integrity,combined
+data analyst,4.A.2.a.4.b,Analyze market or industry conditions.,0.65,68,trend analysis,combined
+data analyst,4.A.2.a.4.d,Analyze scientific or applied data using mathematical principles.,0.7617,93,machine learning; data analysis; predictive modeling; exploratory data analysis; trend analysis,combined
+data analyst,4.A.2.a.4.e,"Evaluate designs, specifications, or other technical data.",1.0,26,requirements gathering,combined
+data analyst,4.A.2.a.4.g,Analyze data to improve operations.,0.6817,66,root cause analysis; statistical methods; data analysis; machine learning; predictive modeling,combined
+data analyst,4.A.2.a.4.l,Analyze performance of systems or equipment.,1.0,5,root cause analysis,combined
+data analyst,4.A.2.b.1.b,Diagnose system or equipment problems.,1.0,2,troubleshooting,combined
+data analyst,4.A.2.b.1.i,Implement procedures or processes.,1.0,13,process improvement,combined
+data analyst,4.A.2.b.2.f,Design databases.,0.6833,50,data pipelines; data modeling; SQL Server; data warehousing; database design,combined
+data analyst,4.A.2.b.2.o,Create visual designs or displays.,0.6,25,data visualization; visualizations,combined
+data analyst,4.A.2.b.2.u,Develop scientific or mathematical theories or models.,1.0,5,predictive modeling,combined
+data analyst,4.A.3.b.1.a,Program computer systems or production equipment.,0.2917,12,debugging,combined
+data analyst,4.A.3.b.1.b,Implement security measures for computer or information systems.,1.0,6,data pipelines,combined
+data analyst,4.A.3.b.1.d,Resolve computer problems.,0.975,8,troubleshooting,combined
+data analyst,4.A.3.b.1.f,Process digital or online data.,0.665,66,data cleaning; data extraction; data transformation; Access,combined
+data analyst,4.A.3.b.2.d,"Develop models of systems, processes, or products.",0.725,5,machine learning; data cleaning,combined
+data analyst,4.A.3.b.2.f,Develop operational or technical procedures or standards.,0.425,131,data strategy,combined
+data analyst,4.A.3.b.6.c,Present research or technical information.,0.6425,125,data visualization; trend analysis; reporting; automated reporting,combined
+data analyst,4.A.3.b.6.i,"Document technical designs, procedures, or activities.",1.0,21,documentation,combined
+data analyst,4.A.3.b.6.l,Prepare informational or instructional materials.,0.825,3,documentation; training,combined
+data analyst,4.A.4.a.2.h,Communicate with others about specifications or project details.,0.825,26,requirements gathering; code reviews,combined
+data analyst,4.A.4.a.7.b,Negotiate contracts or agreements.,0.4,3,negotiation,combined
+data analyst,4.A.4.a.8.c,Respond to customer problems or inquiries.,0.4,9,customer service,combined
+data analyst,4.A.4.b.1.f,Assign work to others.,0.65,5,prioritization,combined
+data analyst,4.A.4.b.3.d,Train others on operational or work procedures.,0.9333,23,training; mentoring; coaching,combined
+data analyst,4.A.4.b.3.e,Train others to use equipment or products.,1.0,0,training,combined
+data analyst,4.A.4.b.4.a,Supervise personnel activities.,0.9,26,mentoring,combined
+data analyst,4.A.4.b.5.a,Coach others.,0.825,4,coaching,combined
+data analyst,4.A.4.b.6.e,Advise others on business or operational matters.,0.75,87,process improvement,combined
+data analyst,4.A.4.b.6.g,Advise others on educational or vocational matters.,0.6542,11,mentoring; coaching; code reviews,combined
+data engineer,4.A.1.a.2.b,Monitor operations to ensure adequate performance.,0.25,12,troubleshooting,combined
+data engineer,4.A.1.a.2.j,Monitor operation of computer or information technologies.,0.825,8,monitoring; performance monitoring,combined
+data engineer,4.A.1.b.2.h,Test performance of computer or information systems.,0.6167,34,unit testing; integration testing,combined
+data engineer,4.A.2.a.1.j,Evaluate project feasibility.,0.925,11,code reviews,combined
+data engineer,4.A.2.a.2.a,Evaluate the quality or accuracy of data.,0.605,32,data quality; data validation; data profiling; data integrity,combined
+data engineer,4.A.2.a.4.d,Analyze scientific or applied data using mathematical principles.,0.9667,40,machine learning; data analysis,combined
+data engineer,4.A.2.a.4.e,"Evaluate designs, specifications, or other technical data.",1.0,11,requirements gathering,combined
+data engineer,4.A.2.a.4.g,Analyze data to improve operations.,0.7833,23,data analysis; machine learning,combined
+data engineer,4.A.2.a.4.l,Analyze performance of systems or equipment.,0.95,2,root cause analysis,combined
+data engineer,4.A.2.b.1.b,Diagnose system or equipment problems.,1.0,3,troubleshooting,combined
+data engineer,4.A.2.b.1.i,Implement procedures or processes.,0.4,16,process improvement,combined
+data engineer,4.A.2.b.2.b,Design computer or information systems or applications.,0.325,64,system design,combined
+data engineer,4.A.2.b.2.f,Design databases.,0.6935,120,data pipelines; data modeling; SQL Server; data warehousing; database design,combined
+data engineer,4.A.2.b.2.o,Create visual designs or displays.,1.0,16,data visualization,combined
+data engineer,4.A.2.b.3.a,Maintain current knowledge in area of expertise.,0.35,34,unit testing,combined
+data engineer,4.A.3.a.2.aq,Install plumbing or piping equipment or systems.,0.725,1,CI/CD pipelines; infrastructure as code,combined
+data engineer,4.A.3.b.1.a,Program computer systems or production equipment.,0.2667,18,debugging,combined
+data engineer,4.A.3.b.1.b,Implement security measures for computer or information systems.,0.675,70,data pipelines; Data Lake,combined
+data engineer,4.A.3.b.1.d,Resolve computer problems.,0.975,34,troubleshooting,combined
+data engineer,4.A.3.b.1.f,Process digital or online data.,0.6583,45,data cleaning; data extraction; data transformation,combined
+data engineer,4.A.3.b.2.d,"Develop models of systems, processes, or products.",0.725,8,machine learning; data cleaning,combined
+data engineer,4.A.3.b.2.f,Develop operational or technical procedures or standards.,0.3042,141,data extraction; data strategy,combined
+data engineer,4.A.3.b.6.c,Present research or technical information.,0.475,22,data visualization; automated reporting,combined
+data engineer,4.A.3.b.6.i,"Document technical designs, procedures, or activities.",0.95,34,documentation; technical documentation,combined
+data engineer,4.A.3.b.6.l,Prepare informational or instructional materials.,0.825,2,documentation; training,combined
+data engineer,4.A.4.a.2.h,Communicate with others about specifications or project details.,0.95,79,requirements gathering; code reviews; unit testing,combined
+data engineer,4.A.4.a.7.b,Negotiate contracts or agreements.,0.75,1,negotiation,combined
+data engineer,4.A.4.b.1.f,Assign work to others.,0.65,4,prioritization,combined
+data engineer,4.A.4.b.3.d,Train others on operational or work procedures.,0.95,9,training; mentoring; coaching,combined
+data engineer,4.A.4.b.3.e,Train others to use equipment or products.,1.0,2,training,combined
+data engineer,4.A.4.b.4.a,Supervise personnel activities.,0.875,19,mentoring,combined
+data engineer,4.A.4.b.5.a,Coach others.,0.875,2,coaching,combined
+data engineer,4.A.4.b.6.e,Advise others on business or operational matters.,0.3,16,process improvement,combined
+data engineer,4.A.4.b.6.g,Advise others on educational or vocational matters.,0.7,21,mentoring; mentorship; coaching; unit testing; code reviews,combined
+data scientist,4.A.1.a.1.r,Research historical or social issues.,0.8,1,research,combined
+data scientist,4.A.1.b.2.h,Test performance of computer or information systems.,0.4,4,unit testing,combined
+data scientist,4.A.2.a.1.j,Evaluate project feasibility.,0.45,6,code reviews,combined
+data scientist,4.A.2.a.4.d,Analyze scientific or applied data using mathematical principles.,0.7262,67,model evaluation; machine learning; data analysis; machine learning models; predictive modeling,combined
+data scientist,4.A.2.a.4.e,"Evaluate designs, specifications, or other technical data.",0.95,12,requirements gathering,combined
+data scientist,4.A.2.a.4.g,Analyze data to improve operations.,0.6929,87,data analysis; machine learning; machine learning models; predictive modeling; statistical methods,combined
+data scientist,4.A.2.b.1.b,Diagnose system or equipment problems.,0.5,1,troubleshooting,combined
+data scientist,4.A.2.b.1.i,Implement procedures or processes.,0.5,5,process improvement,combined
+data scientist,4.A.2.b.2.f,Design databases.,0.8083,5,data pipelines; data modeling; data warehousing,combined
+data scientist,4.A.2.b.2.o,Create visual designs or displays.,0.575,12,data visualization; visualizations,combined
+data scientist,4.A.2.b.2.u,Develop scientific or mathematical theories or models.,1.0,7,predictive modeling,combined
+data scientist,4.A.3.b.1.b,Implement security measures for computer or information systems.,1.0,5,data pipelines,combined
+data scientist,4.A.3.b.1.d,Resolve computer problems.,0.5,3,troubleshooting,combined
+data scientist,4.A.3.b.1.f,Process digital or online data.,0.575,26,data cleaning; data transformation,combined
+data scientist,4.A.3.b.2.d,"Develop models of systems, processes, or products.",0.725,11,machine learning; data cleaning,combined
+data scientist,4.A.3.b.6.c,Present research or technical information.,0.875,48,data visualization,combined
+data scientist,4.A.3.b.6.i,"Document technical designs, procedures, or activities.",1.0,6,documentation,combined
+data scientist,4.A.3.b.6.l,Prepare informational or instructional materials.,0.825,2,documentation; training,combined
+data scientist,4.A.4.a.2.h,Communicate with others about specifications or project details.,0.5667,7,requirements gathering; code reviews; unit testing,combined
+data scientist,4.A.4.a.4.a,Develop professional relationships or networks.,0.85,5,relationship building,combined
+data scientist,4.A.4.b.1.f,Assign work to others.,0.65,3,prioritization,combined
+data scientist,4.A.4.b.3.d,Train others on operational or work procedures.,0.8833,8,training; mentoring; coaching,combined
+data scientist,4.A.4.b.3.e,Train others to use equipment or products.,1.0,1,training,combined
+data scientist,4.A.4.b.4.a,Supervise personnel activities.,0.7667,19,mentoring,combined
+data scientist,4.A.4.b.5.a,Coach others.,0.725,2,coaching,combined
+data scientist,4.A.4.b.6.e,Advise others on business or operational matters.,0.45,21,process improvement,combined
+data scientist,4.A.4.b.6.g,Advise others on educational or vocational matters.,0.495,10,mentoring; mentorship; coaching; unit testing; code reviews,combined
+paralegal / legal assistant,4.A.1.a.1.e,Consult legal materials or public records.,0.7929,101,legal research; pleading drafting; contract negotiation; legal document drafting; motion drafting,combined
+paralegal / legal assistant,4.A.1.a.1.r,Research historical or social issues.,0.65,11,research; legal research,combined
+paralegal / legal assistant,4.A.1.a.1.w,Interview people to obtain information.,0.35,6,client interviewing,combined
+paralegal / legal assistant,4.A.1.a.2.k,Monitor operations to ensure compliance with regulations or standards.,0.45,22,compliance,combined
+paralegal / legal assistant,4.A.1.b.2.c,Test characteristics of materials or products.,0.35,0,motion drafting,combined
+paralegal / legal assistant,4.A.2.a.2.a,Evaluate the quality or accuracy of data.,0.55,17,contract review,combined
+paralegal / legal assistant,4.A.2.a.3.a,Examine materials or documentation for accuracy or compliance.,0.8833,38,proofreading; document review; legal document drafting,combined
+paralegal / legal assistant,4.A.2.a.4.h,"Research laws, precedents, or other legal data.",0.7101,102,trial preparation; pleading drafting; discovery drafting; exhibit preparation; discovery request drafting,combined
+paralegal / legal assistant,4.A.2.b.1.b,Diagnose system or equipment problems.,0.85,1,troubleshooting,combined
+paralegal / legal assistant,4.A.2.b.1.g,Edit written materials or documents.,1.0,18,proofreading,combined
+paralegal / legal assistant,4.A.2.b.1.i,Implement procedures or processes.,0.6,3,process improvement,combined
+paralegal / legal assistant,4.A.2.b.4.a,"Develop organizational policies, systems, or processes.",0.0,6,compliance,combined
+paralegal / legal assistant,4.A.2.b.4.b,Draft legislation or regulations.,0.85,55,correspondence drafting; legal document drafting; brief drafting; legal research; motion drafting,combined
+paralegal / legal assistant,4.A.3.b.1.d,Resolve computer problems.,0.85,2,troubleshooting,combined
+paralegal / legal assistant,4.A.3.b.6.b,Record information about legal matters.,0.8667,77,legal research; motion drafting; pleading drafting; trial preparation; discovery drafting,combined
+paralegal / legal assistant,4.A.3.b.6.l,Prepare informational or instructional materials.,0.7,4,training,combined
+paralegal / legal assistant,4.A.3.b.6.m,"Prepare documentation for contracts, applications, or permits.",0.6,43,contract review; contract drafting; contract negotiation; closing document preparation; proofreading,combined
+paralegal / legal assistant,4.A.3.b.6.n,Prepare legal or regulatory documents.,0.7762,106,legal research; legal document drafting; legal document preparation; correspondence drafting; contract drafting,combined
+paralegal / legal assistant,4.A.4.a.2.i,"Discuss legal matters with clients, disputants, or legal professionals or staff.",0.4898,103,pleading drafting; litigation; settlement negotiation; client communication; mediation,combined
+paralegal / legal assistant,4.A.4.a.2.j,Confer with clients to determine needs or order specifications.,0.9,39,client communication,combined
+paralegal / legal assistant,4.A.4.a.3.a,Present information in legal proceedings.,0.7014,46,legal research; litigation; motion drafting; settlement negotiation; mediation,combined
+paralegal / legal assistant,4.A.4.a.4.a,Develop professional relationships or networks.,0.85,15,relationship building,combined
+paralegal / legal assistant,4.A.4.a.7.a,Mediate disputes.,0.25,7,mediation,combined
+paralegal / legal assistant,4.A.4.a.7.b,Negotiate contracts or agreements.,0.8095,26,contract negotiation; settlement negotiation; contract review; contract drafting; negotiation,combined
+paralegal / legal assistant,4.A.4.a.8.c,Respond to customer problems or inquiries.,0.3667,11,customer service; client communication; discovery drafting,combined
+paralegal / legal assistant,4.A.4.b.1.f,Assign work to others.,0.85,11,prioritization,combined
+paralegal / legal assistant,4.A.4.b.3.d,Train others on operational or work procedures.,1.0,4,training,combined
+paralegal / legal assistant,4.A.4.b.3.e,Train others to use equipment or products.,1.0,0,training,combined
+paralegal / legal assistant,4.A.4.b.6.e,Advise others on business or operational matters.,0.45,7,process improvement,combined
+paralegal / legal assistant,4.A.4.b.6.h,Advise others on legal or regulatory matters.,0.4333,5,corporate governance; settlement negotiation; contract drafting,combined
+paralegal / legal assistant,4.A.4.c.1.a,Perform administrative or clerical activities.,0.6083,60,proofreading; legal document drafting,combined
+security,4.A.1.a.1.c,Investigate criminal or legal matters.,0.8,52,incident response; investigations; threat hunting; SIEM,combined
+security,4.A.1.a.2.j,Monitor operation of computer or information technologies.,0.95,21,network monitoring,combined
+security,4.A.1.a.2.k,Monitor operations to ensure compliance with regulations or standards.,0.425,51,compliance; audits,combined
+security,4.A.2.a.1.j,Evaluate project feasibility.,0.7,4,code reviews,combined
+security,4.A.2.a.4.c,Analyze business or financial risks.,0.7375,38,risk assessment; risk management; incident response; vulnerability assessment,combined
+security,4.A.2.a.4.d,Analyze scientific or applied data using mathematical principles.,0.425,1,machine learning; data analysis,combined
+security,4.A.2.a.4.e,"Evaluate designs, specifications, or other technical data.",0.6,0,requirements gathering,combined
+security,4.A.2.a.4.g,Analyze data to improve operations.,0.35,5,data analysis; machine learning,combined
+security,4.A.2.a.4.l,Analyze performance of systems or equipment.,0.6625,23,security assessments; penetration testing; root cause analysis; vulnerability assessment,combined
+security,4.A.2.b.1.b,Diagnose system or equipment problems.,1.0,0,troubleshooting,combined
+security,4.A.2.b.1.i,Implement procedures or processes.,0.85,8,process improvement,combined
+security,4.A.2.b.2.p,Develop contingency or emergency response plans.,0.6167,17,disaster recovery; disaster recovery planning; incident response,combined
+security,4.A.2.b.4.a,"Develop organizational policies, systems, or processes.",0.32,101,incident response; security controls; risk analysis; compliance; audits,combined
+security,4.A.3.a.2.aq,Install plumbing or piping equipment or systems.,0.5,0,infrastructure as code,combined
+security,4.A.3.b.1.b,Implement security measures for computer or information systems.,0.65,24,disaster recovery; security audits,combined
+security,4.A.3.b.1.c,"Set up computer systems, networks, or other information systems.",0.8725,13,VPN; VMware; switches; routers,combined
+security,4.A.3.b.1.d,Resolve computer problems.,0.975,16,troubleshooting,combined
+security,4.A.3.b.2.d,"Develop models of systems, processes, or products.",0.35,2,machine learning,combined
+security,4.A.3.b.2.f,Develop operational or technical procedures or standards.,0.3917,99,access controls; security controls; intrusion detection systems,combined
+security,4.A.3.b.5.c,"Maintain electronic, computer, or other technical equipment.",0.425,16,switches; routers; network monitoring,combined
+security,4.A.3.b.6.i,"Document technical designs, procedures, or activities.",0.8167,7,documentation; technical documentation; network architecture,combined
+security,4.A.3.b.6.l,Prepare informational or instructional materials.,0.8,1,documentation; training,combined
+security,4.A.4.a.2.h,Communicate with others about specifications or project details.,0.675,18,requirements gathering; code reviews,combined
+security,4.A.4.a.4.a,Develop professional relationships or networks.,0.95,6,relationship building,combined
+security,4.A.4.a.5.e,Intervene in crisis situations or emergencies.,0.35,8,incident response,combined
+security,4.A.4.a.7.b,Negotiate contracts or agreements.,0.65,2,negotiation,combined
+security,4.A.4.a.8.c,Respond to customer problems or inquiries.,0.4,5,customer service,combined
+security,4.A.4.b.1.f,Assign work to others.,0.65,3,prioritization,combined
+security,4.A.4.b.3.d,Train others on operational or work procedures.,0.9,34,mentoring; training; coaching,combined
+security,4.A.4.b.3.e,Train others to use equipment or products.,1.0,1,training,combined
+security,4.A.4.b.4.a,Supervise personnel activities.,0.925,23,mentoring,combined
+security,4.A.4.b.5.a,Coach others.,0.725,1,coaching,combined
+security,4.A.4.b.6.e,Advise others on business or operational matters.,0.65,19,process improvement,combined
+security,4.A.4.b.6.g,Advise others on educational or vocational matters.,0.5875,9,mentoring; coaching; code reviews,combined
+support / help desk,4.A.1.a.1.r,Research historical or social issues.,0.6,0,research,combined
+support / help desk,4.A.2.a.4.d,Analyze scientific or applied data using mathematical principles.,0.9,1,data analysis,combined
+support / help desk,4.A.2.a.4.g,Analyze data to improve operations.,0.9,12,data analysis,combined
+support / help desk,4.A.2.a.4.h,"Research laws, precedents, or other legal data.",0.25,1,case management,combined
+support / help desk,4.A.2.a.4.l,Analyze performance of systems or equipment.,1.0,4,root cause analysis,combined
+support / help desk,4.A.2.b.1.b,Diagnose system or equipment problems.,1.0,2,troubleshooting,combined
+support / help desk,4.A.2.b.1.i,Implement procedures or processes.,1.0,7,process improvement,combined
+support / help desk,4.A.3.b.1.c,"Set up computer systems, networks, or other information systems.",0.9,63,VPN; LAN; VMware; switches; routers,combined
+support / help desk,4.A.3.b.1.d,Resolve computer problems.,0.7833,114,troubleshooting; software installation,combined
+support / help desk,4.A.3.b.5.c,"Maintain electronic, computer, or other technical equipment.",0.4417,27,switches; routers,combined
+support / help desk,4.A.3.b.6.i,"Document technical designs, procedures, or activities.",0.75,15,documentation; technical documentation,combined
+support / help desk,4.A.3.b.6.l,Prepare informational or instructional materials.,0.825,12,documentation; training,combined
+support / help desk,4.A.4.a.4.a,Develop professional relationships or networks.,1.0,12,relationship building,combined
+support / help desk,4.A.4.a.8.c,Respond to customer problems or inquiries.,0.4,51,customer service,combined
+support / help desk,4.A.4.b.1.f,Assign work to others.,0.65,16,prioritization,combined
+support / help desk,4.A.4.b.3.d,Train others on operational or work procedures.,0.95,22,training; mentoring; coaching,combined
+support / help desk,4.A.4.b.3.e,Train others to use equipment or products.,1.0,20,training,combined
+support / help desk,4.A.4.b.4.a,Supervise personnel activities.,0.6917,22,mentoring,combined
+support / help desk,4.A.4.b.5.a,Coach others.,0.875,10,coaching,combined
+support / help desk,4.A.4.b.6.d,Advise others on the design or use of technologies.,0.575,137,technical support,combined
+support / help desk,4.A.4.b.6.e,Advise others on business or operational matters.,0.75,15,process improvement,combined
+support / help desk,4.A.4.b.6.g,Advise others on educational or vocational matters.,0.8667,9,mentoring; coaching,combined
+systems / network admin,4.A.1.a.2.j,Monitor operation of computer or information technologies.,0.98,62,network monitoring; monitoring; system monitoring; performance monitoring; capacity planning,combined
+systems / network admin,4.A.2.a.4.c,Analyze business or financial risks.,0.65,6,risk assessment,combined
+systems / network admin,4.A.2.a.4.d,Analyze scientific or applied data using mathematical principles.,0.45,2,data analysis,combined
+systems / network admin,4.A.2.a.4.e,"Evaluate designs, specifications, or other technical data.",1.0,8,requirements gathering,combined
+systems / network admin,4.A.2.a.4.g,Analyze data to improve operations.,0.45,16,data analysis,combined
+systems / network admin,4.A.2.a.4.l,Analyze performance of systems or equipment.,1.0,6,root cause analysis,combined
+systems / network admin,4.A.2.b.1.b,Diagnose system or equipment problems.,1.0,4,troubleshooting,combined
+systems / network admin,4.A.2.b.1.i,Implement procedures or processes.,1.0,7,process improvement,combined
+systems / network admin,4.A.2.b.2.b,Design computer or information systems or applications.,0.35,36,system design,combined
+systems / network admin,4.A.2.b.2.f,Design databases.,0.8,13,performance tuning,combined
+systems / network admin,4.A.2.b.2.p,Develop contingency or emergency response plans.,0.95,11,disaster recovery; disaster recovery planning,combined
+systems / network admin,4.A.3.a.2.aq,Install plumbing or piping equipment or systems.,0.25,2,infrastructure as code,combined
+systems / network admin,4.A.3.b.1.b,Implement security measures for computer or information systems.,0.8875,65,disaster recovery; backup; system backups,combined
+systems / network admin,4.A.3.b.1.c,"Set up computer systems, networks, or other information systems.",0.8214,131,network design; VPN; LAN; VMware; WAN,combined
+systems / network admin,4.A.3.b.1.d,Resolve computer problems.,0.825,95,troubleshooting,combined
+systems / network admin,4.A.3.b.1.f,Process digital or online data.,0.55,6,Access,combined
+systems / network admin,4.A.3.b.2.f,Develop operational or technical procedures or standards.,0.275,80,access controls; intrusion detection systems,combined
+systems / network admin,4.A.3.b.5.c,"Maintain electronic, computer, or other technical equipment.",0.425,85,switches; routers; network monitoring,combined
+systems / network admin,4.A.3.b.6.i,"Document technical designs, procedures, or activities.",0.925,44,network documentation; network architecture; technical documentation; documentation,combined
+systems / network admin,4.A.3.b.6.l,Prepare informational or instructional materials.,0.825,1,documentation; training,combined
+systems / network admin,4.A.4.a.2.h,Communicate with others about specifications or project details.,1.0,28,requirements gathering,combined
+systems / network admin,4.A.4.a.8.c,Respond to customer problems or inquiries.,0.4,13,customer service,combined
+systems / network admin,4.A.4.b.1.f,Assign work to others.,0.65,3,prioritization,combined
+systems / network admin,4.A.4.b.3.d,Train others on operational or work procedures.,0.95,7,training; mentoring; coaching,combined
+systems / network admin,4.A.4.b.3.e,Train others to use equipment or products.,1.0,13,training,combined
+systems / network admin,4.A.4.b.4.a,Supervise personnel activities.,0.875,20,mentoring,combined
+systems / network admin,4.A.4.b.5.a,Coach others.,0.875,3,coaching,combined
+systems / network admin,4.A.4.b.6.e,Advise others on business or operational matters.,0.75,23,process improvement,combined
+systems / network admin,4.A.4.b.6.g,Advise others on educational or vocational matters.,0.9042,10,mentoring; mentorship; coaching,combined
+IT management / DBA,4.A.2.b.2.b,Design computer or information systems or applications.,0.45,10,database backups,role_level
+ML / AI engineer,4.A.2.a.4.g,Analyze data to improve operations.,0.75,36,machine learning models,role_level
+ML / AI engineer,4.A.3.b.2.d,"Develop models of systems, processes, or products.",0.3,30,model training,role_level
+ML / AI engineer,4.A.3.b.6.c,Present research or technical information.,0.2,26,documentation,role_level
+ML / AI engineer,4.A.3.b.6.i,"Document technical designs, procedures, or activities.",0.95,18,documentation,role_level
+ML / AI engineer,4.A.4.b.1.a,Coordinate with others to resolve problems.,0.5,18,collaboration,role_level
+ML / AI engineer,4.A.4.b.6.g,Advise others on educational or vocational matters.,0.825,14,mentoring; mentorship,role_level
+attorney / counsel,4.A.1.a.1.c,Investigate criminal or legal matters.,0.2,49,investigations,role_level
+attorney / counsel,4.A.1.a.1.e,Consult legal materials or public records.,0.825,118,legal research; legal analysis,role_level
+attorney / counsel,4.A.1.a.1.r,Research historical or social issues.,0.35,6,legal advice; research,role_level
+attorney / counsel,4.A.1.b.2.c,Test characteristics of materials or products.,0.625,10,depositions; motion drafting,role_level
+attorney / counsel,4.A.2.a.2.a,Evaluate the quality or accuracy of data.,0.1,25,contract review,role_level
+attorney / counsel,4.A.2.a.4.h,"Research laws, precedents, or other legal data.",0.7717,157,motion drafting; pleading drafting; discovery drafting; motion arguing; discovery request drafting,role_level
+attorney / counsel,4.A.2.b.4.a,"Develop organizational policies, systems, or processes.",1.0,32,policy development,role_level
+attorney / counsel,4.A.2.b.4.b,Draft legislation or regulations.,0.85,89,legal document drafting,role_level
+attorney / counsel,4.A.3.b.6.b,Record information about legal matters.,0.8833,54,motion drafting; depositions; deposition taking; deposition defending; discovery drafting,role_level
+attorney / counsel,4.A.3.b.6.m,"Prepare documentation for contracts, applications, or permits.",0.55,32,contract drafting,role_level
+attorney / counsel,4.A.3.b.6.n,Prepare legal or regulatory documents.,0.25,80,legal document preparation,role_level
+attorney / counsel,4.A.4.a.2.h,Communicate with others about specifications or project details.,0.5,7,collaboration,role_level
+attorney / counsel,4.A.4.a.2.i,"Discuss legal matters with clients, disputants, or legal professionals or staff.",0.325,172,case strategy development,role_level
+attorney / counsel,4.A.4.a.2.j,Confer with clients to determine needs or order specifications.,0.8,31,client communication,role_level
+attorney / counsel,4.A.4.a.3.a,Present information in legal proceedings.,0.2667,116,witness preparation,role_level
+attorney / counsel,4.A.4.a.7.b,Negotiate contracts or agreements.,0.6798,124,contract negotiation; settlement negotiation; contract review; contract drafting; master service agreement drafting,role_level
+attorney / counsel,4.A.4.b.3.d,Train others on operational or work procedures.,1.0,15,training,role_level
+attorney / counsel,4.A.4.b.4.a,Supervise personnel activities.,0.825,69,supervision; mentoring,role_level
+attorney / counsel,4.A.4.b.6.g,Advise others on educational or vocational matters.,0.95,10,mentoring,role_level
+attorney / counsel,4.A.4.b.6.h,Advise others on legal or regulatory matters.,0.925,134,legal advice,role_level
+attorney / counsel,4.A.4.b.6.j,Counsel others about personal matters.,1.0,39,outside counsel management,role_level
+cloud / devops / SRE,4.A.3.b.1.d,Resolve computer problems.,0.85,30,troubleshooting,role_level
+cloud / devops / SRE,4.A.3.b.6.i,"Document technical designs, procedures, or activities.",0.45,19,documentation,role_level
+cloud / devops / SRE,4.A.4.b.3.d,Train others on operational or work procedures.,0.1,6,training,role_level
+cloud / devops / SRE,4.A.4.b.6.g,Advise others on educational or vocational matters.,0.5,8,mentoring,role_level
+data analyst,4.A.2.a.2.a,Evaluate the quality or accuracy of data.,1.0,80,data validation,role_level
+data analyst,4.A.2.a.4.g,Analyze data to improve operations.,0.475,66,root cause analysis; statistical methods,role_level
+data analyst,4.A.3.b.1.d,Resolve computer problems.,0.6,8,troubleshooting,role_level
+data analyst,4.A.3.b.1.f,Process digital or online data.,0.85,66,data cleaning,role_level
+data analyst,4.A.4.b.3.d,Train others on operational or work procedures.,1.0,23,training,role_level
+data analyst,4.A.4.b.6.g,Advise others on educational or vocational matters.,1.0,11,mentoring,role_level
+data engineer,4.A.1.a.2.b,Monitor operations to ensure adequate performance.,0.25,12,troubleshooting,role_level
+data engineer,4.A.1.b.2.h,Test performance of computer or information systems.,1.0,34,unit testing,role_level
+data engineer,4.A.2.a.2.a,Evaluate the quality or accuracy of data.,0.35,32,data quality,role_level
+data engineer,4.A.2.b.3.a,Maintain current knowledge in area of expertise.,0.35,34,unit testing,role_level
+data engineer,4.A.3.b.1.d,Resolve computer problems.,1.0,34,troubleshooting,role_level
+data engineer,4.A.3.b.2.f,Develop operational or technical procedures or standards.,0.3,141,data extraction,role_level
+data engineer,4.A.3.b.6.i,"Document technical designs, procedures, or activities.",1.0,34,documentation,role_level
+data engineer,4.A.4.b.4.a,Supervise personnel activities.,0.65,19,mentoring,role_level
+data engineer,4.A.4.b.6.g,Advise others on educational or vocational matters.,1.0,21,mentoring,role_level
+data scientist,4.A.2.a.4.d,Analyze scientific or applied data using mathematical principles.,0.2,67,model evaluation,role_level
+data scientist,4.A.4.b.6.g,Advise others on educational or vocational matters.,0.3,10,mentoring,role_level
+paralegal / legal assistant,4.A.1.a.1.e,Consult legal materials or public records.,1.0,101,legal research,role_level
+paralegal / legal assistant,4.A.1.a.1.r,Research historical or social issues.,0.65,11,research,role_level
+paralegal / legal assistant,4.A.2.a.3.a,Examine materials or documentation for accuracy or compliance.,0.8,38,proofreading,role_level
+paralegal / legal assistant,4.A.2.a.4.h,"Research laws, precedents, or other legal data.",0.6967,102,trial preparation; pleading drafting; discovery drafting; exhibit preparation; discovery request drafting,role_level
+paralegal / legal assistant,4.A.2.b.1.g,Edit written materials or documents.,1.0,18,proofreading,role_level
+paralegal / legal assistant,4.A.2.b.4.b,Draft legislation or regulations.,0.7083,55,correspondence drafting; legal document drafting; brief drafting,role_level
+paralegal / legal assistant,4.A.4.a.7.b,Negotiate contracts or agreements.,0.75,26,contract negotiation,role_level
+security,4.A.2.a.4.c,Analyze business or financial risks.,0.9,38,risk assessment,role_level
+security,4.A.2.a.4.l,Analyze performance of systems or equipment.,0.5,23,security assessments; penetration testing,role_level
+security,4.A.3.b.1.d,Resolve computer problems.,1.0,16,troubleshooting,role_level
+security,4.A.4.b.3.d,Train others on operational or work procedures.,0.975,34,mentoring; training,role_level
+security,4.A.4.b.6.g,Advise others on educational or vocational matters.,1.0,9,mentoring,role_level
+support / help desk,4.A.4.b.3.d,Train others on operational or work procedures.,0.8,22,training; mentoring,role_level
+support / help desk,4.A.4.b.3.e,Train others to use equipment or products.,1.0,20,training,role_level
+support / help desk,4.A.4.b.4.a,Supervise personnel activities.,0.35,22,mentoring,role_level
+support / help desk,4.A.4.b.5.a,Coach others.,0.4,10,coaching,role_level
+support / help desk,4.A.4.b.6.g,Advise others on educational or vocational matters.,0.55,9,mentoring,role_level
+systems / network admin,4.A.1.a.2.j,Monitor operation of computer or information technologies.,0.45,62,network monitoring,role_level
+systems / network admin,4.A.3.b.1.b,Implement security measures for computer or information systems.,0.8167,65,disaster recovery; backup; system backups,role_level
+systems / network admin,4.A.3.b.6.i,"Document technical designs, procedures, or activities.",0.575,44,network documentation; network architecture; technical documentation,role_level
+systems / network admin,4.A.4.b.3.d,Train others on operational or work procedures.,0.85,7,training,role_level
+systems / network admin,4.A.4.b.3.e,Train others to use equipment or products.,0.3,13,training,role_level
+systems / network admin,4.A.4.b.6.g,Advise others on educational or vocational matters.,0.75,10,mentoring,role_level
+IT management / DBA,4.A.1.a.2.j,Monitor operation of computer or information technologies.,0.9167,12,monitoring; performance monitoring; capacity planning,cross_role
+IT management / DBA,4.A.2.a.1.g,"Evaluate the characteristics, usefulness, or performance of products or technologies.",0.45,17,database backups,cross_role
+IT management / DBA,4.A.2.b.1.b,Diagnose system or equipment problems.,1.0,1,troubleshooting,cross_role
+IT management / DBA,4.A.2.b.2.b,Design computer or information systems or applications.,0.45,10,database backups,cross_role
+IT management / DBA,4.A.2.b.2.f,Design databases.,0.7881,35,data modeling; SQL Server; database design; performance tuning; database administration,cross_role
+IT management / DBA,4.A.2.b.2.p,Develop contingency or emergency response plans.,0.95,6,disaster recovery,cross_role
+IT management / DBA,4.A.3.b.1.b,Implement security measures for computer or information systems.,0.6875,26,disaster recovery; database backups; system security; security permissions,cross_role
+IT management / DBA,4.A.3.b.1.c,"Set up computer systems, networks, or other information systems.",0.4,9,VMware; system security,cross_role
+IT management / DBA,4.A.3.b.1.d,Resolve computer problems.,1.0,15,troubleshooting,cross_role
+IT management / DBA,4.A.3.b.1.f,Process digital or online data.,0.675,8,data cleaning; Access,cross_role
+IT management / DBA,4.A.3.b.2.d,"Develop models of systems, processes, or products.",0.35,1,data cleaning,cross_role
+IT management / DBA,4.A.3.b.2.f,Develop operational or technical procedures or standards.,0.5583,29,access controls; database security,cross_role
+IT management / DBA,4.A.3.b.6.i,"Document technical designs, procedures, or activities.",1.0,5,documentation,cross_role
+IT management / DBA,4.A.3.b.6.l,Prepare informational or instructional materials.,0.825,0,documentation; training,cross_role
+IT management / DBA,4.A.4.b.1.f,Assign work to others.,0.65,4,prioritization,cross_role
+IT management / DBA,4.A.4.b.3.d,Train others on operational or work procedures.,0.775,2,training; mentoring,cross_role
+IT management / DBA,4.A.4.b.3.e,Train others to use equipment or products.,1.0,3,training,cross_role
+IT management / DBA,4.A.4.b.4.a,Supervise personnel activities.,0.475,2,mentoring,cross_role
+IT management / DBA,4.A.4.b.6.g,Advise others on educational or vocational matters.,0.475,3,mentoring,cross_role
+ML / AI engineer,4.A.2.a.1.j,Evaluate project feasibility.,0.95,3,code reviews,cross_role
+ML / AI engineer,4.A.2.a.2.a,Evaluate the quality or accuracy of data.,0.1,5,data profiling,cross_role
+ML / AI engineer,4.A.2.a.4.d,Analyze scientific or applied data using mathematical principles.,0.6774,49,machine learning; data analysis; machine learning models; NLP; natural language processing,cross_role
+ML / AI engineer,4.A.2.a.4.e,"Evaluate designs, specifications, or other technical data.",0.8,8,requirements gathering,cross_role
+ML / AI engineer,4.A.2.a.4.g,Analyze data to improve operations.,0.7033,36,data analysis; machine learning; machine learning models; statistical methods; feature engineering,cross_role
+ML / AI engineer,4.A.2.b.1.b,Diagnose system or equipment problems.,1.0,1,troubleshooting,cross_role
+ML / AI engineer,4.A.2.b.1.i,Implement procedures or processes.,0.65,4,process improvement,cross_role
+ML / AI engineer,4.A.2.b.2.f,Design databases.,0.6833,7,data pipelines; data modeling; Azure Data Factory,cross_role
+ML / AI engineer,4.A.2.b.2.o,Create visual designs or displays.,1.0,11,data visualization,cross_role
+ML / AI engineer,4.A.3.a.2.aq,Install plumbing or piping equipment or systems.,0.95,2,CI/CD pipelines,cross_role
+ML / AI engineer,4.A.3.b.1.a,Program computer systems or production equipment.,0.3,24,debugging,cross_role
+ML / AI engineer,4.A.3.b.1.b,Implement security measures for computer or information systems.,1.0,1,data pipelines,cross_role
+ML / AI engineer,4.A.3.b.1.d,Resolve computer problems.,1.0,4,troubleshooting,cross_role
+ML / AI engineer,4.A.3.b.1.f,Process digital or online data.,0.95,9,data cleaning,cross_role
+ML / AI engineer,4.A.3.b.2.d,"Develop models of systems, processes, or products.",0.6,30,machine learning; data cleaning; model training,cross_role
+ML / AI engineer,4.A.3.b.6.c,Present research or technical information.,0.9,26,data visualization,cross_role
+ML / AI engineer,4.A.3.b.6.i,"Document technical designs, procedures, or activities.",1.0,18,documentation,cross_role
+ML / AI engineer,4.A.3.b.6.l,Prepare informational or instructional materials.,0.95,0,documentation,cross_role
+ML / AI engineer,4.A.4.a.2.h,Communicate with others about specifications or project details.,0.9,53,requirements gathering; code reviews,cross_role
+ML / AI engineer,4.A.4.b.1.f,Assign work to others.,0.65,2,prioritization,cross_role
+ML / AI engineer,4.A.4.b.3.d,Train others on operational or work procedures.,0.9,17,mentoring; coaching,cross_role
+ML / AI engineer,4.A.4.b.4.a,Supervise personnel activities.,0.875,20,mentoring,cross_role
+ML / AI engineer,4.A.4.b.5.a,Coach others.,0.825,1,coaching,cross_role
+ML / AI engineer,4.A.4.b.6.e,Advise others on business or operational matters.,0.55,16,process improvement,cross_role
+ML / AI engineer,4.A.4.b.6.g,Advise others on educational or vocational matters.,0.775,14,mentoring; mentorship; coaching; code reviews,cross_role
+attorney / counsel,4.A.1.a.1.c,Investigate criminal or legal matters.,0.95,49,investigations,cross_role
+attorney / counsel,4.A.1.a.1.e,Consult legal materials or public records.,0.7762,118,legal research; pleading drafting; contract negotiation; legal document drafting; motion drafting,cross_role
+attorney / counsel,4.A.1.a.1.r,Research historical or social issues.,0.55,6,research; legal advice; legal research,cross_role
+attorney / counsel,4.A.1.a.1.w,Interview people to obtain information.,0.4,16,client interviewing,cross_role
+attorney / counsel,4.A.1.a.2.k,Monitor operations to ensure compliance with regulations or standards.,0.75,35,compliance,cross_role
+attorney / counsel,4.A.1.b.2.c,Test characteristics of materials or products.,0.625,10,depositions; motion drafting,cross_role
+attorney / counsel,4.A.2.a.2.a,Evaluate the quality or accuracy of data.,0.55,25,contract review,cross_role
+attorney / counsel,4.A.2.a.3.a,Examine materials or documentation for accuracy or compliance.,0.7167,35,proofreading; document review; legal document drafting,cross_role
+attorney / counsel,4.A.2.a.4.c,Analyze business or financial risks.,0.95,17,risk assessment; risk management,cross_role
+attorney / counsel,4.A.2.a.4.h,"Research laws, precedents, or other legal data.",0.8667,157,pleading drafting; motion drafting; legal research; trial preparation; discovery drafting,cross_role
+attorney / counsel,4.A.2.b.1.g,Edit written materials or documents.,0.5,1,proofreading,cross_role
+attorney / counsel,4.A.2.b.1.i,Implement procedures or processes.,0.35,6,process improvement,cross_role
+attorney / counsel,4.A.2.b.4.a,"Develop organizational policies, systems, or processes.",0.4917,32,policy development; compliance,cross_role
+attorney / counsel,4.A.2.b.4.b,Draft legislation or regulations.,0.95,89,legal research; legal document drafting; motion drafting; correspondence drafting; pleading drafting,cross_role
+attorney / counsel,4.A.3.b.6.b,Record information about legal matters.,0.7833,54,legal research; motion drafting; pleading drafting; depositions; deposition taking,cross_role
+attorney / counsel,4.A.3.b.6.l,Prepare informational or instructional materials.,0.7,3,training,cross_role
+attorney / counsel,4.A.3.b.6.m,"Prepare documentation for contracts, applications, or permits.",0.625,32,contract review; contract drafting; contract negotiation; proofreading,cross_role
+attorney / counsel,4.A.3.b.6.n,Prepare legal or regulatory documents.,0.7595,80,legal research; legal document drafting; legal document preparation; correspondence drafting; contract drafting,cross_role
+attorney / counsel,4.A.4.a.2.i,"Discuss legal matters with clients, disputants, or legal professionals or staff.",0.4988,172,pleading drafting; depositions; litigation; settlement negotiation; litigation management,cross_role
+attorney / counsel,4.A.4.a.2.j,Confer with clients to determine needs or order specifications.,0.9,31,client communication,cross_role
+attorney / counsel,4.A.4.a.3.a,Present information in legal proceedings.,0.7143,116,legal research; litigation; motion drafting; settlement negotiation; mediation,cross_role
+attorney / counsel,4.A.4.a.4.a,Develop professional relationships or networks.,1.0,44,relationship building,cross_role
+attorney / counsel,4.A.4.a.7.a,Mediate disputes.,0.3,11,mediation,cross_role
+attorney / counsel,4.A.4.a.7.b,Negotiate contracts or agreements.,0.95,124,contract negotiation; settlement negotiation; contract review; contract drafting; negotiation,cross_role
+attorney / counsel,4.A.4.a.8.c,Respond to customer problems or inquiries.,0.3667,19,customer service; client communication; discovery drafting,cross_role
+attorney / counsel,4.A.4.b.1.f,Assign work to others.,0.65,9,prioritization,cross_role
+attorney / counsel,4.A.4.b.3.d,Train others on operational or work procedures.,0.95,15,training; mentoring; coaching,cross_role
+attorney / counsel,4.A.4.b.3.e,Train others to use equipment or products.,1.0,0,training,cross_role
+attorney / counsel,4.A.4.b.4.a,Supervise personnel activities.,0.8417,69,mentoring; supervision,cross_role
+attorney / counsel,4.A.4.b.5.a,Coach others.,0.875,3,coaching,cross_role
+attorney / counsel,4.A.4.b.6.e,Advise others on business or operational matters.,0.25,19,process improvement,cross_role
+attorney / counsel,4.A.4.b.6.g,Advise others on educational or vocational matters.,0.8667,10,mentoring; coaching,cross_role
+attorney / counsel,4.A.4.b.6.h,Advise others on legal or regulatory matters.,0.61,134,legal advice; corporate governance; settlement negotiation; contract drafting; legal counsel,cross_role
+attorney / counsel,4.A.4.b.6.j,Counsel others about personal matters.,1.0,39,outside counsel management,cross_role
+attorney / counsel,4.A.4.c.1.a,Perform administrative or clerical activities.,0.4167,8,proofreading; legal document drafting,cross_role
+cloud / devops / SRE,4.A.1.a.1.c,Investigate criminal or legal matters.,1.0,0,incident response,cross_role
+cloud / devops / SRE,4.A.1.a.2.j,Monitor operation of computer or information technologies.,1.0,22,monitoring; system monitoring; capacity planning,cross_role
+cloud / devops / SRE,4.A.2.a.1.j,Evaluate project feasibility.,0.6,4,code reviews,cross_role
+cloud / devops / SRE,4.A.2.a.4.c,Analyze business or financial risks.,0.8,1,incident response,cross_role
+cloud / devops / SRE,4.A.2.a.4.e,"Evaluate designs, specifications, or other technical data.",0.6,4,requirements gathering,cross_role
+cloud / devops / SRE,4.A.2.a.4.l,Analyze performance of systems or equipment.,1.0,4,root cause analysis,cross_role
+cloud / devops / SRE,4.A.2.b.1.b,Diagnose system or equipment problems.,1.0,3,troubleshooting,cross_role
+cloud / devops / SRE,4.A.2.b.2.b,Design computer or information systems or applications.,0.225,69,system design,cross_role
+cloud / devops / SRE,4.A.2.b.2.f,Design databases.,0.5583,2,SQL Server; performance tuning,cross_role
+cloud / devops / SRE,4.A.2.b.2.p,Develop contingency or emergency response plans.,0.65,4,disaster recovery; incident response,cross_role
+cloud / devops / SRE,4.A.2.b.4.a,"Develop organizational policies, systems, or processes.",0.9,1,incident response,cross_role
+cloud / devops / SRE,4.A.3.a.2.aq,Install plumbing or piping equipment or systems.,0.725,7,CI/CD pipelines; infrastructure as code,cross_role
+cloud / devops / SRE,4.A.3.b.1.a,Program computer systems or production equipment.,0.3,11,debugging,cross_role
+cloud / devops / SRE,4.A.3.b.1.b,Implement security measures for computer or information systems.,0.95,46,disaster recovery,cross_role
+cloud / devops / SRE,4.A.3.b.1.c,"Set up computer systems, networks, or other information systems.",0.4125,46,VMware; load balancers,cross_role
+cloud / devops / SRE,4.A.3.b.1.d,Resolve computer problems.,0.825,30,troubleshooting,cross_role
+cloud / devops / SRE,4.A.3.b.6.i,"Document technical designs, procedures, or activities.",1.0,19,documentation; technical documentation,cross_role
+cloud / devops / SRE,4.A.3.b.6.l,Prepare informational or instructional materials.,0.825,5,documentation; training,cross_role
+cloud / devops / SRE,4.A.4.a.2.h,Communicate with others about specifications or project details.,0.6,32,requirements gathering; code reviews,cross_role
+cloud / devops / SRE,4.A.4.a.5.e,Intervene in crisis situations or emergencies.,0.35,1,incident response,cross_role
+cloud / devops / SRE,4.A.4.b.1.f,Assign work to others.,0.6,5,prioritization,cross_role
+cloud / devops / SRE,4.A.4.b.3.d,Train others on operational or work procedures.,0.9,6,training; mentoring; coaching,cross_role
+cloud / devops / SRE,4.A.4.b.3.e,Train others to use equipment or products.,1.0,4,training,cross_role
+cloud / devops / SRE,4.A.4.b.4.a,Supervise personnel activities.,0.9,14,mentoring,cross_role
+cloud / devops / SRE,4.A.4.b.5.a,Coach others.,0.775,3,coaching,cross_role
+cloud / devops / SRE,4.A.4.b.6.g,Advise others on educational or vocational matters.,0.66,8,mentoring; mentorship; coaching; code reviews,cross_role
+compliance,4.A.1.a.1.c,Investigate criminal or legal matters.,0.8,3,investigations,cross_role
+compliance,4.A.1.a.1.r,Research historical or social issues.,0.85,0,research,cross_role
+compliance,4.A.1.a.2.k,Monitor operations to ensure compliance with regulations or standards.,0.4,32,audits,cross_role
+compliance,4.A.2.a.4.c,Analyze business or financial risks.,0.95,6,risk assessment; risk management,cross_role
+compliance,4.A.2.a.4.d,Analyze scientific or applied data using mathematical principles.,0.35,1,data analysis,cross_role
+compliance,4.A.2.a.4.g,Analyze data to improve operations.,0.35,3,data analysis,cross_role
+compliance,4.A.2.b.4.a,"Develop organizational policies, systems, or processes.",0.2,36,audits,cross_role
+compliance,4.A.3.b.6.l,Prepare informational or instructional materials.,0.7,0,training,cross_role
+compliance,4.A.3.b.6.n,Prepare legal or regulatory documents.,0.3,32,regulatory submissions,cross_role
+compliance,4.A.4.a.4.a,Develop professional relationships or networks.,0.4,3,relationship building,cross_role
+compliance,4.A.4.a.7.b,Negotiate contracts or agreements.,0.75,4,negotiation,cross_role
+compliance,4.A.4.a.8.c,Respond to customer problems or inquiries.,0.25,9,customer service,cross_role
+compliance,4.A.4.b.1.f,Assign work to others.,0.65,2,prioritization,cross_role
+compliance,4.A.4.b.3.d,Train others on operational or work procedures.,0.8167,19,training; mentoring; coaching,cross_role
+compliance,4.A.4.b.3.e,Train others to use equipment or products.,1.0,0,training,cross_role
+compliance,4.A.4.b.4.a,Supervise personnel activities.,0.7,4,mentoring,cross_role
+compliance,4.A.4.b.5.a,Coach others.,0.7,1,coaching,cross_role
+compliance,4.A.4.b.6.g,Advise others on educational or vocational matters.,0.6833,0,mentoring; coaching,cross_role
+contracts,4.A.1.a.1.e,Consult legal materials or public records.,0.4833,1,contract negotiation; contract review; contract drafting,cross_role
+contracts,4.A.2.a.2.a,Evaluate the quality or accuracy of data.,0.5,4,contract review,cross_role
+contracts,4.A.2.b.4.b,Draft legislation or regulations.,0.475,2,contract negotiation; contract drafting,cross_role
+contracts,4.A.3.b.6.m,"Prepare documentation for contracts, applications, or permits.",0.6,7,contract review; contract drafting; contract negotiation,cross_role
+contracts,4.A.3.b.6.n,Prepare legal or regulatory documents.,0.35,2,contract drafting,cross_role
+contracts,4.A.4.a.7.b,Negotiate contracts or agreements.,0.7833,8,contract negotiation; contract review; contract drafting,cross_role
+contracts,4.A.4.b.1.f,Assign work to others.,0.5,1,prioritization,cross_role
+contracts,4.A.4.b.6.h,Advise others on legal or regulatory matters.,0.25,1,contract drafting,cross_role
+data analyst,4.A.1.a.1.r,Research historical or social issues.,1.0,0,research,cross_role
+data analyst,4.A.1.b.2.h,Test performance of computer or information systems.,0.25,10,integration testing,cross_role
+data analyst,4.A.2.a.1.j,Evaluate project feasibility.,0.6,18,code reviews,cross_role
+data analyst,4.A.2.a.2.a,Evaluate the quality or accuracy of data.,0.6875,80,data validation; data quality; data profiling; data integrity,cross_role
+data analyst,4.A.2.a.4.b,Analyze market or industry conditions.,0.65,68,trend analysis,cross_role
+data analyst,4.A.2.a.4.d,Analyze scientific or applied data using mathematical principles.,0.7617,93,machine learning; data analysis; predictive modeling; exploratory data analysis; trend analysis,cross_role
+data analyst,4.A.2.a.4.e,"Evaluate designs, specifications, or other technical data.",1.0,26,requirements gathering,cross_role
+data analyst,4.A.2.a.4.g,Analyze data to improve operations.,0.6775,66,data analysis; machine learning; predictive modeling; statistical methods,cross_role
+data analyst,4.A.2.a.4.l,Analyze performance of systems or equipment.,1.0,5,root cause analysis,cross_role
+data analyst,4.A.2.b.1.b,Diagnose system or equipment problems.,1.0,2,troubleshooting,cross_role
+data analyst,4.A.2.b.1.i,Implement procedures or processes.,1.0,13,process improvement,cross_role
+data analyst,4.A.2.b.2.f,Design databases.,0.6833,50,data pipelines; data modeling; SQL Server; data warehousing; database design,cross_role
+data analyst,4.A.2.b.2.o,Create visual designs or displays.,0.6,25,data visualization; visualizations,cross_role
+data analyst,4.A.2.b.2.u,Develop scientific or mathematical theories or models.,1.0,5,predictive modeling,cross_role
+data analyst,4.A.3.b.1.a,Program computer systems or production equipment.,0.2917,12,debugging,cross_role
+data analyst,4.A.3.b.1.b,Implement security measures for computer or information systems.,1.0,6,data pipelines,cross_role
+data analyst,4.A.3.b.1.d,Resolve computer problems.,0.975,8,troubleshooting,cross_role
+data analyst,4.A.3.b.1.f,Process digital or online data.,0.665,66,data cleaning; data extraction; data transformation; Access,cross_role
+data analyst,4.A.3.b.2.d,"Develop models of systems, processes, or products.",0.725,5,machine learning; data cleaning,cross_role
+data analyst,4.A.3.b.2.f,Develop operational or technical procedures or standards.,0.425,131,data strategy,cross_role
+data analyst,4.A.3.b.6.c,Present research or technical information.,0.6425,125,data visualization; trend analysis; reporting; automated reporting,cross_role
+data analyst,4.A.3.b.6.i,"Document technical designs, procedures, or activities.",1.0,21,documentation,cross_role
+data analyst,4.A.3.b.6.l,Prepare informational or instructional materials.,0.825,3,documentation; training,cross_role
+data analyst,4.A.4.a.2.h,Communicate with others about specifications or project details.,0.825,26,requirements gathering; code reviews,cross_role
+data analyst,4.A.4.a.7.b,Negotiate contracts or agreements.,0.4,3,negotiation,cross_role
+data analyst,4.A.4.a.8.c,Respond to customer problems or inquiries.,0.4,9,customer service,cross_role
+data analyst,4.A.4.b.1.f,Assign work to others.,0.65,5,prioritization,cross_role
+data analyst,4.A.4.b.3.d,Train others on operational or work procedures.,0.9333,23,training; mentoring; coaching,cross_role
+data analyst,4.A.4.b.3.e,Train others to use equipment or products.,1.0,0,training,cross_role
+data analyst,4.A.4.b.4.a,Supervise personnel activities.,0.9,26,mentoring,cross_role
+data analyst,4.A.4.b.5.a,Coach others.,0.825,4,coaching,cross_role
+data analyst,4.A.4.b.6.e,Advise others on business or operational matters.,0.75,87,process improvement,cross_role
+data analyst,4.A.4.b.6.g,Advise others on educational or vocational matters.,0.6542,11,mentoring; coaching; code reviews,cross_role
+data engineer,4.A.1.a.2.j,Monitor operation of computer or information technologies.,0.825,8,monitoring; performance monitoring,cross_role
+data engineer,4.A.1.b.2.h,Test performance of computer or information systems.,0.6167,34,unit testing; integration testing,cross_role
+data engineer,4.A.2.a.1.j,Evaluate project feasibility.,0.95,11,code reviews,cross_role
+data engineer,4.A.2.a.2.a,Evaluate the quality or accuracy of data.,0.6125,32,data validation; data quality; data profiling; data integrity,cross_role
+data engineer,4.A.2.a.4.d,Analyze scientific or applied data using mathematical principles.,0.9667,40,machine learning; data analysis,cross_role
+data engineer,4.A.2.a.4.e,"Evaluate designs, specifications, or other technical data.",1.0,11,requirements gathering,cross_role
+data engineer,4.A.2.a.4.g,Analyze data to improve operations.,0.7833,23,data analysis; machine learning,cross_role
+data engineer,4.A.2.a.4.l,Analyze performance of systems or equipment.,0.95,2,root cause analysis,cross_role
+data engineer,4.A.2.b.1.b,Diagnose system or equipment problems.,1.0,3,troubleshooting,cross_role
+data engineer,4.A.2.b.1.i,Implement procedures or processes.,0.4,16,process improvement,cross_role
+data engineer,4.A.2.b.2.b,Design computer or information systems or applications.,0.325,64,system design,cross_role
+data engineer,4.A.2.b.2.f,Design databases.,0.7101,120,data pipelines; data modeling; SQL Server; data warehousing; database design,cross_role
+data engineer,4.A.2.b.2.o,Create visual designs or displays.,1.0,16,data visualization,cross_role
+data engineer,4.A.3.a.2.aq,Install plumbing or piping equipment or systems.,0.725,1,CI/CD pipelines; infrastructure as code,cross_role
+data engineer,4.A.3.b.1.a,Program computer systems or production equipment.,0.2667,18,debugging,cross_role
+data engineer,4.A.3.b.1.b,Implement security measures for computer or information systems.,0.675,70,data pipelines; Data Lake,cross_role
+data engineer,4.A.3.b.1.d,Resolve computer problems.,0.975,34,troubleshooting,cross_role
+data engineer,4.A.3.b.1.f,Process digital or online data.,0.6583,45,data cleaning; data extraction; data transformation,cross_role
+data engineer,4.A.3.b.2.d,"Develop models of systems, processes, or products.",0.725,8,machine learning; data cleaning,cross_role
+data engineer,4.A.3.b.2.f,Develop operational or technical procedures or standards.,0.3167,141,data strategy,cross_role
+data engineer,4.A.3.b.6.c,Present research or technical information.,0.475,22,data visualization; automated reporting,cross_role
+data engineer,4.A.3.b.6.i,"Document technical designs, procedures, or activities.",0.95,34,documentation; technical documentation,cross_role
+data engineer,4.A.3.b.6.l,Prepare informational or instructional materials.,0.825,2,documentation; training,cross_role
+data engineer,4.A.4.a.2.h,Communicate with others about specifications or project details.,0.95,79,requirements gathering; code reviews; unit testing,cross_role
+data engineer,4.A.4.a.7.b,Negotiate contracts or agreements.,0.75,1,negotiation,cross_role
+data engineer,4.A.4.b.1.f,Assign work to others.,0.65,4,prioritization,cross_role
+data engineer,4.A.4.b.3.d,Train others on operational or work procedures.,0.95,9,training; mentoring; coaching,cross_role
+data engineer,4.A.4.b.3.e,Train others to use equipment or products.,1.0,2,training,cross_role
+data engineer,4.A.4.b.4.a,Supervise personnel activities.,0.875,19,mentoring,cross_role
+data engineer,4.A.4.b.5.a,Coach others.,0.875,2,coaching,cross_role
+data engineer,4.A.4.b.6.e,Advise others on business or operational matters.,0.3,16,process improvement,cross_role
+data engineer,4.A.4.b.6.g,Advise others on educational or vocational matters.,0.7,21,mentoring; mentorship; coaching; unit testing; code reviews,cross_role
+data scientist,4.A.1.a.1.r,Research historical or social issues.,0.8,1,research,cross_role
+data scientist,4.A.1.b.2.h,Test performance of computer or information systems.,0.4,4,unit testing,cross_role
+data scientist,4.A.2.a.1.j,Evaluate project feasibility.,0.45,6,code reviews,cross_role
+data scientist,4.A.2.a.4.d,Analyze scientific or applied data using mathematical principles.,0.7357,67,machine learning; data analysis; machine learning models; predictive modeling; NLP,cross_role
+data scientist,4.A.2.a.4.e,"Evaluate designs, specifications, or other technical data.",0.95,12,requirements gathering,cross_role
+data scientist,4.A.2.a.4.g,Analyze data to improve operations.,0.6929,87,data analysis; machine learning; machine learning models; predictive modeling; statistical methods,cross_role
+data scientist,4.A.2.b.1.b,Diagnose system or equipment problems.,0.5,1,troubleshooting,cross_role
+data scientist,4.A.2.b.1.i,Implement procedures or processes.,0.5,5,process improvement,cross_role
+data scientist,4.A.2.b.2.f,Design databases.,0.8083,5,data pipelines; data modeling; data warehousing,cross_role
+data scientist,4.A.2.b.2.o,Create visual designs or displays.,0.575,12,data visualization; visualizations,cross_role
+data scientist,4.A.2.b.2.u,Develop scientific or mathematical theories or models.,1.0,7,predictive modeling,cross_role
+data scientist,4.A.3.b.1.b,Implement security measures for computer or information systems.,1.0,5,data pipelines,cross_role
+data scientist,4.A.3.b.1.d,Resolve computer problems.,0.5,3,troubleshooting,cross_role
+data scientist,4.A.3.b.1.f,Process digital or online data.,0.575,26,data cleaning; data transformation,cross_role
+data scientist,4.A.3.b.2.d,"Develop models of systems, processes, or products.",0.725,11,machine learning; data cleaning,cross_role
+data scientist,4.A.3.b.6.c,Present research or technical information.,0.875,48,data visualization,cross_role
+data scientist,4.A.3.b.6.i,"Document technical designs, procedures, or activities.",1.0,6,documentation,cross_role
+data scientist,4.A.3.b.6.l,Prepare informational or instructional materials.,0.825,2,documentation; training,cross_role
+data scientist,4.A.4.a.2.h,Communicate with others about specifications or project details.,0.5667,7,requirements gathering; code reviews; unit testing,cross_role
+data scientist,4.A.4.a.4.a,Develop professional relationships or networks.,0.85,5,relationship building,cross_role
+data scientist,4.A.4.b.1.f,Assign work to others.,0.65,3,prioritization,cross_role
+data scientist,4.A.4.b.3.d,Train others on operational or work procedures.,0.8833,8,training; mentoring; coaching,cross_role
+data scientist,4.A.4.b.3.e,Train others to use equipment or products.,1.0,1,training,cross_role
+data scientist,4.A.4.b.4.a,Supervise personnel activities.,0.7667,19,mentoring,cross_role
+data scientist,4.A.4.b.5.a,Coach others.,0.725,2,coaching,cross_role
+data scientist,4.A.4.b.6.e,Advise others on business or operational matters.,0.45,21,process improvement,cross_role
+data scientist,4.A.4.b.6.g,Advise others on educational or vocational matters.,0.495,10,mentoring; mentorship; coaching; unit testing; code reviews,cross_role
+paralegal / legal assistant,4.A.1.a.1.e,Consult legal materials or public records.,0.7929,101,legal research; pleading drafting; contract negotiation; legal document drafting; motion drafting,cross_role
+paralegal / legal assistant,4.A.1.a.1.r,Research historical or social issues.,0.65,11,research; legal research,cross_role
+paralegal / legal assistant,4.A.1.a.1.w,Interview people to obtain information.,0.35,6,client interviewing,cross_role
+paralegal / legal assistant,4.A.1.a.2.k,Monitor operations to ensure compliance with regulations or standards.,0.45,22,compliance,cross_role
+paralegal / legal assistant,4.A.1.b.2.c,Test characteristics of materials or products.,0.35,0,motion drafting,cross_role
+paralegal / legal assistant,4.A.2.a.2.a,Evaluate the quality or accuracy of data.,0.55,17,contract review,cross_role
+paralegal / legal assistant,4.A.2.a.3.a,Examine materials or documentation for accuracy or compliance.,0.8833,38,proofreading; document review; legal document drafting,cross_role
+paralegal / legal assistant,4.A.2.a.4.h,"Research laws, precedents, or other legal data.",0.8667,102,pleading drafting; motion drafting; legal research; trial preparation; discovery drafting,cross_role
+paralegal / legal assistant,4.A.2.b.1.b,Diagnose system or equipment problems.,0.85,1,troubleshooting,cross_role
+paralegal / legal assistant,4.A.2.b.1.g,Edit written materials or documents.,1.0,18,proofreading,cross_role
+paralegal / legal assistant,4.A.2.b.1.i,Implement procedures or processes.,0.6,3,process improvement,cross_role
+paralegal / legal assistant,4.A.2.b.4.a,"Develop organizational policies, systems, or processes.",0.0,6,compliance,cross_role
+paralegal / legal assistant,4.A.2.b.4.b,Draft legislation or regulations.,0.9833,55,legal research; legal document drafting; motion drafting; correspondence drafting; pleading drafting,cross_role
+paralegal / legal assistant,4.A.3.b.1.d,Resolve computer problems.,0.85,2,troubleshooting,cross_role
+paralegal / legal assistant,4.A.3.b.6.b,Record information about legal matters.,0.8667,77,legal research; motion drafting; pleading drafting; trial preparation; discovery drafting,cross_role
+paralegal / legal assistant,4.A.3.b.6.l,Prepare informational or instructional materials.,0.7,4,training,cross_role
+paralegal / legal assistant,4.A.3.b.6.m,"Prepare documentation for contracts, applications, or permits.",0.6,43,contract review; contract drafting; contract negotiation; closing document preparation; proofreading,cross_role
+paralegal / legal assistant,4.A.3.b.6.n,Prepare legal or regulatory documents.,0.7762,106,legal research; legal document drafting; legal document preparation; correspondence drafting; contract drafting,cross_role
+paralegal / legal assistant,4.A.4.a.2.i,"Discuss legal matters with clients, disputants, or legal professionals or staff.",0.4898,103,pleading drafting; litigation; settlement negotiation; client communication; mediation,cross_role
+paralegal / legal assistant,4.A.4.a.2.j,Confer with clients to determine needs or order specifications.,0.9,39,client communication,cross_role
+paralegal / legal assistant,4.A.4.a.3.a,Present information in legal proceedings.,0.7014,46,legal research; litigation; motion drafting; settlement negotiation; mediation,cross_role
+paralegal / legal assistant,4.A.4.a.4.a,Develop professional relationships or networks.,0.85,15,relationship building,cross_role
+paralegal / legal assistant,4.A.4.a.7.a,Mediate disputes.,0.25,7,mediation,cross_role
+paralegal / legal assistant,4.A.4.a.7.b,Negotiate contracts or agreements.,0.8095,26,contract negotiation; settlement negotiation; contract review; contract drafting; negotiation,cross_role
+paralegal / legal assistant,4.A.4.a.8.c,Respond to customer problems or inquiries.,0.3667,11,customer service; client communication; discovery drafting,cross_role
+paralegal / legal assistant,4.A.4.b.1.f,Assign work to others.,0.65,11,prioritization,cross_role
+paralegal / legal assistant,4.A.4.b.3.d,Train others on operational or work procedures.,1.0,4,training,cross_role
+paralegal / legal assistant,4.A.4.b.3.e,Train others to use equipment or products.,1.0,0,training,cross_role
+paralegal / legal assistant,4.A.4.b.6.e,Advise others on business or operational matters.,0.45,7,process improvement,cross_role
+paralegal / legal assistant,4.A.4.b.6.h,Advise others on legal or regulatory matters.,0.4333,5,corporate governance; settlement negotiation; contract drafting,cross_role
+paralegal / legal assistant,4.A.4.c.1.a,Perform administrative or clerical activities.,0.6083,60,proofreading; legal document drafting,cross_role
+security,4.A.1.a.1.c,Investigate criminal or legal matters.,0.8,52,incident response; investigations; threat hunting; SIEM,cross_role
+security,4.A.1.a.2.j,Monitor operation of computer or information technologies.,0.95,21,network monitoring,cross_role
+security,4.A.1.a.2.k,Monitor operations to ensure compliance with regulations or standards.,0.425,51,compliance; audits,cross_role
+security,4.A.2.a.1.j,Evaluate project feasibility.,0.7,4,code reviews,cross_role
+security,4.A.2.a.4.c,Analyze business or financial risks.,0.7375,38,risk assessment; risk management; incident response; vulnerability assessment,cross_role
+security,4.A.2.a.4.d,Analyze scientific or applied data using mathematical principles.,0.425,1,machine learning; data analysis,cross_role
+security,4.A.2.a.4.e,"Evaluate designs, specifications, or other technical data.",0.6,0,requirements gathering,cross_role
+security,4.A.2.a.4.g,Analyze data to improve operations.,0.35,5,data analysis; machine learning,cross_role
+security,4.A.2.a.4.l,Analyze performance of systems or equipment.,0.6625,23,root cause analysis; security assessments; penetration testing; vulnerability assessment,cross_role
+security,4.A.2.b.1.b,Diagnose system or equipment problems.,1.0,0,troubleshooting,cross_role
+security,4.A.2.b.1.i,Implement procedures or processes.,0.85,8,process improvement,cross_role
+security,4.A.2.b.2.p,Develop contingency or emergency response plans.,0.6167,17,disaster recovery; disaster recovery planning; incident response,cross_role
+security,4.A.2.b.4.a,"Develop organizational policies, systems, or processes.",0.32,101,incident response; security controls; risk analysis; compliance; audits,cross_role
+security,4.A.3.a.2.aq,Install plumbing or piping equipment or systems.,0.5,0,infrastructure as code,cross_role
+security,4.A.3.b.1.b,Implement security measures for computer or information systems.,0.65,24,disaster recovery; security audits,cross_role
+security,4.A.3.b.1.c,"Set up computer systems, networks, or other information systems.",0.8725,13,VPN; VMware; switches; routers,cross_role
+security,4.A.3.b.1.d,Resolve computer problems.,0.975,16,troubleshooting,cross_role
+security,4.A.3.b.2.d,"Develop models of systems, processes, or products.",0.35,2,machine learning,cross_role
+security,4.A.3.b.2.f,Develop operational or technical procedures or standards.,0.3917,99,access controls; security controls; intrusion detection systems,cross_role
+security,4.A.3.b.5.c,"Maintain electronic, computer, or other technical equipment.",0.425,16,switches; routers; network monitoring,cross_role
+security,4.A.3.b.6.i,"Document technical designs, procedures, or activities.",0.8167,7,documentation; technical documentation; network architecture,cross_role
+security,4.A.3.b.6.l,Prepare informational or instructional materials.,0.8,1,documentation; training,cross_role
+security,4.A.4.a.2.h,Communicate with others about specifications or project details.,0.675,18,requirements gathering; code reviews,cross_role
+security,4.A.4.a.4.a,Develop professional relationships or networks.,0.95,6,relationship building,cross_role
+security,4.A.4.a.5.e,Intervene in crisis situations or emergencies.,0.35,8,incident response,cross_role
+security,4.A.4.a.7.b,Negotiate contracts or agreements.,0.65,2,negotiation,cross_role
+security,4.A.4.a.8.c,Respond to customer problems or inquiries.,0.4,5,customer service,cross_role
+security,4.A.4.b.1.f,Assign work to others.,0.65,3,prioritization,cross_role
+security,4.A.4.b.3.d,Train others on operational or work procedures.,0.9,34,training; mentoring; coaching,cross_role
+security,4.A.4.b.3.e,Train others to use equipment or products.,1.0,1,training,cross_role
+security,4.A.4.b.4.a,Supervise personnel activities.,0.925,23,mentoring,cross_role
+security,4.A.4.b.5.a,Coach others.,0.725,1,coaching,cross_role
+security,4.A.4.b.6.e,Advise others on business or operational matters.,0.65,19,process improvement,cross_role
+security,4.A.4.b.6.g,Advise others on educational or vocational matters.,0.5875,9,mentoring; coaching; code reviews,cross_role
+support / help desk,4.A.1.a.1.r,Research historical or social issues.,0.6,0,research,cross_role
+support / help desk,4.A.2.a.4.d,Analyze scientific or applied data using mathematical principles.,0.9,1,data analysis,cross_role
+support / help desk,4.A.2.a.4.g,Analyze data to improve operations.,0.9,12,data analysis,cross_role
+support / help desk,4.A.2.a.4.h,"Research laws, precedents, or other legal data.",0.25,1,case management,cross_role
+support / help desk,4.A.2.a.4.l,Analyze performance of systems or equipment.,1.0,4,root cause analysis,cross_role
+support / help desk,4.A.2.b.1.b,Diagnose system or equipment problems.,1.0,2,troubleshooting,cross_role
+support / help desk,4.A.2.b.1.i,Implement procedures or processes.,1.0,7,process improvement,cross_role
+support / help desk,4.A.3.b.1.c,"Set up computer systems, networks, or other information systems.",0.9,63,VPN; LAN; VMware; switches; routers,cross_role
+support / help desk,4.A.3.b.1.d,Resolve computer problems.,0.7833,114,troubleshooting; software installation,cross_role
+support / help desk,4.A.3.b.5.c,"Maintain electronic, computer, or other technical equipment.",0.4417,27,switches; routers,cross_role
+support / help desk,4.A.3.b.6.i,"Document technical designs, procedures, or activities.",0.75,15,documentation; technical documentation,cross_role
+support / help desk,4.A.3.b.6.l,Prepare informational or instructional materials.,0.825,12,documentation; training,cross_role
+support / help desk,4.A.4.a.4.a,Develop professional relationships or networks.,1.0,12,relationship building,cross_role
+support / help desk,4.A.4.a.8.c,Respond to customer problems or inquiries.,0.4,51,customer service,cross_role
+support / help desk,4.A.4.b.1.f,Assign work to others.,0.65,16,prioritization,cross_role
+support / help desk,4.A.4.b.3.d,Train others on operational or work procedures.,0.95,22,training; mentoring; coaching,cross_role
+support / help desk,4.A.4.b.3.e,Train others to use equipment or products.,1.0,20,training,cross_role
+support / help desk,4.A.4.b.4.a,Supervise personnel activities.,0.6917,22,mentoring,cross_role
+support / help desk,4.A.4.b.5.a,Coach others.,0.875,10,coaching,cross_role
+support / help desk,4.A.4.b.6.d,Advise others on the design or use of technologies.,0.575,137,technical support,cross_role
+support / help desk,4.A.4.b.6.e,Advise others on business or operational matters.,0.75,15,process improvement,cross_role
+support / help desk,4.A.4.b.6.g,Advise others on educational or vocational matters.,0.8667,9,mentoring; coaching,cross_role
+systems / network admin,4.A.1.a.2.j,Monitor operation of computer or information technologies.,0.98,62,network monitoring; monitoring; system monitoring; performance monitoring; capacity planning,cross_role
+systems / network admin,4.A.2.a.4.c,Analyze business or financial risks.,0.65,6,risk assessment,cross_role
+systems / network admin,4.A.2.a.4.d,Analyze scientific or applied data using mathematical principles.,0.45,2,data analysis,cross_role
+systems / network admin,4.A.2.a.4.e,"Evaluate designs, specifications, or other technical data.",1.0,8,requirements gathering,cross_role
+systems / network admin,4.A.2.a.4.g,Analyze data to improve operations.,0.45,16,data analysis,cross_role
+systems / network admin,4.A.2.a.4.l,Analyze performance of systems or equipment.,1.0,6,root cause analysis,cross_role
+systems / network admin,4.A.2.b.1.b,Diagnose system or equipment problems.,1.0,4,troubleshooting,cross_role
+systems / network admin,4.A.2.b.1.i,Implement procedures or processes.,1.0,7,process improvement,cross_role
+systems / network admin,4.A.2.b.2.b,Design computer or information systems or applications.,0.35,36,system design,cross_role
+systems / network admin,4.A.2.b.2.f,Design databases.,0.8,13,performance tuning,cross_role
+systems / network admin,4.A.2.b.2.p,Develop contingency or emergency response plans.,0.95,11,disaster recovery; disaster recovery planning,cross_role
+systems / network admin,4.A.3.a.2.aq,Install plumbing or piping equipment or systems.,0.25,2,infrastructure as code,cross_role
+systems / network admin,4.A.3.b.1.b,Implement security measures for computer or information systems.,0.8875,65,disaster recovery; backup; system backups,cross_role
+systems / network admin,4.A.3.b.1.c,"Set up computer systems, networks, or other information systems.",0.8214,131,network design; VPN; LAN; VMware; WAN,cross_role
+systems / network admin,4.A.3.b.1.d,Resolve computer problems.,0.825,95,troubleshooting,cross_role
+systems / network admin,4.A.3.b.1.f,Process digital or online data.,0.55,6,Access,cross_role
+systems / network admin,4.A.3.b.2.f,Develop operational or technical procedures or standards.,0.275,80,access controls; intrusion detection systems,cross_role
+systems / network admin,4.A.3.b.5.c,"Maintain electronic, computer, or other technical equipment.",0.425,85,switches; routers; network monitoring,cross_role
+systems / network admin,4.A.3.b.6.i,"Document technical designs, procedures, or activities.",0.925,44,documentation; technical documentation; network documentation; network architecture,cross_role
+systems / network admin,4.A.3.b.6.l,Prepare informational or instructional materials.,0.825,1,documentation; training,cross_role
+systems / network admin,4.A.4.a.2.h,Communicate with others about specifications or project details.,1.0,28,requirements gathering,cross_role
+systems / network admin,4.A.4.a.8.c,Respond to customer problems or inquiries.,0.4,13,customer service,cross_role
+systems / network admin,4.A.4.b.1.f,Assign work to others.,0.65,3,prioritization,cross_role
+systems / network admin,4.A.4.b.3.d,Train others on operational or work procedures.,0.95,7,training; mentoring; coaching,cross_role
+systems / network admin,4.A.4.b.3.e,Train others to use equipment or products.,1.0,13,training,cross_role
+systems / network admin,4.A.4.b.4.a,Supervise personnel activities.,0.875,20,mentoring,cross_role
+systems / network admin,4.A.4.b.5.a,Coach others.,0.875,3,coaching,cross_role
+systems / network admin,4.A.4.b.6.e,Advise others on business or operational matters.,0.75,23,process improvement,cross_role
+systems / network admin,4.A.4.b.6.g,Advise others on educational or vocational matters.,0.9042,10,mentoring; mentorship; coaching,cross_role
