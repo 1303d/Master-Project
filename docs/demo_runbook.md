@@ -9,7 +9,7 @@ the employee's opt-in switch stay in the browser (section 2).
 
 **Backend: the demo runs on Supabase** (`DB_BACKEND=supabase`, the default): the shared team data, so it needs
 internet. **If the internet is down, switch to SQLite** (section 1b): the same demo, local data, no network.
-Only the demo runner resets the shared Supabase data, with `--confirm-shared`. Teammates test on SQLite (README).
+Only the demo runner resets the shared Supabase data, with `--confirm-shared`. Teammates test on SQLite (docs/RUNNING.md).
 
 **Hosted demo (Azure Postgres + Container Apps + Netlify, no Supabase egress limit): section 6.**
 
@@ -96,7 +96,7 @@ Use three browser windows (or profiles), one per person: requirements, status, r
 come from the API, so every window sees them. Applications, mail and the employee's "Open to internal moves" switch
 stay in each browser (sample layer, labelled "Sample data").
 
-Honest line about the role (decision D4): Data Engineer has 209 postings; the task groups shown on its page are less
+Honest line about the role (decision D4): Data Engineer has 209 postings (`roles.n_postings` in `serving_v1.sqlite`; the UI sample list in `ui/js/data.js` says 210); the task groups shown on its page are less
 stable than our bar (shown-group stability 0.68 against 0.70), while the full set of its groups passes (0.74).
 
 **HM window: Maya Chen** (`maya@northbeam.io`, password `demo`)
@@ -221,13 +221,13 @@ each day runs on SQLite (no Supabase egress). The two Supabase steps need the te
 ## 6. Hosted demo (Azure; branch `main`)
 
 **Source of truth: `main`** (since 2026-12-08, PR #7). Netlify and the API image build from `main`; the branch and
-tag map is in README.md, "Branches and tags".
+tag map is in docs/REPO_MAP.md.
 
 **What and why.** The hosted demo uses **Azure Database for PostgreSQL** (Flexible Server, B1MS, 32 GB, Canada
 Central), not Supabase: Supabase's free tier allows 5 GB of egress a month and went over it in December (section 2c).
 Supabase is kept as it is (nothing deleted or copied out of it); it will host sign-in (Supabase Auth) later.
 The API runs on **Azure Container Apps** (Canada Central, 1 vCPU / 2 GiB, `DB_BACKEND=postgres`, `AUTH_MODE=personas`),
-the UI on **Netlify** (a branch deploy of `ui-integration-v2`; Netlify forwards `/api/*` to the API, so the browser sees
+the UI on **Netlify** (the production deploy of `main`; Netlify forwards `/api/*` to the API, so the browser sees
 one site). Region: West US 2, East US and East US 2 refuse Postgres for this subscription, and its policy allows only
 Canada Central, North Central US, Belgium Central, Germany West Central and Sweden Central; Canada Central is the
 closest to Boston and fine for Ireland. Subscription: **Azure for Students only** (never SPS Shared Services; never
@@ -353,6 +353,7 @@ name `RESET_TOKEN`, value = `RESET_TOKEN` from the secrets file. Then tab Variab
 |---|---|---|
 | 2026-12-12 | `ACCESS_CODE_REQUIRED=true` and restart (above); `/roles` without the code = 401; share the `#access=` link again | [ ] |
 | 2026-12-12 | min replicas 0 and pause the keep-warm (below; this also pauses the nightly reset) | [ ] |
+| after the demo | change the code default `DB_BACKEND` from `supabase` to `sqlite` (`app/state.py`; a code change, so a PR) | [ ] |
 
 **Dec 12 (after the demo week): scale to zero and pause the keep-warm** (otherwise the hourly pings wake a
 scale-to-zero app once an hour):
