@@ -2,9 +2,10 @@
 
 - `main.tex` — the paper. Every number has a `% src:` comment with its repo file.
 - `refs.bib` — 22 verified references (21 cited).
-- `fig_look_inside.png` — Fig. 3, one frame of `docs/media/rolesmith-demo.gif` (sample data only).
+- `fig_look_inside.png` — Fig. 4, one frame of `docs/media/rolesmith-demo.gif` (sample data only, no blur in the crop).
+- `data/role_stability_displayed.csv` — Fig. 3 data, made by `data/make_role_stability.py` from
+  `reports/integration/map_followups.json` (run from the repo root: `py paper/data/make_role_stability.py`).
 - `OUTLINE.md` — the approved outline and the fact map.
-- `overleaf.zip` — upload to Overleaf (New project → Upload project). Set the compiler to **XeLaTeX**
-  (Menu → Compiler), or keep the included `latexmkrc`, which does the same.
+- `overleaf.zip` — upload to Overleaf (New project → Upload project). Compiles with the default **pdfLaTeX**.
 
-Local build (no install; Tectonic is one exe): `tectonic main.tex` → `main.pdf`.
+Local build (TeX Live / TinyTeX / MiKTeX): `pdflatex main && bibtex main && pdflatex main && pdflatex main`.

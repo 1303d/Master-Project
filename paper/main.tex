@@ -24,7 +24,7 @@
 \author{
 \IEEEauthorblockN{Dhanush Manoharan, Priyanka Raj Rajendran, Lochan Enugula}
 \IEEEauthorblockA{Northeastern University, Boston, MA, USA\\
-\{author1, author2, author3\}@northeastern.edu}
+manoharan.d@northeastern.edu, [email-2], [email-3]}
 }
 
 \maketitle
@@ -74,7 +74,7 @@ skill extraction, task taxonomy, large language models, cluster stability, O*NET
 \draw[ar] (api) -- (ui);
 \end{tikzpicture}
 \caption{Pipeline with the key check of each step. Both layers come from the same postings, and a link never crosses
-postings. Shaded boxes passed their checks; dashed boxes are weak (topics: no stable core, used for browsing only;
+postings. Dashed boxes mark the weak layers (topics: no stable core, used for browsing only;
 map: stable but thin).}
 \label{fig:pipeline}
 \end{figure*}
@@ -111,9 +111,8 @@ Cluster stability follows Hennig's resampling bands~\cite{hennig}, with bootstra
 Links are scored by lift~\cite{brin1997}, and we test empirical-Bayes shrinkage~\cite{dumouchel}.
 Initiatives are scored with nDCG~\cite{ndcg}. Topic quality is often judged by word intrusion~\cite{chang2009};
 we prepared such a test, but its final run has no answers yet, so we report resampling stability instead.
-Most skill-extraction work reports span-level F1 on one labelled set. Our focus differs in three ways: we report
-how each layer behaves under resampling and model swaps, we fix every decision rule before its result, and we
-carry the evidence quote from the posting all the way to the product screen. Sculley et al.~\cite{sculley} warn that systems that learn from
+In this paper we report how each layer behaves under resampling and model swaps, we fix every decision rule
+before its result, and we carry the evidence quote from the posting to the product screen. Sculley et al.~\cite{sculley} warn that systems that learn from
 their own outputs create hidden feedback loops, which shapes our serving design.
 
 \section{Data and Evaluation Protocol}
@@ -155,14 +154,11 @@ held-out ``surprise'' postings (10 per sector), frozen by hash. Each comparison 
 simpler option. One deviation matters: no human labelled the held-out set, so its gold labels were made by two
 LLMs (GPT and Claude) under fixed labelling rules. The GPT labels are primary because they come from a different
 model family than the extractor. The two labellers agree at F1 0.77 strict and 0.84 lenient (Legal 0.64 and 0.76).
-An earlier human gold set (100 postings) showed only 0.63 strict agreement between two humans, which is one reason we
-moved to rule-based LLM labels with fixed protocols.
+An earlier human gold set (100 postings) showed only 0.63 strict agreement between two humans.
 
 \textbf{Earlier iterations.} In the first sprints a free open model (Qwen3.8 27B) extracted skills at test F1 0.66
 strict and 0.74 lenient against the human gold set, about the same as Claude Haiku~5.5 (0.66 and 0.75). Humans had
-added 44\% of the development gold skills (301 of 684) to the LLM suggestions, which showed how much single-pass
-extraction misses. These results motivated the stronger extractor, the evidence quote and the frozen protocol
-described here.
+added 44\% of the development gold skills (301 of 684) to the LLM suggestions.
 % src: docs/sprints/sprint-2/sprint2_final_report.md:13,46,89-90
 
 \textbf{Reproducibility.} Every LLM call is cached on disk under a key made of the model, the prompt and the text,
@@ -232,7 +228,7 @@ flagged as mixed) with bge-small-en-v1.5 (384 dimensions), reduce it
 with UMAP to 10 dimensions, and cluster with HDBSCAN (minimum size 10). This gives 343 topics with 23.9\% noise and a
 Ward hierarchy with 80, 25 and 8 groups at its three upper levels. A tool layer separates vendor products, which gives 296 concept topics and 185 tool nodes (481
 nodes, 17 vendor sub-families). Across 117 resampling runs, a new seed keeps 166 of 343 topics at Jaccard
-$\geq 0.75$. Dropping 20\% of skills keeps only 39 (median 0.51), and swapping the embedding model keeps 35. The structure is real, not an artefact: on shuffled
+$\geq 0.75$. Dropping 20\% of skills keeps only 39 (median 0.51), and swapping the embedding model keeps 35. The clustering is not trivial: on shuffled
 embeddings the same pipeline gives a mean seed Jaccard of 0.13 against 0.69 for the real topics. UMAP's neighbourhood
 size is the most sensitive setting. Of
 8,342 topic members, 35\% are core, 43\% edge and 22\% loose; 140 of 343 topics have no core member at all. Where a core exists, it is very stable (subset Jaccard 0.905,
@@ -242,7 +238,7 @@ uses per-role skill lists, whose Core cut-off (0.25) we chose with a 1,000-resam
 % src: docs/skill_stability_decisions.md:7 (bge-small, 384); data/eval/LOG.md:251-252 (35.4% rejected), :341-343 (343, 23.9%); :420,423 (296+185=481)
 % src: reports/sprint4_3s_er_final/tools_v2_report.md:5 (17 sub-families); reports/sprint4_3s_er_final/summary.md:3 (Ward)
 % src: reports/stability/2026-11-27/summary.md:5,12,13,15 (117 runs, null 0.13 vs 0.69, 166, 39, 0.51, MiniLM 35, n_neighbors)
-% src: reports/stability/2026-11-27-membership/summary.md:25-26 (0.570 vs 0.905)
+% src: reports/stability/2026-11-27-membership/summary.md:25-26 (0.570 vs 0.905), :29 (non-core members pulled in)
 % src: reports/stability/2026-11-27-membership/summary.md:11,17 (35/43/22 of 8,342; 140/343)
 % src: reports/stability/2026-11-27-sweep/summary.md:7-8 (no peak); reports/stability/2026-12-03-flip/summary.md:6 (0.25)
 
@@ -308,15 +304,15 @@ $\mathrm{lift}(g,s)=P(s\mid g)/P(s)$ over postings. A link is kept when it has s
 lift $>1$ in at least 90\% of 200 bootstrap resamples~\cite{efron}. The product shows role-level links first, then
 cross-role links for skills seen in at least three postings of the role. This raises the median share of a role's
 top-10 groups with a link from 0.2 to 0.7. Across all postings there are 59,313 explicit task--skill links, and
-69\% of task rows have at least one. Yet only 133 task--skill pairs reach a support of five, which is why links
-are kept at the group level.
+69\% of task rows have at least one. Only 133 single task--skill pairs reach a support of five.
 % src: src/task_taxonomy/task_skill.py:3-5 (definition), :22 (5, 0.90, 200); src/task_taxonomy/full_v1.py:74 (lift)
 % src: reports/task_taxonomy/tasks_v1/summary.md:112-114 (59,313; 0.6947; 133 pairs support>=5)
 % src: app/rules.py:4-7; reports/integration/map_eval_plan.md:19-21; reports/integration/link_rule_metrics.json:3-4 (0.2 -> 0.7)
 
 \textbf{Stability.} A separate test draws 20 subsamples of 80\% of postings and compares each unit's top-5 skills.
 The median Jaccard is 0.725 (role-level 0.73, cross-role 0.74), above the 0.70 bar. On the groups actually displayed,
-it is 0.68 (secondary, no bar). Roles differ widely: from 0.49 (contracts, 10 postings) to 0.85 (help desk).
+it is 0.68 (secondary, no bar). Roles differ widely: from 0.49 (contracts, 10 postings) to 0.85 (help desk) over all units, and
+on displayed groups only from 0.35 (compliance) to 0.82 (sysadmin), see Fig.~\ref{fig:roles}.
 % src: reports/integration/map_eval_plan.md:26,33,39; reports/integration/map_stability.json:19,27,35; map_followups.json (displayed_only 0.6846); map_stability.json:47,53 (0.4917, 0.8458)
 
 \textbf{Finding: thin, not noisy.} A displayed group has a median of one link, and 34 of 100 displayed groups have
@@ -356,8 +352,7 @@ Empirical Bayes (Gamma--Poisson) & 0.59 & 35/100 & no \\
 Users type a title or a duty. Paraphrased titles reach the same role in 0.91 of 65 cases (bar 0.90, pass). For
 duties, a cosine-weighted vote over the 10 nearest tasks raises top-1 IWA agreement from 0.43 to 0.55, below
 the 0.70 bar (top-3 0.74), so the UI does not use duty matching. When two paraphrased duties go through the whole serving path, the final
-skill lists still agree well (Jaccard 0.85 over 200 pairs), because most skills come from the role, not from the
-duty; the task-linked part alone agrees less (0.61). Fifty control pairs of different duties all give different
+skill lists still agree well (Jaccard 0.85 over 200 pairs); the task-linked part alone agrees less (0.61). Fifty control pairs of different duties all give different
 results. A ``not covered'' cut-off, set at the 5th
 percentile of in-scope scores and never tuned on tests, keeps 95\% of in-scope titles and catches 91\% of
 out-of-scope ones. On a 65-case hard-case suite fixed before any run, the API passes 57 (out-of-scope 10/10,
@@ -412,7 +407,7 @@ open.
   xmin=0.3, xmax=1.05, ymin=0.4, ymax=9.6,
   xlabel={value (Jaccard, overlap or agreement)}, xlabel style={font=\scriptsize},
   ytick={1,...,9}, yticklabel style={font=\scriptsize}, xticklabel style={font=\scriptsize},
-  yticklabels={{Duty\textrightarrow{}IWA top-1},{Title\textrightarrow{}role},{Map: displayed groups},{Map: all units},{Task\textrightarrow{}IWA model swap},{Role page: IWA groups},{Role page: consensus},{Task families (80\%)},{Skill topics (80\%)}},
+  yticklabels={{Duty\ensuremath{\rightarrow}IWA top-1},{Title\ensuremath{\rightarrow}role},{Map: displayed groups},{Map: all units},{Task\ensuremath{\rightarrow}IWA model swap},{Role page: IWA groups},{Role page: consensus},{Task families (80\%)},{Skill topics (80\%)}},
   xmajorgrids, grid style={black!12}, axis line style={black!50}, tick style={black!50},
   clip=false]
 % measured values; filled = meets bar, open = misses bar, diamond = no bar
@@ -439,6 +434,30 @@ vertical tick: the bar (pre-registered, or Hennig's 0.75 ``stable'' band for clu
 % src: values as in the sections above; Skill topics 0.51 reports/stability/2026-11-27/summary.md:13;
 % src: Hennig 0.75 band reports/stability/2026-11-27/summary.md:5; task families 0.3903 tasks_v1_families/summary.md:11
 
+\begin{figure}[t]
+\centering
+\pgfplotstableread[col sep=comma]{data/role_stability_displayed.csv}\roletab
+\begin{tikzpicture}
+\begin{axis}[
+  xbar, bar width=4.2pt, scale only axis, width=0.62\columnwidth, height=4.4cm,
+  xmin=0, xmax=1, ymin=0.4, ymax=13.6,
+  ytick=data, yticklabels from table={\roletab}{label},
+  yticklabel style={font=\scriptsize}, xticklabel style={font=\scriptsize},
+  xlabel={median top-5 Jaccard, displayed task groups}, xlabel style={font=\scriptsize},
+  nodes near coords, nodes near coords style={font=\tiny, fill=white, inner sep=0.6pt, /pgf/number format/.cd, fixed, precision=2, zerofill},
+  point meta=x, axis line style={black!50}, tick style={black!50}, xmajorgrids, grid style={black!12},
+  clip=false]
+\draw[dashed, thick] (axis cs:0.70,0.4) -- (axis cs:0.70,13.6) node[above, font=\tiny] {bar 0.70};
+\addplot[fill=black!35, draw=none] table[x=stability, y=i] {\roletab};
+\end{axis}
+\end{tikzpicture}
+\caption{Stability of the task--skill map on the task groups each role displays (20 subsamples of 80\%). Only 3
+of 13 roles reach the 0.70 bar on displayed groups; the bar itself applies to all units (0.725, pass).}
+\label{fig:roles}
+\end{figure}
+% src: paper/data/role_stability_displayed.csv, generated by paper/data/make_role_stability.py from
+% src: reports/integration/map_followups.json ("demo_roles", displayed_only_median_jaccard; scripts/map_followups.py part3)
+
 \section{Product: Rolesmith}
 \textbf{Flow.} A hiring manager types a title, picks the role family, and sees the \onet{} task groups found in
 real postings for that role. The skills appear in four sections: \emph{Needed for your tasks}, \emph{Also common for
@@ -449,9 +468,7 @@ approves it or asks for changes, before posting it internally or externally.
 
 \textbf{Recognition-to-Role.} After defining a role, the hiring manager can look inside the company: recognition
 evidence shows which employees already do that work. Only employees who opt in are named; the others are only
-counted (Fig.~\ref{fig:ui}). All people and recognition records are fictional sample data (Northbeam Systems), labelled as such. Names stay
-hidden from the hiring manager until consent exists, and recognition is shown as evidence to read, never as a
-score. Applications and the ``open to internal moves'' switch are kept in the browser only in this demo.
+counted (Fig.~\ref{fig:ui}). All people and recognition records are fictional sample data (Northbeam Systems), labelled as such. The screen states that recognition is evidence to read, not a score. Applications and the ``open to internal moves'' switch are kept in the browser only in this demo.
 % src: README.md:5,12,21-22,81-82; docs/write_side_plan.md:255-258 (consent, provenance = 'sample')
 
 \begin{figure}[t]
@@ -492,15 +509,14 @@ the distance between Boston and its Oregon region (each app-state query is a rou
 % src: docs/HANDOFF_2026-12-05.md:306-309 (2.9 s, Boston -> Oregon round trips)
 
 \section{Discussion}
-Three lessons generalise. First, \emph{measure stability before quality}. Our topic and task clusters looked
-sensible when inspected, and only resampling showed that most of them do not survive. A fixed external backbone
-(\onet{} IWAs) traded a little per-task fidelity for much more stable role pages, and the role page is what users
-see. Second, \emph{pre-registration changes what you report}. Rules written in advance turned four
-plausible fixes for the thin map into clear null results, and they turned two prompts that seemed different into a
-measured tie. Logging deviations (LLM gold instead of human gold; Haiku rejected without its planned review) keeps
-those choices visible to the reader. Third, \emph{a thin signal needs more evidence, not a cleverer score}. Every
-shrinkage or smoothing method we tried removed thin links without any evidence that they were wrong, so the next step is to gather
-evidence per link (an LLM linker that must quote the posting) rather than to re-weight the links we have.
+Three lessons follow from these results. First, \emph{measure stability before quality}: resampling showed that
+most home-made topics and task families do not survive, while a fixed external backbone (\onet{} IWAs) gave more
+stable role pages (0.87 vs.\ 0.74). Second, \emph{pre-registration changes what is reported}: rules fixed in advance
+turned four fixes for the thin map into null results and the v8/v9 comparison into a tie, and the logged deviations
+(LLM gold instead of human gold; Haiku rejected without its planned review) stay visible. Third, \emph{a thin signal
+needs more evidence, not a different score}: every shrinkage variant removed links instead of adding evidence
+(Table~\ref{tab:fixes}), so the planned next step is an LLM linker that must quote the posting.
+% src: as in Sections IV-VI; PROJECT_CHECKLIST.md:89 (E24)
 
 \section{Limitations}
 \begin{itemize}
@@ -514,7 +530,7 @@ the map is not yet labelled.
 \item \emph{Legal is weakest.} Its held-out F1 is 0.70, its labellers agree least, and the contracts role has only
 10 postings and a map stability of 0.49. Demo roles were chosen among the stable ones.
 \item \emph{Rank stability.} Only 55\% of displayed skills stay in a role's top five in at least 80\% of
-resamples, so the order within a section should not be read as a ranking.
+resamples.
 \item \emph{Sample people and data window.} The people in the demo are fictional, so consent is simulated. The
 postings are US LinkedIn postings listed in one month of 2024.
 \end{itemize}
@@ -525,9 +541,9 @@ postings are US LinkedIn postings listed in one month of 2024.
 % src: docs/releases/demo-2026-12-11.md:3 (empty-section sentence, API 1.1.2); PROJECT_CHECKLIST.md:83 (demo roles by stability); data/eval/LOG.md:170 (Legal agreement)
 
 \section{Conclusion and Future Work}
-Evidence-quoted extraction, fixed \onet{} activities and per-role skill lists survive resampling. Home-made
-clusters and duty matching do not, so the product uses them only for browsing or not at all. The task--skill map
-is stable but thin, and scoring tricks cannot fix a lack of evidence. Next steps are LLM linking with an evidence
+Evidence-quoted extraction, fixed \onet{} activities and per-role skill lists hold up under reruns and
+resampling. Home-made clusters and duty matching do not, so the product uses them only for browsing or not at all.
+The task--skill map is stable but thin, and none of the score changes we tried fixed that. Next steps are LLM linking with an evidence
 quote and a stated/inferred label (a planned 50-posting pilot), human gold for the sealed task test, and real,
 consented recognition data with the industry partner.
 % src: PROJECT_CHECKLIST.md:89 (E24 LLM linking pilot, not run)

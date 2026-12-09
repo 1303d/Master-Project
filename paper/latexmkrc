@@ -1,2 +1,0 @@
-# Overleaf: compile with XeLaTeX (same engine as the local Tectonic build, so the layout and the 6 pages match).
-$pdf_mode = 5;

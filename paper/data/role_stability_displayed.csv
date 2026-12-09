@@ -1,0 +1,14 @@
+i,label,stability,postings
+1,compliance,0.35,47
+2,security,0.425,150
+3,cloud/DevOps/SRE,0.6,115
+4,contracts,0.6,9
+5,attorney/counsel,0.6491,398
+6,data analyst,0.6734,228
+7,data engineer,0.675,209
+8,ML/AI engineer,0.6774,100
+9,help desk,0.6791,167
+10,IT mgmt/DBA,0.6875,50
+11,data scientist,0.7262,127
+12,paralegal,0.7762,207
+13,sysadmin/network,0.8232,181
