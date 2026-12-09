@@ -215,5 +215,75 @@
    }
   },
   "reset_after": true
+ },
+ "live_her_fixes_rate_per_browser_2026_12_08": {
+  "ui": "https://rolesmith-app.netlify.app",
+  "image": "v2-azure-5",
+  "commit": "a78bbac",
+  "access_code_required": false,
+  "rate_limits_per_min": {
+   "browser": 600,
+   "browser_writes": 60,
+   "ip": 5000,
+   "hop": 10000
+  },
+  "no_popup": "0 dialogs on /, /#access=<x>, /signin.html",
+  "ui_e2e": "16 of 16, page errors 0",
+  "ui_hard_cases": {
+   "in_scope": "19 / 22",
+   "ambiguous": "8 / 8",
+   "out_of_scope": "10 / 10",
+   "messy": "11 / 11",
+   "misses": "I03, I04, I08 (baseline)",
+   "429s": 0
+  },
+  "api_hard_cases": "21/22, 7/8, 10/10, 14/14, duty 5/11 (baseline)",
+  "page_ready_ms_single_user_3_requisitions": {
+   "hm index.html": {
+    "median": 544,
+    "max": 945
+   },
+   "hm hm.html": {
+    "median": 652,
+    "max": 783
+   },
+   "hm hm-requirements.html": {
+    "median": 819,
+    "max": 1260
+   },
+   "hm hm-evidence.html": {
+    "median": 644,
+    "max": 914
+   },
+   "hm hm-send.html": {
+    "median": 697,
+    "max": 1049
+   },
+   "hm messages.html": {
+    "median": 637,
+    "max": 955
+   },
+   "hr hr.html": {
+    "median": 616,
+    "max": 681
+   },
+   "hr hr-review.html": {
+    "median": 735,
+    "max": 1001
+   },
+   "hr hr-send.html": {
+    "median": 689,
+    "max": 865
+   },
+   "hr hr-dashboard.html": {
+    "median": 764,
+    "max": 902
+   },
+   "emp employee.html": {
+    "median": 521,
+    "max": 664
+   }
+  },
+  "reset_after": true
  }
 }
