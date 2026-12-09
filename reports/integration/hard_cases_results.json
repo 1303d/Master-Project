@@ -1,6 +1,6 @@
 {
- "api_base": "https://master-project-nkfs.netlify.app/api",
- "ui_base": "https://master-project-nkfs.netlify.app",
+ "api_base": "https://rolesmith-app.netlify.app/api",
+ "ui_base": "https://rolesmith-app.netlify.app",
  "api": [
   {
    "id": "I01",
@@ -745,14 +745,14 @@
   "duty": "5 / 11"
  },
  "latency_p95_ms": {
-  "GET /requisitions": 71.3,
-  "GET /roles": 66.4,
-  "GET /skills": 61.2,
-  "POST /roles/match": 98.9,
-  "POST /session": 385.9,
-  "POST /tasks/match": 100.8
+  "GET /requisitions": 85.7,
+  "GET /roles": 75.6,
+  "GET /skills": 63.7,
+  "POST /roles/match": 101.9,
+  "POST /session": 410.0,
+  "POST /tasks/match": 102.9
  },
- "latency_p95_ms_all": 100.5,
+ "latency_p95_ms_all": 102.9,
  "ui": [
   {
    "id": "I01",
@@ -947,22 +947,22 @@
   {
    "id": "I20",
    "category": "in_scope",
-   "draft_made": true,
-   "family": "Role family: contracts. Task groups and skills come from its job postings.",
-   "message": "Pick the role family for “Contract Manager”:",
-   "choices": 3,
+   "draft_made": false,
+   "family": null,
+   "message": "The API said no (429): too many requests, try again shortly",
+   "choices": 0,
    "page_errors": 0,
-   "ok": true
+   "ok": false
   },
   {
    "id": "I21",
    "category": "in_scope",
-   "draft_made": true,
-   "family": "Role family: compliance. Task groups and skills come from its job postings.",
-   "message": "Pick the role family for “Regulatory Compliance Specialist”:",
-   "choices": 3,
+   "draft_made": false,
+   "family": null,
+   "message": "The API said no (429): too many requests, try again shortly",
+   "choices": 0,
    "page_errors": 0,
-   "ok": true
+   "ok": false
   },
   {
    "id": "I22",
@@ -1270,7 +1270,7 @@
   }
  ],
  "ui_summary": {
-  "in_scope": "19 / 22",
+  "in_scope": "17 / 22",
   "ambiguous": "8 / 8",
   "out_of_scope": "10 / 10",
   "messy": "11 / 11"

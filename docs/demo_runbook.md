@@ -231,9 +231,9 @@ closest to Boston and fine for Ireland. Subscription: **Azure for Students only*
 upgrade). Every resource is in `taxonomy-demo-rg` with the tag `project=taxonomy-demo`.
 
 **Live URLs** (no codes here; the access code is `ACCESS_CODE` in the secrets file, shared with visitors privately):
-- UI: <https://master-project-nkfs.netlify.app> (Netlify, builds `ui-integration-v2`).
+- UI: <https://rolesmith-app.netlify.app> (Netlify, builds `ui-integration-v2`).
 - **Share the access link** (privately; the code is never written in a file or report):
-  `https://master-project-nkfs.netlify.app/#access=<ACCESS_CODE>`. The page saves the code in the browser and removes
+  `https://rolesmith-app.netlify.app/#access=<ACCESS_CODE>`. The page saves the code in the browser and removes
   it from the address bar at once. Use `#access=`, not `?access=` (also accepted): the part after `#` never reaches a
   server, so it is in no server log. Without a saved code the page asks once (pop-up); a code the API refuses is
   cleared and asked once.
@@ -311,7 +311,7 @@ Logs must show "serving data loaded from local cache serving_v1.sqlite, matches 
    Netlify's team login would hide the whole site, `/api` included; the access code is the gate.
 6. Deploys, Trigger deploy. Then tell the API the exact site origin (CORS; set 2026-12-08):
    `az containerapp update -n taxonomy-demo-api -g taxonomy-demo-rg --set-env-vars
-   "CORS_ORIGINS=https://master-project-nkfs.netlify.app"`.
+   "CORS_ORIGINS=https://rolesmith-app.netlify.app"`.
 
 **Live UI checks through the access link** (PowerShell, repo folder; `$env:API_ACCESS_CODE` from the secrets file):
 `$env:ACCESS_VIA_LINK = "1"`, then `python scripts/ui_e2e.py --ui <UI> --api <UI>/api` and

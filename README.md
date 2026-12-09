@@ -18,7 +18,8 @@ build. The demo script for Friday 2026-12-11 is [docs/demo_runbook.md](docs/demo
 **Hosted demo (no install).** The shared demo runs on Azure: the API on Azure Container Apps with **Azure Database
 for PostgreSQL** (`DB_BACKEND=postgres`), the UI on Netlify. It moved off Supabase because Supabase's free tier limits
 egress to 5 GB a month and the project went over it; Supabase stays as it is and will host sign-in later. Ask Dhanush
-for the link and the access code (never in the repo). **It is a shared workspace:** every visitor uses the same
+for the access code (never in the repo); the UI is <https://rolesmith-app.netlify.app> (the code is off until after the
+demo). **It is a shared workspace:** every visitor uses the same
 fictional company and demo people, sees what others create, and the data resets every night (08:00 UTC). Do not type
 real personal data. Details: [docs/demo_runbook.md](docs/demo_runbook.md) section 6. **Fallback:** local Docker on
 SQLite (below); if the hosted version is not green by Dec 10, 12:00, the demo runs that way.

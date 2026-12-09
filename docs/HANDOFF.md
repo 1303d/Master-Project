@@ -11,7 +11,7 @@ hosts; cached-per-release startup kept). API: Azure Container Apps `taxonomy-dem
 proxied to the API (`netlify.toml`). All in `taxonomy-demo-rg`, tag `project=taxonomy-demo`, subscription Azure for
 Students only. Live URLs, commands, Netlify settings, costs and the Dec 12 scale-down: docs/demo_runbook.md section 6.
 - API: https://taxonomy-demo-api.proudstone-7c663bff.canadacentral.azurecontainerapps.io (access code required;
-  `/health` open). UI: https://master-project-nkfs.netlify.app (access code OFF until after the demo: ACCESS_CODE_REQUIRED=false, rate limit 600/60/3000 per minute, image v2-azure-4; Dec 12: back on, runbook section 6); visitors get the link `/#access=<code>` (code shared privately, never written down; runbook section 6). 2026-12-08 live through the link: UI e2e 16/16, UI and API hard cases = baseline, pages 0.5-1.1 s, demo data reset.
+  `/health` open). UI: https://rolesmith-app.netlify.app (access code OFF until after the demo: ACCESS_CODE_REQUIRED=false, rate limit 600/60/3000 per minute, image v2-azure-4; Dec 12: back on, runbook section 6); visitors get the link `/#access=<code>` (code shared privately, never written down; runbook section 6). 2026-12-08 live through the link: UI e2e 16/16, UI and API hard cases = baseline, pages 0.5-1.1 s, demo data reset.
 - Secrets (values only in `%USERPROFILE%\secrets	axonomy.env`): `DATABASE_URL` (admin), `DATABASE_URL_API` (API user
   `taxapi`), `AZURE_PG_*`, `AZURE_APP_SESSION_SECRET`, `ACCESS_CODE`, `RESET_TOKEN`, `ACR_PULL_TOKEN`.
 - Fallback: local Docker on SQLite. Freeze rule: not green by Dec 10, 12:00 → the demo runs locally on SQLite.
