@@ -1,4 +1,5 @@
-# Hosted demo (Azure Container Apps API): /health every 10 minutes, and the nightly demo reset.
+# Hosted demo (Azure Container Apps API): /health once an hour (monitoring only: min 1 replica, Postgres does not
+# pause), and the nightly demo reset. Private repo: each job counts as at least 1 Actions minute.
 # Secret (repository Settings > Secrets and variables > Actions): RESET_TOKEN (same value as the Container App's).
 # Variable (same page, tab "Variables"): DEMO_API_URL = the API's https address (not a secret).
 # GitHub runs scheduled workflows only from the default branch (main).
@@ -6,7 +7,7 @@
 name: demo-keepalive
 on:
   schedule:
-    - cron: "*/10 * * * *"      # health
+    - cron: "30 * * * *"        # health, hourly at :30 (not :00, so it never doubles up with the 08:00 reset run)
     - cron: "0 8 * * *"         # nightly reset, 08:00 UTC = 03:00 Boston / 08:00 Ireland
   workflow_dispatch:
     inputs:
