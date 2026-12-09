@@ -239,6 +239,18 @@ upgrade). Every resource is in `taxonomy-demo-rg` with the tag `project=taxonomy
   cleared and asked once.
 - API: <https://taxonomy-demo-api.proudstone-7c663bff.canadacentral.azurecontainerapps.io> (`/health` is open; every
   other path, `/docs` included, needs the access code).
+- **Until after the demo the access code is off** (2026-12-08: `ACCESS_CODE_REQUIRED=false`; the `ACCESS_CODE` secret
+  is unchanged). The API answers without a code, so the UI never asks; the plain URL and the `#access=` link both
+  work. `/docs`, `/redoc` and `/openapi.json` still need the code. The posting quotes of `GET /skills/{id}/why`
+  (`quote`), `GET /roles/{id}/tasks` (`representative_tasks[].wording`) and `POST /tasks/match`
+  (`nearest_tasks[].wording`) are publicly readable meanwhile.
+- **Rate limit per visitor** (the API is open): `RATE_LIMIT_PER_MIN=600`, `RATE_LIMIT_WRITE_PER_MIN=60` (calls that
+  change data), `RATE_LIMIT_HOP_PER_MIN=3000` (per connecting address, against a forged `X-Forwarded-For`); else 429
+  with `Retry-After`. 120 a minute was too low: one page makes 7-27 calls, and a campus network shares one address.
+  A load test from one address needs them off: `--remove-env-vars RATE_LIMIT_PER_MIN RATE_LIMIT_HOP_PER_MIN`.
+- **After the demo: set ACCESS_CODE_REQUIRED=true and restart, then share the #access= link again:**
+  `az containerapp update -n taxonomy-demo-api -g taxonomy-demo-rg --set-env-vars ACCESS_CODE_REQUIRED=true`
+  (a new revision = a restart); check `/roles` without the code gives 401.
 
 **Shared workspace (tell demo visitors).** Everyone who opens the hosted demo uses the same fictional company and the
 same demo people (Maya, Ana, Amara, Hannah; password `demo`). A draft one visitor creates is visible to the others.
@@ -313,6 +325,13 @@ nightly reset. Scheduled workflows run only from the default branch, so the file
 needed). Add the secret: GitHub, the repository, Settings, Secrets and variables, Actions, New repository secret:
 name `RESET_TOKEN`, value = `RESET_TOKEN` from the secrets file. Then tab Variables, New repository variable:
 `DEMO_API_URL` = the API address.
+
+**Dec 12 checklist (after the demo week):**
+
+| date | step | done |
+|---|---|---|
+| 2026-12-12 | `ACCESS_CODE_REQUIRED=true` and restart (above); `/roles` without the code = 401; share the `#access=` link again | [ ] |
+| 2026-12-12 | min replicas 0 and pause the keep-warm (below; this also pauses the nightly reset) | [ ] |
 
 **Dec 12 (after the demo week): scale to zero and pause the keep-warm** (otherwise the 10-minute pings keep a
 scale-to-zero app awake about half the time, which costs more than min 1):
