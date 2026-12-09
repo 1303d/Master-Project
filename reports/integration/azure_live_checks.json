@@ -1,6 +1,6 @@
 {
  "date": "2026-12-08",
- "where": "Azure Canada Central: Container App taxonomy-demo-api (1 vCPU / 2 GiB, 1 replica, image v2-azure-3) + Postgres B1MS taxonomy-demo-pg; load generated from a laptop in Boston",
+ "where": "Azure Canada Central: Container App taxonomy-demo-api (1 vCPU / 2 GiB, 1 replica, image v2-azure-3) + Postgres B1MS <azure-host>; load generated from a laptop in Boston",
  "suite_on_azure_postgres": {
   "passed": 554,
   "skipped": 5,
@@ -60,7 +60,7 @@
  },
  "no_supabase": {
   "supabase_in_app_config_or_secrets": false,
-  "database_host": "taxonomy-demo-pg.postgres.database.azure.com",
+  "database_host": "<azure-host>",
   "supabase_in_logs": 0,
   "emails_in_logs": 0
  },
