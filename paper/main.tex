@@ -105,7 +105,7 @@ University (``Taxonomy of Work'', Section~B) with Workhuman as industry partner.
 path from postings to skills, to tasks, to a task--skill map, and finally to a tool that answers ``what does this
 role or initiative need?''. Another team (Section~A) built a task taxonomy. Our Section~B team decided not to reuse
 it: we built our own task layer on the same 2,000 postings, so that tasks and skills match per posting. Fig.~\ref{fig:pipeline} shows the whole pipeline.
-% src: README.md:11-12 (course, partner); CLAUDE.md:12 ("15 weeks, 7 sprints"; CLAUDE.md is checked into the repo)
+% src: README.md:11-12 (course, partner); docs/paper_sources.md S1 (CLAUDE.md:12, "15 weeks, 7 sprints")
 % src (intrusion, related work): reports/intrusion_final/intrusion_test_30.xlsx (answer column empty)
 
 Our guiding rule, set by the course, was \emph{stability over scores}: a layer is only useful if it survives
@@ -123,7 +123,7 @@ in the spirit of pre-registration~\cite{nosek}. Our contributions are:
 access code available from the authors on request). Code: available from the authors on request.
 % NOTE: switch to the public snapshot link (1303d/rolesmith) only if it is published before submission.
 % src: README.md:7 (live demo URL); git remote origin (repo URL); docs/demo_runbook.md:235 (access code shared privately)
-% src: docs/HANDOFF_2026-12-05.md:49 ("Stability over scores (the professor's priority)")
+% src: docs/paper_sources.md S2 (HANDOFF_2026-12-05.md:49) ("Stability over scores (the professor's priority)")
 
 \section{Related Work}
 ESCO~\cite{esco}, \onet{}~\cite{onet,onet31} and Lightcast Open Skills~\cite{lightcast} are the reference
@@ -146,7 +146,7 @@ texts are tagged, not dropped. From a pool of 4,143 postings of 800--8,000 chara
 667, Legal 667, AI/Data 666. Regular expressions on the title assign 13 role groups; these range from 10 postings
 (contracts) to 399 (attorney), see Table~\ref{tab:roles}.
 % src: README.md:102-106 (licence); docs/sprints/sprint-2/sprint2_final_report.md:20-21 (123,849; dates);
-% src: docs/HANDOFF.md:654 (16,320 / 7 / 636); data/eval/LOG.md:139-142 (2,000 split, pool 4,143);
+% src: docs/paper_sources.md S3 (HANDOFF.md:654) (16,320 / 7 / 636); data/eval/LOG.md:139-142 (2,000 split, pool 4,143);
 % src: scripts/sample_gold_3sectors.py:22-62 (13 role groups); reports/stability/2026-12-03-flip/summary.md:36-48 (10, 399)
 
 
@@ -167,7 +167,7 @@ added 44\% of the development gold skills (301 of 684) to the LLM suggestions.
 and every run is logged with its batch identifier and cost. Contact details are masked before any posting text
 is shown to labellers or shared. LLM spend on the evaluation key had a hard stop at \$25, and the whole pipeline cost about
 \$38.50.
-% src: docs/HANDOFF.md:169-170; data/eval/FROZEN.txt:4-7 (180 = 150 + 30, frozen)
+% src: docs/paper_sources.md S4 (HANDOFF.md:169-170); data/eval/FROZEN.txt:4-7 (180 = 150 + 30, frozen)
 % src: data/eval/LOG.md:166-172 (deviation, GPT primary, agreement 0.77/0.84, Legal 0.64/0.76)
 % src: docs/sprints/sprint-2/sprint2_final_report.md:37-42 (100 postings; human-human strict 0.63)
 
@@ -193,7 +193,7 @@ Legal & contracts & 10 & 0.49 & & & & \\
 \end{tabular}
 \end{table}
 % src: n = reports/stability/2026-12-03-flip/summary.md:36-48; Stab. = reports/integration/map_stability.json:41-56 (a_per_role_median), :35 (0.725)
-% src: CLAUDE.md (cache key rule, masking); data/eval/SPEND.md:3 (budget $25); README.md:59 (about $38.50)
+% src: docs/paper_sources.md S5 (CLAUDE.md: cache key rule, masking); data/eval/SPEND.md:3 (budget $25); README.md:59 (about $38.50)
 
 
 
@@ -280,7 +280,7 @@ of them; most flags were the counter over-counting duty sentences, so the retry 
 % src: docs/task_codebook_R1_R20.md:1-2; reports/task_extraction_v3/2026-12-03-round2/summary.md:41-44,64-67 (0.9041; 0.9038 vs 0.8326)
 % src: reports/task_extraction_v3/full2000/summary.md:4,9-10,45-46 (v3.1, $16.91, 0.9586 CI 0.9449-0.9711); scripts/extract_full_v3_1.py:46 (v3.1.1)
 % src: docs/task_extraction_eval_plan.md:141-146 (sealed E14-E25); reports/task_taxonomy/tasks_v1/summary.md:8,11,12 (22,337; 16,777; 3,645; 2,498)
-% src: reports/task_extraction_v3/2026-12-03-round2/summary.md:43 (responsibility 0.9773); full2000/summary.md:38-39 (102, 5.1%, retry 1); docs/HANDOFF_2026-12-05.md:28 (over-counting)
+% src: reports/task_extraction_v3/2026-12-03-round2/summary.md:43 (responsibility 0.9773); full2000/summary.md:38-39 (102, 5.1%, retry 1); docs/paper_sources.md S6 (HANDOFF_2026-12-05.md:28, over-counting)
 
 \textbf{Home-made families fail.} HDBSCAN groups the tasks into 422 families. Over 20 subsamples of 80\%, their
 median Jaccard is 0.39, and 68.7\% of the families dissolve (Jaccard $<0.50$).
@@ -405,10 +405,10 @@ Live p95, new connection per request & 1\,s & 1,635\,ms & fail \\
 \end{tabular}
 \end{table}
 % src: reports/integration/serving_checks.json:3-6 (title), :48-50 (skill-list bar 0.70), :54-58 (control 1.0, bar 0.9), :61-72 (latency <= 28.5 ms, bar 300)
-% src: reports/integration/duty_rule_test.json:6-7 (0.55, 0.74); docs/HANDOFF_2026-12-05.md:216 (0.851 = current API)
+% src: reports/integration/duty_rule_test.json:6-7 (0.55, 0.74); docs/paper_sources.md S7 (HANDOFF_2026-12-05.md:216, 0.851 = current API)
 % src: reports/integration/hard_cases_results.json:740-745 (21/22, 7/8, 10/10, 14/14, 5/11); reports/integration/azure_live_checks.json:31-38,68-77
 % src: reports/integration/serving_checks.json:3-6 (0.9077, 65, 0.9); duty_r0_test.json:6 (0.43); duty_rule_test.json:6-7 (0.55, 0.74)
-% src: docs/HANDOFF_2026-12-05.md:216-217 (0.851, 0.607); reports/integration/serving_checks.json:54 (control)
+% src: docs/paper_sources.md S7 (HANDOFF_2026-12-05.md:216-217, 0.851, 0.607); reports/integration/serving_checks.json:54 (control)
 % src: reports/integration/title_scope_threshold.json:2-7 (tau 0.7953; 0.9498; 0.912); README.md:79 (UI does not use it)
 % src: tests/e2e/hard_cases.yaml:1-18 (65 cases, fixed 2026-12-06); reports/integration/hard_cases_results.json:740-745,1272-1276
 
@@ -495,7 +495,7 @@ real postings for that role. The skills appear in four sections: \emph{Needed fo
 this role}, \emph{Company standard} (five ESCO-mapped communication skills), and \emph{Added by you}. Every
 suggestion states its reason, and no percentages are shown. HR then reviews the role, sets the offer, and
 approves it or asks for changes, before posting it internally or externally.
-% src: README.md:18-24; docs/ui_integration_notes.md:80; PROJECT_CHECKLIST.md:85; docs/HANDOFF_2026-12-05.md:55
+% src: README.md:18-24; docs/ui_integration_notes.md:80; PROJECT_CHECKLIST.md:85; docs/paper_sources.md S8 (HANDOFF_2026-12-05.md:55)
 
 \textbf{Recognition-to-Role.} After defining a role, the hiring manager can look inside the company: recognition
 evidence shows which employees already do that work. Only employees who opt in are named; the others are only
@@ -520,7 +520,7 @@ every two months. As built, every response carries its \texttt{taxonomy\_version
 to the version it was created with. Usage may at most enter a release as a reviewed hint, and alternatives stay
 visible. A per-release diversity check that blocks narrowing (no list dominated by one topic, vendor or
 activity) is designed but not yet implemented.
-% src: docs/HANDOFF_2026-12-05.md:56 (no live learning, ~every 2 months); app/main.py:6,254 (taxonomy_version in every response)
+% src: docs/paper_sources.md S9 (HANDOFF_2026-12-05.md:56) (no live learning, ~every 2 months); app/main.py:6,254 (taxonomy_version in every response)
 % src: app/write.py:193,306 (requisition pinned); docs/backend_serving_design.md:226 (diversity check, "Tests to build later")
 
 \textbf{Stack and operations.} A FastAPI service reads the serving tables from PostgreSQL on Azure, and a static UI
@@ -537,10 +537,10 @@ all 16 steps. A cold start takes 18\,s. The earlier Supabase load p95 (2.9\,s) c
 Oregon region (each app-state query is a round trip), not from Supabase itself.
 % src: README.md:91-92; docs/demo_runbook.md:7-8,19,225-230 (stack, SQLite fallback, no LLM)
 % src: app/main.py:29 (1.3.2); docs/releases/demo-2026-12-11.md:15-18 (pinned revision, tag); docs/demo_runbook.md:249-253 (rate limits)
-% src: docs/HANDOFF.md:28 (6.8 of 5 GB); docs/demo_runbook.md:153-162 (~97 MB per start before the fix; now one-row release, a few KB)
+% src: docs/paper_sources.md S10 (HANDOFF.md:28, 6.8 of 5 GB); docs/demo_runbook.md:153-162 (~97 MB per start before the fix; now one-row release, a few KB)
 % src: app/repository.py:166,186 (read_release: a few KB of egress); docs/demo_runbook.md:225-228 (Postgres and API both Canada Central)
 % src: reports/integration/azure_live_checks.json:68-77 (359.1, 261.3, 35,140, 0 errors, 20 users, 300 s); :31-38 (1,635); :4-15,161 (554, 16/16); :47 (18 s)
-% src: docs/HANDOFF_2026-12-05.md:306-309 (2.9 s, Boston -> Oregon round trips)
+% src: docs/paper_sources.md S11 (HANDOFF_2026-12-05.md:306-309) (2.9 s, Boston -> Oregon round trips)
 
 \section{Discussion}
 Three lessons follow from these results. First, \emph{measure stability before quality}: resampling showed that
@@ -575,7 +575,7 @@ postings are US LinkedIn postings listed in one month of 2024.
 % src: reports/integration/map_stability.json:161 (0.5474); README.md:81-82 (fictional, simulated consent)
 % src: docs/task_extraction_eval_plan.md:126-128 (codebook used for gold labelling; written from E01-E13 errors)
 % src: reports/task_extraction_v3/2026-12-03-round2/sonnet_rep1_score_TUNING.json (gold_file task_gold_E01_E13_R1_R20_template.xlsx)
-% src: git show origin/feature/task-extraction-validation:docs/TEAMMATE_HANDOFF_task_eval_matching.md:11-13 (human-authored, AI-assisted revisions approved in bulk, authors not recorded)
+% src: docs/paper_sources.md S12 (Lochan Enugula, TEAMMATE_HANDOFF_task_eval_matching.md:11-13; human-authored, AI-assisted revisions approved in bulk, authors not recorded)
 % src: docs/demo_runbook.md:90,98-99 (Data Engineer = demo role; 209 postings in serving_v1.sqlite, UI list 210; shown 0.68, all 0.74)
 % src: paper/data/role_stability_displayed.csv / reports/integration/map_followups.json (data engineer 0.675, 209);
 % src: reports/stability/2026-12-03-flip/summary.md:46 (210 in the sample); reports/task_extraction_v3/full2000/summary.md:15 (1,988 open + 12 sealed)
